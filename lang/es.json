@@ -1,0 +1,114 @@
+{
+  "ViejaEscuela": {
+    "name": "Vieja Escuela",
+    "Global": {
+      "Actions": {
+        "Configure": "Configurar",
+        "Delete": "Borrar",
+        "Duplicate": "Duplicar",
+        "Sort": "Ordenar",
+        "Create": "Create actor vacío",
+        "Choose": "Elegir plantilla"
+      },
+      "BaseItem": "Base item"
+    },
+    "Sheet": {
+      "Name": "Nombre",
+      "Race": "Raza",
+      "Class": "Clase",
+      "Background": "Trasfondo",
+      "Skills": "Habilidades",
+      "Level": "Nivel",
+      "Description": "Descripción",
+      "Aspects": "Aspects",
+      "Consequences": "Consequences",
+      "Stunts": "Stunts",
+      "Extras": "Extras",
+      "Bio": "Bio",
+      "Artwork": "Artwork",
+      "StressTracks": "Stress tracks",
+      "Tabs": {
+        "SkillsStunts": "Skills & Stunts",
+        "Skills": "Skills",
+        "Stunts": "Stunts",
+        "Extras": "Extras",
+        "Bio": "Bio"
+      },
+      "Buttons": {
+        "EditMode": "Edit Mode",
+        "SheetSetup": "Sheet Setup"
+      },
+      "Stress": {
+        "Add": "Add stress track"
+      },
+      "Messages": {
+        "EmptyActor": "It looks like your character doesn't have any content yet. You can change this in the <strong>Edit Mode</strong> or the <strong>Sheet Setup</strong>. The buttons to toggle the edit mode or open the setup can be found in the header bar."
+      }
+    },
+    "Item": {
+      "Description": "Descripción",
+      "Attributes": "Atributos",
+      "Item": {
+        "Name": "Nombre",
+        "EditItem": "Editar objeto",
+        "Weight": "Peso",
+        "Quantity": "Cantidad",
+
+        "DescriptionHelp": "Esto solo se muestra en el chat"
+      },
+      "Skill": {
+        "Name": "Habilidad",
+        "EditItem": "Editar habilidad",
+        "Class": "Clase",
+        "Level": "Nivel",
+        "Rank": "Rango",
+        "Description": "Descripción",
+        "DescriptionHelp": "Esto solo se muestra en el chat"
+      },
+      "Stunt": {
+        "Name": "Stunt title",
+        "EditItem": "Edit Stunt",
+        "Description": "Description",
+        "DescriptionHelp": "Long description for this stunt",
+        "ShortDescription": "Short Description",
+        "ShortDescriptionHelp": "Short description for this stunt"
+      },
+      "Extra": {
+        "Name": "Extra title",
+        "EditItem": "Edit Extra",
+        "Description": "Description",
+        "DescriptionHelp": "Long description for this extra",
+        "ShortDescription": "Short Description",
+        "ShortDescriptionHelp": "Short description for this extra"
+      },
+      "Automation": {
+        "Headline": "Automation",
+        "BoxesHeadline": "Box Automation",
+        "Description": "There are no skill conditions set yet. Please add one or more skill conditions to enable automation features.",
+        "AddSkillRef": "Add skill condition",
+        "DisableUntil": "Disable until",
+        "BoxesIf": "box(es) if",
+        "MultipleConditions": "Enable automation if",
+        "MultipleConditionsMatches": "condition matches",
+        "Actions": {
+          "Box": {
+            "ADD": "Add",
+            "REMOVE": "Remove"
+          }
+        },
+        "Conjunctions": {
+          "AND": "every",
+          "OR": "any"
+        },
+        "Operators": {
+          "OPERATOR_EQUALS": "equals",
+          "OPERATOR_NOT_EQUALS": "doesn't equal",
+          "OPERATOR_GT": "is greater than",
+          "OPERATOR_LT": "is less than",
+          "OPERATOR_GTE": "is greater than or equals",
+          "OPERATOR_LTE": "is less than or equals"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "Actor": {
+    "types": ["character", "npc"],
+    "templates": {
+      "base": {
+        "health": {
+          "value": 10,
+          "min": 0,
+          "max": 10
+        },
+        "attack":{
+          "value":""
+        },
+        "defense":{
+          "value":""
+        },
+        "movement":{
+          "value":""
+        },
+        "instinct":{
+          "value":""
+        },
+        "power":{
+          "value":"",
+          "max":10,
+          "min":0
+        },
+        "abilities": {
+          "str": {
+            "value": 10
+          },
+          "dex": {
+            "value": 10
+          },
+          "con": {
+            "value": 10
+          },
+          "int": {
+            "value": 10
+          },
+          "wis": {
+            "value": 10
+          },
+          "cha": {
+            "value": 10
+          }
+        },
+        "attributes": {
+          "ac": {
+            "value": 10
+          },
+          "hp": {
+            "value": 10,
+            "min": 0,
+            "max": 10,
+            "temp": 0,
+            "tempmax": 0
+          },
+          "init": {
+            "value": 0,
+            "bonus": 0
+          }
+        },
+        "details": {
+          "biography": {
+            "value": "",
+            "public": ""
+          }
+        },
+        "class": {
+          "hitdice":{
+            "value":""
+          },
+          "traits": {
+            "value":""
+          }
+        }
+      }
+    },
+    "character": {
+      "templates": ["base","class"],
+      "biography": "",
+      "attributes": {
+        "level": {
+          "value": 1
+        }
+      }
+    }
+  },
+  "Item": {
+    "types": ["item", "feature", "spell"],
+    "templates": {
+      "base": {
+        "description": ""
+      },
+      "class": {
+        "classes": [],
+        "level": 0
+      }
+    },
+    "item": {
+      "templates": ["base"],
+      "quantity": 1,
+      "weight": 0
+    },
+    "feature": {
+      "templates": ["base", "class"],
+      "usage": "",
+      "roll": ""
+    },
+    "spell": {
+      "templates": ["base", "class"],
+      "spellLevel": 1,
+      "school": "",
+      "save_dc": "",
+      "effect": ""
+    }
+  }
+}

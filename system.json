@@ -1,0 +1,29 @@
+{
+  "name": "viejaescuela",
+  "title": "Vieja Escuela",
+  "description": "The Vieja Escuela system for FoundryVTT!",
+  "version": "1.0.0",
+  "minimumCoreVersion": "0.5.5",
+  "compatibleCoreVersion": "0.7.7",
+  "templateVersion": 2,
+  "author": "Elfonochasis",
+  "esmodules": ["module/viejaescuela.js"],
+  "styles": ["css/viejaescuela.css"],
+  "scripts": [],
+  "packs": [],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Spanish",
+      "path": "lang/es.json"
+    }
+  ],
+  "gridDistance": 5,
+  "gridUnits": "ft",
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "power",
+  "url": "",
+  "manifest": "",
+  "download": "",
+  "license": "LICENSE.txt"
+}
