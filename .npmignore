@@ -1,6 +1,7 @@
 # IDE
 .idea/
 .vs/
+.git/
 
 # Node Modules
 node_modules/

@@ -8,7 +8,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
   static get defaultOptions() {
     return mergeObject(super.defaultOptions, {
       classes: ["viejaescuela", "sheet", "actor"],
-      //template: "systems/viejaescuela/templates/actor/actor-sheet.html",
+      template: "systems/viejaescuela/templates/actor/actor-sheet.html",
       width: 600,
       height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
@@ -17,15 +17,15 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
   /** @override */
-  get template() {
-    const path = "systems/viejaescuela/templates/actor";
-    // Return a single sheet for all item types.
-    //return `${path}/item-sheet.html`;
-    // Alternatively, you could use the following return statement to do a
-    // unique item sheet by type, like `weapon-sheet.html`.
+  // get template() {
+  //   const path = "systems/viejaescuela/templates/actor";
+  //   // Return a single sheet for all item types.
+  //   //return `${path}/item-sheet.html`;
+  //   // Alternatively, you could use the following return statement to do a
+  //   // unique item sheet by type, like `weapon-sheet.html`.
 
-    return `${path}/${this.actor.data.type}-sheet.html`;
-  }
+  //   return `${path}/${this.actor.data.type}-sheet.html`;
+  // }
 
   /** @override */
   getData() {
