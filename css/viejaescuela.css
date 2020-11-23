@@ -114,6 +114,13 @@
   justify-content: space-between;
 }
 
+
+.center-item{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Styles limited to viejaescuela sheets */
 .viejaescuela .item-form {
   font-family: "Roboto", sans-serif;
@@ -246,3 +253,11 @@
   flex: 0 0 86px;
   text-align: right;
 }
+
+.viejaescuela .text-left{
+  text-align: left;
+}
+.viejaescuela .text-center{
+  text-align: center;
+}
+

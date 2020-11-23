@@ -8,7 +8,7 @@
   "templateVersion": 2,
   "author": "Elfonochasis",
   "esmodules": ["module/viejaescuela.js"],
-  "styles": ["css/viejaescuela.css"],
+  "styles": ["css/viejaescuela.css", "css/flexboxgrid.css"],
   "scripts": [],
   "packs": [],
   "languages": [

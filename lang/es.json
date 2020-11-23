@@ -16,9 +16,16 @@
       "Name": "Nombre",
       "Race": "Raza",
       "Class": "Clase",
+      "Health": "PV",
+      "Power": "POD",
+      "Instinct": "INS",
+      "Attack": "ATQ",
+      "Defense": "DEF",
+      "Movement": "MOV",
       "Background": "Trasfondo",
       "Skills": "Habilidades",
       "Level": "Nivel",
+      "Experience": "Experiencia",
       "Description": "Descripción",
       "Aspects": "Aspects",
       "Consequences": "Consequences",
@@ -29,7 +36,8 @@
       "StressTracks": "Stress tracks",
       "Tabs": {
         "SkillsStunts": "Skills & Stunts",
-        "Skills": "Skills",
+        "Main": "Princial",
+        "Skills": "Habilidades",
         "Stunts": "Stunts",
         "Extras": "Extras",
         "Bio": "Bio"
@@ -43,6 +51,26 @@
       },
       "Messages": {
         "EmptyActor": "It looks like your character doesn't have any content yet. You can change this in the <strong>Edit Mode</strong> or the <strong>Sheet Setup</strong>. The buttons to toggle the edit mode or open the setup can be found in the header bar."
+      }
+    },
+    "Games": {
+      "ve": {
+        "abilities":{
+          "str":"FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
       }
     },
     "Item": {

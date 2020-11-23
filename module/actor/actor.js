@@ -10,8 +10,6 @@ export class ViejaEscuelaActor extends Actor {
     super.prepareData();
 
     const actorData = this.data;
-    const data = actorData.data;
-    const flags = actorData.flags;
 
     this._prepareCharacterData(actorData);
     // Make separate methods for each Actor type (character, npc, etc.) to keep
@@ -25,8 +23,20 @@ export class ViejaEscuelaActor extends Actor {
   _prepareCharacterData(actorData) {
     const data = actorData.data;
     const type = actorData.type;
+    
 
-    // Make modifications to data here. For example:
+
+    const gameSkills = "ViejaEscuela.Games." + data.gameID + ".skills."
+    for (let [key, skill] of Object.entries(data.skills)){
+      skill.label = game.i18n.localize(gameSkills + key)
+      
+    }
+
+    const gameAbilities = "ViejaEscuela.Games." + data.gameID + ".abilities."
+    for (let [key, ability] of Object.entries(data.abilities)){
+      ability.label = game.i18n.localize(gameAbilities + key)
+      
+    }
 
     // Loop through ability scores, and add their modifiers to our sheet output.
     switch (type) {
