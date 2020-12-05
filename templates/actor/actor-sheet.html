@@ -1,6 +1,6 @@
 <form class="{{cssClass}} flexcol" autocomplete="off">
   {{!-- Sheet Header --}}
-  <header class="sheet-header">
+  <header class="sheet-header height-auto">
     <div class="row no-wrap">
       <div class="col-xs-4">
         <img
@@ -14,49 +14,52 @@
       </div>
       <div class="col-xs-8">
         <div class="row no-wrap">
-          <div class="col-xs-7">
-            <input
-              name="name"
-              type="text"
-              value="{{actor.name}}"
-              placeholder={{localize "ViejaEscuela.Sheet.Name"}}
-            />
+          <div class="col-xs-7 padding-r-0 padding-l-0">
+            <span>{{localize "ViejaEscuela.Sheet.Name"}}</span>
           </div>
-          <div class="col-xs-2">
-            <input
-              name="data.level.value"
-              type="text"
-              value="{{data.level.value}}"
-              placeholder={{localize "ViejaEscuela.Sheet.Level"}}
-              data-dtype="Number"
-            />            
+          <div class="col-xs-2 padding-r-0">
+            <span>{{localize
+              "ViejaEscuela.Sheet.Level"}}</span>
           </div>
-          <div class="col-xs-3">
-            <input
-              name="data.level.experience"
-              type="text"
-              value="{{data.level.experience}}"
-              placeholder={{localize "ViejaEscuela.Sheet.Experience"}}
-              data-dtype="Number"
-            />            
-          </div>          
+          <div class="col-xs-3 padding-l-0">
+            <span>{{localize
+              "ViejaEscuela.Sheet.Experience"}}</span>
+          </div>
         </div>
         <div class="row no-wrap">
-          <div>
-            <input
-              name="data.race.value"
-              type="text"
-              value="{{data.race.value}}"
-              placeholder={{localize "ViejaEscuela.Sheet.Race"}}
-            />
+          <div class="col-xs-7 padding-r-0 padding-l-0">
+            <input name="name" type="text" value="{{actor.name}}"
+            placeholder={{localize "ViejaEscuela.Sheet.Name"}} />
           </div>
-          <div>
-            <input
-              name="data.class.value"
-              type="text"
-              value="{{data.class.value}}"
-              placeholder={{localize "ViejaEscuela.Sheet.Class"}}
-            />
+          <div class="col-xs-2 padding-r-0">
+            <input name="data.level.value" type="text"
+            value="{{data.level.value}}" placeholder={{localize
+            "ViejaEscuela.Sheet.Level"}} data-dtype="Number" />
+          </div>
+          <div class="col-xs-3 padding-l-0">
+            <input name="data.level.experience" type="text"
+            value="{{data.level.experience}}" placeholder={{localize
+            "ViejaEscuela.Sheet.Experience"}} data-dtype="Number" />
+          </div>
+        </div>
+        <div class="row no-wrap margin-t-15">
+          <div class="col-xs-5 padding-l-0">
+            <span>{{localize "ViejaEscuela.Sheet.Race"}}</span>
+          </div>
+          <div class="col-xs-6">
+            <span>{{localize "ViejaEscuela.Sheet.Class"}}</span>
+          </div>
+        </div>
+        <div class="row no-wrap">
+          <div class="col-xs-5 padding-l-0">
+            <input name="data.race.value" type="text"
+            value="{{data.race.value}}" placeholder={{localize
+            "ViejaEscuela.Sheet.Race"}} />
+          </div>
+          <div class="col-xs-6">
+            <input name="data.class.value" type="text"
+            value="{{data.class.value}}" placeholder={{localize
+            "ViejaEscuela.Sheet.Class"}} />
           </div>
         </div>
       </div>
@@ -87,11 +90,11 @@
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
       <div class="row no-wrap center-item">
-        <div class="col-xs-3">
+        <div class="col-xs-4">
           <div class="abilities">
             {{#each data.abilities as |ability key|}}
-            <div class="ability row no-wrap">
-              <div class="col-xs-6">
+            <div class="ability row no-wrap center-item">
+              <div class="col-xs-4">
                 <label
                   for="data.abilities.{{key}}.value"
                   class="resource-label text-left rollable"
@@ -101,16 +104,14 @@
               </div>
               <input
                 type="text"
-                class="col-xs-2"
+                class="col-xs-3"
                 name="data.abilities.{{key}}.value"
                 value="{{ability.value}}"
                 data-dtype="Number"
               />
-              <span class="col-xs-1"></span>
-              <span class="ability-mod" class="col-xs-2" data-label="{{key}}"
+              <span class="ability-mod col-xs-1" data-label="{{key}}"
                 >{{numberFormat ability.mod decimals=0 sign=true}}</span
               >
-              <span class="col-xs-1"></span>
             </div>
             {{/each}}
           </div>
@@ -250,14 +251,13 @@
       <ol class="items-list">
         <li class="item flexrow item-header">
           <div class="item-image"></div>
-          <div class="item-name">Name</div>
+          <div class="item-name">{{localize "ViejaEscuela.Items.Item.Name"}}</div>
           <div class="item-controls">
             <a
               class="item-control item-create"
               title="Create item"
               data-type="item"
-              ><i class="fas fa-plus"></i> Add item</a
-            >
+              ><i class="fas fa-plus"></i>{{localize "ViejaEscuela.Items.Create"}}</a>
           </div>
         </li>
         {{#each actor.items as |item id|}}
@@ -272,10 +272,10 @@
           </div>
           <h4 class="item-name">{{item.name}}</h4>
           <div class="item-controls">
-            <a class="item-control item-edit" title="Edit Item"
+            <a class="item-control item-edit" title={{localize "ViejaEscuela.Items.Edit"}}
               ><i class="fas fa-edit"></i
             ></a>
-            <a class="item-control item-delete" title="Delete Item"
+            <a class="item-control item-delete" title={{localize "ViejaEscuela.Items.Delete"}}
               ><i class="fas fa-trash"></i
             ></a>
           </div>

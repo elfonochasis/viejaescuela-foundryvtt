@@ -55,8 +55,8 @@
     },
     "Games": {
       "ve": {
-        "abilities":{
-          "str":"FUE",
+        "abilities": {
+          "str": "FUE",
           "dex": "DES",
           "con": "CON",
           "cha": "CAR",
@@ -73,12 +73,13 @@
         }
       }
     },
-    "Item": {
+    "Items": {
       "Description": "Descripción",
+      "Create": "Crear",
       "Attributes": "Atributos",
       "Item": {
         "Name": "Nombre",
-        "EditItem": "Editar objeto",
+        "EditItem": "Editar",
         "Weight": "Peso",
         "Quantity": "Cantidad",
 

@@ -49,27 +49,27 @@
             "value": 0,
             "bonus": 0
           }
+        }
+      },
+      "details": {
+        "biography": {
+          "value": "",
+          "public": ""
         },
-        "details": {
-          "biography": {
-            "value": "",
-            "public": ""
+        "level": {
+          "value": 1,
+          "experience": 0
+        },
+        "race": {
+          "value": "Race_test"
+        },
+        "class": {
+          "value": "Class_Test",
+          "hitdice": {
+            "value": ""
           },
-          "level": {
-            "value": 1,
-            "experience": 0
-          },
-          "race": {
-            "value": "Race_test"
-          },
-          "class": {
-            "value": "Class_Test",
-            "hitdice": {
-              "value": ""
-            },
-            "traits": {
-              "value": ""
-            }
+          "traits": {
+            "value": ""
           }
         }
       }
