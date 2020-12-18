@@ -9,16 +9,16 @@
           "max": 10
         },
         "attack":{
-          "value":""
+          "value":0
         },
         "defense":{
-          "value":""
+          "value":0
         },
         "movement":{
-          "value":""
+          "value":0
         },
         "instinct":{
-          "value":""
+          "value":0
         },
         "power":{
           "value":"",
@@ -69,7 +69,7 @@
         },
         "class": {
           "hitdice":{
-            "value":""
+            "value":"d6"
           },
           "traits": {
             "value":""
