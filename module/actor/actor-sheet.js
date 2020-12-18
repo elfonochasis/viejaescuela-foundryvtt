@@ -11,7 +11,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       template: "systems/viejaescuela/templates/actor/actor-sheet.html",
       width: 600,
       height: 600,
-      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "description" }]
+      tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
   }
 
@@ -30,6 +30,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
   /** @override */
   getData() {
     const data = super.getData();
+
     data.dtypes = ["String", "Number", "Boolean"];
     for (let attr of Object.values(data.data.attributes)) {
       attr.isCheckbox = attr.dtype === "Boolean";

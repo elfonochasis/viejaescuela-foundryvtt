@@ -1,54 +1,43 @@
 {
   "Actor": {
-    "types": ["Vieja Escuela", "Zombies", "Cyberpunk", "Nuestro Último Verano"],
+    "types": [
+      "Vieja Escuela",
+      "Zombies",
+      "Cyberpunk",
+      "Nuestro Último Verano",
+      "Péplum",
+      "¡Arrr!",
+      "Vieja Estrella",
+      "Vieja Ciudad",
+      "Pulp!",
+      "Salvaje Oeste"
+    ],
     "templates": {
       "base": {
-        "health": {
-          "value": 10,
-          "min": 0,
-          "max": 10
-        },
-        "attack":{
-          "value":0
-        },
-        "defense":{
-          "value":0
-        },
-        "movement":{
-          "value":0
-        },
-        "instinct":{
-          "value":0
-        },
-        "power":{
-          "value":"",
-          "max":10,
-          "min":0
-        },
+        "health": { "value": 10, "min": 0, "max": 10 },
+        "attack": { "value": 0 },
+        "defense": { "value": 0 },
+        "movement": { "value": 0 },
+        "power": { "value": 0 },
+        "instinct": { "value": 0 },
         "abilities": {
-          "str": {
-            "value": 10
-          },
-          "dex": {
-            "value": 10
-          },
-          "con": {
-            "value": 10
-          },
-          "int": {
-            "value": 10
-          },
-          "wis": {
-            "value": 10
-          },
-          "cha": {
-            "value": 10
-          }
+          "str": { "value": 0 },
+          "dex": { "value": 0 },
+          "con": { "value": 0 },
+          "int": { "value": 0 },
+          "wis": { "value": 0 },
+          "cha": { "value": 0 }
+        },
+        "skills": {
+          "skill1": { "value": 0, "min": 0, "max": 10 },
+          "skill2": { "value": 0, "min": 0, "max": 10 },
+          "skill3": { "value": 0, "min": 0, "max": 10 },
+          "skill4": { "value": 0, "min": 0, "max": 10 },
+          "skill5": { "value": 0, "min": 0, "max": 10 },
+          "skill6": { "value": 0, "min": 0, "max": 10 }
         },
         "attributes": {
-          "ac": {
-            "value": 10
-          },
+          "ac": { "value": 10 },
           "hp": {
             "value": 10,
             "min": 0,
@@ -60,50 +49,71 @@
             "value": 0,
             "bonus": 0
           }
+        }
+      },
+      "details": {
+        "biography": {
+          "value": "",
+          "public": ""
         },
-        "details": {
-          "biography": {
-            "value": "",
-            "public": ""
-          }
+        "level": {
+          "value": 1,
+          "experience": 0
+        },
+        "race": {
+          "value": "Race_test"
         },
         "class": {
-          "hitdice":{
-            "value":"d6"
+          "value": "Class_Test",
+          "hitdice": {
+            "value": ""
           },
           "traits": {
-            "value":""
+            "value": ""
           }
         }
       }
     },
     "Vieja Escuela": {
-      "templates": ["base","class"],
-      "biography": "",
-      "attributes": {
-        "level": {
-          "value": 1
-        }
-      }
+      "templates": ["base", "details"],
+      "gameID": "ve"
     },
     "Cyberpunk": {
-      "templates": ["base","class"],
-      "biography": "",
-      "attributes": {
-        "level": {
-          "value": 1
-        }
-      }
+      "templates": ["base", "details"],
+      "gameID": "cyberpunk"
     },
-      "Zombies": {
-        "templates": ["base","class"],
-        "biography": "",
-        "attributes": {
-          "level": {
-            "value": 1
-          }
-        }
-      }
+    "Zombies": {
+      "templates": ["base", "details"],
+      "gameID": "zombies"
+    },
+    "Nuestro Último Verano": {
+      "templates": ["base", "details"],
+      "gameID": "nuv"
+    },
+    "Péplum": {
+      "templates": ["base", "details"],
+      "gameID": "peplum"
+    },
+    "¡Arrr!": {
+      "templates": ["base", "details"],
+      "gameID": "arrr"
+    },
+    "Vieja Estrella": {
+      "templates": ["base", "details"],
+      "gameID": "viejaestrella"
+    },
+    "Vieja Ciudad": {
+      "templates": ["base", "details"],
+      "gameID": "viejaciudad"
+    },
+    "Pulp!": {
+      "templates": ["base", "details"],
+      "gameID": "pulp"
+    },
+    "Salvaje Oeste": {
+      "templates": ["base", "details"],
+      "gameID": "oeste"
+    }
   },
   "Item": {
     "types": ["item", "feature", "spell"],
