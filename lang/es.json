@@ -71,6 +71,132 @@
           "skill5": "Subterfugio",
           "skill6": "Supervivencia"
         }
+      },
+	        "cyberpunk": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Corporate",
+          "skill2": "Punk",
+          "skill3": "Cyber",
+          "skill4": "Savage",
+          "skill5": "Hardware",
+          "skill6": "Urban"
+        }
+      },
+	        "zombies": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
+      },
+	  "nuv": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
+      },
+	  "peplum": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
+      }
+	  ,"arrr": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
+      }
+	  ,"viejaestrella": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Erudición",
+          "skill4": "Subterfugio",
+          "skill5": "Supervivencia",
+          "skill6": "Tecnología"
+        }
+      }
+	  ,"viejaciudad": {
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Ciudadano",
+          "skill2": "Ocultista",
+          "skill3": "Político",
+          "skill4": "Ratero",
+          "skill5": "Manitas",
+          "skill6": "Veterano"
+        }
       }
     },
     "Items": {
