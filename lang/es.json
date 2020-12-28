@@ -12,6 +12,13 @@
       },
       "BaseItem": "Base item"
     },
+    "Weapon":{
+        "attackMod":{
+          "none": "Ninguno",
+          "dex": "Destreza",
+          "str": "Fuerza"
+        }
+    },
     "Sheet": {
       "Name": "Nombre",
       "Race": "Raza",

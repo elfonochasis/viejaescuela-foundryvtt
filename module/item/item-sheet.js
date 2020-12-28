@@ -30,6 +30,9 @@ export class ViejaEscuelaItemSheet extends ItemSheet {
   /** @override */
   getData() {
     const data = super.getData();
+
+    data.config = CONFIG.ve;
+    
     return data;
   }
 
@@ -53,6 +56,23 @@ export class ViejaEscuelaItemSheet extends ItemSheet {
     // Everything below here is only needed if the sheet is editable
     if (!this.options.editable) return;
 
+    html.find('.rollable').click(this._onRoll.bind(this));
+
     // Roll handlers, click handlers, etc. would go here.
+  }
+
+  _onRoll(event) {
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    if (dataset.roll) {
+      let roll = new Roll(dataset.roll, this.item.data.data);
+      let label = dataset.label ? `Rolling ${dataset.label}` : '';
+      roll.roll().toMessage({
+        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+        flavor: label
+      });
+    }
   }
 }

@@ -15,4 +15,12 @@
   @import 'components/resource';
   @import 'components/tabs';
   @import 'components/items';
+  @import 'components/weapons';
 }
+
+/* Grid system */
+@import "flexgrid/variables/grid-variables";
+@import "flexgrid/mixins/grid-mixins";
+@import "flexgrid/mixins/visibility-mixins";
+@import "flexgrid/grid";
+@import "flexgrid/visibility"; // Visibility last for precedence

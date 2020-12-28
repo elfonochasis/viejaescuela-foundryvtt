@@ -1,4 +1,5 @@
 // Import Modules
+import {ve} from "./config.js";
 import { ViejaEscuelaActor } from "./actor/actor.js";
 import { ViejaEscuelaActorSheet } from "./actor/actor-sheet.js";
 import { ViejaEscuelaItem } from "./item/item.js";
@@ -19,6 +20,8 @@ Hooks.once('init', async function() {
     formula: "1d20",
     decimals: 2
   };
+
+  CONFIG.ve = ve;
 
   // Define custom Entity classes
   CONFIG.Actor.entityClass = ViejaEscuelaActor;
