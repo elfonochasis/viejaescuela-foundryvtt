@@ -14,6 +14,7 @@
     ],
     "templates": {
       "base": {
+        "actorType": "PC",
         "health": { "value": 10, "min": 0, "max": 10 },
         "attack": { "value": 0 },
         "defense": { "value": 0 },
@@ -116,7 +117,7 @@
     }
   },
   "Item": {
-    "types": ["item", "feature", "spell","weapon"],
+    "types": ["gear", "feat", "spell","weapon"],
     "templates": {
       "base": {
         "description": ""
@@ -124,20 +125,22 @@
       "class": {
         "classes": [],
         "level": 0
+      },
+      "item":{
+        "quantity": 1,
+        "price": 0,
+        "weight": 0,
+        "quality": ""
       }
     },
     "weapon": {
-      "templates": ["base"],
-      "attackMod": "",
-      "quantity": 1,
-      "weight": 0
+      "templates": ["base","item"],
+      "attackMod": ""
     },
-    "item": {
-      "templates": ["base"],
-      "quantity": 1,
-      "weight": 0
+    "gear": {
+      "templates": ["base","item"]
     },
-    "feature": {
+    "feat": {
       "templates": ["base", "class"],
       "usage": "",
       "roll": ""

@@ -1,0 +1,13 @@
+<div class="abilities">
+    {{#each data.abilities as |ability key|}}
+    <div class="ability row no-wrap center-item">
+        <div class="col col-xs-4">
+            <label for="data.abilities.{{key}}.value" class="resource-label text-left rollable"
+                data-roll="d20+@abilities.{{key}}.mod">{{ability.label}}</label>
+        </div>
+        <input type="text" class="col col-xs-3" name="data.abilities.{{key}}.value" value="{{ability.value}}"
+            data-dtype="Number" />
+        <span class="ability-mod col col-xs-1" data-label="{{key}}">{{numberFormat ability.mod decimals=0 sign=true}}</span>
+    </div>
+    {{/each}}
+</div>

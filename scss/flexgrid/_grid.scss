@@ -72,7 +72,7 @@
   @for $i from 1 through $grid-columns {
     .col-#{$thisPrefix}-#{$i} {
       box-sizing: border-box;
-      flex-basis: 100% / $grid-columns * $i;
+      //flex-basis: 100% / $grid-columns * $i;
       max-width: 100% / $grid-columns * $i;
       padding: $gutter;
     }

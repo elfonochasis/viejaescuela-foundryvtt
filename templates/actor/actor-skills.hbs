@@ -1,0 +1,12 @@
+<div class="skills">
+    {{#each data.skills as |skill key|}}
+    <div class="ability flexrow">
+        <div class="col col-xs-10">
+            <label for="data.skills.{{key}}.value" class="resource-label text-left rollable"
+                data-roll="d20+@skills.{{key}}.value">{{skill.label}}</label>
+        </div>
+        <input type="text" class="col col-xs-2" name="data.skills.{{key}}.value" value="{{skill.value}}"
+            data-dtype="Number" />
+    </div>
+    {{/each}}
+</div>

@@ -1,24 +1,24 @@
 .item-form {
   font-family: $font-primary;
 }
-
-.sheet-header {
-  flex: 0 0 210px;
-  overflow: hidden;
+.actor-window{
+  select{
+    height: auto;
+  }
+}
+.actor-header {
+  overflow: visible;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
   margin-bottom: 10px;
+  flex: 0;
 
   .profile-img {
     flex: 0 0 100px;
-    height: 100px;
+    height: 100%;
     margin-right: 10px;
-  }
-
-  .header-fields {
-    flex: 1;
   }
 
   h1.charname {

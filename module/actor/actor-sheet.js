@@ -13,6 +13,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       height: 600,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
+    
   }
 
   /* -------------------------------------------- */
@@ -31,10 +32,15 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
   getData() {
     const data = super.getData();
 
+    data.config = CONFIG.ve;
+
     data.dtypes = ["String", "Number", "Boolean"];
     for (let attr of Object.values(data.data.attributes)) {
       attr.isCheckbox = attr.dtype === "Boolean";
     }
+
+    this._prepareCharacterItems(data);
+
     return data;
   }
 
@@ -113,6 +119,46 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
         flavor: label
       });
     }
+  }
+
+  _prepareCharacterItems(sheetData) {
+    const actorData = sheetData.actor;
+
+    // Initialize containers.
+    const gear = [];
+    const spell = [];
+    const feat = [];
+    const weapon = [];
+
+
+    // Iterate through items, allocating to containers
+    // let totalWeight = 0;
+    for (let i of sheetData.items) {
+      let item = i.data;
+      i.img = i.img || DEFAULT_TOKEN;
+      // Append to gear.
+      if (i.type === 'gear') {
+        gear.push(i);
+      }
+      // Append to profesion.
+      else if (i.type === 'feat') {
+        feat.push(i);
+      }
+      // Append to reputation.
+      else if (i.type === 'spell') {
+        spell.push(i);
+      }
+      // Append to weapons.
+      else if (i.type === 'weapon') {
+        weapon.push(i);
+      }
+    }
+
+    // Assign and return
+    actorData.weapon = weapon;
+    actorData.spell = spell;
+    actorData.gear = gear;
+    actorData.feat = feat;
   }
 
 }

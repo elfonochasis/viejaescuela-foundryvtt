@@ -1,0 +1,32 @@
+<header class="actor-header height-auto">
+    <div class="row no-wrap col-xs-12">
+        <div class="col-xs-4">
+            <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="400"
+                width="200" />
+        </div>
+        <div class="col-xs-8">
+            <div class="row no-wrap">
+                <div class="col col-xs-7 padding-r-0 padding-l-0">
+                    <span>{{localize "ViejaEscuela.Sheet.Name"}}</span>
+                </div>
+                <div class="col col-xs-2 padding-r-0">
+                    <span>{{localize
+              "ViejaEscuela.Sheet.Level"}}</span>
+                </div>
+            </div>
+            <div class="row no-wrap">
+                <div class="col col-xs-7 padding-r-0 padding-l-0">
+                    <input name="name" type="text" value="{{actor.name}}"
+                        placeholder={{localize "ViejaEscuela.Sheet.Name"}} />
+                </div>
+                <div class="col col-xs-2 padding-r-0">
+                    <input name="data.level.value" type="text" value="{{data.level.value}}" placeholder={{localize
+            "ViejaEscuela.Sheet.Level"}} data-dtype="Number" />
+                </div>
+            </div>
+            <div class="row no-wrap margin-t-15">
+                
+            </div>
+        </div>
+    </div>
+</header>

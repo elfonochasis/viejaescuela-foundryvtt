@@ -24,7 +24,7 @@ export class ViejaEscuelaActor extends Actor {
     const data = actorData.data;
     const type = actorData.type;
     
-
+    
 
     const gameSkills = "ViejaEscuela.Games." + data.gameID + ".skills."
     for (let [key, skill] of Object.entries(data.skills)){

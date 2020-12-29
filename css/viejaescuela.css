@@ -98,6 +98,14 @@
   text-align: right;
 }
 
+.max-h-25px {
+  max-height: 25px;
+}
+
+.max-h-50px {
+  max-height: 50px;
+}
+
 .flex-center {
   -webkit-box-align: center;
   -ms-flex-align: center;
@@ -119,11 +127,12 @@
   font-family: "Roboto", sans-serif;
 }
 
-.viejaescuela .sheet-header {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 210px;
-  flex: 0 0 210px;
-  overflow: hidden;
+.viejaescuela .actor-window select {
+  height: auto;
+}
+
+.viejaescuela .actor-header {
+  overflow: visible;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -137,30 +146,27 @@
   -ms-flex-pack: start;
   justify-content: flex-start;
   margin-bottom: 10px;
+  -webkit-box-flex: 0;
+  -ms-flex: 0;
+  flex: 0;
 }
 
-.viejaescuela .sheet-header .profile-img {
+.viejaescuela .actor-header .profile-img {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 100px;
   flex: 0 0 100px;
-  height: 100px;
+  height: 100%;
   margin-right: 10px;
 }
 
-.viejaescuela .sheet-header .header-fields {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-}
-
-.viejaescuela .sheet-header h1.charname {
+.viejaescuela .actor-header h1.charname {
   height: 50px;
   padding: 0px;
   margin: 5px 0;
   border-bottom: 0;
 }
 
-.viejaescuela .sheet-header h1.charname input {
+.viejaescuela .actor-header h1.charname input {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -366,8 +372,6 @@
 .col-xs-1 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 8.33333%;
-  flex-basis: 8.33333%;
   max-width: 8.33333%;
   padding: 0.5rem;
 }
@@ -379,8 +383,6 @@
 .col-xs-2 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 16.66667%;
-  flex-basis: 16.66667%;
   max-width: 16.66667%;
   padding: 0.5rem;
 }
@@ -392,8 +394,6 @@
 .col-xs-3 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 25%;
-  flex-basis: 25%;
   max-width: 25%;
   padding: 0.5rem;
 }
@@ -405,8 +405,6 @@
 .col-xs-4 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 33.33333%;
-  flex-basis: 33.33333%;
   max-width: 33.33333%;
   padding: 0.5rem;
 }
@@ -418,8 +416,6 @@
 .col-xs-5 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 41.66667%;
-  flex-basis: 41.66667%;
   max-width: 41.66667%;
   padding: 0.5rem;
 }
@@ -431,8 +427,6 @@
 .col-xs-6 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 50%;
-  flex-basis: 50%;
   max-width: 50%;
   padding: 0.5rem;
 }
@@ -444,8 +438,6 @@
 .col-xs-7 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 58.33333%;
-  flex-basis: 58.33333%;
   max-width: 58.33333%;
   padding: 0.5rem;
 }
@@ -457,8 +449,6 @@
 .col-xs-8 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 66.66667%;
-  flex-basis: 66.66667%;
   max-width: 66.66667%;
   padding: 0.5rem;
 }
@@ -470,8 +460,6 @@
 .col-xs-9 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 75%;
-  flex-basis: 75%;
   max-width: 75%;
   padding: 0.5rem;
 }
@@ -483,8 +471,6 @@
 .col-xs-10 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 83.33333%;
-  flex-basis: 83.33333%;
   max-width: 83.33333%;
   padding: 0.5rem;
 }
@@ -496,8 +482,6 @@
 .col-xs-11 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 91.66667%;
-  flex-basis: 91.66667%;
   max-width: 91.66667%;
   padding: 0.5rem;
 }
@@ -509,8 +493,6 @@
 .col-xs-12 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
-  -ms-flex-preferred-size: 100%;
-  flex-basis: 100%;
   max-width: 100%;
   padding: 0.5rem;
 }
@@ -592,8 +574,6 @@
   .col-sm-1 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 8.33333%;
-    flex-basis: 8.33333%;
     max-width: 8.33333%;
     padding: 0.5rem;
   }
@@ -603,8 +583,6 @@
   .col-sm-2 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 16.66667%;
-    flex-basis: 16.66667%;
     max-width: 16.66667%;
     padding: 0.5rem;
   }
@@ -614,8 +592,6 @@
   .col-sm-3 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 25%;
-    flex-basis: 25%;
     max-width: 25%;
     padding: 0.5rem;
   }
@@ -625,8 +601,6 @@
   .col-sm-4 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 33.33333%;
-    flex-basis: 33.33333%;
     max-width: 33.33333%;
     padding: 0.5rem;
   }
@@ -636,8 +610,6 @@
   .col-sm-5 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 41.66667%;
-    flex-basis: 41.66667%;
     max-width: 41.66667%;
     padding: 0.5rem;
   }
@@ -647,8 +619,6 @@
   .col-sm-6 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 50%;
-    flex-basis: 50%;
     max-width: 50%;
     padding: 0.5rem;
   }
@@ -658,8 +628,6 @@
   .col-sm-7 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 58.33333%;
-    flex-basis: 58.33333%;
     max-width: 58.33333%;
     padding: 0.5rem;
   }
@@ -669,8 +637,6 @@
   .col-sm-8 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 66.66667%;
-    flex-basis: 66.66667%;
     max-width: 66.66667%;
     padding: 0.5rem;
   }
@@ -680,8 +646,6 @@
   .col-sm-9 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 75%;
-    flex-basis: 75%;
     max-width: 75%;
     padding: 0.5rem;
   }
@@ -691,8 +655,6 @@
   .col-sm-10 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 83.33333%;
-    flex-basis: 83.33333%;
     max-width: 83.33333%;
     padding: 0.5rem;
   }
@@ -702,8 +664,6 @@
   .col-sm-11 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 91.66667%;
-    flex-basis: 91.66667%;
     max-width: 91.66667%;
     padding: 0.5rem;
   }
@@ -713,8 +673,6 @@
   .col-sm-12 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 100%;
-    flex-basis: 100%;
     max-width: 100%;
     padding: 0.5rem;
   }
@@ -786,8 +744,6 @@
   .col-md-1 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 8.33333%;
-    flex-basis: 8.33333%;
     max-width: 8.33333%;
     padding: 0.5rem;
   }
@@ -797,8 +753,6 @@
   .col-md-2 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 16.66667%;
-    flex-basis: 16.66667%;
     max-width: 16.66667%;
     padding: 0.5rem;
   }
@@ -808,8 +762,6 @@
   .col-md-3 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 25%;
-    flex-basis: 25%;
     max-width: 25%;
     padding: 0.5rem;
   }
@@ -819,8 +771,6 @@
   .col-md-4 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 33.33333%;
-    flex-basis: 33.33333%;
     max-width: 33.33333%;
     padding: 0.5rem;
   }
@@ -830,8 +780,6 @@
   .col-md-5 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 41.66667%;
-    flex-basis: 41.66667%;
     max-width: 41.66667%;
     padding: 0.5rem;
   }
@@ -841,8 +789,6 @@
   .col-md-6 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 50%;
-    flex-basis: 50%;
     max-width: 50%;
     padding: 0.5rem;
   }
@@ -852,8 +798,6 @@
   .col-md-7 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 58.33333%;
-    flex-basis: 58.33333%;
     max-width: 58.33333%;
     padding: 0.5rem;
   }
@@ -863,8 +807,6 @@
   .col-md-8 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 66.66667%;
-    flex-basis: 66.66667%;
     max-width: 66.66667%;
     padding: 0.5rem;
   }
@@ -874,8 +816,6 @@
   .col-md-9 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 75%;
-    flex-basis: 75%;
     max-width: 75%;
     padding: 0.5rem;
   }
@@ -885,8 +825,6 @@
   .col-md-10 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 83.33333%;
-    flex-basis: 83.33333%;
     max-width: 83.33333%;
     padding: 0.5rem;
   }
@@ -896,8 +834,6 @@
   .col-md-11 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 91.66667%;
-    flex-basis: 91.66667%;
     max-width: 91.66667%;
     padding: 0.5rem;
   }
@@ -907,8 +843,6 @@
   .col-md-12 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 100%;
-    flex-basis: 100%;
     max-width: 100%;
     padding: 0.5rem;
   }
@@ -980,8 +914,6 @@
   .col-lg-1 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 8.33333%;
-    flex-basis: 8.33333%;
     max-width: 8.33333%;
     padding: 0.5rem;
   }
@@ -991,8 +923,6 @@
   .col-lg-2 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 16.66667%;
-    flex-basis: 16.66667%;
     max-width: 16.66667%;
     padding: 0.5rem;
   }
@@ -1002,8 +932,6 @@
   .col-lg-3 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 25%;
-    flex-basis: 25%;
     max-width: 25%;
     padding: 0.5rem;
   }
@@ -1013,8 +941,6 @@
   .col-lg-4 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 33.33333%;
-    flex-basis: 33.33333%;
     max-width: 33.33333%;
     padding: 0.5rem;
   }
@@ -1024,8 +950,6 @@
   .col-lg-5 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 41.66667%;
-    flex-basis: 41.66667%;
     max-width: 41.66667%;
     padding: 0.5rem;
   }
@@ -1035,8 +959,6 @@
   .col-lg-6 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 50%;
-    flex-basis: 50%;
     max-width: 50%;
     padding: 0.5rem;
   }
@@ -1046,8 +968,6 @@
   .col-lg-7 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 58.33333%;
-    flex-basis: 58.33333%;
     max-width: 58.33333%;
     padding: 0.5rem;
   }
@@ -1057,8 +977,6 @@
   .col-lg-8 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 66.66667%;
-    flex-basis: 66.66667%;
     max-width: 66.66667%;
     padding: 0.5rem;
   }
@@ -1068,8 +986,6 @@
   .col-lg-9 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 75%;
-    flex-basis: 75%;
     max-width: 75%;
     padding: 0.5rem;
   }
@@ -1079,8 +995,6 @@
   .col-lg-10 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 83.33333%;
-    flex-basis: 83.33333%;
     max-width: 83.33333%;
     padding: 0.5rem;
   }
@@ -1090,8 +1004,6 @@
   .col-lg-11 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 91.66667%;
-    flex-basis: 91.66667%;
     max-width: 91.66667%;
     padding: 0.5rem;
   }
@@ -1101,8 +1013,6 @@
   .col-lg-12 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 100%;
-    flex-basis: 100%;
     max-width: 100%;
     padding: 0.5rem;
   }
@@ -1174,8 +1084,6 @@
   .col-xl-1 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 8.33333%;
-    flex-basis: 8.33333%;
     max-width: 8.33333%;
     padding: 0.5rem;
   }
@@ -1185,8 +1093,6 @@
   .col-xl-2 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 16.66667%;
-    flex-basis: 16.66667%;
     max-width: 16.66667%;
     padding: 0.5rem;
   }
@@ -1196,8 +1102,6 @@
   .col-xl-3 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 25%;
-    flex-basis: 25%;
     max-width: 25%;
     padding: 0.5rem;
   }
@@ -1207,8 +1111,6 @@
   .col-xl-4 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 33.33333%;
-    flex-basis: 33.33333%;
     max-width: 33.33333%;
     padding: 0.5rem;
   }
@@ -1218,8 +1120,6 @@
   .col-xl-5 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 41.66667%;
-    flex-basis: 41.66667%;
     max-width: 41.66667%;
     padding: 0.5rem;
   }
@@ -1229,8 +1129,6 @@
   .col-xl-6 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 50%;
-    flex-basis: 50%;
     max-width: 50%;
     padding: 0.5rem;
   }
@@ -1240,8 +1138,6 @@
   .col-xl-7 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 58.33333%;
-    flex-basis: 58.33333%;
     max-width: 58.33333%;
     padding: 0.5rem;
   }
@@ -1251,8 +1147,6 @@
   .col-xl-8 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 66.66667%;
-    flex-basis: 66.66667%;
     max-width: 66.66667%;
     padding: 0.5rem;
   }
@@ -1262,8 +1156,6 @@
   .col-xl-9 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 75%;
-    flex-basis: 75%;
     max-width: 75%;
     padding: 0.5rem;
   }
@@ -1273,8 +1165,6 @@
   .col-xl-10 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 83.33333%;
-    flex-basis: 83.33333%;
     max-width: 83.33333%;
     padding: 0.5rem;
   }
@@ -1284,8 +1174,6 @@
   .col-xl-11 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 91.66667%;
-    flex-basis: 91.66667%;
     max-width: 91.66667%;
     padding: 0.5rem;
   }
@@ -1295,8 +1183,6 @@
   .col-xl-12 {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    -ms-flex-preferred-size: 100%;
-    flex-basis: 100%;
     max-width: 100%;
     padding: 0.5rem;
   }

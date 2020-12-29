@@ -1,6 +1,7 @@
 {
   "ViejaEscuela": {
     "name": "Vieja Escuela",
+    "GameHack": "Ambientación",
     "Global": {
       "Actions": {
         "Configure": "Configurar",
@@ -12,14 +13,21 @@
       },
       "BaseItem": "Base item"
     },
-    "Weapon":{
-        "attackMod":{
-          "none": "Ninguno",
-          "dex": "Destreza",
-          "str": "Fuerza"
-        }
+    "Weapon": {
+      "attackMod": {
+        "none": "Ninguno",
+        "dex": "Destreza",
+        "str": "Fuerza"
+      }
     },
     "Sheet": {
+      "ActorType": {
+        "Type": "Tipo de personaje",
+        "values": {
+          "NPC": "PNJ",
+          "PC": "PJ"
+        }
+      },
       "Name": "Nombre",
       "Race": "Raza",
       "Class": "Clase",
@@ -79,7 +87,7 @@
           "skill6": "Supervivencia"
         }
       },
-	        "cyberpunk": {
+      "cyberpunk": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -97,7 +105,7 @@
           "skill6": "Urban"
         }
       },
-	        "zombies": {
+      "zombies": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -115,7 +123,7 @@
           "skill6": "Supervivencia"
         }
       },
-	  "nuv": {
+      "nuv": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -133,7 +141,7 @@
           "skill6": "Supervivencia"
         }
       },
-	  "peplum": {
+      "peplum": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -150,8 +158,8 @@
           "skill5": "Subterfugio",
           "skill6": "Supervivencia"
         }
-      }
-	  ,"arrr": {
+      },
+      "arrr": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -168,8 +176,8 @@
           "skill5": "Subterfugio",
           "skill6": "Supervivencia"
         }
-      }
-	  ,"viejaestrella": {
+      },
+      "viejaestrella": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -186,8 +194,8 @@
           "skill5": "Supervivencia",
           "skill6": "Tecnología"
         }
-      }
-	  ,"viejaciudad": {
+      },
+      "viejaciudad": {
         "abilities": {
           "str": "FUE",
           "dex": "DES",
