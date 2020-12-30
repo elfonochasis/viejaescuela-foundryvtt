@@ -1,32 +1,181 @@
-<header class="actor-header height-auto">
+<header class="npc-header">
     <div class="row no-wrap col-xs-12">
-        <div class="col-xs-4">
+        <div class="col col-xs-4">
             <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="400"
                 width="200" />
         </div>
-        <div class="col-xs-8">
+        <div class="col col-xs-8">
             <div class="row no-wrap">
-                <div class="col col-xs-7 padding-r-0 padding-l-0">
-                    <span>{{localize "ViejaEscuela.Sheet.Name"}}</span>
-                </div>
-                <div class="col col-xs-2 padding-r-0">
-                    <span>{{localize
-              "ViejaEscuela.Sheet.Level"}}</span>
-                </div>
-            </div>
-            <div class="row no-wrap">
-                <div class="col col-xs-7 padding-r-0 padding-l-0">
+                <div class="col col-xs-9 padding-r-0 padding-l-0">
+                    <label for="name"
+                        class="resource-label text-left col-xs-4">{{localize "ViejaEscuela.Sheet.Name"}}</label>
                     <input name="name" type="text" value="{{actor.name}}"
                         placeholder={{localize "ViejaEscuela.Sheet.Name"}} />
                 </div>
-                <div class="col col-xs-2 padding-r-0">
+                <div class="col col-xs-3 padding-r-0">
+                    <label for="data.level.value"
+                        class="resource-label text-left col-xs-4">{{localize "ViejaEscuela.Sheet.Level"}}</label>
                     <input name="data.level.value" type="text" value="{{data.level.value}}" placeholder={{localize
             "ViejaEscuela.Sheet.Level"}} data-dtype="Number" />
                 </div>
             </div>
             <div class="row no-wrap margin-t-15">
-                
+                <label for="data.concept"
+                    class="resource-label text-left col-xs-4">{{localize "ViejaEscuela.Sheet.Concept"}}</label>
+                <div class="padding-l-10 margin-l-5" data-edit="data.concept" name="data-concept" contenteditable>
+                    {{#if (eq data.concept "")}}
+                    {{localize "ViejaEscuela.Sheet.DefaultValue"}}
+                    {{else}}
+                    {{{data.concept}}}
+                    {{/if}}</div>
+            </div>
+            <div class="row no-wrap align-center margin-t-15">
+                <div class="col align-center">
+                    <label for="data.health.value"
+                        class="resource-label text-left col col-xs-4 padding-0">{{localize "ViejaEscuela.Sheet.Health"}}</label>
+                    <input type="number" class="col col-xs-4 padding-l-5" name="data.health.value"
+                        value="{{data.health.value}}" data-dtype="Number" />
+                    <span> / </span>
+                    <input type="number" class="col col-xs-4" name="data.health.max" value="{{data.health.max}}"
+                        data-dtype="Number" />
+                </div>
+                <div class="col no-wrap">
+                    <div class="row no-wrap">
+                        <label for="data.attack.value"
+                            class="resource-label text-left col col-xs-5 rollable">{{localize "ViejaEscuela.Sheet.Attack"}}</label>
+                        <input type="number" class="col-xs-7 padding-l-5" name="data.attack.value"
+                            value="{{data.attack.value}}" data-dtype="Number" />
+                    </div>
+                    <div class="row no-wrap">
+                        <label for="data.defense.value"
+                            class="resource-label text-left col col-xs-5">{{localize "ViejaEscuela.Sheet.Defense"}}</label>
+                        <input type="number" class="col col-xs-7 padding-l-5" name="data.defense.value"
+                            value="{{data.defense.value}}" data-dtype="Number" />
+                    </div>
+                </div>
+                <div class="col align-center">
+                    <div class="row no-wrap">
+                        <label for="data.movement.value"
+                            class="resource-label text-left col col-xs-5">{{localize "ViejaEscuela.Sheet.Movement"}}</label>
+                        <input type="text" class="col col-xs-7 padding-l-5" name="data.movement.value"
+                            value="{{data.movement.value}}" data-dtype="Number" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row no-wrap margin-t-15">
+
+        </div>
+    </div>
+    </div>
+</header>
+
+<div class="row no-wrap">
+    <div class="col col-xs-6">
+        <div class="row no-wrap">
+            <span class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Sheet.Talents"}}</span>
+        </div>
+                <div class="dropzone-item">
+                    {{#each actor.items as |item id|}} {{#iff item.type '==' 'feat'}}
+                    <div class="row implant-pill item hover align-center" data-item-id="{{item._id}}">
+                        <div class="item-image col col-xs-2 padding-0 align-center">
+                            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                        </div>
+                        <div class="pill-name paddin-l-5 column no-wrap align-center">
+                            <span name="item.name "><b>{{item.name}}</b></span>
+                            <span class="pill-desc row hide"
+                                name="item.data.description">{{{item.data.description}}}</span>
+                        </div>
+                        <i class="align-end fas fa-times item-delete hide align-center"></i>
+                        <i class="align-end fas fa-edit item-edit implant hide align-center"></i>
+                    </div>
+
+                    {{/iff}}{{/each}}
+        </div>
+    </div>
+    <div class="col col-xs-6">
+        <div class="row no-wrap">
+            <span class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Sheet.Weapons"}}</span>
+        </div>
+        <ol class="items-list">
+            <li class="item flexrow item-header">
+                <div class="item-image col col-xs-2"></div>
+                <div class="item-name  col col-xs-5">{{localize "ViejaEscuela.Items.Item.Name"}}</div>
+                <div class="item-damage col col-xs-3 text-c">{{localize "ViejaEscuela.Weapon.Damage"}}</div>
+                <div class="item-controls col col-xs-2">
+                    <a class="item-control item-create" title="Create item" data-type="weapon"><i
+                            class="fas fa-plus"></i></a>
+                </div>
+            </li>
+            {{#each actor.weapon as |item id|}}
+            <li class="item flexrow row no-wrap align-center hover" data-item-id="{{item._id}}">
+                <div class="item-image col col-xs-2 padding-0 align-center">
+                    <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                </div>
+                <h4 class="item-name rollable col col-xs-5 padding-0 align-center" data-roll="d20+@attack.value">
+                    {{item.name}}</h4>
+                <h4 class="item-data-damage rollable col col-xs-3 padding-0 text-c align-center"
+                    data-roll="{{item.data.damage}}">{{item.data.damage}}</h4>
+                <div class="item-controls col col-xs-2 padding-0 hide align-center">
+                    <a class="item-control item-edit" title={{localize "ViejaEscuela.Items.Edit"}}><i
+                            class="fas fa-edit"></i></a>
+                    <a class="item-control item-delete" title={{localize "ViejaEscuela.Items.Delete"}}><i
+                            class="fas fa-trash"></i></a>
+                </div>
+            </li>
+            {{/each}}
+        </ol>
+    </div>
+    {{#if (eq data.gameID 'cyberpunk')}}
+    <div class="row no-wrap">
+        <div class="col col-xs-6">
+            <div class="row no-wrap">
+                <span class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Games.cyberpunk.Implants"}}</span>
+            </div>
+            <div>
+                <div class="dropzone-item">
+                    {{#each actor.items as |item id|}} {{#iff item.data.gearClass 'contains' 'implant'}}
+                    <div class="row implant-pill item hover align-center" data-item-id="{{item._id}}">
+                        <div class="item-image col col-xs-2 padding-0 align-center">
+                            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                        </div>
+                        <div class="pill-name paddin-l-5 column no-wrap align-center">
+                            <span name="item.name"><b>{{item.name}}</b></span>
+                            <span class="pill-desc row hide"
+                                name="item.data.description">{{{item.data.description}}}</span>
+                        </div>
+                        <i class="align-end fas fa-times item-delete hide align-center"></i>
+                        <i class="align-end fas fa-edit item-edit implant hide align-center"></i>
+                    </div>
+
+                    {{/iff}}{{/each}}
+                </div>
+            </div>
+        </div>
+        <div class="col col-xs-6">
+            <div class="row no-wrap">
+                <span
+                    class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Games.cyberpunk.Softwares"}}</span>
+            </div>
+            <div>
+                <div class="dropzone-item">
+                    {{#each actor.items as |item id|}} {{#iff item.data.gearClass 'contains' 'software'}}
+                    <div class="row implant-pill item hover align-center" data-item-id="{{item._id}}">
+                        <div class="item-image col col-xs-2 padding-0 align-center">
+                            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                        </div>
+                        <div class="pill-name paddin-l-5 column no-wrap align-center">
+                            <span name="item.name"><b>{{item.name}}</b></span>
+                            <span class="pill-desc row hide"
+                                name="item.data.description">{{{item.data.description}}}</span>
+                        </div>
+                        <i class="align-end fas fa-times item-delete hide align-center"></i>
+                        <i class="align-end fas fa-edit item-edit implant hide align-center"></i>
+                    </div>
+
+                    {{/iff}}{{/each}}
             </div>
         </div>
     </div>
-</header>
+    {{/if}}
+</div>

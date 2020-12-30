@@ -14,6 +14,8 @@
       "BaseItem": "Base item"
     },
     "Weapon": {
+      "Damage": "Daño",
+      "Properties": "Propiedades",
       "attackMod": {
         "none": "Ninguno",
         "dex": "Destreza",
@@ -29,8 +31,8 @@
         }
       },
       "Name": "Nombre",
-      "Race": "Raza",
-      "Class": "Clase",
+      "Concept": "Concepto",
+      "DefaultValue": "Introduzca valor...",
       "Health": "PV",
       "Power": "POD",
       "Instinct": "INS",
@@ -39,11 +41,14 @@
       "Movement": "MOV",
       "Background": "Trasfondo",
       "Skills": "Habilidades",
+      "Weapons": "Armas",
+      "Equip": "Equipamiento",
+      "Talents": "Talentos",
       "Level": "Nivel",
       "Experience": "Experiencia",
       "Description": "Descripción",
-      "Aspects": "Aspects",
-      "Consequences": "Consequences",
+      "Aspects": "Aspectos",
+      "Consequences": "Consecuencias",
       "Stunts": "Stunts",
       "Extras": "Extras",
       "Bio": "Bio",
@@ -51,7 +56,7 @@
       "StressTracks": "Stress tracks",
       "Tabs": {
         "SkillsStunts": "Skills & Stunts",
-        "Main": "Princial",
+        "Main": "Principal",
         "Skills": "Habilidades",
         "Stunts": "Stunts",
         "Extras": "Extras",
@@ -70,6 +75,8 @@
     },
     "Games": {
       "ve": {
+        "Race": "Raza",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -88,6 +95,11 @@
         }
       },
       "cyberpunk": {
+        "Race": "Transfondo",
+        "Class": "Clase",
+        "Implants": "Implantes",
+        "Soul": "Alma",
+        "Softwares":"Programas",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -106,6 +118,8 @@
         }
       },
       "zombies": {
+        "Race": "Raza",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -124,6 +138,8 @@
         }
       },
       "nuv": {
+        "Race": "Raza",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -142,6 +158,8 @@
         }
       },
       "peplum": {
+        "Race": "Raza",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -160,6 +178,8 @@
         }
       },
       "arrr": {
+        "Race": "Raza",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -217,6 +237,7 @@
     "Items": {
       "Description": "Descripción",
       "Create": "Crear",
+      "Type": "Tipo",
       "Attributes": "Atributos",
       "Item": {
         "Name": "Nombre",

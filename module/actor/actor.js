@@ -24,7 +24,12 @@ export class ViejaEscuelaActor extends Actor {
     const data = actorData.data;
     const type = actorData.type;
     
-    
+
+    let actorRaces = actorData.items.filter(i => i.type == "race");
+    if (actorRaces.length>0) data.race = actorRaces[0].name;
+    let actorClasses = actorData.items.filter(i => i.type == "class");
+    if (actorClasses.length>0) data.class = actorClasses[0].name;
+
 
     const gameSkills = "ViejaEscuela.Games." + data.gameID + ".skills."
     for (let [key, skill] of Object.entries(data.skills)){

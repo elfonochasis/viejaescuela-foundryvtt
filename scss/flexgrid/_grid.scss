@@ -36,10 +36,12 @@
 
 .align-start {
   align-self: flex-start;
+  justify-content: flex-start;
 }
 
 .align-end {
   align-self: flex-end;
+  justify-content: flex-end;
 }
 
 .align-center {
@@ -59,6 +61,32 @@
   justify-content: center;
 }
 
+.padding-0{
+  padding: 0px;
+}
+
+.margin-0{
+  margin: 0px;
+}
+
+$faces: ('left':'l', 'right':'r', 'top':'t', 'bottom':'b');
+
+@each $face, $abr in $faces{
+  @for $i from 0 through 20{
+    .padding-#{$abr}-#{$i*5}{
+      padding-#{$face} : $i*5px;
+    }
+  }
+}
+
+@each $face, $abr in $faces{
+  @for $i from 0 through 20{
+    .margin-#{$abr}-#{$i*5}{
+      margin-#{$face} : $i*5px;
+    }
+  }
+}
+
 
 // Mixin to run inside of for loop - creates col/breakpoint classes * Not for developer use *
 @mixin col-factory($thisPrefix) {
@@ -74,7 +102,7 @@
       box-sizing: border-box;
       //flex-basis: 100% / $grid-columns * $i;
       max-width: 100% / $grid-columns * $i;
-      padding: $gutter;
+      //padding: $gutter 0;
     }
     .col-#{$thisPrefix}-offset-#{$i} {
       margin-left: 100% / $grid-columns * $i;

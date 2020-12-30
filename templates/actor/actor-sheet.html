@@ -1,26 +1,26 @@
 <form class="{{cssClass}} flexcol actor-window" autocomplete="off">
-  <div class="row no-wrap col-xs-12">
+  <div class="row no-wrap col-xs-12 game-info">
     <div class="col col-xs-3">
-      {{localize "ViejaEscuela.Sheet.ActorType.Type"}}
+    <b>{{localize "ViejaEscuela.Sheet.ActorType.Type"}}</b>
     </div>
-    <select name="data.actorType" class="col col-xs-2">
+    <select name="data.actorType" class="col col-xs-2 text-r">
         {{#select data.actorType}}
         {{#each config.actorType as |name type|}}
         <option value="{{type}}">{{localize name}}</option>
         {{/each}}
         {{/select}}
     </select>
-    <div class="col col-xs-3 col-xs-offset-1">
-      {{localize "ViejaEscuela.GameHack"}}
+    <div class="col col-xs-3 col-xs-offset-1 text-r">
+      <b>{{localize "ViejaEscuela.GameHack"}}</b>
     </div>
-    <div class="col col-xs-4">
+    <div class="col col-xs-4 text-l">
       {{actor.type}}
     </div>
   </select>
 </div>
   {{#if (eq data.actorType "PC")}}
-  {{> "systems/viejaescuela/templates/actor/actor-body.hbs"}}
+  {{> "systems/viejaescuela/templates/actor/actor-pc.hbs"}}
   {{else}}
-  <p>Es un NPC!</p>
+  {{> "systems/viejaescuela/templates/actor/actor-npc.hbs"}}
   {{/if}}
 </form>

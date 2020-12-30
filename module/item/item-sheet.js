@@ -31,6 +31,8 @@ export class ViejaEscuelaItemSheet extends ItemSheet {
   getData() {
     const data = super.getData();
 
+    data.dtypes = ["String", "Number", "Boolean"];
+    
     data.config = CONFIG.ve;
     
     return data;

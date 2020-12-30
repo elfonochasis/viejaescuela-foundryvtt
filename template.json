@@ -57,6 +57,7 @@
           "value": "",
           "public": ""
         },
+        "concept": "",
         "level": {
           "value": 1,
           "experience": 0
@@ -81,7 +82,11 @@
     },
     "Cyberpunk": {
       "templates": ["base", "details"],
-      "gameID": "cyberpunk"
+      "gameID": "cyberpunk",
+      "implants": "",
+      "soul": "",
+      "software":""
+
     },
     "Zombies": {
       "templates": ["base", "details"],
@@ -117,7 +122,7 @@
     }
   },
   "Item": {
-    "types": ["gear", "feat", "spell","weapon"],
+    "types": ["gear", "feat", "spell", "weapon", "class", "race"],
     "templates": {
       "base": {
         "description": ""
@@ -133,12 +138,22 @@
         "quality": ""
       }
     },
+    "class": {
+      "templates": ["base"],
+      "attackMod": ""
+    },
+    "race": {
+      "templates": ["base"],
+      "attackMod": ""
+    },
     "weapon": {
       "templates": ["base","item"],
+      "damage": "1d8",
       "attackMod": ""
     },
     "gear": {
-      "templates": ["base","item"]
+      "templates": ["base","item"],
+      "gearClass":""
     },
     "feat": {
       "templates": ["base", "class"],

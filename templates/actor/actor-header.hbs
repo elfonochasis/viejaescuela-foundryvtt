@@ -1,55 +1,56 @@
-<header class="actor-header height-auto">
+<header class="actor-header height-auto margin-t-15">
     <div class="row no-wrap col-xs-12">
-        <div class="col-xs-4">
+        <div class="col col-xs-4">
             <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="400"
                 width="200" />
         </div>
-        <div class="col-xs-8">
+        <div class="col col-xs-8">
             <div class="row no-wrap">
-                <div class="col col-xs-7 padding-r-0 padding-l-0">
+                <div class="col col-xs-7 padding-t-0 padding-b-0">
                     <span>{{localize "ViejaEscuela.Sheet.Name"}}</span>
-                </div>
-                <div class="col col-xs-2 padding-r-0">
-                    <span>{{localize
-              "ViejaEscuela.Sheet.Level"}}</span>
-                </div>
-                <div class="col col-xs-3 padding-l-0">
-                    <span>{{localize
-              "ViejaEscuela.Sheet.Experience"}}</span>
-                </div>
-            </div>
-            <div class="row no-wrap">
-                <div class="col col-xs-7 padding-r-0 padding-l-0">
                     <input name="name" type="text" value="{{actor.name}}"
                         placeholder={{localize "ViejaEscuela.Sheet.Name"}} />
                 </div>
-                <div class="col col-xs-2 padding-r-0">
+                <div class="col col-xs-2 padding-r-0 padding-t-0 padding-b-0">
+                    <span>{{localize
+              "ViejaEscuela.Sheet.Level"}}</span>
                     <input name="data.level.value" type="text" value="{{data.level.value}}" placeholder={{localize
             "ViejaEscuela.Sheet.Level"}} data-dtype="Number" />
                 </div>
-                <div class="col col-xs-3 padding-l-0">
+                <div class="col col-xs-3 padding-l-0 padding-t-0 padding-b-0">
+                    <span>{{localize
+              "ViejaEscuela.Sheet.Experience"}}</span>
                     <input name="data.level.experience" type="text" value="{{data.level.experience}}" placeholder={{localize
             "ViejaEscuela.Sheet.Experience"}} data-dtype="Number" />
                 </div>
             </div>
             <div class="row no-wrap margin-t-15">
-                <div class="col col-xs-5 padding-l-0">
-                    <span>{{localize "ViejaEscuela.Sheet.Race"}}</span>
+                <div class="col col-xs-6 race">
+                    <span>{{localize (concat 'ViejaEscuela.Games.' data.gameID '.Race') }}</span>
+                    <div class="dropzone-item"> 
+                        {{#each actor.items as |item id|}} {{#iff item.type '==' 'race'}}
+                        <div class="row race-pill item hover" data-item-id="{{item._id}}">
+                            <span class="">{{item.name}}</span>
+                            <i class="align-end fas fa-times item-delete hide"></i>
+                            <i class="align-end fas fa-edit race hide"></i></div>
+                        {{/iff}}{{/each}}
+                    </div>
                 </div>
-                <div class="col col-xs-6">
-                    <span>{{localize "ViejaEscuela.Sheet.Class"}}</span>
+                <div class="col col-xs-6 class">
+                    <span>{{localize (concat 'ViejaEscuela.Games.' data.gameID '.Class')}}</span>
+                    <div class="dropzone-item">
+                        {{#each actor.items as |item id|}} {{#iff item.type '==' 'class'}}
+                        <div class="row class-pill item hover" data-item-id="{{item._id}}">
+                            <span class="">{{item.name}}</span>
+                            <i class="fas fa-times item-delete hide"></i>
+                            <i class="fas fa-edit class hide"></i></div>
+                        {{/iff}}{{/each}}
+                    </div>
                 </div>
             </div>
             <div class="row no-wrap">
-                <div class="col col-xs-5 padding-l-0">
-                    <input name="data.race.value" type="text" value="{{data.race.value}}" placeholder={{localize
-            "ViejaEscuela.Sheet.Race"}} />
-                </div>
-                <div class="col col-xs-6">
-                    <input name="data.class.value" type="text" value="{{data.class.value}}" placeholder={{localize
-            "ViejaEscuela.Sheet.Class"}} />
-                </div>
+
+
             </div>
         </div>
-    </div>
 </header>

@@ -13,7 +13,7 @@ async function preloadHandlebarsTemplates(){
     "systems/viejaescuela/templates/actor/actor-footer.hbs",
     "systems/viejaescuela/templates/actor/actor-skills.hbs",
     "systems/viejaescuela/templates/actor/actor-abilities.hbs",
-    "systems/viejaescuela/templates/actor/actor-body.hbs",
+    "systems/viejaescuela/templates/actor/actor-pc.hbs",
     "systems/viejaescuela/templates/actor/actor-npc.hbs",
     "systems/viejaescuela/templates/actor/actor-traits.hbs",
     "systems/viejaescuela/templates/item/item-header.hbs",
@@ -52,6 +52,75 @@ Hooks.once('init', async function() {
   Items.registerSheet("viejaescuela", ViejaEscuelaItemSheet, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
+  Handlebars.registerHelper("math", function (lvalue, operator, rvalue, options) {
+    lvalue = parseFloat(lvalue);
+    rvalue = parseFloat(rvalue);
+
+    return {
+      "+": lvalue + rvalue,
+      "-": lvalue - rvalue,
+      "*": lvalue * rvalue,
+      "/": lvalue / rvalue,
+      "%": lvalue % rvalue,
+    }[operator];
+  });
+
+  Handlebars.registerHelper("contains", function (obj1, property, value, opts) {
+    let bool = false;
+    if (Array.isArray(obj1)) {
+      bool = obj1.some((e) => e[property] === value);
+    } else if (typeof obj1 === "object") {
+      bool = Object.keys(obj1).some(function (k) {
+        return obj1[k][property] === value;
+      });
+    } else if (typeof obj1 === "string") {
+      return obj1.includes(property);
+    }
+
+    if (bool) {
+      return opts.fn(this);
+    } else {
+      return opts.inverse(this);
+    }
+  }); 
+
+  // Register Handlebars utilities
+  Handlebars.registerHelper("json", JSON.stringify);
+
+  // Allows {if X = Y} type syntax in html using handlebars
+  Handlebars.registerHelper("iff", function (a, operator, b, opts) {
+    var bool = false;
+    switch (operator) {
+      case "==":
+        bool = a == b;
+        break;
+      case ">":
+        bool = a > b;
+        break;
+      case "<":
+        bool = a < b;
+        break;
+      case "!=":
+        bool = a != b;
+        break;
+      case "contains":
+        if (a && b) {
+          bool = a.includes(b);
+        } else {
+          bool = false;
+        }
+        break;
+      default:
+        throw "Unknown operator " + operator;
+    }
+
+    if (bool) {
+      return opts.fn(this);
+    } else {
+      return opts.inverse(this);
+    }
+  });
+
   Handlebars.registerHelper('concat', function() {
     var outStr = '';
     for (var arg in arguments) {

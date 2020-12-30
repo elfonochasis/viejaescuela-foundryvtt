@@ -70,6 +70,31 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
 
     // Rollable abilities.
     html.find('.rollable').click(this._onRoll.bind(this));
+    
+    html.find('.hover').hover(ev => {html.find('.hover > i, .hover > .item-controls').toggleClass('hide')});
+
+    html.find('.pill-name').click(ev => {
+      $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
+    });
+
+
+    // profesion show.
+    html.find('.class').click( ev => {
+     const actorClass = this.actor.data.items.find(i => i.type == "class");
+     if(actorClass){
+         const item = this.actor.getOwnedItem(actorClass._id);
+         item.sheet.render(true);
+     }
+    });
+    // profesion show.
+    html.find('.race').click( ev => {
+     const actorRace = this.actor.data.items.find(i => i.type == "race");
+     if(actorRace){
+         const item = this.actor.getOwnedItem(actorRace._id);
+         item.sheet.render(true);
+     }
+    });
+
   }
 
   /* -------------------------------------------- */
@@ -125,10 +150,12 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     const actorData = sheetData.actor;
 
     // Initialize containers.
-    const gear = [];
-    const spell = [];
-    const feat = [];
-    const weapon = [];
+    const gears = [];
+    const spells = [];
+    const feats = [];
+    const weapons = [];
+    const races = [];
+    const classes = [];
 
 
     // Iterate through items, allocating to containers
@@ -138,27 +165,37 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       i.img = i.img || DEFAULT_TOKEN;
       // Append to gear.
       if (i.type === 'gear') {
-        gear.push(i);
+        gears.push(i);
       }
-      // Append to profesion.
+      // Append to feat.
       else if (i.type === 'feat') {
-        feat.push(i);
+        feats.push(i);
       }
-      // Append to reputation.
+      // Append to spell.
       else if (i.type === 'spell') {
-        spell.push(i);
+        spells.push(i);
       }
       // Append to weapons.
       else if (i.type === 'weapon') {
-        weapon.push(i);
+        weapons.push(i);
+      }
+      // Append to race.
+      else if (i.type === 'race') {
+        races.push(i);
+      }
+      // Append to class.
+      else if (i.type === 'class') {
+        classes.push(i);
       }
     }
 
     // Assign and return
-    actorData.weapon = weapon;
-    actorData.spell = spell;
-    actorData.gear = gear;
-    actorData.feat = feat;
+    actorData.weapon = weapons;
+    actorData.spell = spells;
+    actorData.gear = gears;
+    actorData.feat = feats;
+    actorData.race = races;
+    actorData.class = classes;
   }
 
 }

@@ -1,7 +1,7 @@
 .items-list {
   list-style: none;
-  margin: 7px 0;
-  padding: 0;
+  margin: 0px;
+  padding: 0px;
   overflow-y: auto;
 
   .item-header {
@@ -9,10 +9,14 @@
   }
 
   .item {
-    height: 30px;
+    height: 35px;
     line-height: 24px;
     padding: 3px 0;
     border-bottom: 1px solid #BBB;
+
+    h4{
+      margin: 0px;
+    }
 
     .item-image {
       flex: 0 0 24px;
@@ -31,5 +35,25 @@
   .item-controls {
     flex: 0 0 86px;
     text-align: right;
+  }
+}
+
+.dropzone-item {
+  background-color: $c-grey;
+  margin: 0px $padding-sm;
+
+  div[class*="-pill"] {
+    background-color: $c-white;
+    border: solid 2px;
+    padding: $padding-sm 0px;
+
+    div{
+      flex:1;
+      padding-left: $padding-sm !important;
+    }
+
+    i{
+      margin: 0px $padding-sm;
+    }
   }
 }
