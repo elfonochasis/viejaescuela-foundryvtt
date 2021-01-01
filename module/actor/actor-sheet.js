@@ -77,6 +77,9 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
     });
 
+    html.find('.pill-name').click(ev => {
+      $(ev.currentTarget).next('.pill-desc').toggleClass('hide');
+    });
 
     // profesion show.
     html.find('.class').click( ev => {
@@ -109,6 +112,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     const header = event.currentTarget;
     // Get the type of item to create.
     const type = header.dataset.type;
+
     // Grab any data associated with this control.
     const data = duplicate(header.dataset);
     // Initialize a default name.
@@ -119,11 +123,12 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       type: type,
       data: data
     };
+
     // Remove the type from the dataset since it's in the itemData.type prop.
     delete itemData.data["type"];
 
     // Finally, create the item!
-    return this.actor.createOwnedItem(itemData);
+    return this.actor.createOwnedItem(itemData, {renderSheet:true});
   }
 
   /**

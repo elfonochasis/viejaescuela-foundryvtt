@@ -15,30 +15,86 @@
     "templates": {
       "base": {
         "actorType": "PC",
-        "health": { "value": 10, "min": 0, "max": 10 },
-        "attack": { "value": 0 },
-        "defense": { "value": 0 },
-        "movement": { "value": 0 },
-        "power": { "value": 0 },
-        "instinct": { "value": 0 },
+        "health": {
+          "value": 10,
+          "min": 0,
+          "max": 10
+        },
+        "attack": {
+          "value": 0
+        },
+        "defense": {
+          "value": 0
+        },
+        "movement": {
+          "value": 0
+        },
+        "initiative": {
+          "value": 0
+        },
+        "power": {
+          "value": 0
+        },
+        "spells": "",
+        "instinct": {
+          "value": 0
+        },
         "abilities": {
-          "str": { "value": 0 },
-          "dex": { "value": 0 },
-          "con": { "value": 0 },
-          "int": { "value": 0 },
-          "wis": { "value": 0 },
-          "cha": { "value": 0 }
+          "str": {
+            "value": 0
+          },
+          "dex": {
+            "value": 0
+          },
+          "con": {
+            "value": 0
+          },
+          "int": {
+            "value": 0
+          },
+          "wis": {
+            "value": 0
+          },
+          "cha": {
+            "value": 0
+          }
         },
         "skills": {
-          "skill1": { "value": 0, "min": 0, "max": 10 },
-          "skill2": { "value": 0, "min": 0, "max": 10 },
-          "skill3": { "value": 0, "min": 0, "max": 10 },
-          "skill4": { "value": 0, "min": 0, "max": 10 },
-          "skill5": { "value": 0, "min": 0, "max": 10 },
-          "skill6": { "value": 0, "min": 0, "max": 10 }
+          "skill1": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          },
+          "skill2": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          },
+          "skill3": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          },
+          "skill4": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          },
+          "skill5": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          },
+          "skill6": {
+            "value": 0,
+            "min": 0,
+            "max": 10
+          }
         },
         "attributes": {
-          "ac": { "value": 10 },
+          "ac": {
+            "value": 10
+          },
           "hp": {
             "value": 10,
             "min": 0,
@@ -58,6 +114,7 @@
           "public": ""
         },
         "concept": "",
+        "background": "",
         "level": {
           "value": 1,
           "experience": 0
@@ -83,9 +140,9 @@
     "Cyberpunk": {
       "templates": ["base", "details"],
       "gameID": "cyberpunk",
-      "implants": "",
+      "implant": "",
       "soul": "",
-      "software":""
+      "software": ""
 
     },
     "Zombies": {
@@ -99,10 +156,17 @@
     "Péplum": {
       "templates": ["base", "details"],
       "gameID": "peplum"
+
     },
     "¡Arrr!": {
       "templates": ["base", "details"],
-      "gameID": "arrr"
+      "gameID": "arrr",
+      "purchasingPower": "",
+      "warInjuries": "",
+      "superstition": "",
+      "weakness": "",
+      "coin": ""
+
     },
     "Vieja Estrella": {
       "templates": ["base", "details"],
@@ -114,15 +178,19 @@
     },
     "Pulp!": {
       "templates": ["base", "details"],
-      "gameID": "pulp"
+      "gameID": "pulp",
+      "age": "",
+      "nationality": ""
     },
     "Salvaje Oeste": {
       "templates": ["base", "details"],
-      "gameID": "oeste"
+      "gameID": "oeste",
+      "purchasingPower": ""
+
     }
   },
   "Item": {
-    "types": ["gear", "feat", "spell", "weapon", "class", "race"],
+    "types": ["gear", "feat", "spell", "weapon", "class", "race", "background"],
     "templates": {
       "base": {
         "description": ""
@@ -131,7 +199,7 @@
         "classes": [],
         "level": 0
       },
-      "item":{
+      "item": {
         "quantity": 1,
         "price": 0,
         "weight": 0,
@@ -147,13 +215,14 @@
       "attackMod": ""
     },
     "weapon": {
-      "templates": ["base","item"],
+      "templates": ["base", "item"],
+      "img": "/systems/viejaescuela/assets/gladius.svg",
       "damage": "1d8",
       "attackMod": ""
     },
     "gear": {
-      "templates": ["base","item"],
-      "gearClass":""
+      "templates": ["base", "item"],
+      "kind": ""
     },
     "feat": {
       "templates": ["base", "class"],

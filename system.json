@@ -8,7 +8,7 @@
   "templateVersion": 2,
   "author": "Elfonochasis",
   "esmodules": ["module/viejaescuela.js"],
-  "styles": ["css/viejaescuela.css"],
+  "styles": ["css/viejaescuela.css","node_modules/rpg-awesome/css/rpg-awesome.min.css"],
   "scripts": [],
   "packs": [],
   "languages": [

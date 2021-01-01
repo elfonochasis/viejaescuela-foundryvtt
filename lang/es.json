@@ -15,6 +15,7 @@
     },
     "Weapon": {
       "Damage": "Daño",
+      "Attack": "Ataque",
       "Properties": "Propiedades",
       "attackMod": {
         "none": "Ninguno",
@@ -39,6 +40,7 @@
       "Attack": "ATQ",
       "Defense": "DEF",
       "Movement": "MOV",
+      "Initiative": "INI",
       "Background": "Trasfondo",
       "Skills": "Habilidades",
       "Weapons": "Armas",
@@ -198,6 +200,8 @@
         }
       },
       "viejaestrella": {
+        "Race": "Bioforma",
+        "Class": "Clase",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -216,6 +220,8 @@
         }
       },
       "viejaciudad": {
+        "Age": "Edad",
+        "Nationality": "Nacionalidad",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -238,6 +244,14 @@
       "Description": "Descripción",
       "Create": "Crear",
       "Type": "Tipo",
+      "GearType": {
+        "Implant": "Implante",
+        "Miscelaneous": "Misceláneo",
+        "Consumable": "Consumible",
+        "Armor": "Armadura",
+        "Software": "Programa"
+
+      },
       "Attributes": "Atributos",
       "Item": {
         "Name": "Nombre",
