@@ -53,8 +53,18 @@
       padding-left: $padding-sm !important;
     }
 
+    .pill-name{
+
+    }
+
+    .pill-desc{
+        font-size: 10px;
+        font-style: italic;
+    }
+
     i{
       margin: 0px $padding-sm;
     }
+
   }
 }
