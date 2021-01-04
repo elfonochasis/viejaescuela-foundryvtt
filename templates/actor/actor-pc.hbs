@@ -19,22 +19,22 @@
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
         <div class="row no-wrap center-item">
-            <div class="col-xs-4">
+            <div class="col col-xs-4">
                 {{> "systems/viejaescuela/templates/actor/parts/actor-abilities.hbs"}}
             </div>
-            <div class="grid-3col col-xs-4">
+            <div class="col col-xs-4">
                 {{> "systems/viejaescuela/templates/actor/parts/actor-skills.hbs"}}
             </div>
-            <div class="traits col-xs-4">
-                {{> "systems/viejaescuela/templates/actor/parts/actor-talents.hbs"}}
-            </div>
+            <div class="col col-xs-4">
+                {{> "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs"}}
+            </div>            
         </div>
     </div>
 
     {{!-- Owned Items Tab --}}
     <div class="tab items" data-group="primary" data-tab="extras">
         <div class="row no-wrap col-xs-12">
-            <div class="col col-xs-6">
+            <div class="col col-xs-4">
                 <ol class="items-list">
                     <li class="item flexrow item-header">
                         <div class="item-image"></div>
@@ -60,7 +60,7 @@
                     {{/each}}
                 </ol>
             </div>
-            <div class="col col-xs-6">
+            <div class="col col-xs-4">
                 <ol class="items-list">
                     <li class="item flexrow item-header">
                         <div class="item-image"></div>
@@ -85,6 +85,9 @@
                     </li>
                     {{/each}}
                 </ol>
+            </div>
+            <div class="col col-xs-4">
+                {{> "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs"}}
             </div>
         </div>
 

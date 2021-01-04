@@ -314,9 +314,8 @@
 }
 
 .viejaescuela .dropzone-item div[class*="-pill"] {
-  background-color: #fff 60%;
+  background-color: #fff;
   border: solid 2px;
-  height: 24px;
 }
 
 .viejaescuela .dropzone-item div[class*="-pill"] div {
@@ -324,6 +323,33 @@
       -ms-flex: 1;
           flex: 1;
   padding-left: 5px !important;
+  -ms-flex-item-align: center;
+      -ms-grid-row-align: center;
+      align-self: center;
+  -ms-flex-line-pack: center;
+      align-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.viejaescuela .dropzone-item div[class*="-pill"] .pill-image {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 24px;
+          flex: 0 0 24px;
+  margin-right: 5px;
+}
+
+.viejaescuela .dropzone-item div[class*="-pill"] .pill-image img {
+  border: 0px !important;
+}
+
+.viejaescuela .dropzone-item div[class*="-pill"] .pill-desc {
+  font-size: 10px;
+  font-style: italic;
+  margin: 0;
+  padding-left: 0 !important;
+  padding-right: 5px;
 }
 
 .viejaescuela .dropzone-item div[class*="-pill"] i {

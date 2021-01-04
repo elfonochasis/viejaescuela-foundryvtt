@@ -1,3 +1,61 @@
-<div>
-    
+<div class="row no-wrap">
+  <span class="col col-xs-12 text-c padding-0">
+    {{localize "ViejaEscuela.Sheet.Weapons"}}
+  </span>
+  <a
+    class="item-control item-create"
+    title={{localize " ViejaEscuela.Items.Create"}}
+    data-type="weapon"
+  >
+    <i class="fas fa-plus"></i>
+  </a>
+</div>
+<div class="dropzone-item">
+  {{#each actor.items as |item id|}}
+    {{#iff item.type "==" "weapon"}}
+      <div
+        class="row implant-pill item align-center hover"
+        data-item-id="{{item._id}}"
+      >
+        <div class="item-image col col-xs-2 padding-0 align-center">
+          <img
+            src="{{item.img}}"
+            title="{{item.name}}"
+            width="24"
+            height="24"
+          />
+        </div>
+        <div class="paddin-l-5 column no-wrap align-center">
+          <span class="pill-name hover" name="item.name">
+            <b class="pill-name hover">
+              {{item.name}}
+            </b>
+          </span>
+          <div class="row no-wrap hide pill-desc margin-0">
+            <h4
+              class="rollable col align-center padding-0 margin-0"
+              data-roll="d20+{{concat "data.abilities." (item.attackMod) ".mod"}}"
+            >
+              <i class="fas fa-dice-d20"></i>
+              {{localize "ViejaEscuela.Weapon.Attack"}}
+            </h4>
+            <h4
+              class="item-data-damage rollable col text-c align-center padding-0 margin-0"
+              data-roll="{{item.data.damage}}"
+            >
+              <i class="ra ra-sword"></i>
+              {{localize "ViejaEscuela.Weapon.Damage"}}
+            </h4>
+            <span class="row" name="item.data.description">
+              {{{item.data.description}}}
+            </span>
+          </div>
+        </div>
+        <i class="align-end fas fa-times item-delete hide align-center"></i>
+        <i
+          class="align-end fas fa-edit item-edit implant hide align-center"
+        ></i>
+      </div>
+    {{/iff}}
+  {{/each}}
 </div>
