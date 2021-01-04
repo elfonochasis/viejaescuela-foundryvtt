@@ -96,6 +96,26 @@
           "skill6": "Supervivencia"
         }
       },
+      "oeste": {
+        "Race": "Etnia",
+        "Class": "Clase",
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Comunicación",
+          "skill3": "Manipulación",
+          "skill4": "Erudición",
+          "skill5": "Subterfugio",
+          "skill6": "Supervivencia"
+        }
+      },
       "cyberpunk": {
         "Race": "Transfondo",
         "Class": "Clase",
@@ -182,6 +202,11 @@
       "arrr": {
         "Race": "Raza",
         "Class": "Clase",
+        "PurchasingPower": "Nivel adquisitivo",
+        "WarInjuries": "Heridas de guerra",
+        "Superstition": "Supersticiones",
+        "Weakness": "Debilidades",
+        "Coin": "Doblones",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -202,6 +227,7 @@
       "viejaestrella": {
         "Race": "Bioforma",
         "Class": "Clase",
+        "NatalSystem": "Sistema de origen",
         "abilities": {
           "str": "FUE",
           "dex": "DES",
@@ -221,6 +247,8 @@
       },
       "viejaciudad": {
         "Age": "Edad",
+        "Race": "Máscara",
+        "Class": "Esencia",
         "Nationality": "Nacionalidad",
         "abilities": {
           "str": "FUE",
@@ -237,6 +265,28 @@
           "skill4": "Ratero",
           "skill5": "Manitas",
           "skill6": "Veterano"
+        }
+      },
+      "japon": {
+        "Age": "Edad",
+        "Race": null,
+        "Class": "Clase",
+        "Nationality": "Nacionalidad",
+        "abilities": {
+          "str": "FUE",
+          "dex": "DES",
+          "con": "CON",
+          "cha": "CAR",
+          "wis": "SAB",
+          "int": "INT"
+        },
+        "skills": {
+          "skill1": "Alerta",
+          "skill2": "Callejeo",
+          "skill3": "Corte",
+          "skill4": "Guerra",
+          "skill5": "Manipulación",
+          "skill6": "Supervivencia"
         }
       }
     },

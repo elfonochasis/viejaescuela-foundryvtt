@@ -43,9 +43,10 @@
   margin: 0px $padding-sm;
 
   div[class*="-pill"] {
-    background-color: $c-white;
+    background-color: $c-white 60%;
     border: solid 2px;
-    padding: $padding-sm 0px;
+    //padding: $padding-sm 0px;
+    height: 24px;
 
     div{
       flex:1;

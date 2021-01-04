@@ -80,11 +80,11 @@
     <div class="col col-xs-6">
         <div class="row no-wrap dropzone-header">
             <span class="col col-xs-12 text-c padding-0 dropzone-title">{{localize "ViejaEscuela.Sheet.Talents"}}</span>
-            <a class="item-control item-create dropzone-create" title="{{localize " ViejaEscuela.Items.Create"}}" data-type="feat"><i
+            <a class="item-control item-create dropzone-create" title={{localize "ViejaEscuela.Items.Create"}} data-type="talent"><i
                     class="fas fa-plus"></i></a>
         </div>
         <div class="dropzone-item">
-            {{#each actor.items as |item id|}} {{#iff item.type '==' 'feat'}}
+            {{#each actor.items as |item id|}} {{#iff item.type '==' 'talent'}}
             <div class="row implant-pill item hover align-center" data-item-id="{{item._id}}">
                 <div class="item-image col col-xs-2 padding-0 align-center">
                     <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
@@ -106,7 +106,7 @@
     <div class="col col-xs-6">
         <div class="row no-wrap">
             <span class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Sheet.Weapons"}}</span>
-            <a class="item-control item-create" title="{{localize " ViejaEscuela.Items.Create"}}" data-type="weapon"><i
+            <a class="item-control item-create" title={{localize " ViejaEscuela.Items.Create"}} data-type="weapon"><i
                     class="fas fa-plus"></i></a>
         </div>
         <div>
@@ -146,7 +146,7 @@
         <div class="col col-xs-6">
             <div class="row no-wrap">
                 <span class="col col-xs-12 text-c padding-0">{{localize "ViejaEscuela.Games.cyberpunk.Implants"}}</span>
-                <a class="item-control item-create" title="{{localize " ViejaEscuela.Items.Create"}}" data-type="gear"
+                <a class="item-control item-create" title={{localize " ViejaEscuela.Items.Create"}} data-type="gear"
                     data-kind="implant"><i class="fas fa-plus"></i></a>
             </div>
             <div>
@@ -176,7 +176,7 @@
             <div class="row no-wrap">
                 <span class="col col-xs-12 text-c padding-0">{{localize
                     "ViejaEscuela.Games.cyberpunk.Softwares"}}</span>
-                <a class="item-control item-create" title="{{localize " ViejaEscuela.Items.Create"}}" data-type="gear"
+                <a class="item-control item-create" title={{localize " ViejaEscuela.Items.Create"}} data-type="gear"
                     data-kind="software"><i class="fas fa-plus"></i></a>
 
             </div>

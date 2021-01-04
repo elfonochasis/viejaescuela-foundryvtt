@@ -6,20 +6,18 @@
         </div>
         <div class="col col-xs-8">
             <div class="row no-wrap">
-                <div class="col col-xs-7 padding-t-0 padding-b-0">
-                    <span>{{localize "ViejaEscuela.Sheet.Name"}}</span>
-                    <input name="name" type="text" value="{{actor.name}}"
+                <div class="col col-xs-6 padding-t-0 padding-b-0">
+                    <label for="actor.name" class="resource-label">{{localize "ViejaEscuela.Sheet.Name"}}</label>
+                    <input name="actor.name" type="text" value="{{actor.name}}"
                         placeholder={{localize "ViejaEscuela.Sheet.Name" }} />
                 </div>
                 <div class="col col-xs-2 padding-r-0 padding-t-0 padding-b-0">
-                    <span>{{localize
-                        "ViejaEscuela.Sheet.Level"}}</span>
+                    <label for="data.level.value" class="resource-label">{{localize "ViejaEscuela.Sheet.Level"}}</label>
                     <input name="data.level.value" type="text" value="{{data.level.value}}"
                         placeholder={{localize "ViejaEscuela.Sheet.Level" }} data-dtype="Number" />
                 </div>
-                <div class="col col-xs-3 padding-l-0 padding-t-0 padding-b-0">
-                    <span>{{localize
-                        "ViejaEscuela.Sheet.Experience"}}</span>
+                <div class="col col-xs-4 padding-t-0 padding-b-0">
+                    <label for="data.level.experience" class="resource-label">{{localize "ViejaEscuela.Sheet.Experience"}}</label>
                     <input name="data.level.experience" type="text" value="{{data.level.experience}}"
                         placeholder={{localize "ViejaEscuela.Sheet.Experience" }} data-dtype="Number" />
                 </div>
@@ -27,10 +25,9 @@
             <div class="row no-wrap margin-t-15">
                 <div class="col col-xs-6">
                     <div class="row no-wrap dropzone-header">
-                        <span class="col col-xs-12 text-c padding-0 dropzone-title">{{localize (concat
-                            'ViejaEscuela.Games.' data.gameID '.Race') }}</span>
-                        <a class="item-control item-create dropzone-create" title="{{localize "
-                            ViejaEscuela.Items.Create"}}" data-type="race"><i class="fas fa-plus"></i></a>
+                        <label class="resource-label col col-xs-12 text-c padding-0 dropzone-title">{{localize (concat
+                            'ViejaEscuela.Games.' data.gameID '.Race') }}</label>
+                        <a class="item-control item-create dropzone-create" title={{localize 'ViejaEscuela.Items.Create'}} data-type="race"><i class="fas fa-plus"></i></a>
                     </div>
                     <div class="dropzone-item">
                         {{#each actor.items as |item id|}} {{#iff item.type '==' 'race'}}
@@ -55,10 +52,9 @@
                 </div>
                 <div class="col col-xs-6">
                     <div class="row no-wrap dropzone-header">
-                        <span class="col col-xs-12 text-c padding-0 dropzone-title">{{localize (concat
-                            'ViejaEscuela.Games.' data.gameID '.Class') }}</span>
-                        <a class="item-control item-create dropzone-create" title="{{localize "
-                            ViejaEscuela.Items.Create"}}" data-type="class"><i class="fas fa-plus"></i></a>
+                        <label class="resource-label col col-xs-12 text-c padding-0 dropzone-title">{{localize (concat
+                            'ViejaEscuela.Games.' data.gameID '.Class') }}</label>
+                        <a class="item-control item-create dropzone-create" title={{localize 'ViejaEscuela.Items.Create'}} data-type="class"><i class="fas fa-plus"></i></a>
                     </div>
                     <div class="dropzone-item">
                         {{#each actor.items as |item id|}} {{#iff item.type '==' 'class'}}
@@ -82,9 +78,9 @@
                     </div>
                 </div>
             </div>
-            <div class="row no-wrap">
-                <div class="col no-wrap resource">
-                    <div class="row no-wrap">
+            <div class="row no-wrap margin-t-15">
+                <div class="col no-wrap col-xs-4">
+                    <div class="row no-wrap center-item">
                         <label for="data.health.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Health"}}</label>
                         <input type="text" class="col col-xs-4" name="data.health.value" value="{{data.health.value}}"
@@ -93,7 +89,7 @@
                         <input type="text" class="col col-xs-4" name="data.health.max" value="{{data.health.max}}"
                             data-dtype="Number" />
                     </div>
-                    <div class="row no-wrap resource">
+                    <div class="row no-wrap center-item margin-t-5">
                         <label for="data.power.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Power"}}</label>
                         <input type="text" class="col col-xs-4" name="data.power.value" value="{{data.power.value}}"
@@ -103,28 +99,28 @@
                             data-dtype="Number" />
                     </div>
                 </div>
-                <div class="col no-wrap resource">
-                    <div class="row no-wrap resource">
+                <div class="col no-wrap col-xs-4">
+                    <div class="row no-wrap center-item">
                         <label for="data.instinct.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Instinct"}}</label>
                         <input type="text" class="col col-xs-6" name="data.instinct.value"
                             value="{{data.instinct.value}}" data-dtype="Number" />
                     </div>
-                    <div class="row no-wrap resource">
+                    <div class="row no-wrap center-item margin-t-5">
                         <label for="data.attack.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Attack"}}</label>
                         <input type="text" class="col col-xs-6" name="data.attack.value" value="{{data.attack.value}}"
                             data-dtype="Number" />
                     </div>
                 </div>
-                <div class="col no-wrap resource">
-                    <div class="row no-wrap resource">
+                <div class="col no-wrap col-xs-4">
+                    <div class="row no-wrap center-item">
                         <label for="data.defense.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Defense"}}</label>
                         <input type="text" class="col col-xs-6" name="data.defense.value" value="{{data.defense.value}}"
                             data-dtype="Number" />
                     </div>
-                    <div class="row no-wrap resource">
+                    <div class="row no-wrap center-item margin-t-5">
                         <label for="data.movement.value" class="resource-label text-left col col-xs-4 padding-0">{{localize
                             "ViejaEscuela.Sheet.Movement"}}</label>
                         <input type="text" class="col col-xs-6" name="data.movement.value"

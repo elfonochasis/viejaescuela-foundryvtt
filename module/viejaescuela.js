@@ -9,14 +9,16 @@ import { ViejaEscuelaItemSheet } from "./item/item-sheet.js";
 
 async function preloadHandlebarsTemplates(){
   const templatePaths = [
-    "systems/viejaescuela/templates/actor/actor-header.hbs",
-    "systems/viejaescuela/templates/actor/actor-footer.hbs",
-    "systems/viejaescuela/templates/actor/actor-skills.hbs",
-    "systems/viejaescuela/templates/actor/actor-abilities.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-header.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-footer.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-skills.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-abilities.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-talents.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-equip.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs",
     "systems/viejaescuela/templates/actor/actor-pc.hbs",
     "systems/viejaescuela/templates/actor/actor-npc.hbs",
-    "systems/viejaescuela/templates/actor/actor-traits.hbs",
-    "systems/viejaescuela/templates/item/item-header.hbs",
+    "systems/viejaescuela/templates/item/parts/item-header.hbs",
   ];
   
   return loadTemplates(templatePaths);

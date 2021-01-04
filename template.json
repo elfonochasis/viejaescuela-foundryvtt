@@ -10,7 +10,8 @@
       "Vieja Estrella",
       "Vieja Ciudad",
       "Pulp!",
-      "Salvaje Oeste"
+      "Salvaje Oeste",
+      "Japón Feudal"
     ],
     "templates": {
       "base": {
@@ -155,7 +156,14 @@
     },
     "Péplum": {
       "templates": ["base", "details"],
-      "gameID": "peplum"
+      "gameID": "peplum",
+      "branch": "",
+      "prodigies":{
+          "name": "",
+          "cost": ""
+      },
+      "defects":"",
+      "virtues":""
 
     },
     "¡Arrr!": {
@@ -170,7 +178,8 @@
     },
     "Vieja Estrella": {
       "templates": ["base", "details"],
-      "gameID": "viejaestrella"
+      "gameID": "viejaestrella",
+      "natalSystem": ""
     },
     "Vieja Ciudad": {
       "templates": ["base", "details"],
@@ -187,10 +196,16 @@
       "gameID": "oeste",
       "purchasingPower": ""
 
+    },
+    "Japón Feudal": {
+      "templates": ["base", "details"],
+      "gameID": "japon",
+      "purchasingPower": ""
+
     }
   },
   "Item": {
-    "types": ["gear", "feat", "spell", "weapon", "class", "race", "background"],
+    "types": ["gear", "talent", "spell", "weapon", "class", "race", "background"],
     "templates": {
       "base": {
         "description": ""
@@ -224,8 +239,9 @@
       "templates": ["base", "item"],
       "kind": ""
     },
-    "feat": {
+    "talent": {
       "templates": ["base", "class"],
+      "mod": 0,      
       "usage": "",
       "roll": ""
     },
