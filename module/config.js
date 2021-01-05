@@ -1,7 +1,13 @@
 export const ve = {};
 
 ve.attackMod = {
-    none: "ViejaEscuela.Weapon.attackMod.none",
+    null: "ViejaEscuela.Weapon.attackMod.none",
+    dex: "ViejaEscuela.Weapon.attackMod.dex",
+    str: "ViejaEscuela.Weapon.attackMod.str"
+};
+
+ve.damageMod = {
+    null: "ViejaEscuela.Weapon.attackMod.none",
     dex: "ViejaEscuela.Weapon.attackMod.dex",
     str: "ViejaEscuela.Weapon.attackMod.str"
 };

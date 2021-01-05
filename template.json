@@ -19,7 +19,9 @@
         "health": {
           "value": 10,
           "min": 0,
-          "max": 10
+          "max": 10,
+          "temp": 0,
+          "tempmax": 0
         },
         "attack": {
           "value": 0
@@ -95,13 +97,6 @@
         "attributes": {
           "ac": {
             "value": 10
-          },
-          "hp": {
-            "value": 10,
-            "min": 0,
-            "max": 10,
-            "temp": 0,
-            "tempmax": 0
           },
           "init": {
             "value": 0,
@@ -233,7 +228,8 @@
       "templates": ["base", "item"],
       "img": "/systems/viejaescuela/assets/gladius.svg",
       "damage": "1d8",
-      "attackMod": ""
+      "attackMod": "",
+      "damageMod":""
     },
     "gear": {
       "templates": ["base", "item"],

@@ -15,12 +15,18 @@
     },
     "Weapon": {
       "Damage": "Daño",
+      "DamageMod": "Modif. de daño",
       "Attack": "Ataque",
+      "AttackMod": "Modif. de ataque",
       "Properties": "Propiedades",
       "attackMod": {
         "none": "Ninguno",
         "dex": "Destreza",
         "str": "Fuerza"
+      },
+      "Type":{
+        "melee": "Cuerpo a cuerpo",
+        "distance": "A distancia"
       }
     },
     "Sheet": {

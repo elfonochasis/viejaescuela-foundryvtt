@@ -14,7 +14,7 @@
   {{#each actor.items as |item id|}}
     {{#iff item.type "==" "weapon"}}
       <div
-        class="row implant-pill item align-center hover"
+        class="row weapon-pill item align-center hover"
         data-item-id="{{item._id}}"
       >
         <div class="item-image col col-xs-2 padding-0 align-center">
@@ -26,22 +26,22 @@
           />
         </div>
         <div class="paddin-l-5 column no-wrap align-center">
-          <span class="pill-name hover" name="item.name">
-            <b class="pill-name hover">
+          <span class="pill-name" name="item.name">
+            <b>
               {{item.name}}
             </b>
           </span>
           <div class="row no-wrap hide pill-desc margin-0">
             <h4
               class="rollable col align-center padding-0 margin-0"
-              data-roll="d20+{{concat "data.abilities." (item.attackMod) ".mod"}}"
+              data-roll="d20+{{#iff item.data.attackMod '==' null}}@abilities.{{item.data.attackMod}}.mod{{/iff}}"
             >
               <i class="fas fa-dice-d20"></i>
               {{localize "ViejaEscuela.Weapon.Attack"}}
             </h4>
             <h4
               class="item-data-damage rollable col text-c align-center padding-0 margin-0"
-              data-roll="{{item.data.damage}}"
+              data-roll="{{item.data.damage}}+{{#iff item.data.damageMod '==' null}}@abilities.{{item.data.damageMod}}.mod{{/iff}}"
             >
               <i class="ra ra-sword"></i>
               {{localize "ViejaEscuela.Weapon.Damage"}}

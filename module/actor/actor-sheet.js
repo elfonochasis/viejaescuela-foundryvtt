@@ -10,7 +10,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       classes: ["viejaescuela", "sheet", "actor"],
       template: "systems/viejaescuela/templates/actor/actor-sheet.html",
       width: 600,
-      height: 600,
+      height: 800,
       tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "main" }]
     });
     
@@ -71,14 +71,18 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     // Rollable abilities.
     html.find('.rollable').click(this._onRoll.bind(this));
     
-    html.find('.hover').hover(ev => {html.find('.hover > i, .hover > .item-controls').toggleClass('hide')});
+    //html.find('.hover').hover(ev => {html.find('.hover > i, .hover > .item-controls').toggleClass('hide')});
 
-    html.find('.pill-name').click(ev => {
-      $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
-    });
+    //html.find('.pill-name').click(ev => {
+    //  $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
+    //});
 
     html.find('.pill-name').click(ev => {
       $(ev.currentTarget).next('.pill-desc').toggleClass('hide');
+    });
+
+    html.find('.hover').hover(ev => {
+      $(ev.currentTarget).children('.item-edit, .item-delete').toggleClass('hide');
     });
 
     // profesion show.

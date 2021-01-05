@@ -5,12 +5,24 @@
             <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Name"/></h1>
             <div class="grid grid-3col">
               <div class="resource">
-                <label class="resource-label">{{localize "ViejaEscuela.Items.Item.Quantity"}}</label>
-                  <input type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number"/>
+                <label class="resource-label">{{localize "ViejaEscuela.Weapon.AttackMod"}}</label>
+                <select name="data.attackMod">
+                    {{#select data.attackMod}}
+                    {{#each config.attackMod as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
               </div>
               <div class="resource">
-                <label class="resource-label">{{localize "ViejaEscuela.Items.Item.Weight"}}</label>
-                  <input type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number"/>
+                <label class="resource-label">{{localize "ViejaEscuela.Weapon.DamageMod"}}</label>
+                <select name="data.damageMod">
+                    {{#select data.damageMod}}
+                    {{#each config.damageMod as |name type|}}
+                    <option value="{{type}}">{{localize name}}</option>
+                    {{/each}}
+                    {{/select}}
+                </select>
               </div>
               <div class="resource">
                 <label class="resource-label">{{localize "ViejaEscuela.Weapon.Damage"}}</label>
@@ -36,13 +48,7 @@
 
         {{!-- Attributes Tab --}}
         <div class="tab attributes" data-group="primary" data-tab="attributes">
-            <select name="data.attackMod">
-                {{#select data.attackMod}}
-                {{#each config.attackMod as |name type|}}
-                <option value="{{type}}">{{localize name}}</option>
-                {{/each}}
-                {{/select}}
-            </select>
+
             <a class="rollable" data-roll="d20+@abilities.{{data.attackMod.value}}.mod">Roll</a>
         </div>
     </section>
