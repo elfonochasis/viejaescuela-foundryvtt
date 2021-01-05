@@ -82,7 +82,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     });
 
     html.find('.hover').hover(ev => {
-      $(ev.currentTarget).children('.item-edit, .item-delete').toggleClass('hide');
+      $(ev.currentTarget).children('.item-control').toggleClass('hide');
     });
 
     // profesion show.

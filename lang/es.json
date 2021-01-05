@@ -1,4 +1,11 @@
 {
+  "ITEM.TypeClass": "Clase",
+  "ITEM.TypeGear": "Equipo",
+  "ITEM.TypeSpell": "Hechizo",
+  "ITEM.TypeWeapon": "Arma", 
+  "ITEM.TypeTalent": "Talento",
+  "ITEM.TypeRace": "Raza",
+  "ITEM.TypeBackground": "Transfondo",
   "ViejaEscuela": {
     "name": "Vieja Escuela",
     "GameHack": "Ambientación",
