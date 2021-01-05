@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Martel:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
-.text-c {
+.text-c, .dropzone .dropzone-header .dropzone-title {
   text-align: center;
 }
 
@@ -169,6 +169,7 @@
   flex: 0 0 100px;
   height: 100%;
   margin-right: 10px;
+  max-height: 250px;
 }
 
 .viejaescuela .actor-header h1.charname {
@@ -231,7 +232,7 @@
   height: 100%;
 }
 
-.viejaescuela .resource-label {
+.viejaescuela .resource-label, .viejaescuela .dropzone .dropzone-header .dropzone-title, .dropzone .dropzone-header .viejaescuela .dropzone-title {
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -267,14 +268,14 @@
   height: 35px;
   line-height: 24px;
   padding: 3px 0;
-  border-bottom: 1px solid #BBB;
+  border-bottom: 1px solid #bbb;
 }
 
 .viejaescuela .items-list .item h4 {
   margin: 0px;
 }
 
-.viejaescuela .items-list .item .item-image {
+.viejaescuela .items-list .item .item-image, .viejaescuela .items-list .item .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .viejaescuela .items-list .item .pill-image {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 24px;
   flex: 0 0 24px;
@@ -294,53 +295,6 @@
   -ms-flex: 0 0 86px;
   flex: 0 0 86px;
   text-align: right;
-}
-
-.viejaescuela .dropzone-item {
-  background-color: #3f3f3f;
-  margin: 0px 5px;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] {
-  background-color: #fff;
-  border: solid 2px;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] div {
-  -webkit-box-flex: 1;
-  -ms-flex: 1;
-  flex: 1;
-  padding-left: 5px !important;
-  -ms-flex-item-align: center;
-  align-self: center;
-  -ms-flex-line-pack: center;
-  align-content: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] .pill-image {
-  -webkit-box-flex: 0;
-  -ms-flex: 0 0 24px;
-  flex: 0 0 24px;
-  margin-right: 5px;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] .pill-image img {
-  border: 0px !important;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] .pill-desc {
-  font-size: 10px;
-  font-style: italic;
-  margin: 0;
-  padding-left: 0 !important;
-  padding-right: 5px;
-}
-
-.viejaescuela .dropzone-item div[class*="-pill"] i {
-  margin: 0px 5px;
 }
 
 /* Grid system */
@@ -363,6 +317,27 @@
   flex-wrap: wrap;
 }
 
+.row-nw, .dropzone .dropzone-header, .dropzone .dropzone-item div[class*="-pill"] .pill-block {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0 auto;
+  width: 100%;
+  display: -ms-flexbox;
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 1 auto;
+  flex: 0 1 auto;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+
 .row.reverse {
   -webkit-box-orient: horizontal;
   -webkit-box-direction: reverse;
@@ -383,7 +358,7 @@
   flex-direction: column;
 }
 
-.col {
+.col, .dropzone .dropzone-header .dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   -webkit-box-flex: 1;
@@ -395,7 +370,7 @@
   padding: 0.5rem;
 }
 
-.col.reverse {
+.col.reverse, .dropzone .dropzone-header .reverse.dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.pill-name, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.item-control {
   -webkit-box-orient: vertical;
   -webkit-box-direction: reverse;
   -ms-flex-direction: column-reverse;
@@ -430,7 +405,7 @@
   justify-content: flex-end;
 }
 
-.align-center {
+.align-center, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
   -ms-flex-item-align: center;
   align-self: center;
 }
@@ -454,7 +429,7 @@
   justify-content: center;
 }
 
-.padding-0 {
+.padding-0, .dropzone .dropzone-header .dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
   padding: 0px;
 }
 
@@ -1155,7 +1130,7 @@
   margin-left: 8.33333%;
 }
 
-.col-xs-2 {
+.col-xs-2, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   max-width: 16.66667%;
@@ -1165,7 +1140,7 @@
   margin-left: 16.66667%;
 }
 
-.col-xs-3 {
+.col-xs-3, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   max-width: 25%;
@@ -1225,7 +1200,7 @@
   margin-left: 66.66667%;
 }
 
-.col-xs-9 {
+.col-xs-9, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   max-width: 75%;
@@ -1255,7 +1230,7 @@
   margin-left: 91.66667%;
 }
 
-.col-xs-12 {
+.col-xs-12, .dropzone .dropzone-header .dropzone-title {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   max-width: 100%;
@@ -2102,4 +2077,69 @@
   .hide-xl {
     display: none !important;
   }
+}
+
+.dropzone .dropzone-item {
+  background-color: #3f3f3f;
+  margin: 0px 5px;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] {
+  background-color: #fff;
+  border: solid 2px;
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  padding-left: 5px !important;
+  -ms-flex-item-align: center;
+  align-self: center;
+  -ms-flex-line-pack: center;
+  align-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image {
+  padding: 5px 0;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image img {
+  border: 0px !important;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name {
+  padding: 5px 0;
+  -ms-flex-item-align: center;
+  align-self: center;
+  -ms-flex-line-pack: center;
+  align-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
+  z-index: 999;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-desc {
+  line-height: 18px;
+  font-size: 12px;
+  font-style: italic;
+  margin: 0;
+  padding-left: 0 !important;
+  padding-right: 5px;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] .pill-desc p {
+  margin-top: 0;
+}
+
+.dropzone .dropzone-item div[class*="-pill"] i {
+  margin: 0px;
+  padding: 0px;
 }

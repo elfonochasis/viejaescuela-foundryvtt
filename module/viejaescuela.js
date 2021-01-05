@@ -96,6 +96,12 @@ Hooks.once('init', async function() {
       case "==":
         bool = a == b;
         break;
+      case "===":
+          bool = a === null;
+          break;
+      case "!==":
+            bool = a !== null;
+            break;
       case ">":
         bool = a > b;
         break;
@@ -135,6 +141,10 @@ Hooks.once('init', async function() {
 
   Handlebars.registerHelper('toLowerCase', function(str) {
     return str.toLowerCase();
+  });
+
+  Handlebars.registerHelper('enrich', function(str) {
+    return TextEditor.enrichHTML(str);
   });
 
   Handlebars.registerHelper("times", function (n, content){

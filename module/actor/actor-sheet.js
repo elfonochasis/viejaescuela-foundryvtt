@@ -77,10 +77,10 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     //  $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
     //});
 
-    html.find('.pill-name').click(ev => {
+    html.find('.pill-block').click(ev => {
       $(ev.currentTarget).next('.pill-desc').toggleClass('hide');
     });
-
+ 
     html.find('.hover').hover(ev => {
       $(ev.currentTarget).children('.item-control').toggleClass('hide');
     });

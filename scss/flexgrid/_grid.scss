@@ -6,6 +6,11 @@
   @include row();
 }
 
+.row-nw{
+  @include row();
+  flex-wrap: nowrap;
+}
+
 .row.reverse {
   @include row-reverse();
 }

@@ -1,20 +1,20 @@
 // Import utilities.
-@import 'utils/typography';
-@import 'utils/colors';
-@import 'utils/mixins';
-@import 'utils/variables';
+@import "utils/typography";
+@import "utils/colors";
+@import "utils/mixins";
+@import "utils/variables";
 
 /* Global styles */
-@import 'global/window';
-@import 'global/grid';
-@import 'global/flex';
+@import "global/window";
+@import "global/grid";
+@import "global/flex";
 
 /* Styles limited to viejaescuela sheets */
 .viejaescuela {
-  @import 'components/forms';
-  @import 'components/resource';
-  @import 'components/tabs';
-  @import 'components/items';
+  @import "components/forms";
+  @import "components/resource";
+  @import "components/tabs";
+  @import "components/items";
 }
 
 /* Grid system */
@@ -23,3 +23,93 @@
 @import "flexgrid/mixins/visibility-mixins";
 @import "flexgrid/grid";
 @import "flexgrid/visibility"; // Visibility last for precedence
+
+
+.dropzone{
+  .dropzone-header{
+    @extend .row-nw;
+
+    .dropzone-title{
+      @extend .resource-label; 
+      @extend .col;
+      @extend .col-xs-12;
+      @extend .text-c;
+      @extend .padding-0;
+    }
+    .dropzone-create{
+    }
+  }
+  .dropzone-item {
+    background-color: $c-grey;
+    margin: 0px $padding-sm;
+  
+    div[class*="-pill"] {
+      background-color: $c-white;
+      border: solid 2px;
+      flex: 1;
+      padding-left: $padding-sm !important;
+      align-self: center;
+      align-content: center;
+      align-items: center;
+  
+ 
+      .pill-block {
+        @extend .row-nw;
+
+        .pill-image {
+          @extend .item-image;
+          @extend .col;
+          @extend .col-xs-2;
+          @extend .align-center;
+          padding: $padding-sm 0;
+    
+          img {
+            border: 0px !important;
+          }
+        }
+  
+        .pill-name {
+          @extend .col;
+          @extend .col-xs-9;
+          padding: $padding-sm 0;
+          align-self: center;
+          align-content: center;
+          align-items: center;
+        }
+  
+        .item-control{
+          @extend .col;
+          @extend .col-xs-3;
+          @extend .padding-0;
+          @extend .align-center;
+          z-index: 999;
+          justify-content: flex-end;
+          .i{
+            
+          }
+        }
+      }
+  
+      .pill-desc {
+        //@extend .row-nw;
+        line-height: 18px;
+        font-size: 12px;
+        font-style: italic;
+        margin: 0;
+        padding-left: 0 !important;
+        padding-right: $padding-sm;
+  
+        p{
+          margin-top: 0;
+        }
+      }
+  
+      i {
+        margin: 0px;
+        padding: 0px;
+      }
+    }
+  }
+
+}
+
