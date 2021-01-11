@@ -275,7 +275,7 @@
   margin: 0px;
 }
 
-.viejaescuela .items-list .item .item-image, .viejaescuela .items-list .item .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .viejaescuela .items-list .item .pill-image {
+.viejaescuela .items-list .item .item-image {
   -webkit-box-flex: 0;
   -ms-flex: 0 0 24px;
   flex: 0 0 24px;
@@ -317,7 +317,7 @@
   flex-wrap: wrap;
 }
 
-.row-nw, .dropzone .dropzone-header, .dropzone .dropzone-item div[class*="-pill"] .pill-block {
+.row-nw, .dropzone .dropzone-header, .dropzone .dropzone-item div[class*="-pill"] .pill-block, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   margin: 0 auto;
@@ -358,7 +358,7 @@
   flex-direction: column;
 }
 
-.col, .dropzone .dropzone-header .dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name, .dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control {
+.col, .dropzone .dropzone-header .dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   -webkit-box-flex: 1;
@@ -370,7 +370,7 @@
   padding: 0.5rem;
 }
 
-.col.reverse, .dropzone .dropzone-header .reverse.dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.pill-image, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.pill-name, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.item-control {
+.col.reverse, .dropzone .dropzone-header .reverse.dropzone-title, .dropzone .dropzone-item div[class*="-pill"] .pill-block .reverse.pill-name {
   -webkit-box-orient: vertical;
   -webkit-box-direction: reverse;
   -ms-flex-direction: column-reverse;
@@ -1130,7 +1130,7 @@
   margin-left: 8.33333%;
 }
 
-.col-xs-2, .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image {
+.col-xs-2 {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   max-width: 16.66667%;
@@ -2101,11 +2101,13 @@
 }
 
 .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image {
-  padding: 5px 0;
+  margin-right: 5px;
 }
 
 .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-image img {
   border: 0px !important;
+  max-height: 28px !important;
+  padding: 5px 0;
 }
 
 .dropzone .dropzone-item div[class*="-pill"] .pill-block .pill-name {
@@ -2126,6 +2128,10 @@
   justify-content: flex-end;
 }
 
+.dropzone .dropzone-item div[class*="-pill"] .pill-block .item-control i {
+  padding: 0 5px;
+}
+
 .dropzone .dropzone-item div[class*="-pill"] .pill-desc {
   line-height: 18px;
   font-size: 12px;
@@ -2137,9 +2143,4 @@
 
 .dropzone .dropzone-item div[class*="-pill"] .pill-desc p {
   margin-top: 0;
-}
-
-.dropzone .dropzone-item div[class*="-pill"] i {
-  margin: 0px;
-  padding: 0px;
 }

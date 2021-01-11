@@ -1,3 +1,4 @@
+import { d20Roll, damageRoll } from "../dice.js";
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
  * @extends {Actor}
@@ -17,6 +18,7 @@ export class ViejaEscuelaActor extends Actor {
     // things organized.
     //if (actorData.type === 'character') this._prepareCharacterData(actorData);
   }
+
 
   /**
    * Prepare Character type specific data
@@ -144,4 +146,98 @@ export class ViejaEscuelaActor extends Actor {
         break;
     }
   }
+
+/**
+   * Roll a Skill Check
+   * Prompt the user for input regarding Advantage/Disadvantage and any Situational Bonus
+   * @param {string} skillId      The skill id (e.g. "ins")
+   * @param {Object} options      Options which configure how the skill check is rolled
+   * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
+   */
+  rollSkill(skillId, options={}) {
+    const skl = this.data.data.skills[skillId];
+    //const bonuses = getProperty(this.data.data, "bonuses.abilities") || {};
+
+    // Compose roll parts and data
+    const parts = ["@skill"];
+    const data = {skill: skl.value};
+ 
+    // Ability test bonus
+    // if ( bonuses.check ) {
+    //   data["checkBonus"] = bonuses.check;
+    //   parts.push("@checkBonus");S
+    // }
+
+    // Skill check bonus
+    // if ( bonuses.skill ) {
+    //   data["skillBonus"] = bonuses.skill;
+    //   parts.push("@skillBonus");
+    // }
+
+    // Add provided extra roll parts now because they will get clobbered by mergeObject below
+    if (options.parts?.length > 0) {
+      parts.push(...options.parts);
+    }
+
+    // Reliable Talent applies to any skill check we have full or better proficiency in
+    // const reliableTalent = (skl.value >= 1 && this.getFlag("dnd5e", "reliableTalent"));
+
+    // Roll and return
+    const rollData = mergeObject(options, {
+      parts: parts,
+      data: data,
+      title: game.i18n.format("ViejaEscuela.Roll.SkillPromptTitle", {skill: skl.label}),
+      //halflingLucky: this.getFlag("dnd5e", "halflingLucky"),
+      //reliableTalent: reliableTalent,
+      messageData: {}
+    });
+    rollData.speaker = options.speaker || ChatMessage.getSpeaker({actor: this});
+    return d20Roll(rollData);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Roll an Ability Test
+   * Prompt the user for input regarding Advantage/Disadvantage and any Situational Bonus
+   * @param {String} abilityId    The ability ID (e.g. "str")
+   * @param {Object} options      Options which configure how ability tests are rolled
+   * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
+   */
+  rollAbility(abilityId, options={}) {
+    
+    const abl = this.data.data.abilities[abilityId];
+    const label = abl.label;
+
+    // Construct parts
+    const parts = ["@mod"];
+    const data = {mod: abl.mod};
+
+    // Add global actor bonus
+    // const bonuses = getProperty(this.data.data, "bonuses.abilities") || {};
+    // if ( bonuses.check ) {
+    //   parts.push("@checkBonus");
+    //   data.checkBonus = bonuses.check;
+    // }
+
+    // Add provided extra roll parts now because they will get clobbered by mergeObject below
+    if (options.parts?.length > 0) {
+      parts.push(...options.parts);
+    }
+
+    // Roll and return
+    const rollData = mergeObject(options, {
+      parts: parts,
+      data: data,
+      title: game.i18n.format("ViejaEscuela.Roll.AbilityPromptTitle", {ability: label}),
+      //halflingLucky: feats.halflingLucky,
+      //messageData: {"flags.dnd5e.roll": {type: "ability", abilityId }}
+    });
+    rollData.speaker = options.speaker || ChatMessage.getSpeaker({actor: this});
+    return d20Roll(rollData);
+  }
+
+  /* -------------------------------------------- */
+
+
 }

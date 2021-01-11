@@ -44,6 +44,50 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     return data;
   }
 
+  _askAdvantage(event){
+    event.preventDefault();
+    const element = event.currentTarget;
+    const dataset = element.dataset;
+
+    const rollTerm = "2"+dataset.roll;
+    console.log(rollTerm)
+
+    let d = new Dialog({
+      title: "Test Dialog",
+      content: "<p>You must choose either Option 1, or Option 2</p>",
+      buttons: {
+      one: {
+        icon: '<i class="fas fa-check"></i>',
+        label: "Option One",
+        callback: () =>     {if (rollTerm) {
+          let roll = new Roll(rollTerm, this.actor.data.data);
+          let label = dataset.label ? `Rolling ${dataset.label}` : '';
+          roll.roll().toMessage({
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+            flavor: label
+          })
+        };}
+      },
+      two: {
+        icon: '<i class="fas fa-times"></i>',
+        label: "Option Two",
+        callback: () => {if (dataset.roll) {
+          let roll = new Roll(dataset.roll, this.actor.data.data);
+          let label = dataset.label ? `Rolling ${dataset.label}` : '';
+          roll.roll().toMessage({
+            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+            flavor: label
+          })
+        };}
+      }
+      },
+      default: "two",
+      render: html => console.log("Register interactivity in the rendered dialog"),
+      close: html => console.log("This always is logged no matter which option is chosen")
+    });
+    d.render(true);
+  }
+
   /** @override */
   activateListeners(html) {
     super.activateListeners(html);
@@ -69,14 +113,8 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     });
 
     // Rollable abilities.
-    html.find('.rollable').click(this._onRoll.bind(this));
+    //html.find('.rollable').click(this._askAdvantage.bind(this));
     
-    //html.find('.hover').hover(ev => {html.find('.hover > i, .hover > .item-controls').toggleClass('hide')});
-
-    //html.find('.pill-name').click(ev => {
-    //  $(ev.currentTarget).children('.pill-desc').toggleClass('hide');
-    //});
-
     html.find('.pill-block').click(ev => {
       $(ev.currentTarget).next('.pill-desc').toggleClass('hide');
     });
@@ -85,22 +123,18 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       $(ev.currentTarget).children('.item-control').toggleClass('hide');
     });
 
-    // profesion show.
-    html.find('.class').click( ev => {
-     const actorClass = this.actor.data.items.find(i => i.type == "class");
-     if(actorClass){
-         const item = this.actor.getOwnedItem(actorClass._id);
-         item.sheet.render(true);
-     }
-    });
-    // profesion show.
-    html.find('.race').click( ev => {
-     const actorRace = this.actor.data.items.find(i => i.type == "race");
-     if(actorRace){
-         const item = this.actor.getOwnedItem(actorRace._id);
-         item.sheet.render(true);
-     }
-    });
+    // Owner Only Listeners
+    if ( this.actor.owner ) {
+
+      // Ability Checks
+      html.find('.ability-name').click(this._onRollAbilityTest.bind(this));
+
+      // Roll Skill Checks
+      html.find('.skill-name').click(this._onRollSkillCheck.bind(this));
+
+      // Item Rolling
+      html.find('.weapon').click(event => this._onItemRoll(event));
+    }
 
   }
 
@@ -140,6 +174,7 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
    * @param {Event} event   The originating click event
    * @private
    */
+
   _onRoll(event) {
     event.preventDefault();
     const element = event.currentTarget;
@@ -154,6 +189,47 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
       });
     }
   }
+
+
+  /**
+   * Handle rolling of an item from the Actor sheet, obtaining the Item instance and dispatching to it's roll method
+   * @private
+   */
+  _onItemRoll(event) {
+    event.preventDefault();
+    let itemId = event.currentTarget.dataset.itemid;
+    console.log(itemId)
+    const item = this.actor.getOwnedItem(itemId);
+    console.log(item)
+    return item.roll();
+  }
+  /* -------------------------------------------- */
+
+    /**
+   * Handle rolling an Ability check, either a test or a saving throw
+   * @param {Event} event   The originating click event
+   * @private
+   */
+  _onRollAbilityTest(event) {
+    event.preventDefault();
+    let ability = event.currentTarget.dataset.ability;
+    this.actor.rollAbility(ability, {event: event});
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Handle rolling a Skill check
+   * @param {Event} event   The originating click event
+   * @private
+   */
+  _onRollSkillCheck(event) {
+    event.preventDefault();
+    const skill = event.currentTarget.dataset.skill;
+    this.actor.rollSkill(skill, {event: event});
+  }
+
+  /* -------------------------------------------- */
 
   _prepareCharacterItems(sheetData) {
     const actorData = sheetData.actor;

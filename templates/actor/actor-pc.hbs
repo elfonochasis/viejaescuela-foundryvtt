@@ -18,19 +18,25 @@
 
     {{!-- Main Tab --}}
     <div class="tab main" data-group="primary" data-tab="main">
-        <div class="row no-wrap">
-            <div class="col col-xs-4 center-item">
+        <div class="row-nw">
+            <div class="col col-xs-3 center-item">
                 {{> "systems/viejaescuela/templates/actor/parts/actor-abilities.hbs"}}
             </div>
             <div class="col col-xs-4 center-item">
                 {{> "systems/viejaescuela/templates/actor/parts/actor-skills.hbs"}}
             </div>
-            <div class="col col-xs-4 align-start">
-                {{> "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs"}}
+            <div class="col col-xs-5 align-start">
+                {{> "systems/viejaescuela/templates/actor/parts/actor-talents.hbs"}}
+                
             </div>            
         </div>
-        <div class="row no-wrap col-xs-12">
-            {{> "systems/viejaescuela/templates/actor/parts/actor-talents.hbs"}}
+        <div class="row-nw">
+            <div class="col col-xs-6">
+                {{> "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs"}}
+            </div>
+            <div class="col col-xs-6">
+                {{> "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs"}}
+            </div>
         </div>
     </div>
 

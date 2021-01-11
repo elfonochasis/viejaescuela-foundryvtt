@@ -6,6 +6,10 @@
   "ITEM.TypeTalent": "Talento",
   "ITEM.TypeRace": "Raza",
   "ITEM.TypeBackground": "Transfondo",
+  "ITEM.TypeConsumable": "Consumible",
+  "ITEM.TypeEquipment": "Equipo",
+  "ITEM.TypeLoot": "Otros",
+
   "ViejaEscuela": {
     "name": "Vieja Escuela",
     "GameHack": "Ambientación",
@@ -35,6 +39,21 @@
         "melee": "Cuerpo a cuerpo",
         "distance": "A distancia"
       }
+    },
+    "Roll":{
+      "Formula": "Fórmula",
+      "SkillPromptTitle": "Tirada de {skill}",
+      "AbilityPromptTitle": "Tirada de {ability}",
+      "Mode": "Modo",
+      "Advantage": "Ventaja",
+      "Disadvantage": "Desventaja",
+      "Normal": "Normal",
+      "Mod": "Modificador temporal",
+      "CriticalHit": "Golpe crítico",
+      "Critial": "Crítico",
+      "Roll": "Tirar",
+      "Cancel": "Cancelar",
+      "Example": "1d20 + @str + @mod"
     },
     "Sheet": {
       "ActorType": {

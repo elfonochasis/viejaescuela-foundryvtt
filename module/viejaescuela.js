@@ -16,9 +16,11 @@ async function preloadHandlebarsTemplates(){
     "systems/viejaescuela/templates/actor/parts/actor-talents.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-equip.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs",
     "systems/viejaescuela/templates/actor/actor-pc.hbs",
     "systems/viejaescuela/templates/actor/actor-npc.hbs",
     "systems/viejaescuela/templates/item/parts/item-header.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs"
   ];
   
   return loadTemplates(templatePaths);

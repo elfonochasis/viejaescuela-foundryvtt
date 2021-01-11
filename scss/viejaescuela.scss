@@ -25,24 +25,25 @@
 @import "flexgrid/visibility"; // Visibility last for precedence
 
 
-.dropzone{
-  .dropzone-header{
+.dropzone {
+  .dropzone-header {
     @extend .row-nw;
 
-    .dropzone-title{
-      @extend .resource-label; 
+    .dropzone-title {
+      @extend .resource-label;
       @extend .col;
       @extend .col-xs-12;
       @extend .text-c;
       @extend .padding-0;
     }
-    .dropzone-create{
-    }
+
+    .dropzone-create {}
   }
+
   .dropzone-item {
     background-color: $c-grey;
     margin: 0px $padding-sm;
-  
+
     div[class*="-pill"] {
       background-color: $c-white;
       border: solid 2px;
@@ -51,23 +52,22 @@
       align-self: center;
       align-content: center;
       align-items: center;
-  
- 
+
+
       .pill-block {
         @extend .row-nw;
 
         .pill-image {
-          @extend .item-image;
-          @extend .col;
-          @extend .col-xs-2;
           @extend .align-center;
-          padding: $padding-sm 0;
-    
+          margin-right: 5px;
+
           img {
             border: 0px !important;
+            max-height: 28px !important;
+            padding: $padding-sm 0;
           }
         }
-  
+
         .pill-name {
           @extend .col;
           @extend .col-xs-9;
@@ -76,20 +76,21 @@
           align-content: center;
           align-items: center;
         }
-  
-        .item-control{
-          @extend .col;
+
+        .item-control {
+          @extend .row-nw;
           @extend .col-xs-3;
           @extend .padding-0;
           @extend .align-center;
           z-index: 999;
           justify-content: flex-end;
-          .i{
-            
+
+          i {
+            padding: 0 $padding-sm;
           }
         }
       }
-  
+
       .pill-desc {
         //@extend .row-nw;
         line-height: 18px;
@@ -98,18 +99,12 @@
         margin: 0;
         padding-left: 0 !important;
         padding-right: $padding-sm;
-  
-        p{
+
+        p {
           margin-top: 0;
         }
-      }
-  
-      i {
-        margin: 0px;
-        padding: 0px;
       }
     }
   }
 
 }
-
