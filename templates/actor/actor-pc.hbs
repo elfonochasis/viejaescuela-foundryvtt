@@ -42,63 +42,11 @@
 
     {{!-- Owned Items Tab --}}
     <div class="tab items" data-group="primary" data-tab="extras">
-        <div class="row no-wrap col-xs-12">
-            <div class="col col-xs-4">
-                <ol class="items-list">
-                    <li class="item flexrow item-header">
-                        <div class="item-image"></div>
-                        <div class="item-name">{{localize "ViejaEscuela.Items.Item.Name"}}</div>
-                        <div class="item-controls">
-                            <a class="item-control item-create" title="Create item" data-type="feat"><i
-                                    class="fas fa-plus"></i>{{localize "ViejaEscuela.Items.Create"}}</a>
-                        </div>
-                    </li>
-                    {{#each actor.feat as |item id|}}
-                    <li class="item flexrow" data-item-id="{{item._id}}">
-                        <div class="item-image">
-                            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-                        </div>
-                        <h4 class="item-name">{{item.name}}</h4>
-                        <div class="item-controls">
-                            <a class="item-control item-edit" title={{localize "ViejaEscuela.Items.Edit"}}><i
-                                    class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete" title={{localize "ViejaEscuela.Items.Delete"}}><i
-                                    class="fas fa-trash"></i></a>
-                        </div>
-                    </li>
-                    {{/each}}
-                </ol>
-            </div>
-            <div class="col col-xs-4">
-                <ol class="items-list">
-                    <li class="item flexrow item-header">
-                        <div class="item-image"></div>
-                        <div class="item-name">{{localize "ViejaEscuela.Items.Item.Name"}}</div>
-                        <div class="item-controls">
-                            <a class="item-control item-create" title="Create item" data-type="gear"><i
-                                    class="fas fa-plus"></i>{{localize "ViejaEscuela.Items.Create"}}</a>
-                        </div>
-                    </li>
-                    {{#each actor.gear as |item id|}}
-                    <li class="item flexrow" data-item-id="{{item._id}}">
-                        <div class="item-image">
-                            <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-                        </div>
-                        <h4 class="item-name">{{item.name}}</h4>
-                        <div class="item-controls">
-                            <a class="item-control item-edit" title={{localize "ViejaEscuela.Items.Edit"}}><i
-                                    class="fas fa-edit"></i></a>
-                            <a class="item-control item-delete" title={{localize "ViejaEscuela.Items.Delete"}}><i
-                                    class="fas fa-trash"></i></a>
-                        </div>
-                    </li>
-                    {{/each}}
-                </ol>
-            </div>
-            <div class="col col-xs-4">
-                {{> "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs"}}
-            </div>
+        <div class="row-nw col-xs-12">
+            {{> "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs"}}
         </div>
-
+        <div class="row-nw col-xs-12">
+            {{> "systems/viejaescuela/templates/actor/parts/actor-spells.hbs"}}
+        </div>
     </div>
 </section>

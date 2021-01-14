@@ -2,12 +2,12 @@
   <header class="sheet-header">
     <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
     <div class="header-fields">
-      <div class="row no-wrap">
+      <div class="row-nw">
         <h1 class="charname">
           <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'ViejaEscuela.Sheet.Name'}}"/>
         </h1>
       </div>
-      <div class="row no-wrap">
+      <div class="row-nw">
         <label class="col resource-label col-xs-3 align-center text-l">{{localize "ViejaEscuela.Items.Type"}}</label>
         <select class="col col-xs-5 padding-0 margin-0 align-center" name="data.kind">
           {{#select data.kind}} {{#each config.gearType as |name type|}}
@@ -37,13 +37,13 @@
 
     {{!-- Attributes Tab --}}
     <div class="tab attributes" data-group="primary" data-tab="attributes">
-      <div class="row no-wrap">
+      <div class="row-nw">
         <div class="col col-xs-6">
-          <div class="row nowrap">
+          <div class="row-nw">
             <label class="col resource-label">{{localize "ViejaEscuela.Items.Item.Quantity"}}</label>
             <input class="col" type="text" name="data.quantity" value="{{data.quantity}}" data-dtype="Number" />
           </div>
-          <div class="row no-wrap">
+          <div class="row-nw">
             <label class="col resource-label">{{localize "ViejaEscuela.Items.Item.Weight"}}</label>
             <input class="col" type="text" name="data.weight" value="{{data.weight}}" data-dtype="Number"/>
           </div>

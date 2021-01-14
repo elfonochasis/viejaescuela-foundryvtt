@@ -24,22 +24,6 @@
       },
       "BaseItem": "Base item"
     },
-    "Weapon": {
-      "Damage": "Daño",
-      "DamageMod": "Modif. de daño",
-      "Attack": "Ataque",
-      "AttackMod": "Modif. de ataque",
-      "Properties": "Propiedades",
-      "attackMod": {
-        "none": "Ninguno",
-        "dex": "Destreza",
-        "str": "Fuerza"
-      },
-      "Type":{
-        "melee": "Cuerpo a cuerpo",
-        "distance": "A distancia"
-      }
-    },
     "Roll":{
       "Formula": "Fórmula",
       "SkillPromptTitle": "Tirada de {skill}",
@@ -342,6 +326,28 @@
         "Quantity": "Cantidad",
 
         "DescriptionHelp": "Esto solo se muestra en el chat"
+      },
+      "Class":{
+        "HitDice": "Dado de aguante",
+        "AttackMod": "Mod. Ataque",
+        "PowerMod": "Mod. Poder",
+        "InstinctMod": "Mod. Instincto"
+      },
+      "Weapon": {
+        "Damage": "Daño",
+        "DamageMod": "Modif. de daño",
+        "Attack": "Ataque",
+        "AttackMod": "Modif. de ataque",
+        "Properties": "Propiedades",
+        "attackMod": {
+          "none": "Ninguno",
+          "dex": "Destreza",
+          "str": "Fuerza"
+        },
+        "Type":{
+          "melee": "Cuerpo a cuerpo",
+          "distance": "A distancia"
+        }
       },
       "Skill": {
         "Name": "Habilidad",

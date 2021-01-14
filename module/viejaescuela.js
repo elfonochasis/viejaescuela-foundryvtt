@@ -5,6 +5,7 @@ import { ViejaEscuelaActor } from "./actor/actor.js";
 import { ViejaEscuelaActorSheet } from "./actor/actor-sheet.js";
 import { ViejaEscuelaItem } from "./item/item.js";
 import { ViejaEscuelaItemSheet } from "./item/item-sheet.js";
+import {ClassFeatures} from "./classFeatures.js"
 
 
 async function preloadHandlebarsTemplates(){
@@ -13,13 +14,14 @@ async function preloadHandlebarsTemplates(){
     "systems/viejaescuela/templates/actor/parts/actor-footer.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-skills.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-abilities.hbs",
+    "systems/viejaescuela/templates/actor/parts/actor-spells.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-talents.hbs",
-    "systems/viejaescuela/templates/actor/parts/actor-equip.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-weapons.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs",
     "systems/viejaescuela/templates/actor/actor-pc.hbs",
     "systems/viejaescuela/templates/actor/actor-npc.hbs",
     "systems/viejaescuela/templates/item/parts/item-header.hbs",
+    "systems/viejaescuela/templates/item/parts/item-description.hbs",
     "systems/viejaescuela/templates/actor/parts/actor-inventory.hbs"
   ];
   
@@ -44,6 +46,8 @@ Hooks.once('init', async function() {
   };
 
   CONFIG.ve = ve;
+
+  CONFIG.ve.classFeatures = ClassFeatures;
 
   // Define custom Entity classes
   CONFIG.Actor.entityClass = ViejaEscuelaActor;

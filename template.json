@@ -284,14 +284,21 @@
     },
     "class": {
       "templates": ["itemDescription"],
-      "attackMod": "",
-      "powerMod": "",
-      "instinctMod": "",
+      "attackMod": 0,
+      "powerMod": 0,
+      "instinctMod": 0,
       "levels": 1,
-      "subclass": "",
       "hitDice": "d6",
-      "hitDiceUsed": 0,
-      "skills": {
+      "initialEquip": {
+        "option1": [],
+        "option2": []
+      },
+      "initialMoney": {
+        "formula": "500+(4d6)*100",
+        "value": 0
+      },
+      "proficiencies": "",
+      "talents": {
         "number": 2,
         "choices": [],
         "value": []
@@ -351,28 +358,7 @@
       "templates": ["itemDescription", "activatedEffect", "action"],
       "level": 1,
       "school": "",
-      "components": {
-        "value": "",
-        "vocal": false,
-        "somatic": false,
-        "material": false,
-        "ritual": false,
-        "concentration": false
-      },
-      "materials": {
-        "value": "",
-        "consumed": false,
-        "cost": 0,
-        "supply": 0
-      },
-      "preparation": {
-        "mode": "prepared",
-        "prepared": false
-      },
-      "scaling": {
-        "mode": "none",
-        "formula": null
-      }
+      "powerCost": 1
     },
     "weapon": {
       "templates": ["itemDescription", "physicalItem" ,"activatedEffect", "action", "mountable"],
