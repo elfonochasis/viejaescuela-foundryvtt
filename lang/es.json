@@ -1,4 +1,6 @@
 {
+  "ACTOR.TypeNpc": "PNJ",
+  "ACTOR.TypePc": "Personaje",
   "ITEM.TypeClass": "Clase",
   "ITEM.TypeGear": "Equipo",
   "ITEM.TypeSpell": "Hechizo",
@@ -9,6 +11,13 @@
   "ITEM.TypeConsumable": "Consumible",
   "ITEM.TypeEquipment": "Equipo",
   "ITEM.TypeLoot": "Otros",
+
+  "SETTINGS.gameIDname": "Ambientación",
+  "SETTINGS.gameIDhint": "Elija el hack que quiere usar en esta partida",
+  "SETTINGS.ve": "Vieja Escuela",
+  "SETTINGS.cyberpunk": "Cyberpunk",
+  "SETTINGS.nuv": "Nuestro Último Verano", 
+
 
   "ViejaEscuela": {
     "name": "Vieja Escuela",
@@ -40,15 +49,9 @@
       "Example": "1d20 + @str + @mod"
     },
     "Sheet": {
-      "ActorType": {
-        "Type": "Tipo de personaje",
-        "values": {
-          "NPC": "PNJ",
-          "PC": "PJ"
-        }
-      },
       "Name": "Nombre",
       "Concept": "Concepto",
+      "ConceptExample": "La fuerza me acompaña",
       "DefaultValue": "Introduzca valor...",
       "Health": "PV",
       "Power": "POD",
@@ -60,6 +63,7 @@
       "Background": "Trasfondo",
       "Skills": "Habilidades",
       "Weapons": "Armas",
+      "Who": "¿Quién eres?",
       "Equip": "Equipamiento",
       "Talents": "Talentos",
       "Level": "Nivel",
@@ -67,28 +71,21 @@
       "Description": "Descripción",
       "Aspects": "Aspectos",
       "Consequences": "Consecuencias",
-      "Stunts": "Stunts",
       "Extras": "Extras",
       "Bio": "Bio",
-      "Artwork": "Artwork",
-      "StressTracks": "Stress tracks",
       "Tabs": {
-        "SkillsStunts": "Skills & Stunts",
-        "Main": "Principal",
+        "Stats": "Estadísticas",
         "Skills": "Habilidades",
-        "Stunts": "Stunts",
+        "Equip": "Inventario",
         "Extras": "Extras",
         "Bio": "Bio"
       },
       "Buttons": {
-        "EditMode": "Edit Mode",
-        "SheetSetup": "Sheet Setup"
+        "Options": "Opciones",
+        "EditMode": "Modo editar"
       },
-      "Stress": {
-        "Add": "Add stress track"
-      },
-      "Messages": {
-        "EmptyActor": "It looks like your character doesn't have any content yet. You can change this in the <strong>Edit Mode</strong> or the <strong>Sheet Setup</strong>. The buttons to toggle the edit mode or open the setup can be found in the header bar."
+      "Options":{
+        "ProtectedGameID": "Ambientación bloqueada"
       }
     },
     "Games": {

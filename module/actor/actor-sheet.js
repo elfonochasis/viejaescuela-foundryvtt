@@ -1,3 +1,4 @@
+import {ViejaEscuelaActorConfig} from '../dialog/actor-config.js'
 /**
  * Extend the basic ActorSheet with some very simple modifications
  * @extends {ActorSheet}
@@ -18,15 +19,10 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
 
   /* -------------------------------------------- */
   /** @override */
-  // get template() {
-  //   const path = "systems/viejaescuela/templates/actor";
-  //   // Return a single sheet for all item types.
-  //   //return `${path}/item-sheet.html`;
-  //   // Alternatively, you could use the following return statement to do a
-  //   // unique item sheet by type, like `weapon-sheet.html`.
-
-  //   return `${path}/${this.actor.data.type}-sheet.html`;
-  // }
+   get template() {
+     const path = "systems/viejaescuela/templates/actor";
+     return `${path}/${this.actor.data.type}-sheet.html`;
+   }
 
   /** @override */
   getData() {
@@ -283,4 +279,30 @@ export class ViejaEscuelaActorSheet extends ActorSheet {
     actorData.class = classes;
   }
 
+
+  _onConfigureActor(event) {
+    event.preventDefault();
+    new ViejaEscuelaActorConfig(this.actor, {
+      top: this.position.top + 40,
+      left: this.position.left + (this.position.width - 400) / 2,
+    }).render(true);
+  }
+
+  _getHeaderButtons() {
+    let buttons = super._getHeaderButtons();
+
+    // Token Configuration
+    const canConfigure = game.user.isGM || this.actor.owner;
+    if (this.options.editable && canConfigure) {
+      buttons = [
+        {
+          label: game.i18n.localize("ViejaEscuela.Sheet.Buttons.Options"),
+          class: "configure-actor",
+          icon: "fas fa-code",
+          onclick: (ev) => this._onConfigureActor(ev),
+        },
+      ].concat(buttons);
+    }
+    return buttons;
+  }
 }

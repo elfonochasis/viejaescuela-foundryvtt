@@ -16,19 +16,35 @@
 //     }
 //   }
 // }
-
+.sheet-tabs{
+  border: none;
+}
 .tabs {
-  height: 40px;
-  border-top: 1px solid #AAA;
-  border-bottom: 1px solid #AAA;
+  position: absolute;
+  transform: rotate(90deg);
+  top: 400px;
+  right: -269px;
+  width: 500px;
+  z-index: -1;
+  border-top: none;
 
   .item {
-    line-height: 40px;
-    font-weight: bold;
+    padding: 2px 10px 0;
+    margin-left: -5px;
+    text-indent: 4px;
+    background: url("/ui/parchment.jpg");
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+    box-shadow: 0 0 6px 1px rgba(0, 0, 0, 0.9);
+    font-size: 15px;
+    filter: brightness(0.9);
   }
 
   .item.active {
-    text-decoration: underline;
+    filter: none;
+    z-index: 100;
+    font-weight: bold;
     text-shadow: none;
+    margin-bottom: -1px;
   }
 }

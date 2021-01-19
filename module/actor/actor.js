@@ -19,33 +19,33 @@ export class ViejaEscuelaActor extends Actor {
     //if (actorData.type === 'character') this._prepareCharacterData(actorData);
   }
 
-
   /**
    * Prepare Character type specific data
    */
   _prepareCharacterData(actorData) {
     const data = actorData.data;
-    const type = actorData.type;
 
-    let actorRaces = actorData.items.filter((i) => i.type == "race");
+    !data.protectedGameID ? data.gameID = game.settings.get("viejaescuela","gameID") : data.gameID;
+
+    var actorRaces = actorData.items.filter((i) => i.type == "race");
     if (actorRaces.length > 0) data.race = actorRaces[0].name;
-    let actorClasses = actorData.items.filter((i) => i.type == "class");
+    var actorClasses = actorData.items.filter((i) => i.type == "class");
     if (actorClasses.length > 0) data.class = actorClasses[0].name;
 
     const gameSkills = "ViejaEscuela.Games." + data.gameID + ".skills.";
-    for (let [key, skill] of Object.entries(data.skills)) {
+    for (var [key, skill] of Object.entries(data.skills)) {
       skill.label = game.i18n.localize(gameSkills + key);
     }
 
     const gameAbilities = "ViejaEscuela.Games." + data.gameID + ".abilities.";
-    for (let [key, ability] of Object.entries(data.abilities)) {
+    for (var [key, ability] of Object.entries(data.abilities)) {
       ability.label = game.i18n.localize(gameAbilities + key);
     }
 
     // Loop through ability scores, and add their modifiers to our sheet output.
-    switch (type) {
-      case "Vieja Escuela":
-        for (let [key, ability] of Object.entries(data.abilities)) {
+    switch (data.gameID) {
+      case "ve":
+        for (var [key, ability] of Object.entries(data.abilities)) {
           // Calculate the modifier using d20 rules.
           //ability.mod = Math.floor((ability.value - 10) / 2);
           if (ability.value <= 3) {
@@ -61,10 +61,10 @@ export class ViejaEscuelaActor extends Actor {
           }
         }
         break;
-      case "Zombies":
-      case "Cyberpunk":
-      case "Péplum":
-        for (let [key, ability] of Object.entries(data.abilities)) {
+      case "zombies":
+      case "cyberpunk":
+      case "peplum":
+        for (var [key, ability] of Object.entries(data.abilities)) {
           // Calculate the modifier using d20 rules.
           //ability.mod = Math.floor((ability.value - 10) / 2);
           if (ability.value <= 3) {
@@ -86,10 +86,10 @@ export class ViejaEscuelaActor extends Actor {
           }
         }
         break;
-      case "Nuestro Último Verano":
-      case "Japón Feudal":
+      case "nuv":
+      case "japon":
       case "Vieja Ciudad":
-        for (let [key, ability] of Object.entries(data.abilities)) {
+        for (var [key, ability] of Object.entries(data.abilities)) {
           // Calculate the modifier using d20 rules.
           //ability.mod = Math.floor((ability.value - 10) / 2);
           if (ability.value <= 3) {
@@ -111,7 +111,7 @@ export class ViejaEscuelaActor extends Actor {
         break;
       case "Salvaje Oeste":
       case "Vieja Estrella":
-        for (let [key, ability] of Object.entries(data.abilities)) {
+        for (var [key, ability] of Object.entries(data.abilities)) {
           // Calculate the modifier using d20 rules.
           //ability.mod = Math.floor((ability.value - 10) / 2);
           if (ability.value <= 3) {
@@ -128,7 +128,7 @@ export class ViejaEscuelaActor extends Actor {
         }
         break;
       case "¡Arrr!":
-        for (let [key, ability] of Object.entries(data.abilities)) {
+        for (var [key, ability] of Object.entries(data.abilities)) {
           // Calculate the modifier using d20 rules.
           //ability.mod = Math.floor((ability.value - 10) / 2);
           if (3 <= ability.value && ability.value <= 5) {
@@ -147,21 +147,21 @@ export class ViejaEscuelaActor extends Actor {
     }
   }
 
-/**
+  /**
    * Roll a Skill Check
    * Prompt the user for input regarding Advantage/Disadvantage and any Situational Bonus
    * @param {string} skillId      The skill id (e.g. "ins")
    * @param {Object} options      Options which configure how the skill check is rolled
    * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
    */
-  rollSkill(skillId, options={}) {
+  rollSkill(skillId, options = {}) {
     const skl = this.data.data.skills[skillId];
     //const bonuses = getProperty(this.data.data, "bonuses.abilities") || {};
 
     // Compose roll parts and data
     const parts = ["@skill"];
-    const data = {skill: skl.value};
- 
+    const data = { skill: skl.value };
+
     // Ability test bonus
     // if ( bonuses.check ) {
     //   data["checkBonus"] = bonuses.check;
@@ -186,12 +186,15 @@ export class ViejaEscuelaActor extends Actor {
     const rollData = mergeObject(options, {
       parts: parts,
       data: data,
-      title: game.i18n.format("ViejaEscuela.Roll.SkillPromptTitle", {skill: skl.label}),
+      title: game.i18n.format("ViejaEscuela.Roll.SkillPromptTitle", {
+        skill: skl.label,
+      }),
       //halflingLucky: this.getFlag("dnd5e", "halflingLucky"),
       //reliableTalent: reliableTalent,
-      messageData: {}
+      messageData: {},
     });
-    rollData.speaker = options.speaker || ChatMessage.getSpeaker({actor: this});
+    rollData.speaker =
+      options.speaker || ChatMessage.getSpeaker({ actor: this });
     return d20Roll(rollData);
   }
 
@@ -204,14 +207,13 @@ export class ViejaEscuelaActor extends Actor {
    * @param {Object} options      Options which configure how ability tests are rolled
    * @return {Promise<Roll>}      A Promise which resolves to the created Roll instance
    */
-  rollAbility(abilityId, options={}) {
-    
+  rollAbility(abilityId, options = {}) {
     const abl = this.data.data.abilities[abilityId];
     const label = abl.label;
 
     // Construct parts
     const parts = ["@mod"];
-    const data = {mod: abl.mod};
+    const data = { mod: abl.mod };
 
     // Add global actor bonus
     // const bonuses = getProperty(this.data.data, "bonuses.abilities") || {};
@@ -229,15 +231,37 @@ export class ViejaEscuelaActor extends Actor {
     const rollData = mergeObject(options, {
       parts: parts,
       data: data,
-      title: game.i18n.format("ViejaEscuela.Roll.AbilityPromptTitle", {ability: label}),
+      title: game.i18n.format("ViejaEscuela.Roll.AbilityPromptTitle", {
+        ability: label,
+      }),
       //halflingLucky: feats.halflingLucky,
       //messageData: {"flags.dnd5e.roll": {type: "ability", abilityId }}
     });
-    rollData.speaker = options.speaker || ChatMessage.getSpeaker({actor: this});
+    rollData.speaker =
+      options.speaker || ChatMessage.getSpeaker({ actor: this });
     return d20Roll(rollData);
   }
 
   /* -------------------------------------------- */
+  /**
+   * Extend and override the sheet header buttons
+   * @override
+   */
+  _getHeaderButtons() {
+    let buttons = super._getHeaderButtons();
 
-
+    // Token Configuration
+    const canConfigure = game.user.isGM || this.actor.owner;
+    if (this.options.editable && canConfigure) {
+      buttons = [
+        {
+          label: game.i18n.localize("OSE.dialog.tweaks"),
+          class: "configure-actor",
+          icon: "fas fa-code",
+          onclick: (ev) => this._onConfigureActor(ev),
+        },
+      ].concat(buttons);
+    }
+    return buttons;
+  }
 }

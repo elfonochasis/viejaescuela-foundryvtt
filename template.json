@@ -1,21 +1,13 @@
 {
   "Actor": {
     "types": [
-      "Vieja Escuela",
-      "Zombies",
-      "Cyberpunk",
-      "Nuestro Último Verano",
-      "Péplum",
-      "¡Arrr!",
-      "Vieja Estrella",
-      "Vieja Ciudad",
-      "Pulp!",
-      "Salvaje Oeste",
-      "Japón Feudal"
+      "pc",
+      "npc"
     ],
     "templates": {
       "base": {
-        "actorType": "PC",
+        "gameID": "ve",
+        "protectedGameID": false,
         "health": {
           "value": 10,
           "min": 0,
@@ -38,7 +30,6 @@
         "power": {
           "value": 0
         },
-        "spells": "",
         "instinct": {
           "value": 0
         },
@@ -129,80 +120,18 @@
         }
       }
     },
-    "Vieja Escuela": {
-      "templates": ["base", "details"],
-      "gameID": "ve"
+    "pc": {
+      "templates": ["base", "details"]
     },
-    "Cyberpunk": {
-      "templates": ["base", "details"],
-      "gameID": "cyberpunk",
-      "implant": "",
-      "soul": "",
-      "software": ""
-
-    },
-    "Zombies": {
-      "templates": ["base", "details"],
-      "gameID": "zombies"
-    },
-    "Nuestro Último Verano": {
-      "templates": ["base", "details"],
-      "gameID": "nuv"
-    },
-    "Péplum": {
-      "templates": ["base", "details"],
-      "gameID": "peplum",
-      "branch": "",
-      "prodigies":{
-          "name": "",
-          "cost": ""
-      },
-      "defects":"",
-      "virtues":""
-
-    },
-    "¡Arrr!": {
-      "templates": ["base", "details"],
-      "gameID": "arrr",
-      "purchasingPower": "",
-      "warInjuries": "",
-      "superstition": "",
-      "weakness": "",
-      "coin": ""
-
-    },
-    "Vieja Estrella": {
-      "templates": ["base", "details"],
-      "gameID": "viejaestrella",
-      "natalSystem": ""
-    },
-    "Vieja Ciudad": {
-      "templates": ["base", "details"],
-      "gameID": "viejaciudad"
-    },
-    "Pulp!": {
-      "templates": ["base", "details"],
-      "gameID": "pulp",
-      "age": "",
-      "nationality": ""
-    },
-    "Salvaje Oeste": {
-      "templates": ["base", "details"],
-      "gameID": "oeste",
-      "purchasingPower": ""
-
-    },
-    "Japón Feudal": {
-      "templates": ["base", "details"],
-      "gameID": "japon",
-      "purchasingPower": ""
-
+    "npc": {
+      "templates": ["base", "details"]
     }
   },
   "Item": {
     "types": ["class", "race", "background", "consumable", "equipment", "loot", "gear", "talent", "spell", "weapon"],
     "templates": {
       "itemDescription": {
+        "protectedGameID": false,
         "description": {
           "value": "",
           "chat": "",

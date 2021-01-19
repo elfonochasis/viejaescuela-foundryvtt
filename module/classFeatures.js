@@ -1,4 +1,6 @@
-export const ClassFeatures = {
+export const classFeatures = {};
+
+classFeatures.ve = {
     "fighter":{ 
         "talents":{
             "1":[],

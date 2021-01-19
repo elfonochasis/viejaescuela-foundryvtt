@@ -2,56 +2,24 @@
  * Extend the basic Item with some very simple modifications.
  * @extends {Item}
  */
-
 export class ViejaEscuelaItem extends Item {
-  /**
-   * Augment the basic Item data model with additional dynamic data.
-   */
+
   prepareData() {
-    // Set default image
-    let img = CONST.DEFAULT_TOKEN;
-
-    switch (this.data.type) {
-      case "spell":
-        img = "/systems/viejaescuela/assets/default/spell.svg";
-        break;
-      case "ability":
-        img = "/systems/viejaescuela/assets/default/ability.svg";
-        break;
-      case "class":
-        img = "/systems/viejaescuela/assets/default/class.svg";
-        break;
-      case "race":
-        img = "/systems/viejaescuela/assets/default/race.svg";
-        break;
-      case "background":
-        img = "/systems/viejaescuela/assets/default/background.svg";
-        break;
-      case "talent":
-        img = "/systems/viejaescuela/assets/default/talent.svg";
-        break;
-      case "equipment":
-        img = "/systems/viejaescuela/assets/default/armor.svg";
-        break;
-      case "weapon":
-        img = "/systems/viejaescuela/assets/default/weapon.svg";
-        break;
-      case "consumable":
-        img = "/systems/viejaescuela/assets/default/consumable.svg";
-        break;
-    }
-    if (!this.data.img) this.data.img = img;
-
-    super.prepareData();
-
+    super.prepareData();    
     // Get the Item's data
     const itemData = this.data;
     const actorData = this.actor ? this.actor.data : {};
     const data = itemData.data;
+    
+    
+    !data.protectedGameID ? data.gameID = game.settings.get("viejaescuela","gameID") : data.gameID;
 
-    if (itemData.type === "class") {
-      recoverMods();
-    }
+    var imgURL = "/systems/viejaescuela/assets/default/" + data.gameID + "/" + itemData.type + ".svg" ;
+
+    // TO DO: Avoid 404 error
+    srcExists(imgURL).then(ev => {ev == true ? itemData.img = imgURL : itemData.img = CONST.DEFAULT_TOKEN});
+
+
   }
 
   /* -------------------------------------------- */
@@ -78,4 +46,5 @@ export class ViejaEscuelaItem extends Item {
 
     return ["mwak", "rwak", "msak", "rsak"].includes(this.data.data.actionType);
   }
+
 }

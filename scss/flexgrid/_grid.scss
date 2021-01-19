@@ -26,6 +26,10 @@
 .col {
   @include col();
 }
+.col-nw {
+  @include col();
+  flex-wrap: nowrap;
+}
 
 .col.reverse {
   @include col-reverse();

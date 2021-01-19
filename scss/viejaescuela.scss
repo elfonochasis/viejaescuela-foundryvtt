@@ -24,6 +24,10 @@
 @import "flexgrid/grid";
 @import "flexgrid/visibility"; // Visibility last for precedence
 
+#logo{
+  left: 0 !important;
+  width: 130px !important;
+}
 
 .dropzone {
   .dropzone-header {

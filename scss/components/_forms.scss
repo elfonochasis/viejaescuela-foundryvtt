@@ -45,7 +45,12 @@
   height: 100%;
 }
 
+.editor{
+  min-height: 50px;
+}
 .tox {
+  min-height: 300px;
+  overflow-y: scroll;
   .tox-editor-container {
     background: $c-white;
   }

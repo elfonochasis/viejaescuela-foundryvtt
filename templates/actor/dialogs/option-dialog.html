@@ -1,0 +1,14 @@
+<form autocomplete="off">
+    <div class="row-nw">
+      <label class="col col-xs-10" for="spellcaster">{{localize "ViejaEscuela.Sheet.Options.ProtectedGameID"}}</label>
+      <div class="form-fields col col-xs-2">
+        <input type="checkbox" name="data.protectedGameID" id="protectedGameID" {{checked
+            data.protectedGameID}} data-dtype="Boolean" />
+      </div>
+    </div>
+    <footer class="sheet-footer">
+      <button type="submit">
+        <i class="fas fa-save"></i>{{localize "Save Changes"}}
+      </button>
+    </footer>
+  </form>
