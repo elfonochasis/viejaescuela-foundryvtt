@@ -149,7 +149,7 @@ game.viejaEscuela.ambientacion();                 // ambientación activa
 
 ## Compendios
 
-Hay 84 compendios agrupados en la carpeta «Vieja Escuela», con una subcarpeta por juego: clases y orígenes, talentos, poderes, implantes, rasgos y secuelas, equipo, bestiario (PNJ, vehículos y naves), tablas aleatorias y una referencia rápida de reglas. En total suman unos 1100 documentos con iconos de game-icons.net tintados con la paleta de cada juego.
+Hay 83 compendios agrupados en la carpeta «Vieja Escuela», con una subcarpeta por juego: clases y orígenes, talentos, poderes, implantes, rasgos y secuelas, equipo, bestiario (PNJ, vehículos y naves), tablas aleatorias y una referencia rápida de reglas. En total suman unos 1100 documentos con iconos de game-icons.net tintados con la paleta de cada juego.
 
 **Los textos de los compendios son resúmenes de reglas redactados para este sistema**, no copias de los manuales. Cada documento recoge lo necesario para jugar (efecto, coste y condiciones) y remite al libro para el resto. Durante el desarrollo se comparó cada texto con los manuales originales, buscando fragmentos de seis palabras seguidas idénticos, y se reescribió todo lo que superaba un umbral bajo de coincidencia. Lo que aún coincide son términos de juego, números de tablas y nombres de reglas.
 
@@ -218,7 +218,7 @@ styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
 fonts/              27 familias tipográficas libres (OFL)
 icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
-src/packs/          fuente JSON de los 84 compendios
+src/packs/          fuente JSON de los 83 compendios
 ambientaciones/     cada juego en JSON, importable en la Forja
 docs/               esquema de ambientaciones y capturas
 tools/              compilación, comprobaciones, andamiaje, capturas y generador

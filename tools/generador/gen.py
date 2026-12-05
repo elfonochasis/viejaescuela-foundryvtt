@@ -381,7 +381,10 @@ def main():
             typ, label = PACK_TYPES[pname]
             name = f"{amb}-{pname}"
             d = f"{SYS}/src/packs/{name}"
-            shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+            shutil.rmtree(d, ignore_errors=True)
+            if not docs:
+                continue  # sin contenido no se crea compendio (git no versiona carpetas vacías)
+            os.makedirs(d)
             for doc in docs:
                 open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
             manifest_packs.append({"name": name, "label": f"{A['corto']} · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",

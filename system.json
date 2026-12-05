@@ -1145,22 +1145,6 @@
       }
     },
     {
-      "name": "mascara-talentos",
-      "label": "Vieja Máscara · Talentos",
-      "path": "packs/mascara-talentos",
-      "type": "Item",
-      "system": "vieja-escuela",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      },
-      "flags": {
-        "vieja-escuela": {
-          "ambientacion": "mascara"
-        }
-      }
-    },
-    {
       "name": "mascara-poderes",
       "label": "Vieja Máscara · Poderes y magia",
       "path": "packs/mascara-poderes",
@@ -1603,7 +1587,6 @@
           "color": "#e4007c",
           "packs": [
             "mascara-clases",
-            "mascara-talentos",
             "mascara-poderes",
             "mascara-equipo",
             "mascara-bestiario",
