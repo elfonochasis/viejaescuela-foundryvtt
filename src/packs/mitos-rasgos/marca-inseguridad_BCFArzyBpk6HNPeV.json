@@ -1,0 +1,31 @@
+{
+ "_id": "BCFArzyBpk6HNPeV",
+ "_key": "!items!BCFArzyBpk6HNPeV",
+ "name": "Marca: Inseguridad",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/mitos/dread.svg",
+ "system": {
+  "tipo": "marca",
+  "descripcion": "<p>Desventaja en Carisma al relacionarse con otras personas.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

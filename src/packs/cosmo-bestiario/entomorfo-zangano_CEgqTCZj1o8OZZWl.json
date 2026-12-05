@@ -1,0 +1,72 @@
+{
+ "_id": "CEgqTCZj1o8OZZWl",
+ "_key": "!actors!CEgqTCZj1o8OZZWl",
+ "name": "Entomorfo: zángano",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/alien-skull.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 30,
+   "max": 30,
+   "formula": ""
+  },
+  "def": 16,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 16,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "2d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": 17,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Entomorfo: zángano",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

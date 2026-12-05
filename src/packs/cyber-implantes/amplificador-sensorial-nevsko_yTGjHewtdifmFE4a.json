@@ -1,0 +1,35 @@
+{
+ "_id": "yTGjHewtdifmFE4a",
+ "_key": "!items!yTGjHewtdifmFE4a",
+ "name": "Amplificador sensorial Nevsko",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>+2 a las tiradas de percepción.</p>",
+  "alma": 1,
+  "precio": "3.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

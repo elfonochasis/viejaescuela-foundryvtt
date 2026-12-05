@@ -1,0 +1,68 @@
+{
+ "_id": "xLhmILsaNx3BVkdq",
+ "_key": "!items!xLhmILsaNx3BVkdq",
+ "name": "Potenciador de reflejos ReflexImpulse™",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>+2 a la iniciativa.</p>",
+  "alma": 1,
+  "precio": "5.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [
+  {
+   "_id": "tJA5K4Ocvd52SfJh",
+   "_key": "!items.effects!xLhmILsaNx3BVkdq.tJA5K4Ocvd52SfJh",
+   "name": "Potenciador de reflejos ReflexImpulse™",
+   "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.iniciativa",
+     "mode": 2,
+     "value": "2",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 1800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

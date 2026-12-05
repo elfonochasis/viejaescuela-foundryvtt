@@ -1,0 +1,40 @@
+{
+ "_id": "8uDJcX5v60q5twQT",
+ "_key": "!items!8uDJcX5v60q5twQT",
+ "name": "Lámpara de aceite",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/oeste/lantern-flame.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

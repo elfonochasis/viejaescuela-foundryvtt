@@ -1,0 +1,104 @@
+{
+ "_id": "HfgHZ1u6mnrPEzGb",
+ "_key": "!items!HfgHZ1u6mnrPEzGb",
+ "name": "Brazo poderoso",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/arrr/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>+1 al daño CaC y con armas arrojadizas; doblas su alcance.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "dano:cac",
+    "efecto": "+1",
+    "condicion": ""
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [
+  {
+   "_id": "qtQAoDYG0EsTWsFu",
+   "_key": "!items.effects!HfgHZ1u6mnrPEzGb.qtQAoDYG0EsTWsFu",
+   "name": "Brazo poderoso",
+   "img": "systems/vieja-escuela/icons/arrr/magic-swirl.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.danoCac",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

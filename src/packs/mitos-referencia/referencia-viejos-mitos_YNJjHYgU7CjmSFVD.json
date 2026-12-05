@@ -1,0 +1,79 @@
+{
+ "_id": "YNJjHYgU7CjmSFVD",
+ "_key": "!journal!YNJjHYgU7CjmSFVD",
+ "name": "Referencia: Viejos Mitos",
+ "pages": [
+  {
+   "_id": "PyoIVbOf2f6iOkWe",
+   "_key": "!journal.pages!YNJjHYgU7CjmSFVD.PyoIVbOf2f6iOkWe",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Viejos Mitos</h2><p><em>Horror cósmico lovecraftiano</em> · OGL 1.0a — grapas&mapas</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>Este juego no usa habilidades: las pruebas son de atributo, apoyadas por talentos y trasfondos.</p><h3>Dificultades</h3><p>Base 13+.</p><table><tr><td>Compleja o apresurada</td><td>13+</td></tr><tr><td>Difícil o bajo estrés</td><td>16+</td></tr><tr><td>Muy difícil o bajo mucho estrés</td><td>19+</td></tr><tr><td>Extremadamente difícil o en tiempo récord</td><td>22+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "DtCOhy7MClVu6aIJ",
+   "_key": "!journal.pages!YNJjHYgU7CjmSFVD.DtCOhy7MClVu6aIJ",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Cuarto talento a nivel 3 y quinto a nivel 5. +1 Poder por nivel.</li></ul><h4>Poder (POD)</h4><p>El Poder es igual a tu nivel (el doble con Consonancia sobrenatural). Lanzar hechizos cuesta cordura.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

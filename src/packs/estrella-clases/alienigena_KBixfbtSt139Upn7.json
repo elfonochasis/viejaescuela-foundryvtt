@@ -1,0 +1,70 @@
+{
+ "_id": "KBixfbtSt139Upn7",
+ "_key": "!items!KBixfbtSt139Upn7",
+ "name": "Alienígena",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/estrella/alien-skull.svg",
+ "system": {
+  "eje": "bioforma",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Alas",
+   "Anfibio/a",
+   "Arma tribal",
+   "Armadura natural",
+   "Arma natural",
+   "Extremidad extra",
+   "Empático/a",
+   "Escurridizo/a",
+   "Especie guerrera",
+   "Infravisión",
+   "Lógica",
+   "Mimetismo",
+   "Superviviente",
+   "Rata de alcantarilla",
+   "Resistente",
+   "Sentido agudo",
+   "Tamaño descomunal",
+   "Telepatía",
+   "Tenaz"
+  ],
+  "eleccion": 2,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Dwalpos, manfi, varan, murdos, cephan, cornianos… o cualquier raza fantástica.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

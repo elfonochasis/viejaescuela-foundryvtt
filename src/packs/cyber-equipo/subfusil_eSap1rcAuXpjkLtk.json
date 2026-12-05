@@ -1,0 +1,61 @@
+{
+ "_id": "eSap1rcAuXpjkLtk",
+ "_key": "!items!eSap1rcAuXpjkLtk",
+ "name": "Subfusil",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/winchester-rifle.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d6",
+  "danoLejano": "",
+  "modos": {
+   "TT": "1d6",
+   "RF": "3d4",
+   "FA": "5d4"
+  },
+  "alcance": 40,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 30,
+   "max": 30
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

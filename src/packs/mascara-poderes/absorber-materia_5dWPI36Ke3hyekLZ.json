@@ -1,0 +1,48 @@
+{
+ "_id": "5dWPI36Ke3hyekLZ",
+ "_key": "!items!5dWPI36Ke3hyekLZ",
+ "name": "Absorber materia",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Usando tu materia afín recuperas 1d4 Ene + 1 por nivel par.</p>",
+  "tipo": "poder",
+  "activo": false,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Materia",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

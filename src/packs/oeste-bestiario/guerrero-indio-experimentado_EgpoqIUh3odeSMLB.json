@@ -1,0 +1,78 @@
+{
+ "_id": "EgpoqIUh3odeSMLB",
+ "_key": "!actors!EgpoqIUh3odeSMLB",
+ "name": "Guerrero indio experimentado",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 12,
+  "ataques": [
+   {
+    "nombre": "Tomahawk",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Arco",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Guerrero indio experimentado",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "_id": "3pcnlXjk422fV3Vh",
+ "_key": "!items!3pcnlXjk422fV3Vh",
+ "name": "Matador",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/crossed-swords.svg",
+ "system": {
+  "descripcion": "<p>Tienes un arma de fuego favorita: con ella sumas +1 a atacar y a dañar.</p>",
+  "restriccion": "Pistolero",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:dis",
+    "efecto": "+1",
+    "condicion": "arma elegida"
+   },
+   {
+    "ambito": "dano:dis",
+    "efecto": "+1",
+    "condicion": "arma elegida"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

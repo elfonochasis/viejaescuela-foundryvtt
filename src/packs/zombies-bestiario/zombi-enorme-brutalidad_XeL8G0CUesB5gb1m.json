@@ -1,0 +1,78 @@
+{
+ "_id": "XeL8G0CUesB5gb1m",
+ "_key": "!actors!XeL8G0CUesB5gb1m",
+ "name": "Zombi enorme (brutalidad)",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/zombies/shambling-zombie.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 20,
+   "max": 20,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 1,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Arma pesada",
+    "dano": "1d8+4",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Mordisco",
+    "dano": "1d12",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "zombies",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Lanza objetos pesados como coches.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "prototypeToken": {
+  "name": "Zombi enorme (brutalidad)",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/zombies/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

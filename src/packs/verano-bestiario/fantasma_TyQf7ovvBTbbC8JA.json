@@ -1,0 +1,65 @@
+{
+ "_id": "TyQf7ovvBTbbC8JA",
+ "_key": "!actors!TyQf7ovvBTbbC8JA",
+ "name": "Fantasma",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/verano/ghost.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 0,
+   "max": 0,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": 0,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "verano",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Invulnerable al ataque físico.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "prototypeToken": {
+  "name": "Fantasma",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/verano/ghost.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

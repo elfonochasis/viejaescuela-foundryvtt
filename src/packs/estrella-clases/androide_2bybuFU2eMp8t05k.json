@@ -1,0 +1,61 @@
+{
+ "_id": "2bybuFU2eMp8t05k",
+ "_key": "!items!2bybuFU2eMp8t05k",
+ "name": "Androide",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/estrella/android-mask.svg",
+ "system": {
+  "eje": "bioforma",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Afinidad mecánica",
+   "Arma integrada",
+   "Arma natural",
+   "Armadura natural",
+   "Escurridizo/a",
+   "Forma alternativa",
+   "Lingüista natural",
+   "Nano-reparadores",
+   "Sensores",
+   "Tamaño descomunal"
+  ],
+  "eleccion": 2,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": true,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>No necesitan agua, comida ni oxígeno, pero sí recargar baterías. No pueden ser Místicos. Sin Nano-reparadores no recuperan PV al descansar.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

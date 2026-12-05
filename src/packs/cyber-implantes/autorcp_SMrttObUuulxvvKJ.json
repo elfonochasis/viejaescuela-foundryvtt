@@ -1,0 +1,35 @@
+{
+ "_id": "SMrttObUuulxvvKJ",
+ "_key": "!items!SMrttObUuulxvvKJ",
+ "name": "AutoRCP",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>Masaje cardiaco automático: hasta media hora (en vez de 10 asaltos) para reanimar sin daño neurológico.</p>",
+  "alma": 1,
+  "precio": "8.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

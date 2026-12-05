@@ -1,0 +1,36 @@
+{
+ "_id": "wGitHt8m9deUn1Bs",
+ "_key": "!items!wGitHt8m9deUn1Bs",
+ "name": "Escudo",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/revisada/round-shield.svg",
+ "system": {
+  "def": 1,
+  "tipo": "escudo",
+  "precio": "15 mo",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

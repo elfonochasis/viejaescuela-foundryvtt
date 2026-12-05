@@ -1,0 +1,134 @@
+{
+ "_id": "EPJaD0hDqTgT3WGs",
+ "_key": "!items!EPJaD0hDqTgT3WGs",
+ "name": "Backup",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/cyber/machine-gun.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d8",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Cualquier arma y protección.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Lucha con X",
+   "Sexto sentido"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "500 + 4d6×100 bityens, o: subfusil, 3 cargadores, chaleco antibalas, ropa paramilitar y 1d6×100; o pistola con láser, 3 cargadores, katana, ropa blindada y 1d6×100.",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 1,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 2,
+    "ins": 4,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 3,
+    "ins": 6,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 4,
+    "ins": 7,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 5,
+    "ins": 8,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 6,
+    "ins": 9,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 7,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Guardaespaldas, militares, artistas marciales, cazarrecompensas, matones. (Puede elegir Músculos de acero en lugar de Lucha con X.)</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

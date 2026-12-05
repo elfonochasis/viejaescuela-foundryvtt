@@ -1,0 +1,48 @@
+{
+ "_id": "I6ZbZLQf78dp0eGK",
+ "_key": "!items!I6ZbZLQf78dp0eGK",
+ "name": "Sanación mística",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/estrella/heart-plus.svg",
+ "system": {
+  "descripcion": "<p>Cerrar heridas: 1d6 PV. Prueba: 1d20 + POD + modificador del atributo dominante contra la dificultad del DJ.</p>",
+  "tipo": "mistico",
+  "activo": true,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "sab",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

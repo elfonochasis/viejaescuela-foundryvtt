@@ -1,0 +1,90 @@
+{
+ "_id": "db6hZrWEEP4U9670",
+ "_key": "!actors!db6hZrWEEP4U9670",
+ "name": "Dragón cromático",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/tentacle-strike.svg",
+ "system": {
+  "nivel": 8,
+  "pv": {
+   "valor": 36,
+   "max": 36,
+   "formula": "8d8"
+  },
+  "def": 17,
+  "atq": 8,
+  "ins": 8,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garra",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Garra",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Mordisco",
+    "dano": "2d10",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Aliento",
+    "dano": "6d6",
+    "bono": null,
+    "notas": "3/día; Instintos para mitad. Negro 4d6 ácido, Verde 3d8 gas, Blanco 2d12 escarcha, Azul 4d8 rayo, Rojo 6d6 fuego"
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Nivel 6-10 según edad.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Dragón cromático",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

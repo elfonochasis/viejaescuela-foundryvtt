@@ -1,0 +1,198 @@
+{
+ "_id": "2xxk9ee6guNH09Ac",
+ "_key": "!tables!2xxk9ee6guNH09Ac",
+ "name": "Trauma mental",
+ "img": "systems/vieja-escuela/icons/cosmo/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "o2zS9mB1O9607J1v",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.o2zS9mB1O9607J1v",
+   "type": "text",
+   "name": "Fobia",
+   "description": "Fobia: ante ella pierdes 1d4 PC y todo con desventaja.",
+   "text": "Fobia: ante ella pierdes 1d4 PC y todo con desventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "t13qiN5U26JenrVz",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.t13qiN5U26JenrVz",
+   "type": "text",
+   "name": "Inseguridad",
+   "description": "Inseguridad: pifias con 1-2 natural.",
+   "text": "Inseguridad: pifias con 1-2 natural.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "5KdGPhw2eWDk0vvb",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.5KdGPhw2eWDk0vvb",
+   "type": "text",
+   "name": "Pesadillas",
+   "description": "Pesadillas: INS SAB 14+ al dormir o no recuperas PV ni PC y pierdes 1 PC.",
+   "text": "Pesadillas: INS SAB 14+ al dormir o no recuperas PV ni PC y pierdes 1 PC.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ITvMVM9bZhZtJXnw",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.ITvMVM9bZhZtJXnw",
+   "type": "text",
+   "name": "Cobardía",
+   "description": "Cobardía: iniciativa con desventaja.",
+   "text": "Cobardía: iniciativa con desventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0KHpfODWlvTN0nqQ",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.0KHpfODWlvTN0nqQ",
+   "type": "text",
+   "name": "Drogadicción",
+   "description": "Drogadicción: sin tu dosis diaria pierdes 1 PC y no recuperas PC.",
+   "text": "Drogadicción: sin tu dosis diaria pierdes 1 PC y no recuperas PC.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "AmiGlWEb9xDIGkLf",
+   "_key": "!tables.results!2xxk9ee6guNH09Ac.AmiGlWEb9xDIGkLf",
+   "type": "text",
+   "name": "Amnesia",
+   "description": "Amnesia: no recuerdas tu identidad ni a tus compañeros.",
+   "text": "Amnesia: no recuerdas tu identidad ni a tus compañeros.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "_id": "TixB4EcI6byNHXub",
+ "_key": "!items!TixB4EcI6byNHXub",
+ "name": "Hacha de bombero",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/zombies/battle-axe.svg",
+ "system": {
+  "tipo": "cac",
+  "dano": "1d8",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": null,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 2,
+  "categoria": "Grande",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

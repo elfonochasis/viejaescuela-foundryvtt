@@ -1,0 +1,36 @@
+{
+ "_id": "T2NbCYVNlOx0MqQz",
+ "_key": "!items!T2NbCYVNlOx0MqQz",
+ "name": "Armadura táctica",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/cosmo/armor-vest.svg",
+ "system": {
+  "def": 2,
+  "tipo": "media",
+  "precio": "",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

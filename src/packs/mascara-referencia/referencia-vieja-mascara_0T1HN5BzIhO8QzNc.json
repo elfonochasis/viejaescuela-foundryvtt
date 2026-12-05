@@ -1,0 +1,106 @@
+{
+ "_id": "0T1HN5BzIhO8QzNc",
+ "_key": "!journal!0T1HN5BzIhO8QzNc",
+ "name": "Referencia: Vieja Máscara",
+ "pages": [
+  {
+   "_id": "ql6FyruqAdsZczMB",
+   "_key": "!journal.pages!0T1HN5BzIhO8QzNc.ql6FyruqAdsZczMB",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Máscara</h2><p><em>Superhéroes</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–6</td><td>-1</td></tr><tr><td>7–10</td><td>+0</td></tr><tr><td>11–14</td><td>+1</td></tr><tr><td>15–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>6 puntos al crear (máx. 4 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Ciudadano</strong>: Orientarse y seguir rastros en la ciudad</li><li><strong>Detective</strong>: Atención, buscar pistas, detalles ocultos</li><li><strong>Profesor</strong>: Cultura general, idiomas, historia, ciencia</li><li><strong>Ingeniero</strong>: Superordenadores, máquinas y programas</li><li><strong>Ídolo</strong>: Fama, motivar, comprender, engañar</li><li><strong>Sombra</strong>: Ocultarse, aparecer de la nada, moverse sin ser detectado</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Desafiante o que requiera ritmo</td><td>11+</td></tr><tr><td>Difícil o angustiosa</td><td>14+</td></tr><tr><td>Muy difícil o bajo mucho estrés</td><td>17+</td></tr><tr><td>Al límite de lo humano</td><td>20+</td></tr><tr><td>Sobrehumana</td><td>23+</td></tr><tr><td>Difícil hasta para un héroe</td><td>26+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "NLxs8FmdIxEX7Poi",
+   "_key": "!journal.pages!0T1HN5BzIhO8QzNc.NLxs8FmdIxEX7Poi",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo poder a niveles 3, 6 y 9 (puede ser de otra clase: escala como nivel 1).</li></ul><h4>Energía (ENE)</h4><p>Cada poder activo cuesta 1 de Energía.</p><h3>Muerte</h3><p>A 0 PV caes inconsciente; una página entera así y quedas fuera de juego.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "kWOUiiOgRkD7yElO",
+   "_key": "!journal.pages!0T1HN5BzIhO8QzNc.kWOUiiOgRkD7yElO",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Dinámico</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>2</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>2</td><td>3</td><td>5</td></tr><tr><td>6</td><td>3</td><td>4</td><td>6</td></tr><tr><td>7</td><td>3</td><td>4</td><td>7</td></tr><tr><td>8</td><td>4</td><td>5</td><td>8</td></tr><tr><td>9</td><td>4</td><td>6</td><td>9</td></tr><tr><td>10</td><td>5</td><td>6</td><td>10</td></tr></table><h3>Elemental</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>2</td><td>1</td></tr><tr><td>2</td><td>1</td><td>3</td><td>1</td></tr><tr><td>3</td><td>2</td><td>3</td><td>2</td></tr><tr><td>4</td><td>3</td><td>4</td><td>2</td></tr><tr><td>5</td><td>3</td><td>4</td><td>3</td></tr><tr><td>6</td><td>4</td><td>5</td><td>3</td></tr><tr><td>7</td><td>4</td><td>5</td><td>4</td></tr><tr><td>8</td><td>5</td><td>6</td><td>4</td></tr><tr><td>9</td><td>5</td><td>6</td><td>5</td></tr><tr><td>10</td><td>6</td><td>7</td><td>5</td></tr></table><h3>Materia</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>2</td><td>1</td></tr><tr><td>2</td><td>0</td><td>2</td><td>1</td></tr><tr><td>3</td><td>1</td><td>3</td><td>2</td></tr><tr><td>4</td><td>2</td><td>4</td><td>2</td></tr><tr><td>5</td><td>2</td><td>5</td><td>3</td></tr><tr><td>6</td><td>3</td><td>6</td><td>3</td></tr><tr><td>7</td><td>3</td><td>7</td><td>4</td></tr><tr><td>8</td><td>4</td><td>8</td><td>4</td></tr><tr><td>9</td><td>4</td><td>9</td><td>5</td></tr><tr><td>10</td><td>5</td><td>10</td><td>5</td></tr></table><h3>Parásito</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>2</td><td>3</td><td>2</td></tr><tr><td>5</td><td>3</td><td>4</td><td>3</td></tr><tr><td>6</td><td>3</td><td>4</td><td>4</td></tr><tr><td>7</td><td>4</td><td>5</td><td>4</td></tr><tr><td>8</td><td>4</td><td>5</td><td>5</td></tr><tr><td>9</td><td>5</td><td>6</td><td>5</td></tr><tr><td>10</td><td>5</td><td>7</td><td>6</td></tr></table><h3>Psíquico</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>2</td><td>1</td></tr><tr><td>2</td><td>0</td><td>3</td><td>2</td></tr><tr><td>3</td><td>0</td><td>4</td><td>2</td></tr><tr><td>4</td><td>1</td><td>5</td><td>3</td></tr><tr><td>5</td><td>1</td><td>6</td><td>3</td></tr><tr><td>6</td><td>2</td><td>7</td><td>4</td></tr><tr><td>7</td><td>2</td><td>9</td><td>4</td></tr><tr><td>8</td><td>2</td><td>10</td><td>5</td></tr><tr><td>9</td><td>3</td><td>11</td><td>5</td></tr><tr><td>10</td><td>3</td><td>13</td><td>6</td></tr></table><h3>Titán</h3><table><tr><th>Nivel</th><th>ATQ</th><th>ENE</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>2</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td></tr><tr><td>6</td><td>6</td><td>3</td><td>3</td></tr><tr><td>7</td><td>7</td><td>3</td><td>4</td></tr><tr><td>8</td><td>8</td><td>4</td><td>4</td></tr><tr><td>9</td><td>9</td><td>4</td><td>5</td></tr><tr><td>10</td><td>10</td><td>5</td><td>5</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

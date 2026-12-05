@@ -1,0 +1,72 @@
+{
+ "_id": "6WfeOjwdeIIRfdJd",
+ "_key": "!actors!6WfeOjwdeIIRfdJd",
+ "name": "Eso (pequeño)",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/ghost.svg",
+ "system": {
+  "nivel": 2,
+  "pv": {
+   "valor": 10,
+   "max": 10,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 2,
+  "ins": 2,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 12,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": 17,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Eso (pequeño)",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/ghost.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_id": "2KWXnb4CPc2TwhEW",
+ "_key": "!actors!2KWXnb4CPc2TwhEW",
+ "name": "Necrófago",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/shambling-zombie.svg",
+ "system": {
+  "nivel": 2,
+  "pv": {
+   "valor": 9,
+   "max": 9,
+   "formula": "2d8"
+  },
+  "def": 13,
+  "atq": 2,
+  "ins": 2,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Golpe",
+    "dano": "1d6",
+    "bono": null,
+    "notas": "paraliza 1d6 turnos (Instintos FUE 11+)"
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Necrófago",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

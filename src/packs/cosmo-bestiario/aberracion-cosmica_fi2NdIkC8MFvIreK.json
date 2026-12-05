@@ -1,0 +1,72 @@
+{
+ "_id": "fi2NdIkC8MFvIreK",
+ "_key": "!actors!fi2NdIkC8MFvIreK",
+ "name": "Aberración cósmica",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/tentacle-strike.svg",
+ "system": {
+  "nivel": 10,
+  "pv": {
+   "valor": 50,
+   "max": 50,
+   "formula": ""
+  },
+  "def": 20,
+  "atq": 10,
+  "ins": 10,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 20,
+  "ataques": [
+   {
+    "nombre": "Tentáculos por todas partes",
+    "dano": "muerte",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": 17,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "<p>No puede morir: a 0 PV se retira a otra realidad.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Aberración cósmica",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

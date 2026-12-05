@@ -1,0 +1,131 @@
+{
+ "_id": "GbPxgGmlQzF11GSn",
+ "_key": "!items!GbPxgGmlQzF11GSn",
+ "name": "Hada",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/fairy-wings.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 4,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "No puedes mentir y estás atada a tus pactos; te contagias de las emociones humanas; tienes un rasgo feérico difícil de ocultar.",
+  "especial": "",
+  "simbolo": "d",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 2,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 3,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 4,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 5,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 6,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 7,
+    "fmag": "d8+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 8,
+    "fmag": "d8+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 9,
+    "fmag": "d10",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 10,
+    "fmag": "d10+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 11,
+    "fmag": "d10+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Pactos con entidades de la naturaleza que conceden POD a cambio de ofrendas. Glamour: ocultar objetos o rasgos (o a ti misma) con una tirada de Ocultista.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "_id": "CeFvB2FMUcsuMwLR",
+ "_key": "!items!CeFvB2FMUcsuMwLR",
+ "name": "Lucha con X",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/crossed-swords.svg",
+ "system": {
+  "descripcion": "<p>Elige un arma cuerpo a cuerpo o de fuego: +1 al ataque y daño; anula la desventaja por usar dos de ese tipo.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:*",
+    "efecto": "+1",
+    "condicion": "arma elegida"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1",
+    "condicion": "arma elegida"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

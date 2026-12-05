@@ -1,0 +1,78 @@
+{
+ "_id": "2Iqg7FYT3ZNHystU",
+ "_key": "!actors!2Iqg7FYT3ZNHystU",
+ "name": "Guerrero varan",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/hood.svg",
+ "system": {
+  "nivel": 2,
+  "pv": {
+   "valor": 10,
+   "max": 10,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 2,
+  "ins": 2,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Pistola láser",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Hacha tribal",
+    "dano": "1d6+2",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Arma tribal, Indómito.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Guerrero varan",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

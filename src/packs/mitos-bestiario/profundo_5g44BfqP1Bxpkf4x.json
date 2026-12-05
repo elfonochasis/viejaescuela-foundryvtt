@@ -1,0 +1,78 @@
+{
+ "_id": "5g44BfqP1Bxpkf4x",
+ "_key": "!actors!5g44BfqP1Bxpkf4x",
+ "name": "Profundo",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 13,
+   "max": 13,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Tridente",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 13,
+   "perdida": "1d4"
+  },
+  "atributos": {},
+  "notas": "<p>Nada a gran velocidad.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Profundo",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

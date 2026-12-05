@@ -1,0 +1,131 @@
+{
+ "_id": "pPVTCMhmkzFDGqLV",
+ "_key": "!items!pPVTCMhmkzFDGqLV",
+ "name": "Vampiro",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/vampire-dracula.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 8,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "La luz solar te daña (1d6/asalto); el fuego y los símbolos sagrados te repelen. Demasiado tiempo sin POD: desventaja en todo.",
+  "especial": "",
+  "simbolo": "v",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 1,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 2,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 3,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 5,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 7,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 8,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 10,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 11,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 12,
+    "fmag": "d8+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 15,
+    "fmag": "d10",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Alimento: drenar a un mortal recupera 1d4 POD (1d6 si es sobrenatural) y da ventaja 1d4 turnos en tiradas de destreza o velocidad. Mordisco: arma natural (-2 a impactar, 1d6, 25% sangrado 1d4 PV durante 3 turnos).</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

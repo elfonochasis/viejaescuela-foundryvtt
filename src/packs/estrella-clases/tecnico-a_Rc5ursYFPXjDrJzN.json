@@ -1,0 +1,149 @@
+{
+ "_id": "Rc5ursYFPXjDrJzN",
+ "_key": "!items!Rc5ursYFPXjDrJzN",
+ "name": "Técnico/a",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/estrella/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d6",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Armas primitivas y sencillas, armaduras ligeras.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Afinidad mecánica",
+   "Artillero/a",
+   "Científico/a",
+   "Médico",
+   "Piloto experto",
+   "Resolutivo/a",
+   "Superviviente"
+  ],
+  "eleccion": 2,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 1,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 0,
+    "ins": 2,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "ins": 3,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 1,
+    "ins": 4,
+    "pod": 0,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "ins": 5,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 2,
+    "ins": 6,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 3,
+    "ins": 7,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 3,
+    "ins": 8,
+    "pod": 0,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 4,
+    "ins": 9,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 4,
+    "ins": 10,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Pilotos intrépidos, mecánicos sagaces, científicos curiosos.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

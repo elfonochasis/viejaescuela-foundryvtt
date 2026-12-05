@@ -1,0 +1,65 @@
+{
+ "_id": "XSY3G6xhpHZMdCgG",
+ "_key": "!items!XSY3G6xhpHZMdCgG",
+ "name": "Presencia influyente",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/zombies/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Gastando 1 PS repites una tirada de Comunicación.</p>",
+  "restriccion": "",
+  "comun": true,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "ps",
+   "cantidad": 1
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

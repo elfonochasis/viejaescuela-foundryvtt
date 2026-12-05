@@ -1,0 +1,71 @@
+{
+ "_id": "8JJtFgxYeJ3m0G6u",
+ "_key": "!items!8JJtFgxYeJ3m0G6u",
+ "name": "Hígado de acero",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/arrr/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en INS + CON contra borracheras y venenos. 1 Doblón elimina la penalización por ebriedad durante tantos asaltos como tu nivel.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "instintos:con",
+    "efecto": "ventaja",
+    "condicion": "alcohol y venenos"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "doblones",
+   "cantidad": 1
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

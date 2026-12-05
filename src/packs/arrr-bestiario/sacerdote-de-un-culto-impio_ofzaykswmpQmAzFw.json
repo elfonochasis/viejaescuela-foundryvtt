@@ -1,0 +1,78 @@
+{
+ "_id": "ofzaykswmpQmAzFw",
+ "_key": "!actors!ofzaykswmpQmAzFw",
+ "name": "Sacerdote de un culto impío",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/arrr/cultist.svg",
+ "system": {
+  "nivel": 5,
+  "pv": {
+   "valor": 20,
+   "max": 20,
+   "formula": ""
+  },
+  "def": 17,
+  "atq": 3,
+  "ins": 5,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 14,
+  "ataques": [
+   {
+    "nombre": "Cetro sagrado",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Magia impía",
+    "dano": "1d2",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "arrr",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Dolor de ultratumba, Líder, Sugestión hipnótica.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Sacerdote de un culto impío",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/cultist.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

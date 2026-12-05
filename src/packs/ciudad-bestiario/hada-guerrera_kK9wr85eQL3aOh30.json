@@ -1,0 +1,65 @@
+{
+ "_id": "kK9wr85eQL3aOh30",
+ "_key": "!actors!kK9wr85eQL3aOh30",
+ "name": "Hada (guerrera)",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/ciudad/fairy-wings.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 17,
+   "max": 17,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 2,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "ciudad",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Potencia y Biomancia. F. Mág. 1d6, 2 POD.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 2200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "prototypeToken": {
+  "name": "Hada (guerrera)",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/ciudad/fairy-wings.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

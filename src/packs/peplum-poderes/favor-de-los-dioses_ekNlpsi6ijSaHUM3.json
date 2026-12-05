@@ -1,0 +1,48 @@
+{
+ "_id": "ekNlpsi6ijSaHUM3",
+ "_key": "!items!ekNlpsi6ijSaHUM3",
+ "name": "Favor de los dioses",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/peplum/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Implorar a una deidad: prueba de CAR (o Comunicación, según el caso). El DJ fija la dificultad y el coste en PEP según la magnitud del favor.</p>",
+  "tipo": "favor",
+  "activo": true,
+  "coste": {
+   "recurso": "pep",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

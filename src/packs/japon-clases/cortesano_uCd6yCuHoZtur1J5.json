@@ -1,0 +1,136 @@
+{
+ "_id": "uCd6yCuHoZtur1J5",
+ "_key": "!items!uCd6yCuHoZtur1J5",
+ "name": "Cortesano",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/japon/kimono.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d4",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Solo el daishō y abanicos de guerra; cualquier protección.",
+  "dinero": "5d6*10",
+  "honor": 2,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Buena reputación",
+   "Bueno con las palabras",
+   "Contactos",
+   "Taimado"
+  ],
+  "eleccion": 2,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 0,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 1,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 1,
+    "ins": 4,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 2,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 2,
+    "ins": 6,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 3,
+    "ins": 7,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 3,
+    "ins": 8,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 3,
+    "ins": 9,
+    "talento": true,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Daimyos, consejeros y cortesanos capaces de hacer más daño con una palabra que con una espada.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

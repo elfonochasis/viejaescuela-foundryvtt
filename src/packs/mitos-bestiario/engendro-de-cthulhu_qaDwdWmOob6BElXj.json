@@ -1,0 +1,72 @@
+{
+ "_id": "qaDwdWmOob6BElXj",
+ "_key": "!actors!qaDwdWmOob6BElXj",
+ "name": "Engendro de Cthulhu",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg",
+ "system": {
+  "nivel": 8,
+  "pv": {
+   "valor": 36,
+   "max": 36,
+   "formula": ""
+  },
+  "def": 18,
+  "atq": 8,
+  "ins": 8,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Tentáculos",
+    "dano": "2d10",
+    "bono": null,
+    "notas": "2 ataques; 1 SAB permanente por asalto apresado"
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 19,
+   "perdida": "1d10"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Engendro de Cthulhu",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

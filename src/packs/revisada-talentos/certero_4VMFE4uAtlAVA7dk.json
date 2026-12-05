@@ -1,0 +1,98 @@
+{
+ "_id": "4VMFE4uAtlAVA7dk",
+ "_key": "!items!4VMFE4uAtlAVA7dk",
+ "name": "Certero",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Tu puntería mejora: +1 extra al atacar con armas de proyectiles.</p>",
+  "restriccion": "Mediano",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [
+  {
+   "_id": "yTDZgAwkHfcErHEw",
+   "_key": "!items.effects!4VMFE4uAtlAVA7dk.yTDZgAwkHfcErHEw",
+   "name": "Certero",
+   "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.atqDis",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

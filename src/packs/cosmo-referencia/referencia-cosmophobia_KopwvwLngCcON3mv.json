@@ -1,0 +1,106 @@
+{
+ "_id": "KopwvwLngCcON3mv",
+ "_key": "!journal!KopwvwLngCcON3mv",
+ "name": "Referencia: Cosmophobia",
+ "pages": [
+  {
+   "_id": "8yoKKQ3UproYbUvo",
+   "_key": "!journal.pages!KopwvwLngCcON3mv.8yoKKQ3UproYbUvo",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Cosmophobia</h2><p><em>Horror espacial corporativo</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>3 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Alerta</strong>: Observar, percibir y reaccionar ante los acontecimientos</li><li><strong>Atletismo</strong>: Trepar, saltar, nadar, moverse en silencio</li><li><strong>Conocimientos</strong>: Cultura, educación, resolver problemas intelectuales</li><li><strong>Precisión</strong>: Maña y habilidad manual</li><li><strong>Relaciones</strong>: Dialogar, convencer, negociar</li><li><strong>Tecnología</strong>: Operar y reparar dispositivos</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "CIwuUNRQtDlMCgB3",
+   "_key": "!journal.pages!KopwvwLngCcON3mv.CIwuUNRQtDlMCgB3",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10+@mods.des</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento de clase (u otra, si encaja) a nivel 4. Al subir, reparte el Dado de Aguante entre PV y PC.</li></ul><h4>Puntos de Calma (PC)</h4><p>Gasta 1 para tirar con ventaja. Pierdes 1 cada vez que sufres daño. A 0 (o con pifia en INS de SAB): tirada de Pánico.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "dZTm48R1OcMngoYZ",
+   "_key": "!journal.pages!KopwvwLngCcON3mv.dZTm48R1OcMngoYZ",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Científico</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>1</td></tr><tr><td>5</td><td>1</td><td>2</td></tr><tr><td>6</td><td>1</td><td>2</td></tr><tr><td>7</td><td>2</td><td>3</td></tr><tr><td>8</td><td>2</td><td>3</td></tr><tr><td>9</td><td>3</td><td>4</td></tr><tr><td>10</td><td>3</td><td>5</td></tr></table><h3>Colono</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>2</td></tr><tr><td>5</td><td>2</td><td>2</td></tr><tr><td>6</td><td>2</td><td>3</td></tr><tr><td>7</td><td>3</td><td>4</td></tr><tr><td>8</td><td>3</td><td>5</td></tr><tr><td>9</td><td>4</td><td>6</td></tr><tr><td>10</td><td>5</td><td>7</td></tr></table><h3>Corporativo</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>0</td></tr><tr><td>4</td><td>1</td><td>1</td></tr><tr><td>5</td><td>2</td><td>1</td></tr><tr><td>6</td><td>2</td><td>1</td></tr><tr><td>7</td><td>3</td><td>2</td></tr><tr><td>8</td><td>3</td><td>2</td></tr><tr><td>9</td><td>4</td><td>3</td></tr><tr><td>10</td><td>5</td><td>3</td></tr></table><h3>Marine</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>0</td></tr><tr><td>2</td><td>2</td><td>1</td></tr><tr><td>3</td><td>3</td><td>2</td></tr><tr><td>4</td><td>4</td><td>3</td></tr><tr><td>5</td><td>5</td><td>4</td></tr><tr><td>6</td><td>6</td><td>5</td></tr><tr><td>7</td><td>7</td><td>6</td></tr><tr><td>8</td><td>8</td><td>7</td></tr><tr><td>9</td><td>9</td><td>8</td></tr><tr><td>10</td><td>10</td><td>9</td></tr></table><h3>Oficial de seguridad</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>2</td></tr><tr><td>5</td><td>4</td><td>2</td></tr><tr><td>6</td><td>5</td><td>3</td></tr><tr><td>7</td><td>6</td><td>4</td></tr><tr><td>8</td><td>7</td><td>5</td></tr><tr><td>9</td><td>8</td><td>6</td></tr><tr><td>10</td><td>9</td><td>7</td></tr></table><h3>Sintético</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>4</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>3</td><td>6</td></tr><tr><td>7</td><td>4</td><td>7</td></tr><tr><td>8</td><td>5</td><td>8</td></tr><tr><td>9</td><td>6</td><td>9</td></tr><tr><td>10</td><td>7</td><td>10</td></tr></table><h3>Tripulante</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>2</td></tr><tr><td>5</td><td>2</td><td>2</td></tr><tr><td>6</td><td>2</td><td>3</td></tr><tr><td>7</td><td>3</td><td>4</td></tr><tr><td>8</td><td>3</td><td>5</td></tr><tr><td>9</td><td>4</td><td>6</td></tr><tr><td>10</td><td>5</td><td>7</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

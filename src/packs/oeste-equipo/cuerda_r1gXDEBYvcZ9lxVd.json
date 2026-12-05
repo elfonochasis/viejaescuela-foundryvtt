@@ -1,0 +1,40 @@
+{
+ "_id": "r1gXDEBYvcZ9lxVd",
+ "_key": "!items!r1gXDEBYvcZ9lxVd",
+ "name": "Cuerda",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/oeste/rope-coil.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

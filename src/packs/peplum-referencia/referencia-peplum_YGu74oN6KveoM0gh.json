@@ -1,0 +1,106 @@
+{
+ "_id": "YGu74oN6KveoM0gh",
+ "_key": "!journal!YGu74oN6KveoM0gh",
+ "name": "Referencia: Péplum",
+ "pages": [
+  {
+   "_id": "1Gxn6jlZDNFIvuHy",
+   "_key": "!journal.pages!YGu74oN6KveoM0gh.1Gxn6jlZDNFIvuHy",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela Péplum</h2><p><em>Mitología y antigüedad clásica</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) siete veces y quédate las seis mejores.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>0–3</td><td>-3</td></tr><tr><td>4–6</td><td>-2</td></tr><tr><td>7–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18–19</td><td>+3</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 5.</p><ul><li><strong>Alerta</strong>: Percibir peligros, oír ruidos, buscar cosas ocultas</li><li><strong>Comunicación</strong>: Influir, motivar, engañar</li><li><strong>Manipulación</strong>: Cerraduras, mecanismos, artesanía, herrería, cocina</li><li><strong>Erudición</strong>: Lenguas, leyendas, historia, ciencias</li><li><strong>Subterfugio</strong>: Moverse en silencio, ocultarse, robar</li><li><strong>Supervivencia</strong>: Rastros, primeros auxilios, agua y comida</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qbeWtHP4NYMmBcr2",
+   "_key": "!journal.pages!YGu74oN6KveoM0gh.qbeWtHP4NYMmBcr2",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 12+@mods.des</li><li><strong>Iniciativa</strong>: des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>+1 a un atributo en niveles 2 y 4. Nuevo talento a nivel 3. Trasfondo especial a nivel 5.</li></ul><h4>Puntos Péplum (PEP)</h4><p>Se recupera 1 al día; el DJ puede premiar acciones muy péplum.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "OdDr6giCiIPkhXXZ",
+   "_key": "!journal.pages!YGu74oN6KveoM0gh.OdDr6giCiIPkhXXZ",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Amazona</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td></tr></table><h3>Aristócrata</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>0</td><td>2</td></tr><tr><td>5</td><td>1</td><td>1</td><td>2</td></tr></table><h3>Aventurero</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td><td>2</td></tr><tr><td>3</td><td>1</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>1</td><td>4</td></tr><tr><td>5</td><td>2</td><td>2</td><td>4</td></tr></table><h3>Gladiador</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td></tr></table><h3>Héroe divino</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td></tr></table><h3>Místico</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>0</td><td>2</td></tr><tr><td>5</td><td>1</td><td>1</td><td>2</td></tr></table><h3>Pícaro</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td><td>2</td></tr><tr><td>3</td><td>1</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>1</td><td>4</td></tr><tr><td>5</td><td>2</td><td>2</td><td>4</td></tr></table><h3>Soldado</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>3</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

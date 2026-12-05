@@ -1,0 +1,76 @@
+{
+ "_id": "EqT9rby4MgkOw9Ji",
+ "_key": "!items!EqT9rby4MgkOw9Ji",
+ "name": "Fe",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/brain.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en pruebas de salud mental o desmoralización y para resistir tentaciones contra tus principios. +1 PEP máximo por nivel.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "cordura",
+    "efecto": "ventaja",
+    "condicion": ""
+   },
+   {
+    "ambito": "moral",
+    "efecto": "ventaja",
+    "condicion": ""
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 1,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

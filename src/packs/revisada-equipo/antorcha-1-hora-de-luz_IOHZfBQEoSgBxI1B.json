@@ -1,0 +1,40 @@
+{
+ "_id": "IOHZfBQEoSgBxI1B",
+ "_key": "!items!IOHZfBQEoSgBxI1B",
+ "name": "Antorcha (1 hora de luz)",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/revisada/torch.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "1 mc",
+  "dadoUso": "d6",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

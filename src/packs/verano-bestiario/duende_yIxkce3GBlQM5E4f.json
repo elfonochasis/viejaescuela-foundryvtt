@@ -1,0 +1,65 @@
+{
+ "_id": "yIxkce3GBlQM5E4f",
+ "_key": "!actors!yIxkce3GBlQM5E4f",
+ "name": "Duende",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/verano/fairy-wings.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 3,
+   "max": 3,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": 14,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "verano",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Magia: volar, mover objetos, desaparecer.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "prototypeToken": {
+  "name": "Duende",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/verano/fairy-wings.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

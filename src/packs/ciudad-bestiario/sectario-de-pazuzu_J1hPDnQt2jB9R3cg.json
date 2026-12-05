@@ -1,0 +1,65 @@
+{
+ "_id": "J1hPDnQt2jB9R3cg",
+ "_key": "!actors!J1hPDnQt2jB9R3cg",
+ "name": "Sectario de Pazuzu",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/ciudad/cultist.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 1,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "ciudad",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Domina el fuego (Fuerza Mágica 1d4+1, 1 POD). Lleva una daga ritual.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 2300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "prototypeToken": {
+  "name": "Sectario de Pazuzu",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/ciudad/cultist.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "_id": "SoaX6QpRX0NJDa1t",
+ "_key": "!actors!SoaX6QpRX0NJDa1t",
+ "name": "Saqueador de la periferia",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 15,
+   "max": 15,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Pistola arcaica",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Cuchillo destripador",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Especie guerrera.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Saqueador de la periferia",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

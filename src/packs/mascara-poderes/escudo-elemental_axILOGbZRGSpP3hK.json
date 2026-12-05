@@ -1,0 +1,48 @@
+{
+ "_id": "axILOGbZRGSpP3hK",
+ "_key": "!items!axILOGbZRGSpP3hK",
+ "name": "Escudo elemental",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/fireball.svg",
+ "system": {
+  "descripcion": "<p>Durante una página, quien te toque sufre 1 de daño elemental por nivel.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 1
+  },
+  "dano": "@nivel",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Elemental",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

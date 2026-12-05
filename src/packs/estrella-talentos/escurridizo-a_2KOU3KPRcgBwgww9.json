@@ -1,0 +1,71 @@
+{
+ "_id": "2KOU3KPRcgBwgww9",
+ "_key": "!items!2KOU3KPRcgBwgww9",
+ "name": "Escurridizo/a",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/estrella/ninja-mask.svg",
+ "system": {
+  "descripcion": "<p>Pequeño y huidizo: ventaja en Subterfugio para ocultarte, +2 DEF contra ataques lejanos. MOV 9.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:subterfugio",
+    "efecto": "ventaja",
+    "condicion": "esconderse"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": 9,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

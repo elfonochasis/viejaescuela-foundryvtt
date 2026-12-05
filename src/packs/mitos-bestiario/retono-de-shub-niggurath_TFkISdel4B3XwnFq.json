@@ -1,0 +1,72 @@
+{
+ "_id": "TFkISdel4B3XwnFq",
+ "_key": "!actors!TFkISdel4B3XwnFq",
+ "name": "Retoño de Shub-Niggurath",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 27,
+   "max": 27,
+   "formula": ""
+  },
+  "def": 16,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Apéndices tentaculares",
+    "dano": "1d8",
+    "bono": null,
+    "notas": "4 ataques; FUE 13+ o apresado 1d8/asalto"
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 19,
+   "perdida": "1d6"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Retoño de Shub-Niggurath",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

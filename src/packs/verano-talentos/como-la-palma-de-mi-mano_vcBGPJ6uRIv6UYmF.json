@@ -1,0 +1,71 @@
+{
+ "_id": "vcBGPJ6uRIv6UYmF",
+ "_key": "!items!vcBGPJ6uRIv6UYmF",
+ "name": "Como la palma de mi mano",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/verano/triple-corn.svg",
+ "system": {
+  "descripcion": "<p>Te conoces cada rincón de la zona: ventaja en Empollón sobre tu barrio, tu pueblo y alrededores.</p>",
+  "restriccion": "Rebelde",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:empollon",
+    "efecto": "ventaja",
+    "condicion": "el barrio"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

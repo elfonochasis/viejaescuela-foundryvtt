@@ -1,0 +1,72 @@
+{
+ "_id": "D9d7gFaeUj1wgLDW",
+ "_key": "!actors!D9d7gFaeUj1wgLDW",
+ "name": "Guerrero nativo",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/arrr/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 4,
+   "max": 4,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 10,
+  "ataques": [
+   {
+    "nombre": "Arco corto",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "arrr",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Camuflado, Veneno (INS+CON CD 11).</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Guerrero nativo",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

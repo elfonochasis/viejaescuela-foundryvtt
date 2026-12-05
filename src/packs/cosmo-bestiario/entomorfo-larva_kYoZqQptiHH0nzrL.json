@@ -1,0 +1,72 @@
+{
+ "_id": "kYoZqQptiHH0nzrL",
+ "_key": "!actors!kYoZqQptiHH0nzrL",
+ "name": "Entomorfo: larva",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/alien-skull.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 5,
+   "max": 5,
+   "formula": ""
+  },
+  "def": 11,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 11,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": 17,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Entomorfo: larva",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

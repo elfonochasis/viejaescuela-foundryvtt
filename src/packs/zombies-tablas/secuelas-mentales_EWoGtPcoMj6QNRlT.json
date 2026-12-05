@@ -1,0 +1,254 @@
+{
+ "_id": "EWoGtPcoMj6QNRlT",
+ "_key": "!tables!EWoGtPcoMj6QNRlT",
+ "name": "Secuelas mentales",
+ "img": "systems/vieja-escuela/icons/zombies/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "b4buWdU4P27uj4Rz",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.b4buWdU4P27uj4Rz",
+   "type": "text",
+   "name": "Mente alterada durante 1d4 días",
+   "description": "Mente alterada durante 1d4 días: −2 a lo que hagas, también a recuperarte.",
+   "text": "Mente alterada durante 1d4 días: −2 a lo que hagas, también a recuperarte.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "jVNMKzUDHQxpFOVj",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.jVNMKzUDHQxpFOVj",
+   "type": "text",
+   "name": "Te has vuelto huraño",
+   "description": "Te has vuelto huraño: desventaja en Comunicación y en todo lo que dependa del trato.",
+   "text": "Te has vuelto huraño: desventaja en Comunicación y en todo lo que dependa del trato.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "4oV8GpmhrDHt3zPs",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.4oV8GpmhrDHt3zPs",
+   "type": "text",
+   "name": "No duermes bien",
+   "description": "No duermes bien: cada descanso o susto exige Instintos de SAB.",
+   "text": "No duermes bien: cada descanso o susto exige Instintos de SAB.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Eq2uL6pXP3WPqZW9",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.Eq2uL6pXP3WPqZW9",
+   "type": "text",
+   "name": "Hundimiento",
+   "description": "Hundimiento: desventaja en las pruebas de salud mental.",
+   "text": "Hundimiento: desventaja en las pruebas de salud mental.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    11
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "UcllH1bYger6v6kD",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.UcllH1bYger6v6kD",
+   "type": "text",
+   "name": "Lagunas",
+   "description": "Lagunas: el DJ decide qué o a quién has borrado de tu memoria.",
+   "text": "Lagunas: el DJ decide qué o a quién has borrado de tu memoria.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    12,
+    13
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "F7jMKBOOMaQx2qmH",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.F7jMKBOOMaQx2qmH",
+   "type": "text",
+   "name": "Miedo irracional a algo concreto; al enfrentarte a ello, sal",
+   "description": "Miedo irracional a algo concreto; al enfrentarte a ello, salud mental contra 15.",
+   "text": "Miedo irracional a algo concreto; al enfrentarte a ello, salud mental contra 15.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    14,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "xJrecHQgDZILEIjM",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.xJrecHQgDZILEIjM",
+   "type": "text",
+   "name": "Desconfías de todos",
+   "description": "Desconfías de todos: el DJ puede pedirte Instintos de SAB y, si fallas, actúas de forma temeraria.",
+   "text": "Desconfías de todos: el DJ puede pedirte Instintos de SAB y, si fallas, actúas de forma temeraria.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    17
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yMR38iXNDXTHEPaW",
+   "_key": "!tables.results!EWoGtPcoMj6QNRlT.yMR38iXNDXTHEPaW",
+   "type": "text",
+   "name": "Pierdes 1d6 SAB temporal; si sale 5 o 6, uno de esos puntos ",
+   "description": "Pierdes 1d6 SAB temporal; si sale 5 o 6, uno de esos puntos no vuelve.",
+   "text": "Pierdes 1d6 SAB temporal; si sale 5 o 6, uno de esos puntos no vuelve.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    18,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "perdidaSab"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

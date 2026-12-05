@@ -1,0 +1,72 @@
+{
+ "_id": "Pi5cQW17wtP00IFN",
+ "_key": "!actors!Pi5cQW17wtP00IFN",
+ "name": "Perros de caza",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/japon/werewolf.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 7,
+   "max": 7,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 2,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "japon",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "prototypeToken": {
+  "name": "Perros de caza",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/japon/werewolf.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

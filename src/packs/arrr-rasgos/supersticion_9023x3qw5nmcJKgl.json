@@ -1,0 +1,31 @@
+{
+ "_id": "9023x3qw5nmcJKgl",
+ "_key": "!items!9023x3qw5nmcJKgl",
+ "name": "Superstición",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/arrr/crystal-ball.svg",
+ "system": {
+  "tipo": "supersticion",
+  "descripcion": "<p>Funciona como una Debilidad pero no da Doblón. SAB 6-8: una; SAB 3-5: dos.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_id": "dlHcqFxOrKS0CFvc",
+ "_key": "!actors!dlHcqFxOrKS0CFvc",
+ "name": "Xenoparásito: anfitrión infectado",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/alien-skull.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 20,
+   "max": 20,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 14,
+  "ataques": [
+   {
+    "nombre": "Tentáculo",
+    "dano": "1d8",
+    "bono": null,
+    "notas": "+ presa: INS FUE 14+"
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": 17,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 2900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Xenoparásito: anfitrión infectado",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

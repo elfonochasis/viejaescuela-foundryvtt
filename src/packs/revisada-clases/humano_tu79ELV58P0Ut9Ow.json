@@ -1,0 +1,53 @@
+{
+ "_id": "tu79ELV58P0Ut9Ow",
+ "_key": "!items!tu79ELV58P0Ut9Ow",
+ "name": "Humano",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "eje": "raza",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Ímpetu emprendedor",
+   "Adaptable"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Ganas Ímpetu Emprendedor y Adaptable. MOV 12.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "UvgHKi8Kdcqqj3UC",
+ "_key": "!items!UvgHKi8Kdcqqj3UC",
+ "name": "La tumba puede esperar",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/split-cross.svg",
+ "system": {
+  "descripcion": "<p>Una vez al día, si un golpe te iba a dejar a 0 PV o menos, sigues en pie con 1 PV.</p>",
+  "restriccion": "Pistolero",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 1,
+   "max": 1,
+   "reinicio": "dia"
+  },
+  "dg": "",
+  "salvavidas": true,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

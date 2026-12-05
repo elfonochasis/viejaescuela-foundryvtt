@@ -1,0 +1,76 @@
+{
+ "_id": "3DjuHXpIc7YRwJ3O",
+ "_key": "!items!3DjuHXpIc7YRwJ3O",
+ "name": "Burocracia",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/mitos/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en INT en archivos gubernamentales y en CAR con agencias oficiales.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "atributo:int",
+    "efecto": "ventaja",
+    "condicion": "archivos oficiales"
+   },
+   {
+    "ambito": "atributo:car",
+    "efecto": "ventaja",
+    "condicion": "agencias oficiales"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

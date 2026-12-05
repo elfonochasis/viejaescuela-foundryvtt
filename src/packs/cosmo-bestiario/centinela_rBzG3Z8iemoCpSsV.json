@@ -1,0 +1,72 @@
+{
+ "_id": "rBzG3Z8iemoCpSsV",
+ "_key": "!actors!rBzG3Z8iemoCpSsV",
+ "name": "Centinela",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cosmo/hood.svg",
+ "system": {
+  "nivel": 5,
+  "pv": {
+   "valor": 25,
+   "max": 25,
+   "formula": ""
+  },
+  "def": 15,
+  "atq": 5,
+  "ins": 5,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 15,
+  "ataques": [
+   {
+    "nombre": "Cuchillas",
+    "dano": "2d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cosmo",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "prototypeToken": {
+  "name": "Centinela",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cosmo/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

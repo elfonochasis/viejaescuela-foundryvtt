@@ -1,0 +1,48 @@
+{
+ "_id": "fF0ts9aRXNfXV2J3",
+ "_key": "!items!fF0ts9aRXNfXV2J3",
+ "name": "Armadura",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/fire-shield.svg",
+ "system": {
+  "descripcion": "<p>Reduces el daño físico recibido en tantos puntos como tu nivel (no elemental ni mental).</p>",
+  "tipo": "poder",
+  "activo": false,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Titán",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "@nivel",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

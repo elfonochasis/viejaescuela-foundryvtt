@@ -1,0 +1,48 @@
+{
+ "_id": "7yWrLptwggsuUuuK",
+ "_key": "!items!7yWrLptwggsuUuuK",
+ "name": "Adivinación",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/ciudad/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Predicción de hechos futuros; los más avanzados anticipan la trayectoria de las balas. El DJ fija el coste en POD y los efectos; el daño o curación se tira con tu F. Mág.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "pod",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "fmag",
+  "clase": "Mago, Hada, Vampiro, Hombre lobo",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

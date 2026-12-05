@@ -1,0 +1,40 @@
+{
+ "_id": "FBtcG2CjEsASsMFJ",
+ "_key": "!items!FBtcG2CjEsASsMFJ",
+ "name": "Máscara de gas",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/pulp/gas-mask.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "40$",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

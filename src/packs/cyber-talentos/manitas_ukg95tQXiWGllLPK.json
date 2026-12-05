@@ -1,0 +1,71 @@
+{
+ "_id": "ukg95tQXiWGllLPK",
+ "_key": "!items!ukg95tQXiWGllLPK",
+ "name": "Manitas",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/cog.svg",
+ "system": {
+  "descripcion": "<p>+2 a las pruebas de Hardware. En reparaciones de implantes, 1 PowerUp repara directamente el daño.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:hardware",
+    "efecto": "+2",
+    "condicion": ""
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "powerups",
+   "cantidad": 1
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "_id": "I1qRme1D4bkbENvI",
+ "_key": "!items!I1qRme1D4bkbENvI",
+ "name": "Signo de Voor",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mitos/fire-shield.svg",
+ "system": {
+  "descripcion": "<p>Protección menor contra criaturas de los Mitos.</p>",
+  "tipo": "hechizo",
+  "activo": true,
+  "coste": {
+   "recurso": "poder",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": 13,
+   "perdida": "1"
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

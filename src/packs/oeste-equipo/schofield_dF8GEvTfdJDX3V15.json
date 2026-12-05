@@ -1,0 +1,57 @@
+{
+ "_id": "dF8GEvTfdJDX3V15",
+ "_key": "!items!dF8GEvTfdJDX3V15",
+ "name": "Schofield",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/oeste/revolver.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "2d4",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": null,
+  "cadencia": 1,
+  "trabado": 2,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": true,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

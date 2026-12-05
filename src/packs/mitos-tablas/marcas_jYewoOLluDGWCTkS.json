@@ -1,0 +1,198 @@
+{
+ "_id": "jYewoOLluDGWCTkS",
+ "_key": "!tables!jYewoOLluDGWCTkS",
+ "name": "Marcas",
+ "img": "systems/vieja-escuela/icons/mitos/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "HMy6Vo7Oqj3Q7CVo",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.HMy6Vo7Oqj3Q7CVo",
+   "type": "text",
+   "name": "Inseguridad",
+   "description": "Inseguridad: desventaja en CAR al relacionarse.",
+   "text": "Inseguridad: desventaja en CAR al relacionarse.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7jIOzMwbkjzV6e1V",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.7jIOzMwbkjzV6e1V",
+   "type": "text",
+   "name": "Amnesia",
+   "description": "Amnesia: −2 INT permanente.",
+   "text": "Amnesia: −2 INT permanente.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "XO3Hm3MNZQT3usgs",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.XO3Hm3MNZQT3usgs",
+   "type": "text",
+   "name": "Fobia",
+   "description": "Fobia: desventaja en todo ante su origen.",
+   "text": "Fobia: desventaja en todo ante su origen.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FdUS8JhGBlI1wRHc",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.FdUS8JhGBlI1wRHc",
+   "type": "text",
+   "name": "Indecisión",
+   "description": "Indecisión: un 2 natural también es pifia.",
+   "text": "Indecisión: un 2 natural también es pifia.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "CyIfMDzATECOS95B",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.CyIfMDzATECOS95B",
+   "type": "text",
+   "name": "Pánico",
+   "description": "Pánico: desventaja en la iniciativa.",
+   "text": "Pánico: desventaja en la iniciativa.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qolrAeYK8vgVVbw7",
+   "_key": "!tables.results!jYewoOLluDGWCTkS.qolrAeYK8vgVVbw7",
+   "type": "text",
+   "name": "Pesadillas",
+   "description": "Pesadillas: 50% de no recuperar PV ni SAB al descansar.",
+   "text": "Pesadillas: 50% de no recuperar PV ni SAB al descansar.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

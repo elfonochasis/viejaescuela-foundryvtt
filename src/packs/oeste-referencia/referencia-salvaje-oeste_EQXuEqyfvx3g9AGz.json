@@ -1,0 +1,106 @@
+{
+ "_id": "EQXuEqyfvx3g9AGz",
+ "_key": "!journal!EQXuEqyfvx3g9AGz",
+ "name": "Referencia: Salvaje Oeste",
+ "pages": [
+  {
+   "_id": "NJ7kV5TOBWKeFw51",
+   "_key": "!journal.pages!EQXuEqyfvx3g9AGz.NJ7kV5TOBWKeFw51",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela: Salvaje Oeste</h2><p><em>Western</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) seis veces.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–6</td><td>-1</td></tr><tr><td>7–14</td><td>+0</td></tr><tr><td>15–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Alerta</strong>: Observar, percibir y reaccionar</li><li><strong>Comunicación</strong>: Dialogar, convencer, oratoria</li><li><strong>Manipulación</strong>: Maña, precisión y habilidad manual</li><li><strong>Erudición</strong>: Cultura, conocimientos, educación</li><li><strong>Subterfugio</strong>: Sigilo, robo, actuar sin ser visto</li><li><strong>Supervivencia</strong>: Rastrear, cazar, sobrevivir</li></ul><h3>Dificultades</h3><p>Base 10+.</p><table><tr><td>Fácil</td><td>5+</td></tr><tr><td>Normal</td><td>10+</td></tr><tr><td>Difícil</td><td>15+</td></tr><tr><td>Muy difícil</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "rx8bm73PKoyOPMEa",
+   "_key": "!journal.pages!EQXuEqyfvx3g9AGz.rx8bm73PKoyOPMEa",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 14 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento de clase a nivel 5.</li></ul><h4>Ficha de duelo (DUELO)</h4><p>Permite proponer un duelo; una por aventura.</p><h3>Muerte</h3><p>A 0 PV cae inconsciente; sin atención médica en horas, muere.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Kk2DTp3Ss82b23jB",
+   "_key": "!journal.pages!EQXuEqyfvx3g9AGz.Kk2DTp3Ss82b23jB",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Pistolero</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2</td></tr><tr><td>3</td><td>3</td><td>3</td></tr><tr><td>4</td><td>4</td><td>4</td></tr><tr><td>5</td><td>5</td><td>5</td></tr><tr><td>6</td><td>6</td><td>6</td></tr><tr><td>7</td><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td><td>8</td></tr><tr><td>9</td><td>9</td><td>9</td></tr><tr><td>10</td><td>10</td><td>10</td></tr></table><h3>Explorador</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>3</td><td>2</td><td>4</td></tr><tr><td>4</td><td>2</td><td>5</td></tr><tr><td>5</td><td>3</td><td>6</td></tr><tr><td>6</td><td>3</td><td>7</td></tr><tr><td>7</td><td>4</td><td>8</td></tr><tr><td>8</td><td>5</td><td>9</td></tr><tr><td>9</td><td>6</td><td>10</td></tr><tr><td>10</td><td>7</td><td>11</td></tr></table><h3>Tahúr</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td></tr><tr><td>4</td><td>2</td><td>3</td></tr><tr><td>5</td><td>2</td><td>4</td></tr><tr><td>6</td><td>3</td><td>5</td></tr><tr><td>7</td><td>3</td><td>6</td></tr><tr><td>8</td><td>4</td><td>7</td></tr><tr><td>9</td><td>4</td><td>8</td></tr><tr><td>10</td><td>5</td><td>9</td></tr></table><h3>Predicador</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1</td><td>2</td></tr><tr><td>5</td><td>2</td><td>3</td></tr><tr><td>6</td><td>2</td><td>4</td></tr><tr><td>7</td><td>3</td><td>5</td></tr><tr><td>8</td><td>3</td><td>6</td></tr><tr><td>9</td><td>4</td><td>7</td></tr><tr><td>10</td><td>4</td><td>8</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

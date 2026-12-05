@@ -1,0 +1,72 @@
+{
+ "_id": "bWVgOUwcXKMWdklD",
+ "_key": "!actors!bWVgOUwcXKMWdklD",
+ "name": "Brujo",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/cultist.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 27,
+   "max": 27,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Arañazo",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Hechizos de los Mitos.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Brujo",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/cultist.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

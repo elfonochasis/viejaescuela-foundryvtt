@@ -1,0 +1,72 @@
+{
+ "_id": "u8RWkHlsMpJ2vmYb",
+ "_key": "!actors!u8RWkHlsMpJ2vmYb",
+ "name": "Cieno gris",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 13,
+   "max": 13,
+   "formula": "3d8"
+  },
+  "def": 11,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Golpe",
+    "dano": "2d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Secreciones ácidas.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Cieno gris",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "u1VMHwu6DWb8g3ey",
+ "_key": "!actors!u1VMHwu6DWb8g3ey",
+ "name": "Hada (cortesana)",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/ciudad/fairy-wings.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 8,
+   "max": 8,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "ciudad",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Ve el futuro y teje espejismos. Fuerza Mágica 1d6+1, 3 POD.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 2100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "prototypeToken": {
+  "name": "Hada (cortesana)",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/ciudad/fairy-wings.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

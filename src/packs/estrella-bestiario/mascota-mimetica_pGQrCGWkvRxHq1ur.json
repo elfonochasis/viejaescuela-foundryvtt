@@ -1,0 +1,72 @@
+{
+ "_id": "pGQrCGWkvRxHq1ur",
+ "_key": "!actors!pGQrCGWkvRxHq1ur",
+ "name": "Mascota mimética",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 5,
+   "max": 5,
+   "formula": ""
+  },
+  "def": 11,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Mimetismo. Trepa (MOV 8).</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Mascota mimética",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_id": "0I6mYfZlXRhmr6AK",
+ "_key": "!actors!0I6mYfZlXRhmr6AK",
+ "name": "Xenoparásito: reina",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/alien-skull.svg",
+ "system": {
+  "nivel": 15,
+  "pv": {
+   "valor": 75,
+   "max": 75,
+   "formula": ""
+  },
+  "def": 20,
+  "atq": 15,
+  "ins": 15,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garras/mordisco",
+    "dano": "1d10",
+    "bono": null,
+    "notas": "6 por asalto"
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Ovopositor.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Xenoparásito: reina",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "_id": "pjHHY9SlBWk4oowy",
+ "_key": "!items!pjHHY9SlBWk4oowy",
+ "name": "Anular poder",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Tocando al objetivo anulas uno de sus poderes conocidos durante tantas viñetas como tu nivel.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Parásito",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

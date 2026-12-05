@@ -1,0 +1,72 @@
+{
+ "_id": "HIvsEfbHzknX2CpC",
+ "_key": "!actors!HIvsEfbHzknX2CpC",
+ "name": "Zombi hinchado (bomba)",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/zombies/shambling-zombie.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 8,
+  "atq": 0,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "zombies",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Hinchado y vomitador: puede reventar como una bomba.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "prototypeToken": {
+  "name": "Zombi hinchado (bomba)",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/zombies/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "m3nJ8YJDTRD5tYXl",
+ "_key": "!items!m3nJ8YJDTRD5tYXl",
+ "name": "Herida de guerra: pie",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/arrr/dripping-knife.svg",
+ "system": {
+  "tipo": "herida",
+  "descripcion": "<p>Pata de palo o cojera: mueves la mitad y las hazañas físicas te cuestan (desventaja). Pierdes 1 doblón máximo.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

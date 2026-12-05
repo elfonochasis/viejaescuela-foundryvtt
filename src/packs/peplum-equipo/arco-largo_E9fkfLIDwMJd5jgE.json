@@ -1,0 +1,57 @@
+{
+ "_id": "E9fkfLIDwMJd5jgE",
+ "_key": "!items!E9fkfLIDwMJd5jgE",
+ "name": "Arco largo",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/peplum/bow-arrow.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d8",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": 60,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Máximo +2 de FUE al daño</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

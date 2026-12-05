@@ -1,0 +1,40 @@
+{
+ "_id": "Wqh6Jo3NPeMtTvtI",
+ "_key": "!items!Wqh6Jo3NPeMtTvtI",
+ "name": "Caja de dinamita (25)",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/pulp/dynamite.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "100$",
+  "dadoUso": "",
+  "usos": {
+   "valor": 25,
+   "max": 25
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "_id": "aU9AJsR585jkBrZA",
+ "_key": "!actors!aU9AJsR585jkBrZA",
+ "name": "Oso",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/werewolf.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 20,
+   "max": 20,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 10,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "2d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Garras",
+    "dano": "1d10",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Oso",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/werewolf.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

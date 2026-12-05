@@ -1,0 +1,36 @@
+{
+ "_id": "6wnTz5N2Ce5Zl0k3",
+ "_key": "!items!6wnTz5N2Ce5Zl0k3",
+ "name": "Chupa de cuero",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/pulp/leather-armor.svg",
+ "system": {
+  "def": 1,
+  "tipo": "ligera",
+  "precio": "5$",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

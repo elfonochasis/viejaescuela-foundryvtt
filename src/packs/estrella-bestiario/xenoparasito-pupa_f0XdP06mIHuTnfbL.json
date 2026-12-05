@@ -1,0 +1,72 @@
+{
+ "_id": "f0XdP06mIHuTnfbL",
+ "_key": "!actors!f0XdP06mIHuTnfbL",
+ "name": "Xenoparásito: pupa",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/alien-skull.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 15,
+   "max": 15,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Muerte del anfitrión al emerger.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Xenoparásito: pupa",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

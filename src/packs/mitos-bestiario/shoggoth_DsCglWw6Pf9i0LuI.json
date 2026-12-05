@@ -1,0 +1,72 @@
+{
+ "_id": "DsCglWw6Pf9i0LuI",
+ "_key": "!actors!DsCglWw6Pf9i0LuI",
+ "name": "Shoggoth",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg",
+ "system": {
+  "nivel": 8,
+  "pv": {
+   "valor": 36,
+   "max": 36,
+   "formula": ""
+  },
+  "def": 18,
+  "atq": 8,
+  "ins": 8,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Aplastamiento",
+    "dano": "2d8",
+    "bono": null,
+    "notas": "2 ataques; CON 15+ o apresado 2d8/asalto"
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 19,
+   "perdida": "1d8"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Shoggoth",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

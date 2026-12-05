@@ -1,0 +1,48 @@
+{
+ "_id": "ZSvqVyDqbGfc7py6",
+ "_key": "!items!ZSvqVyDqbGfc7py6",
+ "name": "Telequinesis",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/lightning-helix.svg",
+ "system": {
+  "descripcion": "<p>Mueves objetos de hasta (mod. SAB + nivel) × 20 kg a tu MOV.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Psíquico",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

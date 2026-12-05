@@ -1,0 +1,55 @@
+{
+ "_id": "PJN0hGp6c0yshHcU",
+ "_key": "!actors!PJN0hGp6c0yshHcU",
+ "name": "Crucero imperial",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/estrella/spaceship.svg",
+ "system": {
+  "ambientacion": "estrella",
+  "tipo": "nave",
+  "tamano": "Grande",
+  "velocidad": 0,
+  "maniobrabilidad": -2,
+  "aguante": {
+   "valor": 80,
+   "max": 80
+  },
+  "tripulacion": {
+   "valor": 40,
+   "max": 40
+  },
+  "potencia": "4d10",
+  "def": 10,
+  "notas": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Crucero imperial",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/spaceship.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

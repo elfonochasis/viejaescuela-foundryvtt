@@ -1,0 +1,72 @@
+{
+ "_id": "JPoYbTe1EkwOhEmT",
+ "_key": "!actors!JPoYbTe1EkwOhEmT",
+ "name": "Sabueso interdimensional",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/werewolf.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 18,
+   "max": 18,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 30,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "2d6+4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 13,
+   "perdida": "1d4"
+  },
+  "atributos": {},
+  "notas": "<p>Se materializa a través de ángulos de 120º o menos.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Sabueso interdimensional",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/werewolf.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

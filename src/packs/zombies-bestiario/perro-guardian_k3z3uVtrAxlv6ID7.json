@@ -1,0 +1,78 @@
+{
+ "_id": "k3z3uVtrAxlv6ID7",
+ "_key": "!actors!k3z3uVtrAxlv6ID7",
+ "name": "Perro guardián",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/zombies/werewolf.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 4,
+   "max": 4,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garras x2",
+    "dano": "1d3",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Mordisco",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "zombies",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Percepción (olfato y oído), mordisco apresador.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "prototypeToken": {
+  "name": "Perro guardián",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/zombies/werewolf.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

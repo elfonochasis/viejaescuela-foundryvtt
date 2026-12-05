@@ -1,0 +1,106 @@
+{
+ "_id": "OMIyz4L0XV0WViwY",
+ "_key": "!journal!OMIyz4L0XV0WViwY",
+ "name": "Referencia: Cyberpunk",
+ "pages": [
+  {
+   "_id": "kxLMYS8fe4pLfnwe",
+   "_key": "!journal.pages!OMIyz4L0XV0WViwY.kxLMYS8fe4pLfnwe",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela: Cyberpunk</h2><p><em>Cyberpunk</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>6 puntos al crear (máx. 2 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Corporate</strong>: Reputación corporativa, contactos y equipo legal</li><li><strong>Cyber</strong>: Informática, programación, datos, la Red</li><li><strong>Hardware</strong>: Pilotar, explosivos, armería, mecánica, implantes, cerraduras</li><li><strong>Punk</strong>: Mercado negro, bandas, bajos fondos</li><li><strong>Savage</strong>: Supervivencia fuera de la ciudad, caza, rastreo, escalada</li><li><strong>Urban</strong>: La jungla de asfalto: quién es quién</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "navKmzmpEg2JIkIy",
+   "_key": "!journal.pages!OMIyz4L0XV0WViwY.navKmzmpEg2JIkIy",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10.</li></ul><h4>Alma (ALMA)</h4><p>4 menos un punto por implante instalado. No se recupera.</p><h4>PowerUps (POW)</h4><p>Gasta 1 para tirar con ventaja, anular una desventaja propia, causar desventaja a un oponente o activar talentos.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "E3fbQg2UKucu6QR1",
+   "_key": "!journal.pages!OMIyz4L0XV0WViwY.E3fbQg2UKucu6QR1",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Backup</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>4</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>3</td><td>6</td></tr><tr><td>7</td><td>4</td><td>7</td></tr><tr><td>8</td><td>5</td><td>8</td></tr><tr><td>9</td><td>6</td><td>9</td></tr><tr><td>10</td><td>7</td><td>10</td></tr></table><h3>Data</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>0</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>1</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>2</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>3</td><td>8</td></tr><tr><td>10</td><td>3</td><td>9</td></tr></table><h3>Link</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>2</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>3</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>8</td></tr><tr><td>10</td><td>5</td><td>9</td></tr></table><h3>Microchip</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>2</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>3</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>8</td></tr><tr><td>10</td><td>5</td><td>9</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

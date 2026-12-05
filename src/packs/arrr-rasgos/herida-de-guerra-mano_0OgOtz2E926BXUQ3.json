@@ -1,0 +1,31 @@
+{
+ "_id": "0OgOtz2E926BXUQ3",
+ "_key": "!items!0OgOtz2E926BXUQ3",
+ "name": "Herida de guerra: mano",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/arrr/dripping-knife.svg",
+ "system": {
+  "tipo": "herida",
+  "descripcion": "<p>Desventaja en Manipulación; sin armas a dos manos. Puedes acoplar un garfio. −1 Doblón máximo.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

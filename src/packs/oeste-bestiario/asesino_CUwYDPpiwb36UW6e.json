@@ -1,0 +1,78 @@
+{
+ "_id": "CUwYDPpiwb36UW6e",
+ "_key": "!actors!CUwYDPpiwb36UW6e",
+ "name": "Asesino",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/ninja-mask.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 16,
+   "max": 16,
+   "formula": ""
+  },
+  "def": 16,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 12,
+  "ataques": [
+   {
+    "nombre": "Revólver",
+    "dano": "1d10",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Rifle",
+    "dano": "1d12",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Asesino",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/ninja-mask.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

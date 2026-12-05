@@ -1,0 +1,72 @@
+{
+ "_id": "4oeaBbY81ljYajWm",
+ "_key": "!actors!4oeaBbY81ljYajWm",
+ "name": "Esqueleto maldito",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/arrr/shambling-zombie.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 12,
+   "max": 12,
+   "formula": ""
+  },
+  "def": 15,
+  "atq": 1,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 10,
+  "ataques": [
+   {
+    "nombre": "Espada oxidada",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "arrr",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Revivido, Ser terrorífico.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Esqueleto maldito",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

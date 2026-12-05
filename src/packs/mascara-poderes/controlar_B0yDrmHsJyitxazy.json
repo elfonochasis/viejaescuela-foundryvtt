@@ -1,0 +1,48 @@
+{
+ "_id": "B0yDrmHsJyitxazy",
+ "_key": "!items!B0yDrmHsJyitxazy",
+ "name": "Controlar",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Mueves (mod. CON + nivel) × 20 kg de tu materia hasta tu MOV.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 1
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "nivel",
+  "clase": "Materia",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "UvhzPMy9HBu3lKna",
+ "_key": "!actors!UvhzPMy9HBu3lKna",
+ "name": "Mercenario Nodachi",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cyber/hood.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 14,
+   "max": 14,
+   "formula": ""
+  },
+  "def": 18,
+  "atq": 2,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "cyber",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Camuflaje óptico, sistema de puntería, piernas sintéticas. Subfusil.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 2100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "prototypeToken": {
+  "name": "Mercenario Nodachi",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cyber/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

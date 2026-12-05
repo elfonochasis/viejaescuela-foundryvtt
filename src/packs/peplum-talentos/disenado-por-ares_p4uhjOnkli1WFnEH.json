@@ -1,0 +1,130 @@
+{
+ "_id": "p4uhjOnkli1WFnEH",
+ "_key": "!items!p4uhjOnkli1WFnEH",
+ "name": "Diseñado por Ares",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/muscle-up.svg",
+ "system": {
+  "descripcion": "<p>Asigna tus tres mejores tiradas a FUE, CON y DES y súmales +3; además +1 al Atq y a la Def.</p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [
+  {
+   "_id": "c0KXme0A7WAjwNDA",
+   "_key": "!items.effects!p4uhjOnkli1WFnEH.c0KXme0A7WAjwNDA",
+   "name": "Diseñado por Ares",
+   "img": "systems/vieja-escuela/icons/peplum/muscle-up.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.atq",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "H4CKbBuZK6pgQPef",
+   "_key": "!items.effects!p4uhjOnkli1WFnEH.H4CKbBuZK6pgQPef",
+   "name": "Diseñado por Ares",
+   "img": "systems/vieja-escuela/icons/peplum/muscle-up.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.def",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

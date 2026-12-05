@@ -1,0 +1,36 @@
+{
+ "_id": "xOwlXDSIGyC6g9Tk",
+ "_key": "!items!xOwlXDSIGyC6g9Tk",
+ "name": "Armadura pesada",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/japon/lamellar.svg",
+ "system": {
+  "def": 6,
+  "tipo": "pesada",
+  "precio": "100 Ryō",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

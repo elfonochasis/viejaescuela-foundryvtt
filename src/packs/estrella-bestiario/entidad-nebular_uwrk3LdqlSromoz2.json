@@ -1,0 +1,72 @@
+{
+ "_id": "uwrk3LdqlSromoz2",
+ "_key": "!actors!uwrk3LdqlSromoz2",
+ "name": "Entidad nebular",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/hood.svg",
+ "system": {
+  "nivel": 10,
+  "pv": {
+   "valor": 50,
+   "max": 50,
+   "formula": ""
+  },
+  "def": 18,
+  "atq": 10,
+  "ins": 10,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Turbulencias / aplastar / asfixiar",
+    "dano": "1d8",
+    "bono": null,
+    "notas": "4 por asalto"
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Entidad nebular",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

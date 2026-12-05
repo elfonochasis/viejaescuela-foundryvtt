@@ -1,0 +1,72 @@
+{
+ "_id": "YM8hGQLPCnwrE3JB",
+ "_key": "!actors!YM8hGQLPCnwrE3JB",
+ "name": "Vampiro",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/verano/shambling-zombie.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 8,
+   "max": 8,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": 12,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque",
+    "dano": "1d3",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "verano",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Absorbe tantos PV como daño cause. Vuela. Vulnerable al sol, ajos y estacas (doble daño).</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "prototypeToken": {
+  "name": "Vampiro",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/verano/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

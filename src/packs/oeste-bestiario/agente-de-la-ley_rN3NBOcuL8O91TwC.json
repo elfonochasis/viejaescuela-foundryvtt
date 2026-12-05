@@ -1,0 +1,78 @@
+{
+ "_id": "rN3NBOcuL8O91TwC",
+ "_key": "!actors!rN3NBOcuL8O91TwC",
+ "name": "Agente de la ley",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 12,
+   "max": 12,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 11,
+  "ataques": [
+   {
+    "nombre": "Revólver",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Rifle",
+    "dano": "2d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Prefiere ver a sus presas ante el juez: intenta arrestar antes de disparar a matar.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Agente de la ley",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

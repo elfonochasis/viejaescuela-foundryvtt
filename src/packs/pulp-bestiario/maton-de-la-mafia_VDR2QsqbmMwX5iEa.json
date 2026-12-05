@@ -1,0 +1,78 @@
+{
+ "_id": "VDR2QsqbmMwX5iEa",
+ "_key": "!actors!VDR2QsqbmMwX5iEa",
+ "name": "Matón de la mafia",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/pulp/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Revólver .38",
+    "dano": "1d4+1",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Porra",
+    "dano": "1d4",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "pulp",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "prototypeToken": {
+  "name": "Matón de la mafia",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/pulp/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

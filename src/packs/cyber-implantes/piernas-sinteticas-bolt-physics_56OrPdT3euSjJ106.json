@@ -1,0 +1,68 @@
+{
+ "_id": "56OrPdT3euSjJ106",
+ "_key": "!items!56OrPdT3euSjJ106",
+ "name": "Piernas sintéticas Bolt Physics",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>MOV 15; +2 al daño con las piernas y ventaja en FUE con ellas.</p>",
+  "alma": 1,
+  "precio": "4.500",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [
+  {
+   "_id": "y3Fq2gX7gnWIrv19",
+   "_key": "!items.effects!56OrPdT3euSjJ106.y3Fq2gX7gnWIrv19",
+   "name": "Piernas sintéticas Bolt Physics",
+   "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.mov",
+     "mode": 2,
+     "value": "5",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 1700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

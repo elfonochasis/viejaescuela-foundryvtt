@@ -1,0 +1,65 @@
+{
+ "_id": "lE1AWQ7jdteXu6DJ",
+ "_key": "!actors!lE1AWQ7jdteXu6DJ",
+ "name": "Adulto abducido",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/verano/hood.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 8,
+   "max": 8,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": 10,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "verano",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Se comunican telepáticamente gracias a su mente colmena.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "prototypeToken": {
+  "name": "Adulto abducido",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/verano/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "nhOsmyQe7XQWQHpt",
+ "_key": "!items!nhOsmyQe7XQWQHpt",
+ "name": "Marca: Fobia",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/mitos/dread.svg",
+ "system": {
+  "tipo": "marca",
+  "descripcion": "<p>Si lo que temes está cerca, todas tus pruebas van con desventaja.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

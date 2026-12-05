@@ -1,0 +1,198 @@
+{
+ "_id": "UoLaevoGBrnDDnQz",
+ "_key": "!tables!UoLaevoGBrnDDnQz",
+ "name": "Localización de impactos",
+ "img": "systems/vieja-escuela/icons/zombies/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "dfG05DHAlIzA9m2f",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.dfG05DHAlIzA9m2f",
+   "type": "text",
+   "name": "Pierna derecha",
+   "description": "Pierna derecha",
+   "text": "Pierna derecha",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "s0w74SX20Rxg9yyC",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.s0w74SX20Rxg9yyC",
+   "type": "text",
+   "name": "Pierna izquierda",
+   "description": "Pierna izquierda",
+   "text": "Pierna izquierda",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "1x8fWbiFZ5IwKrZ2",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.1x8fWbiFZ5IwKrZ2",
+   "type": "text",
+   "name": "Torso",
+   "description": "Torso",
+   "text": "Torso",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "AI3rrRzEPgUvODHi",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.AI3rrRzEPgUvODHi",
+   "type": "text",
+   "name": "Brazo derecho",
+   "description": "Brazo derecho",
+   "text": "Brazo derecho",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    16
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "PDMyJiqv9hcba4eX",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.PDMyJiqv9hcba4eX",
+   "type": "text",
+   "name": "Brazo izquierdo",
+   "description": "Brazo izquierdo",
+   "text": "Brazo izquierdo",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    17,
+    18
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "oqVvOfZCg792gwOp",
+   "_key": "!tables.results!UoLaevoGBrnDDnQz.oqVvOfZCg792gwOp",
+   "type": "text",
+   "name": "Cabeza",
+   "description": "Cabeza",
+   "text": "Cabeza",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    19,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

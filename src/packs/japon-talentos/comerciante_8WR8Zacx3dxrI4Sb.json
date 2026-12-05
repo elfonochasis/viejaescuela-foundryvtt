@@ -1,0 +1,71 @@
+{
+ "_id": "8WR8Zacx3dxrI4Sb",
+ "_key": "!items!8WR8Zacx3dxrI4Sb",
+ "name": "Comerciante",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/japon/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Al regatear o pactar un precio, CAR con ventaja. Gasta 1 Voluntad para un éxito directo en una negociación.</p>",
+  "restriccion": "Campesino",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "atributo:car",
+    "efecto": "ventaja",
+    "condicion": "regatear"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "voluntad",
+   "cantidad": 1
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

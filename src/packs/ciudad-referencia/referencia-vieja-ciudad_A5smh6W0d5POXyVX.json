@@ -1,0 +1,106 @@
+{
+ "_id": "A5smh6W0d5POXyVX",
+ "_key": "!journal!A5smh6W0d5POXyVX",
+ "name": "Referencia: Vieja Ciudad",
+ "pages": [
+  {
+   "_id": "uRFvcxFbZfmpgRUm",
+   "_key": "!journal.pages!A5smh6W0d5POXyVX.uRFvcxFbZfmpgRUm",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Ciudad</h2><p><em>Fantasía urbana noir</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) seis veces.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>6 puntos al crear (máx. 2 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Ratero</strong>: Mercado negro, esconder cosas, dedos rápidos</li><li><strong>Político</strong>: Seducir, engañar, sacar información</li><li><strong>Manitas</strong>: Montar, reparar y operar máquinas</li><li><strong>Ciudadano</strong>: Moverse por las calles: zonas, comercios, rutas y volante</li><li><strong>Ocultista</strong>: Saber esotérico y olfato para lo sobrenatural</li><li><strong>Veterano</strong>: Vida a la intemperie, fuera del asfalto</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0HjNxvEOFvJRjb33",
+   "_key": "!journal.pages!A5smh6W0d5POXyVX.0HjNxvEOFvJRjb33",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 7+@nivel PX</li><li>Nuevo poder a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10. Aumento de PV de la Máscara a 3, 5, 7 y 9.</li></ul><h4>Poder (POD)</h4><p>Cada Esencia recupera POD a su manera: sangre, tótem, canalización o pactos.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "L9AVtrSXSX69ueX9",
+   "_key": "!journal.pages!A5smh6W0d5POXyVX.L9AVtrSXSX69ueX9",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Vampiro</h3><table><tr><th>Nivel</th><th>POD</th><th>F.MÁG</th></tr><tr><td>1</td><td>1</td><td>d4</td></tr><tr><td>2</td><td>2</td><td>d4</td></tr><tr><td>3</td><td>3</td><td>d4+1</td></tr><tr><td>4</td><td>5</td><td>d6</td></tr><tr><td>5</td><td>7</td><td>d6</td></tr><tr><td>6</td><td>8</td><td>d6+1</td></tr><tr><td>7</td><td>10</td><td>d8</td></tr><tr><td>8</td><td>11</td><td>d8</td></tr><tr><td>9</td><td>12</td><td>d8+1</td></tr><tr><td>10</td><td>15</td><td>d10</td></tr></table><h3>Hombre lobo</h3><table><tr><th>Nivel</th><th>POD</th><th>F.MÁG</th></tr><tr><td>1</td><td>1</td><td>d4</td></tr><tr><td>2</td><td>1</td><td>d4</td></tr><tr><td>3</td><td>2</td><td>d4+1</td></tr><tr><td>4</td><td>3</td><td>d4+1</td></tr><tr><td>5</td><td>4</td><td>d6</td></tr><tr><td>6</td><td>5</td><td>d6</td></tr><tr><td>7</td><td>7</td><td>d6+1</td></tr><tr><td>8</td><td>9</td><td>d6+1</td></tr><tr><td>9</td><td>10</td><td>d8</td></tr><tr><td>10</td><td>11</td><td>d8+1</td></tr></table><h3>Mago</h3><table><tr><th>Nivel</th><th>POD</th><th>F.MÁG</th></tr><tr><td>1</td><td>2</td><td>d6</td></tr><tr><td>2</td><td>3</td><td>d6+1</td></tr><tr><td>3</td><td>5</td><td>d6+1</td></tr><tr><td>4</td><td>7</td><td>d8</td></tr><tr><td>5</td><td>9</td><td>d8+1</td></tr><tr><td>6</td><td>11</td><td>d8+1</td></tr><tr><td>7</td><td>13</td><td>d10</td></tr><tr><td>8</td><td>15</td><td>d10+1</td></tr><tr><td>9</td><td>18</td><td>d12</td></tr><tr><td>10</td><td>21</td><td>d12+1</td></tr></table><h3>Hada</h3><table><tr><th>Nivel</th><th>POD</th><th>F.MÁG</th></tr><tr><td>1</td><td>2</td><td>d4+1</td></tr><tr><td>2</td><td>3</td><td>d6</td></tr><tr><td>3</td><td>4</td><td>d6+1</td></tr><tr><td>4</td><td>5</td><td>d6+1</td></tr><tr><td>5</td><td>6</td><td>d8</td></tr><tr><td>6</td><td>7</td><td>d8+1</td></tr><tr><td>7</td><td>8</td><td>d8+1</td></tr><tr><td>8</td><td>9</td><td>d10</td></tr><tr><td>9</td><td>10</td><td>d10+1</td></tr><tr><td>10</td><td>11</td><td>d10+1</td></tr></table><h3>Torre</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>DEF</th></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>2</td></tr><tr><td>4</td><td>3</td><td>1</td><td>3</td></tr><tr><td>5</td><td>3</td><td>2</td><td>4</td></tr><tr><td>6</td><td>4</td><td>2</td><td>5</td></tr><tr><td>7</td><td>4</td><td>3</td><td>5</td></tr><tr><td>8</td><td>5</td><td>3</td><td>5</td></tr><tr><td>9</td><td>6</td><td>3</td><td>5</td></tr><tr><td>10</td><td>7</td><td>4</td><td>6</td></tr></table><h3>Alfil</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>DEF</th></tr><tr><td>1</td><td>0</td><td>1</td><td>-1</td></tr><tr><td>2</td><td>1</td><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td><td>2</td><td>1</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>5</td><td>2</td><td>3</td><td>2</td></tr><tr><td>6</td><td>3</td><td>4</td><td>2</td></tr><tr><td>7</td><td>3</td><td>4</td><td>3</td></tr><tr><td>8</td><td>4</td><td>5</td><td>3</td></tr><tr><td>9</td><td>4</td><td>6</td><td>4</td></tr><tr><td>10</td><td>5</td><td>7</td><td>4</td></tr></table><h3>Caballo</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>DEF</th></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>3</td><td>2</td><td>1</td><td>2</td></tr><tr><td>4</td><td>3</td><td>1</td><td>2</td></tr><tr><td>5</td><td>4</td><td>2</td><td>3</td></tr><tr><td>6</td><td>5</td><td>2</td><td>3</td></tr><tr><td>7</td><td>5</td><td>3</td><td>4</td></tr><tr><td>8</td><td>5</td><td>3</td><td>4</td></tr><tr><td>9</td><td>5</td><td>3</td><td>5</td></tr><tr><td>10</td><td>5</td><td>4</td><td>5</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

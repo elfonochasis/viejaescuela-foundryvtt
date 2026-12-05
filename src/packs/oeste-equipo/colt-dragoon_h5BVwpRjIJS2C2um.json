@@ -1,0 +1,57 @@
+{
+ "_id": "h5BVwpRjIJS2C2um",
+ "_key": "!items!h5BVwpRjIJS2C2um",
+ "name": "Colt Dragoon",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/oeste/revolver.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d10",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": null,
+  "cadencia": 1,
+  "trabado": 3,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": true,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

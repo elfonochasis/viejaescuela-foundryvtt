@@ -1,0 +1,57 @@
+{
+ "_id": "KHsuFku8Pbmb3HhK",
+ "_key": "!items!KHsuFku8Pbmb3HhK",
+ "name": "Espada larga",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/peplum/broadsword.svg",
+ "system": {
+  "tipo": "cac",
+  "dano": "1d8",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": null,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "Mediana",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

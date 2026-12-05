@@ -1,0 +1,65 @@
+{
+ "_id": "5YHHAhaAGh556S3j",
+ "_key": "!actors!5YHHAhaAGh556S3j",
+ "name": "Borg",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cyber/robot-golem.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 12,
+   "max": 12,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 2,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "cyber",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Más máquina que persona: extremidades y esqueleto sintéticos, ojos artificiales.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "prototypeToken": {
+  "name": "Borg",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cyber/robot-golem.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

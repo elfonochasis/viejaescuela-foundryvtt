@@ -1,0 +1,72 @@
+{
+ "_id": "YsjcSN7pEbFMI1yo",
+ "_key": "!actors!YsjcSN7pEbFMI1yo",
+ "name": "Gladiador robótico",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/estrella/robot-golem.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 30,
+   "max": 30,
+   "formula": ""
+  },
+  "def": 16,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Arma principal/secundaria",
+    "dano": "1d8",
+    "bono": null,
+    "notas": "2 por asalto"
+   }
+  ],
+  "ambientacion": "estrella",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Flota.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Gladiador robótico",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/robot-golem.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

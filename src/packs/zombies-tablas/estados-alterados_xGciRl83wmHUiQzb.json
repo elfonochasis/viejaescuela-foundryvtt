@@ -1,0 +1,170 @@
+{
+ "_id": "xGciRl83wmHUiQzb",
+ "_key": "!tables!xGciRl83wmHUiQzb",
+ "name": "Estados alterados",
+ "img": "systems/vieja-escuela/icons/zombies/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "R2AbnA71EFEXTUdU",
+   "_key": "!tables.results!xGciRl83wmHUiQzb.R2AbnA71EFEXTUdU",
+   "type": "text",
+   "name": "Nervios",
+   "description": "Nervios: −2 a todo hasta que te tranquilices.",
+   "text": "Nervios: −2 a todo hasta que te tranquilices.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "nerviosismo-ligero"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9FSgwJve9KWixunA",
+   "_key": "!tables.results!xGciRl83wmHUiQzb.9FSgwJve9KWixunA",
+   "type": "text",
+   "name": "Nervios de punta",
+   "description": "Nervios de punta: desventaja en todo hasta que te tranquilices.",
+   "text": "Nervios de punta: desventaja en todo hasta que te tranquilices.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    12
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "nerviosismo-fuerte"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bfzvzH5qsYpIv8WN",
+   "_key": "!tables.results!xGciRl83wmHUiQzb.bfzvzH5qsYpIv8WN",
+   "type": "text",
+   "name": "Pánico",
+   "description": "Pánico: solo piensas en escapar. DEF −3; desventaja en todo menos correr, saltar o empujar, que van con ventaja.",
+   "text": "Pánico: solo piensas en escapar. DEF −3; desventaja en todo menos correr, saltar o empujar, que van con ventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    13,
+    16
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "panico"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "KqZtljXa6o321tBb",
+   "_key": "!tables.results!xGciRl83wmHUiQzb.KqZtljXa6o321tBb",
+   "type": "text",
+   "name": "Bloqueo",
+   "description": "Bloqueo: te quedas inmóvil. DEF −5 y solo puedes tirar Instintos, con desventaja.",
+   "text": "Bloqueo: te quedas inmóvil. DEF −5 y solo puedes tirar Instintos, con desventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    17,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "bloqueo"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "w42ReAt1Jt0ZALz3",
+   "_key": "!tables.results!xGciRl83wmHUiQzb.w42ReAt1Jt0ZALz3",
+   "type": "text",
+   "name": "Shock",
+   "description": "Shock: como el bloqueo, y cada turno Instintos de CON; si fallas te desmayas, con pifia el corazón se para.",
+   "text": "Shock: como el bloqueo, y cada turno Instintos de CON; si fallas te desmayas, con pifia el corazón se para.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "shock"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

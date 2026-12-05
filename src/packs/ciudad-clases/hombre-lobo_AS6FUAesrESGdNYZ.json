@@ -1,0 +1,131 @@
+{
+ "_id": "AS6FUAesrESGdNYZ",
+ "_key": "!items!AS6FUAesrESGdNYZ",
+ "name": "Hombre lobo",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/werewolf.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 10,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "La plata te hiere el doble, y un impacto brutal puede devolverte a forma humana.",
+  "especial": "",
+  "simbolo": "x",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 1,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 1,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 2,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 3,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 4,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 5,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 7,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 9,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 10,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 11,
+    "fmag": "d8+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Transformación a voluntad: +2/ventaja en vista, oído y olfato; garras 1d4+FUE, dos ataques por asalto (el segundo a -2). Tótem (Zorro, Oso o Búho) que otorga POD si sigues sus designios.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

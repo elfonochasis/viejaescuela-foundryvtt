@@ -1,0 +1,31 @@
+{
+ "_id": "4kZJzjkY5Eq0LzbH",
+ "_key": "!items!4kZJzjkY5Eq0LzbH",
+ "name": "Falta de creatividad",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/cyber/android-mask.svg",
+ "system": {
+  "tipo": "tara",
+  "descripcion": "<p>Desventaja en Hardware y Sabiduría para crear algo desde cero, y en pruebas de INT.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

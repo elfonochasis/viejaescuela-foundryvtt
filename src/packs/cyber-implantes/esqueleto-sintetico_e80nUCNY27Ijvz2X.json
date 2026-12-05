@@ -1,0 +1,68 @@
+{
+ "_id": "e80nUCNY27Ijvz2X",
+ "_key": "!items!e80nUCNY27Ijvz2X",
+ "name": "Esqueleto sintético",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>+2 a la DEF y el Dado de Aguante sube un paso.</p>",
+  "alma": 1,
+  "precio": "10.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [
+  {
+   "_id": "Oe7kbLH8bXOPl3Qv",
+   "_key": "!items.effects!e80nUCNY27Ijvz2X.Oe7kbLH8bXOPl3Qv",
+   "name": "Esqueleto sintético",
+   "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.def",
+     "mode": 2,
+     "value": "2",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

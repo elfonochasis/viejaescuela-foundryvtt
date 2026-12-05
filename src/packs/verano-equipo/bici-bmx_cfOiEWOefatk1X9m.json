@@ -1,0 +1,40 @@
+{
+ "_id": "cfOiEWOefatk1X9m",
+ "_key": "!items!cfOiEWOefatk1X9m",
+ "name": "Bici BMX",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/verano/skateboard.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": 2,
+  "vehiculo": true,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_id": "ZF68qSd5FGmzxxMb",
+ "_key": "!actors!ZF68qSd5FGmzxxMb",
+ "name": "Kraken",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/arrr/tentacle-strike.svg",
+ "system": {
+  "nivel": 7,
+  "pv": {
+   "valor": 42,
+   "max": 42,
+   "formula": ""
+  },
+  "def": 19,
+  "atq": 7,
+  "ins": 7,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 16,
+  "ataques": [
+   {
+    "nombre": "Ventosas desgarradoras",
+    "dano": "1d8",
+    "bono": null,
+    "notas": "cuatro ataques por turno"
+   }
+  ],
+  "ambientacion": "arrr",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Presa, Ser terrorífico.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Kraken",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "_id": "uKr2d4L3ezZlsUhD",
+ "_key": "!items!uKr2d4L3ezZlsUhD",
+ "name": "Ropa blindada",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/ciudad/armor-vest.svg",
+ "system": {
+  "def": 2,
+  "tipo": "ligera",
+  "precio": "800 $",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "_id": "ipG8ocRY5nYQS8lx",
+ "_key": "!items!ipG8ocRY5nYQS8lx",
+ "name": "Escopeta",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cosmo/shotgun.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d8",
+  "danoLejano": "1d4",
+  "modos": {},
+  "alcance": 15,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 0,
+   "max": 0
+  },
+  "dadoMunicion": "d6",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>1d8 a corta / 1d4 a larga</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

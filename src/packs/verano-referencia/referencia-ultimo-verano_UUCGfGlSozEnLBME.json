@@ -1,0 +1,106 @@
+{
+ "_id": "UUCGfGlSozEnLBME",
+ "_key": "!journal!UUCGfGlSozEnLBME",
+ "name": "Referencia: Último Verano",
+ "pages": [
+  {
+   "_id": "oNWlb4yGAblLSRjO",
+   "_key": "!journal.pages!UUCGfGlSozEnLBME.oNWlb4yGAblLSRjO",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Nuestro Último Verano</h2><p><em>Aventuras juveniles en los 80</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>6 puntos al crear (máx. 4 por habilidad); +0 por nivel; máximo 6.</p><ul><li><strong>Al loro</strong>: Percibir peligros, oír ruidos, buscar cosas ocultas</li><li><strong>Empollón</strong>: Cultura general, historia, ciencia, idiomas</li><li><strong>Manitas</strong>: Cerraduras, mecanismos, aparatos electrónicos</li><li><strong>Ninja</strong>: Moverse en silencio, ocultarse, robar</li><li><strong>Palique</strong>: Influir, motivar, entenderse con otros</li><li><strong>Rambo</strong>: Rastros, comida o agua, orientarse, encender fuego</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complejo</td><td>11+</td></tr><tr><td>Difícil</td><td>14+</td></tr><tr><td>Muy difícil</td><td>17+</td></tr><tr><td>Casi imposible</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "l0fhhC1yqjRMgU8N",
+   "_key": "!journal.pages!UUCGfGlSozEnLBME.l0fhhC1yqjRMgU8N",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: valor de DES</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: des</li></ul><h3>Muerte</h3><p>A 0 PV quedas fuera de juego (no necesariamente muerto): inconsciente, huyes a casa, paralizado por el miedo…</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "o2Dzq2VeAAHaVaVw",
+   "_key": "!journal.pages!UUCGfGlSozEnLBME.o2Dzq2VeAAHaVaVw",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Bicho raro</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>0</td></tr></table><h3>Bromista</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>0</td></tr></table><h3>Cerebrito</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>0</td></tr></table><h3>Deportista</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>1</td></tr></table><h3>Explorador/a</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>2</td></tr></table><h3>Rebelde</h3><table><tr><th>Nivel</th><th>INS</th></tr><tr><td>1</td><td>1</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

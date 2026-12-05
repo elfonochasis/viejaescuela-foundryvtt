@@ -1,0 +1,48 @@
+{
+ "_id": "1oxTss7DaJrSHBIr",
+ "_key": "!items!1oxTss7DaJrSHBIr",
+ "name": "Hechizar persona",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/revisada/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p>Conjuro orientativo «Hechizar persona». Negocia efecto y coste con el DJ: como guía, 1 POD por cada d6 de daño, curación o niveles afectados. Salvación: Instintos contra 10 + nivel del lanzador.</p>",
+  "tipo": "conjuro",
+  "activo": true,
+  "coste": {
+   "recurso": "pod",
+   "cantidad": 2
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

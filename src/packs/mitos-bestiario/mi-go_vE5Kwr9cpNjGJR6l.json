@@ -1,0 +1,78 @@
+{
+ "_id": "vE5Kwr9cpNjGJR6l",
+ "_key": "!actors!vE5Kwr9cpNjGJR6l",
+ "name": "Mi-go",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/mitos/alien-skull.svg",
+ "system": {
+  "nivel": 5,
+  "pv": {
+   "valor": 22,
+   "max": 22,
+   "formula": ""
+  },
+  "def": 15,
+  "atq": 5,
+  "ins": 5,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "2d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Pistola de esporas",
+    "dano": "1d6",
+    "bono": null,
+    "notas": "CON 16+ o dormido 2d6 asaltos"
+   }
+  ],
+  "ambientacion": "mitos",
+  "cordura": {
+   "dificultad": 16,
+   "perdida": "1d6"
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "prototypeToken": {
+  "name": "Mi-go",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/mitos/alien-skull.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

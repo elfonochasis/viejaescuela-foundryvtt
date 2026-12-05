@@ -1,0 +1,71 @@
+{
+ "_id": "bxtz3qBeIoo914Xe",
+ "_key": "!items!bxtz3qBeIoo914Xe",
+ "name": "Amigo Félix",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/verano/parrot-head.svg",
+ "system": {
+  "descripcion": "<p>Te entiendes con lo que no es humano: ventaja en Palique con animales y criaturas extrañas.</p>",
+  "restriccion": "Explorador/a",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:palique",
+    "efecto": "ventaja",
+    "condicion": "animales"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

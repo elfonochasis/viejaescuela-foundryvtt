@@ -1,0 +1,106 @@
+{
+ "_id": "ozm4SqgpKFIuESbm",
+ "_key": "!journal!ozm4SqgpKFIuESbm",
+ "name": "Referencia: Vieja Escuela",
+ "pages": [
+  {
+   "_id": "2XGxkb6LFr8H9rdU",
+   "_key": "!journal.pages!ozm4SqgpKFIuESbm.2XGxkb6LFr8H9rdU",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela: el juego de rol (Edición revisada)</h2><p><em>Espada y brujería</em> · OGL 1.0a / CC BY-SA 4.0 — Javier “cabohicks” García</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Alerta</strong>: Notar algo, oír un ruido, buscar o registrar un lugar</li><li><strong>Comunicación</strong>: Influir, motivar, entenderse con otros seres</li><li><strong>Manipulación</strong>: Cerraduras, mecanismos, trampas, hurtos</li><li><strong>Erudición</strong>: Lenguas antiguas, leyendas, historia, identificar criaturas</li><li><strong>Subterfugio</strong>: Deslizarse en silencio, ocultarse en las sombras</li><li><strong>Supervivencia</strong>: Rastrear, orientarse, forrajear</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7mrznXs68YEHAEDo",
+   "_key": "!journal.pages!ozm4SqgpKFIuESbm.7mrznXs68YEHAEDo",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 12</li><li><strong>Iniciativa</strong>: des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li></ul><h4>Poder (POD)</h4><p></p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ihGHRUnGNNK0IuaU",
+   "_key": "!journal.pages!ozm4SqgpKFIuESbm.ihGHRUnGNNK0IuaU",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Guerrero</h3><table><tr><th>Nivel</th><th>ATQ</th><th>POD</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td><td>2</td></tr><tr><td>3</td><td>1</td><td>0</td><td>3</td></tr><tr><td>4</td><td>2</td><td>0</td><td>4</td></tr><tr><td>5</td><td>2</td><td>0</td><td>5</td></tr><tr><td>6</td><td>3</td><td>0</td><td>6</td></tr><tr><td>7</td><td>4</td><td>0</td><td>7</td></tr><tr><td>8</td><td>5</td><td>0</td><td>8</td></tr><tr><td>9</td><td>6</td><td>0</td><td>9</td></tr><tr><td>10</td><td>7</td><td>0</td><td>10</td></tr><tr><td>11</td><td>7</td><td>0</td><td>11</td></tr><tr><td>12</td><td>8</td><td>0</td><td>11</td></tr><tr><td>13</td><td>9</td><td>0</td><td>11</td></tr><tr><td>14</td><td>9</td><td>0</td><td>11</td></tr></table><h3>Hechicero</h3><table><tr><th>Nivel</th><th>ATQ</th><th>POD</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>2</td><td>0</td><td>2</td><td>1</td></tr><tr><td>3</td><td>0</td><td>4</td><td>2</td></tr><tr><td>4</td><td>1</td><td>5</td><td>3</td></tr><tr><td>5</td><td>1</td><td>7</td><td>4</td></tr><tr><td>6</td><td>2</td><td>8</td><td>5</td></tr><tr><td>7</td><td>2</td><td>10</td><td>6</td></tr><tr><td>8</td><td>3</td><td>12</td><td>7</td></tr><tr><td>9</td><td>3</td><td>14</td><td>8</td></tr><tr><td>10</td><td>3</td><td>15</td><td>9</td></tr><tr><td>11</td><td>4</td><td>17</td><td>10</td></tr><tr><td>12</td><td>4</td><td>19</td><td>10</td></tr><tr><td>13</td><td>4</td><td>20</td><td>10</td></tr><tr><td>14</td><td>5</td><td>22</td><td>10</td></tr></table><h3>Bribón</h3><table><tr><th>Nivel</th><th>ATQ</th><th>POD</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>4</td><td>1</td><td>0</td><td>3</td></tr><tr><td>5</td><td>2</td><td>0</td><td>4</td></tr><tr><td>6</td><td>2</td><td>0</td><td>5</td></tr><tr><td>7</td><td>3</td><td>0</td><td>6</td></tr><tr><td>8</td><td>3</td><td>0</td><td>7</td></tr><tr><td>9</td><td>4</td><td>0</td><td>8</td></tr><tr><td>10</td><td>5</td><td>0</td><td>9</td></tr><tr><td>11</td><td>5</td><td>0</td><td>10</td></tr><tr><td>12</td><td>6</td><td>0</td><td>11</td></tr><tr><td>13</td><td>7</td><td>0</td><td>11</td></tr><tr><td>14</td><td>7</td><td>0</td><td>11</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

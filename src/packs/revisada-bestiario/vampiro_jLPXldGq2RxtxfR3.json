@@ -1,0 +1,72 @@
+{
+ "_id": "jLPXldGq2RxtxfR3",
+ "_key": "!actors!jLPXldGq2RxtxfR3",
+ "name": "Vampiro",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/shambling-zombie.svg",
+ "system": {
+  "nivel": 7,
+  "pv": {
+   "valor": 31,
+   "max": 31,
+   "formula": "7d8"
+  },
+  "def": 17,
+  "atq": 7,
+  "ins": 7,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d10",
+    "bono": null,
+    "notas": "absorbe 1d4 CON permanente"
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Solo le afectan armas mágicas. Muere ante la luz solar directa.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Vampiro",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

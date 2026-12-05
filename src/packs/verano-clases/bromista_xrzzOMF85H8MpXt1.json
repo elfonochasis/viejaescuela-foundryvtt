@@ -1,0 +1,65 @@
+{
+ "_id": "xrzzOMF85H8MpXt1",
+ "_key": "!items!xrzzOMF85H8MpXt1",
+ "name": "Bromista",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/verano/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "",
+  "pvBase": 6,
+  "pvNivel": 0,
+  "mov": 10,
+  "rama": "",
+  "armas": "",
+  "dinero": "2d6*10",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Bomba de humo",
+   "Chiste",
+   "Compañero fiel",
+   "Majo/a",
+   "Michelines",
+   "Soy todo oídos"
+  ],
+  "eleccion": 3,
+  "equipoInicial": "Petardos, mechero y bici de carretera.",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "ins": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Tus gracias te abren puertas… y te meten en problemas a partes iguales.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

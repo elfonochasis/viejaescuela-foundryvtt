@@ -1,0 +1,31 @@
+{
+ "_id": "rJf4rkJqB2YlqBId",
+ "_key": "!items!rJf4rkJqB2YlqBId",
+ "name": "Marca: Amnesia",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/mitos/dread.svg",
+ "system": {
+  "tipo": "marca",
+  "descripcion": "<p>Partes de tu memoria se han ido para siempre: −2 INT permanente.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

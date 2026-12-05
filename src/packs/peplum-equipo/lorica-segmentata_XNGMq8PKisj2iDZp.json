@@ -1,0 +1,36 @@
+{
+ "_id": "XNGMq8PKisj2iDZp",
+ "_key": "!items!XNGMq8PKisj2iDZp",
+ "name": "Lorica segmentata",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/peplum/breastplate.svg",
+ "system": {
+  "def": 4,
+  "tipo": "pesada",
+  "precio": "",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

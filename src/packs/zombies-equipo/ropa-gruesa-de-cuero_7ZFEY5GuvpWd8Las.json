@@ -1,0 +1,36 @@
+{
+ "_id": "7ZFEY5GuvpWd8Las",
+ "_key": "!items!7ZFEY5GuvpWd8Las",
+ "name": "Ropa gruesa de cuero",
+ "type": "armadura",
+ "img": "systems/vieja-escuela/icons/zombies/leather-armor.svg",
+ "system": {
+  "def": 1,
+  "tipo": "ligera",
+  "precio": "",
+  "movMax": null,
+  "sobrecarga": false,
+  "equipada": false,
+  "bultos": 1,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

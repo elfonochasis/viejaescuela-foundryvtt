@@ -1,0 +1,91 @@
+{
+ "_id": "SAygQa3J8722gGXc",
+ "_key": "!items!SAygQa3J8722gGXc",
+ "name": "Sabuesa",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/mitos/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Burocracia",
+   "Investigación",
+   "Contacto con autoridades",
+   "Pelea",
+   "Disparo rápido",
+   "Psicoanálisis",
+   "Guardaespaldas",
+   "Puntería",
+   "Intimidación"
+  ],
+  "eleccion": 3,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Obsesionados con la verdad: detectives, agentes, periodistas.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

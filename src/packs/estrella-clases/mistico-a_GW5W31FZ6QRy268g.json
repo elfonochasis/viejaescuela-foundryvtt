@@ -1,0 +1,151 @@
+{
+ "_id": "GW5W31FZ6QRy268g",
+ "_key": "!items!GW5W31FZ6QRy268g",
+ "name": "Místico/a",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/estrella/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d6",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Según Caballero (armas primitivas, espadas fotónicas, armadura ligera) o Maestro (primitivas, sin armadura).",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Caballero místico",
+   "Maestro/a místico/a",
+   "Manipulación de la realidad",
+   "Conexión mística",
+   "Sanador/a",
+   "Místico/a bélico/a",
+   "Sabiduría mística",
+   "Especialista",
+   "Crear artefactos místicos"
+  ],
+  "eleccion": 1,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 0,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 0,
+    "ins": 1,
+    "pod": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 0,
+    "ins": 2,
+    "pod": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 1,
+    "ins": 3,
+    "pod": 1,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 1,
+    "ins": 4,
+    "pod": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 2,
+    "ins": 5,
+    "pod": 2,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 2,
+    "ins": 6,
+    "pod": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 2,
+    "ins": 7,
+    "pod": 2,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 3,
+    "ins": 8,
+    "pod": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 3,
+    "ins": 9,
+    "pod": 3,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Elige Caballero místico (DA d6, 1 poder por nivel) o Maestro/a místico/a (DA d4, 2 poderes por nivel), y un talento extra.</p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

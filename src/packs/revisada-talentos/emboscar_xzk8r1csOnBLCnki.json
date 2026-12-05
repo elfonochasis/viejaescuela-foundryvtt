@@ -1,0 +1,76 @@
+{
+ "_id": "xzk8r1csOnBLCnki",
+ "_key": "!items!xzk8r1csOnBLCnki",
+ "name": "Emboscar",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/ninja-mask.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en Subterfugio para moverte en silencio y ocultarte en las sombras. Añade 1d6 al daño contra un blanco desprevenido.</p>",
+  "restriccion": "Bribón",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:subterfugio",
+    "efecto": "ventaja",
+    "condicion": "silencio u ocultarse"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1d6",
+    "condicion": "blanco desprevenido"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "_id": "GG3GHcFXNDlNhHle",
+ "_key": "!items!GG3GHcFXNDlNhHle",
+ "name": "Ojos protésicos",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/cyber-eye.svg",
+ "system": {
+  "descripcion": "<p>Infrarrojos, calor corporal y zoom: +2 a INS con la vista. Sin coste de Alma si ya tienes Visión mejorada.</p>",
+  "alma": 1,
+  "precio": "2.500",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

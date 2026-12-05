@@ -1,0 +1,31 @@
+{
+ "_id": "zhc8nX6aOboYID8c",
+ "_key": "!items!zhc8nX6aOboYID8c",
+ "name": "Marca: Indecisión",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/mitos/dread.svg",
+ "system": {
+  "tipo": "marca",
+  "descripcion": "<p>Un 2 natural en cualquier tirada también es pifia.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

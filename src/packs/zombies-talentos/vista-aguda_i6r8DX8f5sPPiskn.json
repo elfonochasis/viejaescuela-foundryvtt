@@ -1,0 +1,71 @@
+{
+ "_id": "i6r8DX8f5sPPiskn",
+ "_key": "!items!i6r8DX8f5sPPiskn",
+ "name": "Vista aguda",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/zombies/eye-target.svg",
+ "system": {
+  "descripcion": "<p>Ventaja al usar la vista en pruebas de alerta, buscar, rastrear o detectar peligro. Gastando 1 PS, un ataque a distancia con ventaja.</p>",
+  "restriccion": "",
+  "comun": true,
+  "ventajas": [
+   {
+    "ambito": "habilidad:alerta",
+    "efecto": "ventaja",
+    "condicion": "vista"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "ps",
+   "cantidad": 1
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

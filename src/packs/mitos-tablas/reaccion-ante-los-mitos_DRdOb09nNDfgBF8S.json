@@ -1,0 +1,114 @@
+{
+ "_id": "DRdOb09nNDfgBF8S",
+ "_key": "!tables!DRdOb09nNDfgBF8S",
+ "name": "Reacción ante los Mitos",
+ "img": "systems/vieja-escuela/icons/mitos/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "TP0LBLWLZShPuSup",
+   "_key": "!tables.results!DRdOb09nNDfgBF8S.TP0LBLWLZShPuSup",
+   "type": "text",
+   "name": "Paralizado 2 asaltos.",
+   "description": "Paralizado 2 asaltos.",
+   "text": "Paralizado 2 asaltos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "paralizado-miedo"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "eJYPS612icBRnwXy",
+   "_key": "!tables.results!DRdOb09nNDfgBF8S.eJYPS612icBRnwXy",
+   "type": "text",
+   "name": "Huye lo más rápido posible.",
+   "description": "Huye lo más rápido posible.",
+   "text": "Huye lo más rápido posible.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "huida"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9CEbLb4rocm9CH4n",
+   "_key": "!tables.results!DRdOb09nNDfgBF8S.9CEbLb4rocm9CH4n",
+   "type": "text",
+   "name": "Se lanza ciegamente contra el origen al menos 2 asaltos.",
+   "description": "Se lanza ciegamente contra el origen al menos 2 asaltos.",
+   "text": "Se lanza ciegamente contra el origen al menos 2 asaltos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "furia-ciega"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mitos"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

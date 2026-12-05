@@ -1,0 +1,55 @@
+{
+ "_id": "rPz2RWgjsv0KfExn",
+ "_key": "!actors!rPz2RWgjsv0KfExn",
+ "name": "Caza ligero",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/estrella/spaceship.svg",
+ "system": {
+  "ambientacion": "estrella",
+  "tipo": "nave",
+  "tamano": "Pequeño",
+  "velocidad": 3,
+  "maniobrabilidad": 2,
+  "aguante": {
+   "valor": 15,
+   "max": 15
+  },
+  "tripulacion": {
+   "valor": 1,
+   "max": 1
+  },
+  "potencia": "2d6",
+  "def": 10,
+  "notas": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "prototypeToken": {
+  "name": "Caza ligero",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/estrella/spaceship.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

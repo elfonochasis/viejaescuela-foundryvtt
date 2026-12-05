@@ -1,0 +1,106 @@
+{
+ "_id": "OpjTcoiQtOTH8OVc",
+ "_key": "!journal!OpjTcoiQtOTH8OVc",
+ "name": "Referencia: Zombies",
+ "pages": [
+  {
+   "_id": "2LAfxKbThgz6PwUV",
+   "_key": "!journal.pages!OpjTcoiQtOTH8OVc.2LAfxKbThgz6PwUV",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela: Zombies — Guía de supervivencia</h2><p><em>Apocalipsis zombi</em> · OGL 1.0a</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) seis veces.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>0–3</td><td>-3</td></tr><tr><td>4–6</td><td>-2</td></tr><tr><td>7–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18–19</td><td>+3</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +1 por nivel; máximo 5.</p><ul><li><strong>Alerta</strong>: Percibir peligros, oír ruidos, buscar</li><li><strong>Comunicación</strong>: Influir, motivar, engañar</li><li><strong>Manipulación</strong>: Cerraduras, mecanismos, conducir, explosivos, maquinaria</li><li><strong>Erudición</strong>: Lenguas, códigos, historia, ciencia, informática</li><li><strong>Subterfugio</strong>: Moverse en silencio, ocultarse, robar</li><li><strong>Supervivencia</strong>: Rastros, primeros auxilios, comida y agua, orientarse</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Pwndoh5TSpGM869M",
+   "_key": "!journal.pages!OpjTcoiQtOTH8OVc.Pwndoh5TSpGM869M",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: des+nivel</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento a nivel 3. Trasfondo especial a nivel 5.</li></ul><h4>Puntos de Supervivencia (PS)</h4><p>Solo se recuperan al comenzar una nueva aventura. Permiten repetir la tirada de cordura o de contagio.</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7wdV5yMz4VDFBHq7",
+   "_key": "!journal.pages!OpjTcoiQtOTH8OVc.7wdV5yMz4VDFBHq7",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Héroe</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>PS</th><th>INS</th></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>1</td><td>1</td><td>2</td></tr><tr><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td></tr><tr><td>4</td><td>4</td><td>2</td><td>2</td><td>3</td></tr><tr><td>5</td><td>5</td><td>3</td><td>3</td><td>3</td></tr></table><h3>Superviviente</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>PS</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td><td>3</td></tr><tr><td>4</td><td>2</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></table><h3>Apto</h3><table><tr><th>Nivel</th><th>ATQ</th><th>DEF</th><th>PS</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td><td>3</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td><td>3</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td><td>4</td><td>1</td></tr><tr><td>4</td><td>2</td><td>1</td><td>4</td><td>2</td></tr><tr><td>5</td><td>2</td><td>2</td><td>5</td><td>2</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "zombies"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

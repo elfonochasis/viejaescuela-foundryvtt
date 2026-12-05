@@ -1,0 +1,72 @@
+{
+ "_id": "pLVPwTzMbl8YyRyR",
+ "_key": "!actors!pLVPwTzMbl8YyRyR",
+ "name": "Almirante de flota",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/arrr/hood.svg",
+ "system": {
+  "nivel": 5,
+  "pv": {
+   "valor": 20,
+   "max": 20,
+   "formula": ""
+  },
+  "def": 17,
+  "atq": 5,
+  "ins": 5,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 14,
+  "ataques": [
+   {
+    "nombre": "Sable de caballería",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "arrr",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Talento: Líder.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Almirante de flota",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

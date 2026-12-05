@@ -1,0 +1,65 @@
+{
+ "_id": "V9i9GympduoxtoAO",
+ "_key": "!actors!V9i9GympduoxtoAO",
+ "name": "Ninja",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 10,
+   "max": 10,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 2,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "ciudad",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>+1 ATQ y daño con katana. Katana y shurikens.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "prototypeToken": {
+  "name": "Ninja",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

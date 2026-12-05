@@ -1,0 +1,76 @@
+{
+ "_id": "ewO54qXeWGanntMU",
+ "_key": "!items!ewO54qXeWGanntMU",
+ "name": "Lucha con X",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/crossed-swords.svg",
+ "system": {
+  "descripcion": "<p>Elige un estilo (arma y escudo, dos armas, arma a dos manos o proyectiles). Con él sumas +1 a atacar y a dañar.</p>",
+  "restriccion": "Guerrero",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:*",
+    "efecto": "+1",
+    "condicion": "estilo elegido"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1",
+    "condicion": "estilo elegido"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

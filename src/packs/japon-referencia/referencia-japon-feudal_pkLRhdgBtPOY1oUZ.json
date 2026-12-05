@@ -1,0 +1,106 @@
+{
+ "_id": "pkLRhdgBtPOY1oUZ",
+ "_key": "!journal!pkLRhdgBtPOY1oUZ",
+ "name": "Referencia: Japón Feudal",
+ "pages": [
+  {
+   "_id": "FfWguqvp3s6H21sR",
+   "_key": "!journal.pages!pkLRhdgBtPOY1oUZ.FfWguqvp3s6H21sR",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>Vieja Escuela: Japón Feudal</h2><p><em>Chanbara / Sengoku</em> · OGL 1.0a — Darío Palacios</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-3</td></tr><tr><td>4–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–17</td><td>+2</td></tr><tr><td>18</td><td>+3</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Alerta</strong>: Advertir lo que sucede alrededor, evitar emboscadas</li><li><strong>Callejeo</strong>: Moverse por entornos urbanos o rurales, contactos, mercado clandestino</li><li><strong>Corte</strong>: Reputación e interacción con el círculo más elitista</li><li><strong>Guerra</strong>: Tiradas estratégicas en escaramuzas y grandes batallas</li><li><strong>Manipulación</strong>: Maña, precisión y habilidad manual</li><li><strong>Supervivencia</strong>: Caza, rastreo, recolección</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qxNcComwN0cj5Zno",
+   "_key": "!journal.pages!pkLRhdgBtPOY1oUZ.qxNcComwN0cj5Zno",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 10 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento a nivel 5 y 10. Nuevo trasfondo a nivel 10.</li></ul><h4>Honor (HON)</h4><p>Campesinos y monjes empiezan con 0; samuráis y cortesanos con 2. A 0 hay que reparar el honor (seppuku o hacerse rōnin).</p><h4>Voluntad (VOL)</h4><p>Se gasta para éxitos directos en negociaciones y contactos (talentos).</p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "dS25zBfHhlJBin49",
+   "_key": "!journal.pages!pkLRhdgBtPOY1oUZ.dS25zBfHhlJBin49",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Campesino / Campesina</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>2</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>3</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>8</td></tr><tr><td>10</td><td>5</td><td>9</td></tr></table><h3>Cortesano</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>0</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>1</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>2</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>3</td><td>8</td></tr><tr><td>10</td><td>3</td><td>9</td></tr></table><h3>Monje / Monja</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>2</td></tr><tr><td>4</td><td>1</td><td>3</td></tr><tr><td>5</td><td>2</td><td>4</td></tr><tr><td>6</td><td>2</td><td>5</td></tr><tr><td>7</td><td>3</td><td>6</td></tr><tr><td>8</td><td>3</td><td>7</td></tr><tr><td>9</td><td>4</td><td>8</td></tr><tr><td>10</td><td>5</td><td>9</td></tr></table><h3>Samurái / Onna-bugeisha</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>2</td></tr><tr><td>3</td><td>1</td><td>3</td></tr><tr><td>4</td><td>2</td><td>4</td></tr><tr><td>5</td><td>2</td><td>5</td></tr><tr><td>6</td><td>3</td><td>6</td></tr><tr><td>7</td><td>4</td><td>7</td></tr><tr><td>8</td><td>5</td><td>8</td></tr><tr><td>9</td><td>6</td><td>9</td></tr><tr><td>10</td><td>7</td><td>10</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

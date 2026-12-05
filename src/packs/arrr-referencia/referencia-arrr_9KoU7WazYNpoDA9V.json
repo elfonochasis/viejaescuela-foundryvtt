@@ -1,0 +1,106 @@
+{
+ "_id": "9KoU7WazYNpoDA9V",
+ "_key": "!journal!9KoU7WazYNpoDA9V",
+ "name": "Referencia: ¡Arrr!",
+ "pages": [
+  {
+   "_id": "vXbRrKrLXR3CFe0w",
+   "_key": "!journal.pages!9KoU7WazYNpoDA9V.vXbRrKrLXR3CFe0w",
+   "name": "Creación y pruebas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h2>¡Arrr! Vieja Escuela · Piratas</h2><p><em>Piratas del Caribe</em> · OGL 1.0a / CC BY-NC-SA 4.0</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3–5</td><td>-2</td></tr><tr><td>6–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–15</td><td>+1</td></tr><tr><td>16–18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4+@mods.int puntos al crear (máx. 2 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Alerta</strong>: Observar, percibir y reaccionar</li><li><strong>Comunicación</strong>: Dialogar, convencer, oratoria</li><li><strong>Manipulación</strong>: Maña y precisión; manejar y reparar embarcaciones</li><li><strong>Erudición</strong>: Cultura, conocimientos, educación</li><li><strong>Subterfugio</strong>: Sigilo, robo, bajos fondos, trampas y engaños</li><li><strong>Supervivencia</strong>: Rastrear, cazar, pescar, curas, clima y estrellas</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Complicada, o con prisas</td><td>11+</td></tr><tr><td>Exigente, o con presión</td><td>14+</td></tr><tr><td>Muy exigente, o con mucha presión</td><td>17+</td></tr><tr><td>Casi imposible, o contrarreloj</td><td>20+</td></tr></table>",
+    "format": 1
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "PNZMsW6SKkgiJH4V",
+   "_key": "!journal.pages!9KoU7WazYNpoDA9V.PNZMsW6SKkgiJH4V",
+   "name": "Rasgos y recursos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Rasgos</h3><ul><li><strong>Defensa</strong>: 14 + DES + protecciones</li><li><strong>Movimiento</strong>: 10</li><li><strong>Iniciativa</strong>: 1d20+des</li><li><strong>Subir de nivel</strong>: cada 10 PX</li><li>Nuevo talento a niveles 4 y 8. Nuevo trasfondo (y debilidad opcional) a niveles 6 y 10.</li></ul><h4>Doblones (DOB)</h4><p>Tras fallar (no con 1 natural) lanza el doblón: tibias = repetir; calavera = éxito con complicación.</p><h4>Poder (POD)</h4><p></p>",
+    "format": 1
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yRbuXY3U4nAbzxiS",
+   "_key": "!journal.pages!9KoU7WazYNpoDA9V.yRbuXY3U4nAbzxiS",
+   "name": "Tablas de avance",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "content": "<h3>Luchador/a</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>POD</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>3</td><td>1</td><td>2</td><td>0</td></tr><tr><td>4</td><td>2</td><td>3</td><td>0</td></tr><tr><td>5</td><td>2</td><td>4</td><td>0</td></tr><tr><td>6</td><td>3</td><td>5</td><td>0</td></tr><tr><td>7</td><td>4</td><td>6</td><td>0</td></tr><tr><td>8</td><td>5</td><td>7</td><td>0</td></tr><tr><td>9</td><td>6</td><td>8</td><td>0</td></tr><tr><td>10</td><td>7</td><td>9</td><td>0</td></tr></table><h3>Erudito/a</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>POD</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>0</td><td>2</td><td>0</td></tr><tr><td>4</td><td>1</td><td>3</td><td>0</td></tr><tr><td>5</td><td>1</td><td>4</td><td>0</td></tr><tr><td>6</td><td>2</td><td>5</td><td>0</td></tr><tr><td>7</td><td>2</td><td>6</td><td>0</td></tr><tr><td>8</td><td>3</td><td>7</td><td>0</td></tr><tr><td>9</td><td>3</td><td>8</td><td>0</td></tr><tr><td>10</td><td>3</td><td>9</td><td>0</td></tr></table><h3>Bribón/a</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>POD</th></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>2</td><td>0</td><td>2</td><td>0</td></tr><tr><td>3</td><td>1</td><td>3</td><td>0</td></tr><tr><td>4</td><td>1</td><td>4</td><td>0</td></tr><tr><td>5</td><td>2</td><td>5</td><td>0</td></tr><tr><td>6</td><td>2</td><td>6</td><td>0</td></tr><tr><td>7</td><td>3</td><td>7</td><td>0</td></tr><tr><td>8</td><td>3</td><td>8</td><td>0</td></tr><tr><td>9</td><td>4</td><td>9</td><td>0</td></tr><tr><td>10</td><td>5</td><td>10</td><td>0</td></tr></table><h3>Brujo/a</h3><table><tr><th>Nivel</th><th>ATQ</th><th>INS</th><th>POD</th></tr><tr><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><td>2</td><td>0</td><td>2</td><td>3</td></tr><tr><td>3</td><td>0</td><td>3</td><td>4</td></tr><tr><td>4</td><td>1</td><td>4</td><td>5</td></tr><tr><td>5</td><td>1</td><td>5</td><td>6</td></tr><tr><td>6</td><td>2</td><td>6</td><td>7</td></tr><tr><td>7</td><td>2</td><td>7</td><td>8</td></tr><tr><td>8</td><td>3</td><td>8</td><td>9</td></tr><tr><td>9</td><td>3</td><td>9</td><td>10</td></tr><tr><td>10</td><td>3</td><td>10</td><td>11</td></tr></table>",
+    "format": 1
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

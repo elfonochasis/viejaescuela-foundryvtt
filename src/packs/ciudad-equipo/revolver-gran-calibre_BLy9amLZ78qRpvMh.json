@@ -1,0 +1,59 @@
+{
+ "_id": "BLy9amLZ78qRpvMh",
+ "_key": "!items!BLy9amLZ78qRpvMh",
+ "name": "Revólver gran calibre",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/ciudad/revolver.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d10",
+  "danoLejano": "",
+  "modos": {
+   "TT": "1d10"
+  },
+  "alcance": 25,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 6,
+   "max": 6
+  },
+  "dadoMunicion": "d6",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "600 $",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

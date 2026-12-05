@@ -1,0 +1,48 @@
+{
+ "_id": "9miEPVp6zCJ7IRMH",
+ "_key": "!items!9miEPVp6zCJ7IRMH",
+ "name": "Rayo de energía",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/mascara/fireball.svg",
+ "system": {
+  "descripcion": "<p>Disparas energía pura: ataque a distancia de 1d6 más tu nivel.</p>",
+  "tipo": "poder",
+  "activo": true,
+  "coste": {
+   "recurso": "ene",
+   "cantidad": 1
+  },
+  "dano": "1d6+@nivel",
+  "curacion": false,
+  "ataque": "dis",
+  "escala": "nivel",
+  "clase": "Elemental",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "mascara"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "ZM5AHkLlCNhhy8xl",
+ "_key": "!items!ZM5AHkLlCNhhy8xl",
+ "name": "Falta de empatía",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/cyber/android-mask.svg",
+ "system": {
+  "tipo": "tara",
+  "descripcion": "<p>Comunicación, relaciones sociales y CAR con desventaja; pierdes los talentos de tipo social.</p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

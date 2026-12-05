@@ -1,0 +1,72 @@
+{
+ "_id": "YLqSgfLapOd5E4ot",
+ "_key": "!actors!YLqSgfLapOd5E4ot",
+ "name": "Hombre lobo",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/verano/werewolf.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 0,
+  "ins": 0,
+  "des": 13,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "verano",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Garras 1d3 y fauces 1d6 con luna llena. Vulnerable a la plata (doble daño).</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "prototypeToken": {
+  "name": "Hombre lobo",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/verano/werewolf.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "_id": "hMswqahKb7HUFxro",
+ "_key": "!items!hMswqahKb7HUFxro",
+ "name": "Guantes sanadores de Buda",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/pulp/heart-plus.svg",
+ "system": {
+  "descripcion": "<p>Activación 2 pP! por uso. Curan 2d4 PV.</p>",
+  "tipo": "objeto",
+  "activo": true,
+  "coste": {
+   "recurso": "pulp",
+   "cantidad": 2
+  },
+  "dano": "2d4",
+  "curacion": true,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

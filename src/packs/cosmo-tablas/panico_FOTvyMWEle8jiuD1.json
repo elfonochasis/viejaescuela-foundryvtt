@@ -1,0 +1,198 @@
+{
+ "_id": "FOTvyMWEle8jiuD1",
+ "_key": "!tables!FOTvyMWEle8jiuD1",
+ "name": "Pánico",
+ "img": "systems/vieja-escuela/icons/cosmo/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d6",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "NFeRrAmefyEOpKMf",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.NFeRrAmefyEOpKMf",
+   "type": "text",
+   "name": "El miedo te dispara",
+   "description": "El miedo te dispara: todo lo que hagas en esta escena va con ventaja.",
+   "text": "El miedo te dispara: todo lo que hagas en esta escena va con ventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "adrenalina"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0BML64wtFbJfwWWj",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.0BML64wtFbJfwWWj",
+   "type": "text",
+   "name": "Respiras hondo y sigues",
+   "description": "Respiras hondo y sigues: sin efecto.",
+   "text": "Respiras hondo y sigues: sin efecto.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "D47opdDWqUOLFEdE",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.D47opdDWqUOLFEdE",
+   "type": "text",
+   "name": "Te falta el aire y te tiemblan las manos",
+   "description": "Te falta el aire y te tiemblan las manos: desventaja en todo durante la escena.",
+   "text": "Te falta el aire y te tiemblan las manos: desventaja en todo durante la escena.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "hiperventilando"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "WD920YTRY2dOYeMc",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.WD920YTRY2dOYeMc",
+   "type": "text",
+   "name": "Pasas el asalto chillando; quien te oiga pierde 1 PC.",
+   "description": "Pasas el asalto chillando; quien te oiga pierde 1 PC.",
+   "text": "Pasas el asalto chillando; quien te oiga pierde 1 PC.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "hKqb5YL1WS0RVkFy",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.hKqb5YL1WS0RVkFy",
+   "type": "text",
+   "name": "Te quedas helado",
+   "description": "Te quedas helado: no actúas hasta que acabe la escena.",
+   "text": "Te quedas helado: no actúas hasta que acabe la escena.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "paralizado-miedo"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Eg55QAiPaHCrLKeN",
+   "_key": "!tables.results!FOTvyMWEle8jiuD1.Eg55QAiPaHCrLKeN",
+   "type": "text",
+   "name": "Sales corriendo y golpeas a quien se cruce; si algo te corta",
+   "description": "Sales corriendo y golpeas a quien se cruce; si algo te corta el paso, te haces 1d4 contra él.",
+   "text": "Sales corriendo y golpeas a quien se cruce; si algo te corta el paso, te haces 1d4 contra él.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "huida"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cosmo"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

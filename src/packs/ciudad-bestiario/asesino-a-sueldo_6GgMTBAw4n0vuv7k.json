@@ -1,0 +1,65 @@
+{
+ "_id": "6GgMTBAw4n0vuv7k",
+ "_key": "!actors!6GgMTBAw4n0vuv7k",
+ "name": "Asesino a sueldo",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 10,
+   "max": 10,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 3,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [],
+  "ambientacion": "ciudad",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>+1 ATQ y daño con dos pistolas; ignora la desventaja del segundo ataque.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "prototypeToken": {
+  "name": "Asesino a sueldo",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

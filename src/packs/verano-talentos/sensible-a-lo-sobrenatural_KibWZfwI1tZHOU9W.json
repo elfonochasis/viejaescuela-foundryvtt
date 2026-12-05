@@ -1,0 +1,76 @@
+{
+ "_id": "KibWZfwI1tZHOU9W",
+ "_key": "!items!KibWZfwI1tZHOU9W",
+ "name": "Sensible a lo sobrenatural",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/verano/triple-corn.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en pruebas de Inteligencia o Empollón relacionadas con lo sobrenatural.</p>",
+  "restriccion": "Bicho raro",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:empollon",
+    "efecto": "ventaja",
+    "condicion": "lo sobrenatural"
+   },
+   {
+    "ambito": "atributo:int",
+    "efecto": "ventaja",
+    "condicion": "lo sobrenatural"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "verano"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

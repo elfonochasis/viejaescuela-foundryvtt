@@ -1,0 +1,84 @@
+{
+ "_id": "tq8PfNncLb7QxCoR",
+ "_key": "!actors!tq8PfNncLb7QxCoR",
+ "name": "Bandido / Salteador de caminos",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/japon/hood.svg",
+ "system": {
+  "nivel": 0,
+  "pv": {
+   "valor": 8,
+   "max": 8,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 1,
+  "ins": 0,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Kama",
+    "dano": "1d4+1",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Yumi",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Yari",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "japon",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Armadura media.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "japon"
+  }
+ },
+ "prototypeToken": {
+  "name": "Bandido / Salteador de caminos",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/japon/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

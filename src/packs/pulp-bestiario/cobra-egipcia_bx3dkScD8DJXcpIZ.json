@@ -1,0 +1,72 @@
+{
+ "_id": "bx3dkScD8DJXcpIZ",
+ "_key": "!actors!bx3dkScD8DJXcpIZ",
+ "name": "Cobra egipcia",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/pulp/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 3,
+   "max": 3,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d3",
+    "bono": null,
+    "notas": "veneno: Instintos CON 14+"
+   }
+  ],
+  "ambientacion": "pulp",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "pulp"
+  }
+ },
+ "prototypeToken": {
+  "name": "Cobra egipcia",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/pulp/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

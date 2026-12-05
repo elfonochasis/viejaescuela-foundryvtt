@@ -1,0 +1,72 @@
+{
+ "_id": "DPwohQwBwk3b14uT",
+ "_key": "!actors!DPwohQwBwk3b14uT",
+ "name": "Serpiente de cascabel",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/octopus.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 3,
+   "max": 3,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 13,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d3",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Veneno: la primera víctima mordida supera INS DIF 12 o pierde 1d3 PV por hora hasta extraer el veneno.</p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Serpiente de cascabel",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/octopus.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}
