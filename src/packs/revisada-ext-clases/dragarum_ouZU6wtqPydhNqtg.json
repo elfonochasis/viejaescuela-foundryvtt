@@ -1,0 +1,53 @@
+{
+ "_id": "ouZU6wtqPydhNqtg",
+ "_key": "!items!ouZU6wtqPydhNqtg",
+ "name": "Dragarum",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "eje": "raza",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Regeneración",
+   "Intimidación"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Descendientes de dragones nacidos de un pacto nigromántico; orgullosos y rechazados. MOV 12.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "_id": "blEGriInOn6X9iL8",
+ "_key": "!items!blEGriInOn6X9iL8",
+ "name": "Beretta PM-36",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "2d4",
+  "danoLejano": "",
+  "modos": {
+   "TT": "2d4",
+   "RF": "3d4",
+   "FA": "5d4"
+  },
+  "alcance": 60,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 30,
+   "max": 30
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "1.500 BY",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Encasquillamiento 1. Se oculta en: guardapolvo.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

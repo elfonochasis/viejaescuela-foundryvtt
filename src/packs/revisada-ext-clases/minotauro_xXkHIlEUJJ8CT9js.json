@@ -1,0 +1,53 @@
+{
+ "_id": "xXkHIlEUJJ8CT9js",
+ "_key": "!items!xXkHIlEUJJ8CT9js",
+ "name": "Minotauro",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "eje": "raza",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Tozudez",
+   "Embestida"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Fieros y honorables, desconfían de casi todos salvo de los enanos. MOV 12.</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

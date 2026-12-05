@@ -1,0 +1,198 @@
+{
+ "_id": "cOi0DQDi7PrTsdrQ",
+ "_key": "!tables!cOi0DQDi7PrTsdrQ",
+ "name": "Escaramuza rápida",
+ "img": "systems/vieja-escuela/icons/cyber/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "tGdLL832GuERRwRO",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.tGdLL832GuERRwRO",
+   "type": "text",
+   "name": "Pifia",
+   "description": "Pifia: recibes el daño del enemigo dos veces y te retiras.",
+   "text": "Pifia: recibes el daño del enemigo dos veces y te retiras.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "DN2FrLtM0c8Rvw7c",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.DN2FrLtM0c8Rvw7c",
+   "type": "text",
+   "name": "Fallo",
+   "description": "Fallo: recibes el daño dos veces y superas la amenaza, o una vez y te retiras.",
+   "text": "Fallo: recibes el daño dos veces y superas la amenaza, o una vez y te retiras.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    11
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qSlCpbcW8zsNiJgu",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.qSlCpbcW8zsNiJgu",
+   "type": "text",
+   "name": "Recibes el daño una vez y superas la amenaza, o ninguno y te",
+   "description": "Recibes el daño una vez y superas la amenaza, o ninguno y te retiras.",
+   "text": "Recibes el daño una vez y superas la amenaza, o ninguno y te retiras.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    12,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "cpYZJ0cM32Nk1uAB",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.cpYZJ0cM32Nk1uAB",
+   "type": "text",
+   "name": "Sin daño y superas la amenaza.",
+   "description": "Sin daño y superas la amenaza.",
+   "text": "Sin daño y superas la amenaza.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    17
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "JLlVxAGaGO34ECSD",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.JLlVxAGaGO34ECSD",
+   "type": "text",
+   "name": "Sin daño, superas la amenaza y reduces en una vez el daño de",
+   "description": "Sin daño, superas la amenaza y reduces en una vez el daño de un compañero.",
+   "text": "Sin daño, superas la amenaza y reduces en una vez el daño de un compañero.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    18,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "5yZfwDSj6pbWwwaj",
+   "_key": "!tables.results!cOi0DQDi7PrTsdrQ.5yZfwDSj6pbWwwaj",
+   "type": "text",
+   "name": "Crítico",
+   "description": "Crítico: además todos tus compañeros reducen en una vez su daño.",
+   "text": "Crítico: además todos tus compañeros reducen en una vez su daño.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

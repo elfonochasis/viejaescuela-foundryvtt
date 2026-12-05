@@ -1,0 +1,78 @@
+{
+ "_id": "3W7NtmnJLdg4ySXV",
+ "_key": "!actors!3W7NtmnJLdg4ySXV",
+ "name": "Escorpión gigante",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 15,
+   "max": 15,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 12,
+  "ataques": [
+   {
+    "nombre": "Pinzas",
+    "dano": "1d6+1",
+    "bono": 3,
+    "notas": ""
+   },
+   {
+    "nombre": "Aguijón",
+    "dano": "1d4",
+    "bono": 3,
+    "notas": "1/combate; +2d8 si falla Instintos CON 14"
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Escorpión gigante",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

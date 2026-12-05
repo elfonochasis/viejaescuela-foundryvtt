@@ -1,0 +1,40 @@
+{
+ "_id": "4ZkSgCy7Jec9dRwc",
+ "_key": "!items!4ZkSgCy7Jec9dRwc",
+ "name": "Ungüento curativo",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/peplum/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "2 m.o.",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Tras el descanso diario, el paciente recupera 2 PV extra. Efecto secundario: ninguno. Peligrosidad: nula.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

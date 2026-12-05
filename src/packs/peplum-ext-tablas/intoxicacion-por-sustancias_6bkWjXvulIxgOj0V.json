@@ -1,0 +1,170 @@
+{
+ "_id": "6bkWjXvulIxgOj0V",
+ "_key": "!tables!6bkWjXvulIxgOj0V",
+ "name": "Intoxicación por sustancias",
+ "img": "systems/vieja-escuela/icons/peplum/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "WY2JfDgUD6A594DW",
+   "_key": "!tables.results!6bkWjXvulIxgOj0V.WY2JfDgUD6A594DW",
+   "type": "text",
+   "name": "1d6 de daño no letal.",
+   "description": "1d6 de daño no letal.",
+   "text": "1d6 de daño no letal.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "OEfRuA1k8J0t88i7",
+   "_key": "!tables.results!6bkWjXvulIxgOj0V.OEfRuA1k8J0t88i7",
+   "type": "text",
+   "name": "2d6 de daño no letal.",
+   "description": "2d6 de daño no letal.",
+   "text": "2d6 de daño no letal.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "U7zDaaZnhY4kcgMK",
+   "_key": "!tables.results!6bkWjXvulIxgOj0V.U7zDaaZnhY4kcgMK",
+   "type": "text",
+   "name": "2d6 de daño letal.",
+   "description": "2d6 de daño letal.",
+   "text": "2d6 de daño letal.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "EiBhCutpZ1Dr0IoQ",
+   "_key": "!tables.results!6bkWjXvulIxgOj0V.EiBhCutpZ1Dr0IoQ",
+   "type": "text",
+   "name": "2d6 de daño letal y una secuela permanente a elección del DJ",
+   "description": "2d6 de daño letal y una secuela permanente a elección del DJ.",
+   "text": "2d6 de daño letal y una secuela permanente a elección del DJ.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "R9rWD5wQ6fgGlCax",
+   "_key": "!tables.results!6bkWjXvulIxgOj0V.R9rWD5wQ6fgGlCax",
+   "type": "text",
+   "name": "Muerte súbita.",
+   "description": "Muerte súbita.",
+   "text": "Muerte súbita.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    30
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

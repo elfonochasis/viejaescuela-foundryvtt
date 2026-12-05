@@ -1,0 +1,40 @@
+{
+ "_id": "p0Z8WhsVAc536ZlP",
+ "_key": "!items!p0Z8WhsVAc536ZlP",
+ "name": "Protocolo de dron",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/cyber/sake-bottle.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "2.000 BY",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Puntería inteligente (+1 ATQ, hasta +3), autoprotección, búsqueda de objetivos (+1 percepción, hasta +3), manipulación electromecánica, diagnóstico (reparar a 12), OptiCamo (+2 a detectarlo) o kamikaze (1d6/2d6/3d6 según tamaño).</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "8ygZPodXG9hZMi5U",
+ "_key": "!items!8ygZPodXG9hZMi5U",
+ "name": "Supresión de recuerdos",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/cyber/android-mask.svg",
+ "system": {
+  "tipo": "tara",
+  "descripcion": "<p>Pierdes 2 puntos de habilidad ya repartidos.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

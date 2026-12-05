@@ -1,0 +1,40 @@
+{
+ "_id": "CUoqHdesjWmEIn8E",
+ "_key": "!items!CUoqHdesjWmEIn8E",
+ "name": "Cerveza de trigo de Castroburdo",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/revisada/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "1 mp",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>+1 a Comunicación mientras te dura la pinta.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "p12lppSYw9eTbduf",
+ "_key": "!items!p12lppSYw9eTbduf",
+ "name": "Furia de MAPPO",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Como acción gratuita, +2 al daño cuerpo a cuerpo y la mitad del daño físico recibido durante 10 asaltos o hasta que dejes de atacar. Después quedas fatigado (desventaja física). Dos veces al día por cada 3 niveles.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "restriccion": "Elephantman",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

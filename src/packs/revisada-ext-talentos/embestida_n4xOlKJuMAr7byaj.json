@@ -1,0 +1,65 @@
+{
+ "_id": "n4xOlKJuMAr7byaj",
+ "_key": "!items!n4xOlKJuMAr7byaj",
+ "name": "Embestida",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Puedes atacar con los cuernos en vez de con un arma: 1d6, o 1d6+2 si cargas.</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>",
+  "restriccion": "Cabrónido / Minotauro",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

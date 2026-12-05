@@ -1,0 +1,65 @@
+{
+ "_id": "MZdoXp2u7SmZHU9l",
+ "_key": "!items!MZdoXp2u7SmZHU9l",
+ "name": "Defensa hoplita",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Con escudo o arma de asta, por 1 PEP haces una parada extraordinaria ante un golpe cuerpo a cuerpo que no sea por sorpresa. Si el arma o escudo aguanta, recuperas el PEP (una vez por asalto). Un arma media se rompe con 7 de daño; una pesada, con 9.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El espartano</em></p>",
+  "restriccion": "Espartano",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

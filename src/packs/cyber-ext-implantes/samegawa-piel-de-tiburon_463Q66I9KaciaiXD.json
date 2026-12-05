@@ -1,0 +1,35 @@
+{
+ "_id": "463Q66I9KaciaiXD",
+ "_key": "!items!463Q66I9KaciaiXD",
+ "name": "Samegawa (piel de tiburón)",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>+2 DEF; piel gruesa y áspera.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "alma": 1,
+  "precio": "7.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "_id": "dVg4WrWCBKlFTfoX",
+ "_key": "!journal!dVg4WrWCBKlFTfoX",
+ "name": "¡Arrr! · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "9WHMjRZPFM54aUVN",
+   "_key": "!journal.pages!dVg4WrWCBKlFTfoX.9WHMjRZPFM54aUVN",
+   "name": "Palanquetas y metralla",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Al disparar los cañones (Alerta + Maniobrabilidad), el atacante puede elegir otra munición si la lleva; con éxito no tira daño de casco, sino:</p><p><strong>Palanquetas</strong>: el blanco pierde 1 Velocidad y 2 Maniobrabilidad (como mucho tantas veces como mástiles tenga) y quien esté en las velas supera Instintos + Alerta o cae (1d4; con pifia, al agua).</p><p><strong>Metralla</strong> (solo a rango de impacto): el blanco pierde 1 de Eficiencia, hasta que la tenga a la mitad, y la gente expuesta en velas, cubierta, cañones o timón supera Instintos + Alerta o recibe 1d8.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

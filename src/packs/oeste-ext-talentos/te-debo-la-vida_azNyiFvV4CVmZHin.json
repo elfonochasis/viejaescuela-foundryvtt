@@ -1,0 +1,65 @@
+{
+ "_id": "azNyiFvV4CVmZHin",
+ "_key": "!items!azNyiFvV4CVmZHin",
+ "name": "Te debo la vida",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Salvaste a alguien influyente (bandido, sheriff, jefe nativo…) y te debe un favor.</p><p class=\"ve-fuente\"><em>Fuente: Cuatro nuevas clases para Salvaje Oeste (orthanc)</em></p>",
+  "restriccion": "Barbero",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

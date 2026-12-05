@@ -1,0 +1,55 @@
+{
+ "_id": "iv1ewjUCHa3l4PgF",
+ "_key": "!actors!iv1ewjUCHa3l4PgF",
+ "name": "Corbeta",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "system": {
+  "ambientacion": "arrr",
+  "tipo": "barco",
+  "tamano": "Grande",
+  "velocidad": 4,
+  "maniobrabilidad": 0,
+  "aguante": {
+   "valor": 12,
+   "max": 12
+  },
+  "tripulacion": {
+   "valor": 6,
+   "max": 6
+  },
+  "potencia": "1d8",
+  "def": 10,
+  "notas": "<p>Buque de guerra rápido, para escoltas y vigilancia de costas.</p><p>Mástiles: 3.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Corbeta",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

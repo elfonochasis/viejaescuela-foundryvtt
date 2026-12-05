@@ -1,0 +1,40 @@
+{
+ "_id": "DRjhuZ0FCakkGqzm",
+ "_key": "!items!DRjhuZ0FCakkGqzm",
+ "name": "Sangre de los dioses",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/peplum/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "10 m.o.",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>8 horas inmune al estado dolido; por 1 PEP ignoras el daño de un ataque (decide antes de tirar). Efecto secundario: desventaja en trabajos manuales finos mientras dura. Peligrosidad: +3.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

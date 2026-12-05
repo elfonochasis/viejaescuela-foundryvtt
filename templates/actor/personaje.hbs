@@ -111,55 +111,10 @@
 
   {{!-- ============ TALENTOS ============ --}}
   <section class="tab ve-tab {{tabs.talentos.cssClass}}" data-group="primary" data-tab="talentos">
-    <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Talentos
-        <span class="ve-acciones-titulo">
-          <a data-action="abrirCompendio" data-pack="talentos" data-tooltip="Abrir el compendio de talentos"><i class="fa-solid fa-book-open"></i></a>
-          {{#if editable}}<a data-action="crearItem" data-tipo="talento" data-tooltip="Nuevo talento"><i class="fa-solid fa-plus"></i></a>{{/if}}
-        </span>
-      </h3>
-      <ul class="ve-cartas">
-        {{#each objetos.talentos}}
-        <li class="ve-carta" data-item-id="{{id}}" draggable="true">
-          <header>
-            <img src="{{img}}" alt="">
-            <h4><a data-action="usarItem">{{name}}</a></h4>
-            {{#if tieneUsos}}<span class="ve-usos" data-action="usoItem" data-tooltip="Clic: gastar · Mayús+clic: recuperar">{{#each usosLista}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</span>{{/if}}
-            <span class="ve-controles"><a data-action="chatItem" data-tooltip="Al chat"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
-          </header>
-          <div class="ve-carta-texto">{{{desc}}}</div>
-          {{#if etiquetas.length}}<footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>{{/if}}
-        </li>
-        {{else}}
-        <li class="ve-vacio">Arrastra talentos desde el compendio de {{amb.corto}}.</li>
-        {{/each}}
-      </ul>
-    </section>
+    {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true vacio=(ve-concat "Arrastra talentos desde el compendio de " amb.corto ".")}}
     {{#if mostrarPoderes}}
-    <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Poderes y magia
-        <span class="ve-acciones-titulo">
-          <a data-action="abrirCompendio" data-pack="poderes" data-tooltip="Abrir el compendio de poderes"><i class="fa-solid fa-book-open"></i></a>
-          {{#if editable}}<a data-action="crearItem" data-tipo="poder" data-tooltip="Nuevo poder"><i class="fa-solid fa-plus"></i></a>{{/if}}
-        </span>
-      </h3>
-      {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
-      <ul class="ve-cartas">
-        {{#each objetos.poderes}}
-        <li class="ve-carta ve-poder" data-item-id="{{id}}" draggable="true">
-          <header>
-            <img src="{{img}}" alt="">
-            <h4><a data-action="usarItem" data-tooltip="Usar">{{name}}</a></h4>
-            <span class="ve-controles"><a data-action="chatItem"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
-          </header>
-          <div class="ve-carta-texto">{{{desc}}}</div>
-          {{#if etiquetas.length}}<footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>{{/if}}
-        </li>
-        {{else}}
-        <li class="ve-vacio">Sin poderes.</li>
-        {{/each}}
-      </ul>
-    </section>
+    {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
+    {{> ve-lista-objetos titulo="Poderes y magia" tipo="poder" lista=objetos.poderes pack="poderes" packExt=extPacks.poderes poderes=true vacio="Sin poderes."}}
     {{/if}}
   </section>
 
@@ -182,29 +137,15 @@
         {{/if}}
       </div>
     </div>
-    {{> ve-lista-objetos titulo="Armas" tipo="arma" lista=objetos.armas pack="equipo" armas=true}}
-    {{> ve-lista-objetos titulo="Protecciones" tipo="armadura" lista=objetos.armaduras pack="equipo" armaduras=true}}
-    {{> ve-lista-objetos titulo="Equipo" tipo="equipo" lista=objetos.equipo pack="equipo" equipo=true}}
+    {{> ve-lista-objetos titulo="Armas" tipo="arma" lista=objetos.armas pack="equipo" packExt=extPacks.armas armas=true}}
+    {{> ve-lista-objetos titulo="Protecciones" tipo="armadura" lista=objetos.armaduras pack="equipo" packExt=extPacks.armaduras armaduras=true}}
+    {{> ve-lista-objetos titulo="Equipo" tipo="equipo" lista=objetos.equipo pack="equipo" packExt=extPacks.objetos equipo=true}}
   </section>
 
   {{!-- ============ IMPLANTES ============ --}}
   {{#if tabs.implantes}}
   <section class="tab ve-tab {{tabs.implantes.cssClass}}" data-group="primary" data-tab="implantes">
-    <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Implantes <span class="hint">{{system.implantesCuenta}} instalados</span>
-        <span class="ve-acciones-titulo"><a data-action="abrirCompendio" data-pack="implantes"><i class="fa-solid fa-book-open"></i></a></span></h3>
-      <ul class="ve-cartas">
-        {{#each objetos.implantes}}
-        <li class="ve-carta ve-implante {{#if system.averiado}}averiado{{/if}}" data-item-id="{{id}}">
-          <header><img src="{{img}}" alt=""><h4><a data-action="chatItem">{{name}}</a></h4>
-            <label class="ve-check" data-tooltip="Falla el mantenimiento: pierde sus beneficios"><input type="checkbox" {{#if system.averiado}}checked{{/if}} data-action="toggleItem" data-campo="system.averiado"> averiado</label>
-            <span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></header>
-          <div class="ve-carta-texto">{{{desc}}}</div>
-          <footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>
-        </li>
-        {{else}}<li class="ve-vacio">Carne y hueso. Por ahora.</li>{{/each}}
-      </ul>
-    </section>
+    {{> ve-lista-objetos titulo="Implantes" extra=(ve-concat system.implantesCuenta " instalados") tipo="implante" lista=objetos.implantes pack="implantes" packExt=extPacks.implantes implantes=true vacio="Carne y hueso. Por ahora."}}
   </section>
   {{/if}}
 
@@ -218,16 +159,9 @@
         </span>
       </h3>
       {{#each rasgosPorTipo}}
-      <h4 class="ve-subtitulo">{{tipo}}</h4>
-      <ul class="ve-cartas">
-        {{#each items}}
-        <li class="ve-carta ve-rasgo" data-item-id="{{id}}"><header><img src="{{img}}" alt=""><h4><a data-action="chatItem">{{name}}</a></h4>
-          <span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></header>
-          <div class="ve-carta-texto">{{{desc}}}</div></li>
-        {{/each}}
-      </ul>
+      {{> ve-lista-objetos titulo=tipo tipo="rasgo" lista=items rasgos=true amb=../amb editable=../editable}}
       {{else}}
-      <p class="ve-vacio">Sin secuelas, fobias, taras ni cicatrices… de momento.</p>
+      <p class="ve-vacio">Sin secuelas, fobias, taras ni cicatrices… de momento. <span class="hint">Arrastra rasgos desde el compendio.</span></p>
       {{/each}}
     </section>
   </section>

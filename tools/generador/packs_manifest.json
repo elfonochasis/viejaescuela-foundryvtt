@@ -97,6 +97,142 @@
    }
   },
   {
+   "name": "revisada-ext-clases",
+   "label": "Vieja Escuela · Expandido · Clases y orígenes",
+   "path": "packs/revisada-ext-clases",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-talentos",
+   "label": "Vieja Escuela · Expandido · Talentos",
+   "path": "packs/revisada-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-poderes",
+   "label": "Vieja Escuela · Expandido · Poderes y magia",
+   "path": "packs/revisada-ext-poderes",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-bestiario",
+   "label": "Vieja Escuela · Expandido · Bestiario",
+   "path": "packs/revisada-ext-bestiario",
+   "type": "Actor",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-tablas",
+   "label": "Vieja Escuela · Expandido · Tablas",
+   "path": "packs/revisada-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-armas",
+   "label": "Vieja Escuela · Expandido · Armas",
+   "path": "packs/revisada-ext-armas",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-objetos",
+   "label": "Vieja Escuela · Expandido · Equipo y objetos",
+   "path": "packs/revisada-ext-objetos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "revisada-ext-reglas",
+   "label": "Vieja Escuela · Expandido · Reglas opcionales",
+   "path": "packs/revisada-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "revisada",
+     "expandido": true
+    }
+   }
+  },
+  {
    "name": "japon-clases",
    "label": "Japón Feudal · Clases y orígenes",
    "path": "packs/japon-clases",
@@ -353,6 +489,91 @@
    }
   },
   {
+   "name": "oeste-ext-clases",
+   "label": "Salvaje Oeste · Expandido · Clases y orígenes",
+   "path": "packs/oeste-ext-clases",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "oeste",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "oeste-ext-talentos",
+   "label": "Salvaje Oeste · Expandido · Talentos",
+   "path": "packs/oeste-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "oeste",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "oeste-ext-bestiario",
+   "label": "Salvaje Oeste · Expandido · Bestiario",
+   "path": "packs/oeste-ext-bestiario",
+   "type": "Actor",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "oeste",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "oeste-ext-objetos",
+   "label": "Salvaje Oeste · Expandido · Equipo y objetos",
+   "path": "packs/oeste-ext-objetos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "oeste",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "oeste-ext-reglas",
+   "label": "Salvaje Oeste · Expandido · Reglas opcionales",
+   "path": "packs/oeste-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "oeste",
+     "expandido": true
+    }
+   }
+  },
+  {
    "name": "zombies-clases",
    "label": "Zombies · Clases y orígenes",
    "path": "packs/zombies-clases",
@@ -545,6 +766,142 @@
    }
   },
   {
+   "name": "ciudad-ext-clases",
+   "label": "Vieja Ciudad · Expandido · Clases y orígenes",
+   "path": "packs/ciudad-ext-clases",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-talentos",
+   "label": "Vieja Ciudad · Expandido · Talentos",
+   "path": "packs/ciudad-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-poderes",
+   "label": "Vieja Ciudad · Expandido · Poderes y magia",
+   "path": "packs/ciudad-ext-poderes",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-bestiario",
+   "label": "Vieja Ciudad · Expandido · Bestiario",
+   "path": "packs/ciudad-ext-bestiario",
+   "type": "Actor",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-tablas",
+   "label": "Vieja Ciudad · Expandido · Tablas",
+   "path": "packs/ciudad-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-armas",
+   "label": "Vieja Ciudad · Expandido · Armas",
+   "path": "packs/ciudad-ext-armas",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-objetos",
+   "label": "Vieja Ciudad · Expandido · Equipo y objetos",
+   "path": "packs/ciudad-ext-objetos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "ciudad-ext-reglas",
+   "label": "Vieja Ciudad · Expandido · Reglas opcionales",
+   "path": "packs/ciudad-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "ciudad",
+     "expandido": true
+    }
+   }
+  },
+  {
    "name": "peplum-clases",
    "label": "Péplum · Clases y orígenes",
    "path": "packs/peplum-clases",
@@ -637,6 +994,108 @@
    "flags": {
     "vieja-escuela": {
      "ambientacion": "peplum"
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-clases",
+   "label": "Péplum · Expandido · Clases y orígenes",
+   "path": "packs/peplum-ext-clases",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-talentos",
+   "label": "Péplum · Expandido · Talentos",
+   "path": "packs/peplum-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-rasgos",
+   "label": "Péplum · Expandido · Secuelas y rasgos",
+   "path": "packs/peplum-ext-rasgos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-tablas",
+   "label": "Péplum · Expandido · Tablas",
+   "path": "packs/peplum-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-objetos",
+   "label": "Péplum · Expandido · Equipo y objetos",
+   "path": "packs/peplum-ext-objetos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "peplum-ext-reglas",
+   "label": "Péplum · Expandido · Reglas opcionales",
+   "path": "packs/peplum-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "peplum",
+     "expandido": true
     }
    }
   },
@@ -833,6 +1292,159 @@
    }
   },
   {
+   "name": "cyber-ext-clases",
+   "label": "Cyberpunk · Expandido · Clases y orígenes",
+   "path": "packs/cyber-ext-clases",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-talentos",
+   "label": "Cyberpunk · Expandido · Talentos",
+   "path": "packs/cyber-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-implantes",
+   "label": "Cyberpunk · Expandido · Implantes",
+   "path": "packs/cyber-ext-implantes",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-rasgos",
+   "label": "Cyberpunk · Expandido · Secuelas y rasgos",
+   "path": "packs/cyber-ext-rasgos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-bestiario",
+   "label": "Cyberpunk · Expandido · Bestiario",
+   "path": "packs/cyber-ext-bestiario",
+   "type": "Actor",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-tablas",
+   "label": "Cyberpunk · Expandido · Tablas",
+   "path": "packs/cyber-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-armas",
+   "label": "Cyberpunk · Expandido · Armas",
+   "path": "packs/cyber-ext-armas",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-objetos",
+   "label": "Cyberpunk · Expandido · Equipo y objetos",
+   "path": "packs/cyber-ext-objetos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "cyber-ext-reglas",
+   "label": "Cyberpunk · Expandido · Reglas opcionales",
+   "path": "packs/cyber-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "cyber",
+     "expandido": true
+    }
+   }
+  },
+  {
    "name": "arrr-clases",
    "label": "¡Arrr! · Clases y orígenes",
    "path": "packs/arrr-clases",
@@ -925,6 +1537,57 @@
    "flags": {
     "vieja-escuela": {
      "ambientacion": "arrr"
+    }
+   }
+  },
+  {
+   "name": "arrr-ext-bestiario",
+   "label": "¡Arrr! · Expandido · Bestiario",
+   "path": "packs/arrr-ext-bestiario",
+   "type": "Actor",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "arrr",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "arrr-ext-tablas",
+   "label": "¡Arrr! · Expandido · Tablas",
+   "path": "packs/arrr-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "arrr",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "arrr-ext-reglas",
+   "label": "¡Arrr! · Expandido · Reglas opcionales",
+   "path": "packs/arrr-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "arrr",
+     "expandido": true
     }
    }
   },
@@ -1028,22 +1691,6 @@
    "name": "mascara-clases",
    "label": "Vieja Máscara · Clases y orígenes",
    "path": "packs/mascara-clases",
-   "type": "Item",
-   "system": "vieja-escuela",
-   "ownership": {
-    "PLAYER": "OBSERVER",
-    "ASSISTANT": "OWNER"
-   },
-   "flags": {
-    "vieja-escuela": {
-     "ambientacion": "mascara"
-    }
-   }
-  },
-  {
-   "name": "mascara-talentos",
-   "label": "Vieja Máscara · Talentos",
-   "path": "packs/mascara-talentos",
    "type": "Item",
    "system": "vieja-escuela",
    "ownership": {
@@ -1217,6 +1864,57 @@
    }
   },
   {
+   "name": "estrella-ext-talentos",
+   "label": "Vieja Estrella · Expandido · Talentos",
+   "path": "packs/estrella-ext-talentos",
+   "type": "Item",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "estrella",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "estrella-ext-tablas",
+   "label": "Vieja Estrella · Expandido · Tablas",
+   "path": "packs/estrella-ext-tablas",
+   "type": "RollTable",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "estrella",
+     "expandido": true
+    }
+   }
+  },
+  {
+   "name": "estrella-ext-reglas",
+   "label": "Vieja Estrella · Expandido · Reglas opcionales",
+   "path": "packs/estrella-ext-reglas",
+   "type": "JournalEntry",
+   "system": "vieja-escuela",
+   "ownership": {
+    "PLAYER": "OBSERVER",
+    "ASSISTANT": "OWNER"
+   },
+   "flags": {
+    "vieja-escuela": {
+     "ambientacion": "estrella",
+     "expandido": true
+    }
+   }
+  },
+  {
    "name": "mitos-clases",
    "label": "Viejos Mitos · Clases y orígenes",
    "path": "packs/mitos-clases",
@@ -1363,6 +2061,23 @@
       "revisada-equipo",
       "revisada-bestiario",
       "revisada-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#efe6d2",
+       "packs": [
+        "revisada-ext-clases",
+        "revisada-ext-talentos",
+        "revisada-ext-poderes",
+        "revisada-ext-bestiario",
+        "revisada-ext-tablas",
+        "revisada-ext-armas",
+        "revisada-ext-objetos",
+        "revisada-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1375,7 +2090,8 @@
       "japon-equipo",
       "japon-bestiario",
       "japon-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Pulp!",
@@ -1388,7 +2104,8 @@
       "pulp-equipo",
       "pulp-bestiario",
       "pulp-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Salvaje Oeste",
@@ -1400,6 +2117,20 @@
       "oeste-equipo",
       "oeste-bestiario",
       "oeste-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#efdcb6",
+       "packs": [
+        "oeste-ext-clases",
+        "oeste-ext-talentos",
+        "oeste-ext-bestiario",
+        "oeste-ext-objetos",
+        "oeste-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1413,7 +2144,8 @@
       "zombies-bestiario",
       "zombies-tablas",
       "zombies-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Vieja Ciudad",
@@ -1426,6 +2158,23 @@
       "ciudad-equipo",
       "ciudad-bestiario",
       "ciudad-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#e0a339",
+       "packs": [
+        "ciudad-ext-clases",
+        "ciudad-ext-talentos",
+        "ciudad-ext-poderes",
+        "ciudad-ext-bestiario",
+        "ciudad-ext-tablas",
+        "ciudad-ext-armas",
+        "ciudad-ext-objetos",
+        "ciudad-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1439,6 +2188,21 @@
       "peplum-equipo",
       "peplum-bestiario",
       "peplum-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#f4efe4",
+       "packs": [
+        "peplum-ext-clases",
+        "peplum-ext-talentos",
+        "peplum-ext-rasgos",
+        "peplum-ext-tablas",
+        "peplum-ext-objetos",
+        "peplum-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1451,7 +2215,8 @@
       "verano-equipo",
       "verano-bestiario",
       "verano-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Cyberpunk",
@@ -1465,6 +2230,24 @@
       "cyber-equipo",
       "cyber-bestiario",
       "cyber-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#19f0ff",
+       "packs": [
+        "cyber-ext-clases",
+        "cyber-ext-talentos",
+        "cyber-ext-implantes",
+        "cyber-ext-rasgos",
+        "cyber-ext-bestiario",
+        "cyber-ext-tablas",
+        "cyber-ext-armas",
+        "cyber-ext-objetos",
+        "cyber-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1478,6 +2261,18 @@
       "arrr-equipo",
       "arrr-bestiario",
       "arrr-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#e8dcc0",
+       "packs": [
+        "arrr-ext-bestiario",
+        "arrr-ext-tablas",
+        "arrr-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1491,7 +2286,8 @@
       "cosmo-bestiario",
       "cosmo-tablas",
       "cosmo-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Vieja Máscara",
@@ -1499,12 +2295,12 @@
      "color": "#e4007c",
      "packs": [
       "mascara-clases",
-      "mascara-talentos",
       "mascara-poderes",
       "mascara-equipo",
       "mascara-bestiario",
       "mascara-referencia"
-     ]
+     ],
+     "folders": []
     },
     {
      "name": "Vieja Estrella",
@@ -1517,6 +2313,18 @@
       "estrella-equipo",
       "estrella-bestiario",
       "estrella-referencia"
+     ],
+     "folders": [
+      {
+       "name": "Expandido",
+       "sorting": "m",
+       "color": "#f6c445",
+       "packs": [
+        "estrella-ext-talentos",
+        "estrella-ext-tablas",
+        "estrella-ext-reglas"
+       ]
+      }
      ]
     },
     {
@@ -1532,7 +2340,8 @@
       "mitos-bestiario",
       "mitos-tablas",
       "mitos-referencia"
-     ]
+     ],
+     "folders": []
     }
    ]
   }

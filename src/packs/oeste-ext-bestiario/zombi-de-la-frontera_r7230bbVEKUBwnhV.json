@@ -1,0 +1,72 @@
+{
+ "_id": "r7230bbVEKUBwnhV",
+ "_key": "!actors!r7230bbVEKUBwnhV",
+ "name": "Zombi de la frontera",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/shambling-zombie.svg",
+ "system": {
+  "nivel": 2,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 11,
+  "atq": 2,
+  "ins": 2,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 8,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "1d6",
+    "bono": 2,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Inmune a efectos mentales.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Zombi de la frontera",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/shambling-zombie.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

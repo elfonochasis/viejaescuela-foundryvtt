@@ -1,0 +1,76 @@
+{
+ "_id": "XlXyW7p4Nur4E85I",
+ "_key": "!items!XlXyW7p4Nur4E85I",
+ "name": "Emboscar",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/ninja-mask.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en Subterfugio para el sigilo; +1d6 al daño contra un blanco desprevenido.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>",
+  "restriccion": "Guerrero nativo",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:subterfugio",
+    "efecto": "ventaja",
+    "condicion": "sigilo"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1d6",
+    "condicion": "desprevenido"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

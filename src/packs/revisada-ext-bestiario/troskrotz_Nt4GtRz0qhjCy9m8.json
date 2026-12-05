@@ -1,0 +1,72 @@
+{
+ "_id": "Nt4GtRz0qhjCy9m8",
+ "_key": "!actors!Nt4GtRz0qhjCy9m8",
+ "name": "Troskrotz",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 3,
+  "pv": {
+   "valor": 13,
+   "max": 13,
+   "formula": "3d8"
+  },
+  "def": 13,
+  "atq": 3,
+  "ins": 3,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque demoníaco",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>«Saco de moscas»: masa putrefacta con una gran boca y tentáculos.</p><p><strong>Talentos demoníacos:</strong> Boca, Nube de insectos, Tentáculo ×2, Regeneración demoníaca.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Troskrotz",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

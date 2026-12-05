@@ -1,0 +1,55 @@
+{
+ "_id": "W2NsBkH95uhTAlxX",
+ "_key": "!actors!W2NsBkH95uhTAlxX",
+ "name": "Carabela",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "system": {
+  "ambientacion": "arrr",
+  "tipo": "barco",
+  "tamano": "Mediano",
+  "velocidad": 1,
+  "maniobrabilidad": 0,
+  "aguante": {
+   "valor": 13,
+   "max": 13
+  },
+  "tripulacion": {
+   "valor": 5,
+   "max": 5
+  },
+  "potencia": "1d6",
+  "def": 10,
+  "notas": "<p>Casco frágil, buena maniobra y bodegas amplias.</p><p>Mástiles: 3.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Carabela",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

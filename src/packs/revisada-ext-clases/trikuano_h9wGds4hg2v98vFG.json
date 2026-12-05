@@ -1,0 +1,53 @@
+{
+ "_id": "h9wGds4hg2v98vFG",
+ "_key": "!items!h9wGds4hg2v98vFG",
+ "name": "Trikuano",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "eje": "raza",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 9,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Olfato agudo",
+   "Bola de púas"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Erizos bípedos tímidos y curiosos que se hacen bola ante el peligro. MOV 9.</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

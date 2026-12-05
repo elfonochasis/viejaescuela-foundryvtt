@@ -3,7 +3,7 @@
     <span class="cab-clip"></span>
     <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
     <div class="cab-cuerpo">
-      <p class="cab-mecanografia">Expediente n.º {{system.nivel}}{{actor.id}} — {{#if principal}}{{principal.name}}{{else}}sin clasificar{{/if}}</p>
+      <p class="cab-mecanografia">Expediente n.º {{actor.id}} — {{#if principal}}{{principal.name}}{{else}}sin clasificar{{/if}}</p>
       <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre del investigador">
       <div class="cab-datos">
         <label><span>Puntos de vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>

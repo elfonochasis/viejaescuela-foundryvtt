@@ -1,0 +1,65 @@
+{
+ "_id": "P4w9Fhv7FxameVpH",
+ "_key": "!items!P4w9Fhv7FxameVpH",
+ "name": "Resucitar muertos",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Cada día levantas tantos esqueletos (PV 4, arma 1d6, DEF 11) o zombis (PV 6, garras 2d4, DEF 9) como la mitad de tu nivel, redondeando hacia arriba. Son inmunes a efectos mentales y, si caen, no hay más hasta el día siguiente.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
+  "restriccion": "Nigromante",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

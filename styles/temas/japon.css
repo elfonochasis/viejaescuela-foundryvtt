@@ -18,7 +18,7 @@
 .ve-tema-japon .ve-carta { background: rgba(255,255,255,.35); border: none; border-left: 3px solid var(--ve-acento-2); }
 .ve-tema-japon .ve-pip, .ve-tema-japon .ve-pips i { border-radius: 0; transform: rotate(45deg) scale(.85); }
 .cab-japon { padding: 14px 18px !important; gap: 16px !important; }
-.cab-japon .cab-columna-vertical { writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; text-overflow: ellipsis; font-family: var(--ve-fuente-titulo); letter-spacing: .25em; background: var(--ve-tinta); color: var(--ve-papel); padding: 8px 4px; align-self: stretch; font-size: 13px; max-height: 120px; overflow: hidden; }
+.cab-japon .cab-columna-vertical { writing-mode: vertical-rl; text-orientation: mixed; white-space: normal; line-height: 1.15; font-family: var(--ve-fuente-titulo); letter-spacing: .14em; background: var(--ve-tinta); color: var(--ve-papel); padding: 8px 4px; align-self: stretch; font-size: 12px; overflow: hidden; display: flex; align-items: center; }
 .cab-japon .cab-retrato { width: 92px !important; height: 116px !important; border: none !important; filter: grayscale(.25) contrast(1.05); box-shadow: 6px 6px 0 var(--ve-acento-2); }
 .cab-japon .cab-nombre { font-size: 32px; font-weight: 600; letter-spacing: .08em; }
 .cab-japon .cab-trazo { height: 9px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 9' preserveAspectRatio='none'><path d='M2 6 C80 1 160 3 240 4 S360 6 398 2 L396 6 C330 8 250 7 180 7 S60 8 4 8Z' fill='%231a1a1a'/></svg>") center / 100% 100% no-repeat; }

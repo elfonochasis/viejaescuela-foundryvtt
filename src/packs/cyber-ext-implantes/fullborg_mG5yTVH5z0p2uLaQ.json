@@ -1,0 +1,35 @@
+{
+ "_id": "mG5yTVH5z0p2uLaQ",
+ "_key": "!items!mG5yTVH5z0p2uLaQ",
+ "name": "Fullborg",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>Cuerpo cibernético completo: FUE, DES y CON 18, +2 al daño cuerpo a cuerpo, MOV 15, +4 DEF, inmune a gases y venenos, dado estructural 1d6 en lugar de PV. −1 Alma, −6 SAB y propiedad de quien lo pagó hasta saldar la deuda.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "alma": 1,
+  "precio": "100.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

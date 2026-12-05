@@ -1,0 +1,76 @@
+{
+ "_id": "YkPz6JZeCc7g9RcI",
+ "_key": "!items!YkPz6JZeCc7g9RcI",
+ "name": "Furia simiesca",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Si te amenazan a ti o a los tuyos, mientras haya enemigos a la vista +1 a atacar y dañar y −2 DEF.</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>",
+  "restriccion": "Kongo",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:*",
+    "efecto": "+1",
+    "condicion": "en furia"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1",
+    "condicion": "en furia"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 4300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

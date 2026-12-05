@@ -1,34 +1,56 @@
-<section class="ve-bloque ve-lista-{{tipo}}">
-  <h3 class="ve-titulo-bloque">{{titulo}}
+{{!-- Lista plegable de objetos. Parámetros: titulo, tipo, lista, pack, packExt, vacio, extra (html de cabecera),
+     y un modo: armas | armaduras | equipo | talentos | poderes | implantes | rasgos --}}
+<section class="ve-bloque ve-lista ve-lista-{{tipo}}" data-drop-tipo="{{tipo}}">
+  <h3 class="ve-titulo-bloque">{{titulo}}{{#if extra}} <span class="hint">{{extra}}</span>{{/if}}
     <span class="ve-acciones-titulo">
-      <a data-action="abrirCompendio" data-pack="{{pack}}" data-tooltip="Abrir el compendio"><i class="fa-solid fa-book-open"></i></a>
-      {{#if editable}}<a data-action="crearItem" data-tipo="{{tipo}}" data-tooltip="Añadir"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      {{#if lista.length}}<a data-action="plegarTodo" data-tooltip="Desplegar o plegar todo"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></a>{{/if}}
+      {{#if pack}}<a data-action="abrirCompendio" data-pack="{{pack}}" data-tooltip="Compendio de {{@root.amb.corto}}"><i class="fa-solid fa-book-open"></i></a>{{/if}}
+      {{#if packExt}}<a data-action="abrirCompendio" data-pack="{{packExt}}" data-tooltip="Compendio expandido"><i class="fa-solid fa-book-medical"></i></a>{{/if}}
+      {{#if @root.editable}}<a data-action="crearItem" data-tipo="{{tipo}}" data-tooltip="Crear nuevo"><i class="fa-solid fa-plus"></i></a>{{/if}}
     </span>
   </h3>
-  <ol class="ve-filas">
+  <ol class="ve-items">
     {{#each lista}}
-    <li class="ve-fila" data-item-id="{{id}}" draggable="true">
-      <img src="{{img}}" alt="">
-      <a class="ve-fila-nombre" data-action="usarItem" data-tooltip="{{#if ../armas}}Atacar{{else if system.dadoUso}}Tirar dado de uso{{else}}Usar / mostrar{{/if}}">{{name}}</a>
-      {{#if ../armas}}
-        <span class="ve-celda ve-celda-atq">{{atq}}</span>
-        <span class="ve-celda ve-celda-dano">{{system.dano}}</span>
-        <span class="ve-celda ve-celda-extra">{{#if modos}}{{modos}}{{else if system.alcance}}{{system.alcance}} m{{/if}}{{#if system.trabado}} · trab. {{system.trabado}}{{/if}}</span>
-        {{#if system.dadoMunicion}}<span class="ve-dado-uso" data-tooltip="Dado de munición">{{system.dadoMunicion}}</span>{{/if}}
-      {{/if}}
-      {{#if ../armaduras}}
-        <span class="ve-celda">+{{system.def}}</span><span class="ve-celda ve-celda-extra">{{system.tipo}}</span>
-        <label class="ve-check" data-tooltip="Equipada"><input type="checkbox" {{#if system.equipada}}checked{{/if}} data-action="toggleItem" data-campo="system.equipada"></label>
-      {{/if}}
-      {{#if ../equipo}}
-        <span class="ve-celda" data-tooltip="Cantidad">×{{system.cantidad}}</span>
-        {{#if system.dadoUso}}<span class="ve-dado-uso" data-tooltip="Dado de uso">{{system.dadoUso}}</span>{{/if}}
-        {{#if system.cura}}<span class="ve-etiqueta">cura {{system.cura}}</span>{{/if}}
-      {{/if}}
-      <span class="ve-controles"><a data-action="chatItem"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
+    <li class="ve-item {{#if abierto}}abierto{{/if}} {{#if system.averiado}}averiado{{/if}} {{#if apagado}}apagado{{/if}}" data-item-id="{{id}}" draggable="true">
+      <div class="ve-item-cabecera">
+        <a class="ve-item-img" data-action="usarItem" data-tooltip="{{#if ../armas}}Atacar{{else if system.dadoUso}}Tirar dado de uso{{else if ../poderes}}Usar el poder{{else}}Usar o mostrar{{/if}}">
+          <img src="{{img}}" alt=""><i class="fa-solid {{#if ../armas}}fa-crosshairs{{else}}fa-dice-d20{{/if}}"></i>
+        </a>
+        <a class="ve-item-nombre" data-action="alternarItem" aria-expanded="{{#if abierto}}true{{else}}false{{/if}}">
+          <span>{{name}}</span>{{#if sub}}<small>{{sub}}</small>{{/if}}
+        </a>
+        {{#if ../armas}}
+          <span class="ve-celda ve-celda-atq">{{atq}}</span>
+          <span class="ve-celda ve-celda-dano">{{system.dano}}</span>
+          <span class="ve-celda ve-celda-extra">{{#if modos}}{{modos}}{{else if system.alcance}}{{system.alcance}} m{{/if}}{{#if system.trabado}} · trab. {{system.trabado}}{{/if}}</span>
+          <span class="ve-celda-municion">{{#if system.dadoMunicion}}<span class="ve-dado-uso" data-tooltip="Dado de munición">{{system.dadoMunicion}}</span>{{/if}}</span>
+        {{/if}}
+        {{#if ../armaduras}}
+          <span class="ve-celda" data-tooltip="Defensa">+{{system.def}}</span><span class="ve-celda ve-celda-extra">{{system.tipo}}</span>
+          <label class="ve-interruptor" data-tooltip="Equipada"><input type="checkbox" {{#if system.equipada}}checked{{/if}} data-action="toggleItem" data-campo="system.equipada"><i></i></label>
+        {{/if}}
+        {{#if ../equipo}}
+          {{#if system.dadoUso}}<span class="ve-dado-uso" data-tooltip="Dado de uso">{{system.dadoUso}}</span>{{/if}}
+          <span class="ve-cantidad" data-tooltip="Clic: −1 · Mayús+clic: +1"><a data-action="cantidad" data-paso="-1">−</a><b>{{system.cantidad}}</b><a data-action="cantidad" data-paso="1">+</a></span>
+        {{/if}}
+        {{#if ../implantes}}
+          <label class="ve-interruptor ve-interruptor-alerta" data-tooltip="Averiado: pierde sus beneficios"><input type="checkbox" {{#if system.averiado}}checked{{/if}} data-action="toggleItem" data-campo="system.averiado"><i></i></label>
+        {{/if}}
+        {{#if tieneUsos}}<span class="ve-usos" data-action="usoItem" data-tooltip="Clic: gastar · Mayús+clic: recuperar">{{#each usosLista}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</span>{{/if}}
+        <span class="ve-controles">
+          <a data-action="chatItem" data-tooltip="Enviar al chat"><i class="fa-solid fa-comment"></i></a>
+          {{#if @root.editable}}<a data-action="editarItem" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
+          <a data-action="borrarItem" data-tooltip="Borrar"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </span>
+      </div>
+      <div class="ve-item-cuerpo">
+        {{#if datos.length}}<dl class="ve-item-datos">{{#each datos}}<div><dt>{{this.[0]}}</dt><dd>{{this.[1]}}</dd></div>{{/each}}</dl>{{/if}}
+        {{#if desc}}<div class="ve-item-texto">{{{desc}}}</div>{{else}}{{#unless datos.length}}<p class="hint">Sin descripción.</p>{{/unless}}{{/if}}
+        {{#if etiquetas.length}}<footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>{{/if}}
+      </div>
     </li>
     {{else}}
-    <li class="ve-vacio">Nada por aquí.</li>
+    <li class="ve-vacio">{{#if vacio}}{{vacio}}{{else}}Nada por aquí.{{/if}} <span class="hint">Arrastra objetos desde un compendio o desde la barra lateral.</span></li>
     {{/each}}
   </ol>
 </section>

@@ -1,0 +1,71 @@
+{
+ "_id": "q1lzhuZp7aSRU1Av",
+ "_key": "!items!q1lzhuZp7aSRU1Av",
+ "name": "Dedos ágiles",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/run.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en Manipulación para cerraduras, hurtos y trabajos de precisión.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
+  "restriccion": "Ladrón",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "habilidad:manipulacion",
+    "efecto": "ventaja",
+    "condicion": "precisión"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "pAURaYDugGejNgib",
+ "_key": "!items!pAURaYDugGejNgib",
+ "name": "Letalidad",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/sword-clash.svg",
+ "system": {
+  "descripcion": "<p>En el daño directo de un arma, cada dado que saque su máximo se vuelve a tirar y se suma, hasta tantas veces como tu nivel. No se aplica a venenos ni magia.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El asesino</em></p>",
+  "restriccion": "Asesino",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

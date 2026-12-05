@@ -1,0 +1,758 @@
+{
+ "_id": "vq6chQJKxh88tYBW",
+ "_key": "!tables!vq6chQJKxh88tYBW",
+ "name": "Trasfondos bárbaros",
+ "img": "systems/vieja-escuela/icons/peplum/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d100",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "XaIUGkrsbObN7J70",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.XaIUGkrsbObN7J70",
+   "type": "text",
+   "name": "Agricultor o recolector",
+   "description": "Agricultor o recolector",
+   "text": "Agricultor o recolector",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wPcVnjALYGygA1nG",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.wPcVnjALYGygA1nG",
+   "type": "text",
+   "name": "Pastor",
+   "description": "Pastor",
+   "text": "Pastor",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "z26qOQsqpfIrWEfs",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.z26qOQsqpfIrWEfs",
+   "type": "text",
+   "name": "Marinero",
+   "description": "Marinero",
+   "text": "Marinero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "UibiIqmAlNtKGPro",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.UibiIqmAlNtKGPro",
+   "type": "text",
+   "name": "Herrero",
+   "description": "Herrero",
+   "text": "Herrero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    17
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bu4js2tuDzIcmAqd",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.bu4js2tuDzIcmAqd",
+   "type": "text",
+   "name": "Cocinero",
+   "description": "Cocinero",
+   "text": "Cocinero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    18,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "JsXDxryAlnIBHU3I",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.JsXDxryAlnIBHU3I",
+   "type": "text",
+   "name": "Albañil",
+   "description": "Albañil",
+   "text": "Albañil",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    21
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "S3C8MXu1QxYiyje7",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.S3C8MXu1QxYiyje7",
+   "type": "text",
+   "name": "Leñador",
+   "description": "Leñador",
+   "text": "Leñador",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    22,
+    25
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "29xZa8HztHiuIfdO",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.29xZa8HztHiuIfdO",
+   "type": "text",
+   "name": "Pescador",
+   "description": "Pescador",
+   "text": "Pescador",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    26,
+    30
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "m5JwtmtPzvbP9ags",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.m5JwtmtPzvbP9ags",
+   "type": "text",
+   "name": "Mercader (especifica)",
+   "description": "Mercader (especifica)",
+   "text": "Mercader (especifica)",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    31,
+    32
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Wmqdnhy0ez38InsP",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.Wmqdnhy0ez38InsP",
+   "type": "text",
+   "name": "Carpintero",
+   "description": "Carpintero",
+   "text": "Carpintero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    33,
+    36
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Uha8DgxF9s7pqzCT",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.Uha8DgxF9s7pqzCT",
+   "type": "text",
+   "name": "Curtidor o sastre",
+   "description": "Curtidor o sastre",
+   "text": "Curtidor o sastre",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    37,
+    42
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "8IgZGP2w73xtwY7i",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.8IgZGP2w73xtwY7i",
+   "type": "text",
+   "name": "Minero",
+   "description": "Minero",
+   "text": "Minero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    43,
+    48
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yxNl4Vf3u5KGgEKb",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.yxNl4Vf3u5KGgEKb",
+   "type": "text",
+   "name": "Cazador",
+   "description": "Cazador",
+   "text": "Cazador",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    49,
+    60
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "1c9Py5wr5yU0k45y",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.1c9Py5wr5yU0k45y",
+   "type": "text",
+   "name": "Guardia",
+   "description": "Guardia",
+   "text": "Guardia",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    61,
+    63
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "PXGAyCUjCtd3HrMm",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.PXGAyCUjCtd3HrMm",
+   "type": "text",
+   "name": "Domador de animales (especifica)",
+   "description": "Domador de animales (especifica)",
+   "text": "Domador de animales (especifica)",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    64,
+    69
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "IIN9lZu6AIeV03c5",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.IIN9lZu6AIeV03c5",
+   "type": "text",
+   "name": "Zapatero",
+   "description": "Zapatero",
+   "text": "Zapatero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    70,
+    71
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9wUN47Qd21eqmkk6",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.9wUN47Qd21eqmkk6",
+   "type": "text",
+   "name": "Alfarero",
+   "description": "Alfarero",
+   "text": "Alfarero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    72,
+    73
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "UxglHlrUkinizS6c",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.UxglHlrUkinizS6c",
+   "type": "text",
+   "name": "Sacerdote o chamán",
+   "description": "Sacerdote o chamán",
+   "text": "Sacerdote o chamán",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    74,
+    79
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "lWYRl6FqtetMu05m",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.lWYRl6FqtetMu05m",
+   "type": "text",
+   "name": "Criminal (especifica)",
+   "description": "Criminal (especifica)",
+   "text": "Criminal (especifica)",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    80,
+    81
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FfEVdrxvnl5K6BKl",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.FfEVdrxvnl5K6BKl",
+   "type": "text",
+   "name": "Ermitaño",
+   "description": "Ermitaño",
+   "text": "Ermitaño",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    82,
+    85
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wPTkGFperOo1LnJa",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.wPTkGFperOo1LnJa",
+   "type": "text",
+   "name": "Cazador de cabezas",
+   "description": "Cazador de cabezas",
+   "text": "Cazador de cabezas",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    86,
+    92
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "BL6kfGPCsvDcHPOI",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.BL6kfGPCsvDcHPOI",
+   "type": "text",
+   "name": "Curandero",
+   "description": "Curandero",
+   "text": "Curandero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    93,
+    94
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "gAMZLMA6JQlUjtvg",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.gAMZLMA6JQlUjtvg",
+   "type": "text",
+   "name": "Orfebre",
+   "description": "Orfebre",
+   "text": "Orfebre",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    95,
+    96
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ZhvPRC8tIQAeH4AM",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.ZhvPRC8tIQAeH4AM",
+   "type": "text",
+   "name": "Prostituto",
+   "description": "Prostituto",
+   "text": "Prostituto",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    97,
+    97
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7UmrrN2iu9C6K52n",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.7UmrrN2iu9C6K52n",
+   "type": "text",
+   "name": "Artista (especifica)",
+   "description": "Artista (especifica)",
+   "text": "Artista (especifica)",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    98,
+    99
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ejfcKHydN9tTHikE",
+   "_key": "!tables.results!vq6chQJKxh88tYBW.ejfcKHydN9tTHikE",
+   "type": "text",
+   "name": "Caudillo o líder de tribu",
+   "description": "Caudillo o líder de tribu",
+   "text": "Caudillo o líder de tribu",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    100,
+    100
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

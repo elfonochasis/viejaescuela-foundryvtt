@@ -1,0 +1,72 @@
+{
+ "_id": "2RXVS3mqhe3zljaK",
+ "_key": "!actors!2RXVS3mqhe3zljaK",
+ "name": "Murciélago gigante",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 6,
+   "max": 6,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 11,
+  "ataques": [
+   {
+    "nombre": "Mordisco",
+    "dano": "1d4+1",
+    "bono": 1,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Murciélago gigante",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

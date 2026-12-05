@@ -1,0 +1,130 @@
+{
+ "_id": "2BXFaA1uDmTj9oPA",
+ "_key": "!items!2BXFaA1uDmTj9oPA",
+ "name": "Bardo de batalla",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Puedes usar cualquier arma o protección; +1 permanente a ATQ e INS, +2 PV por nivel y, a nivel 3, +1 DEF.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El bardo</em></p>",
+  "restriccion": "Bardo",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 2,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [
+  {
+   "_id": "KZfoyWxZUGRuNk0I",
+   "_key": "!items.effects!2BXFaA1uDmTj9oPA.KZfoyWxZUGRuNk0I",
+   "name": "Bardo de batalla",
+   "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.atq",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "PvElrFJhJ2im9Nmh",
+   "_key": "!items.effects!2BXFaA1uDmTj9oPA.PvElrFJhJ2im9Nmh",
+   "name": "Bardo de batalla",
+   "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+   "transfer": true,
+   "disabled": false,
+   "changes": [
+    {
+     "key": "system.bonos.ins",
+     "mode": 2,
+     "value": "1",
+     "priority": 20
+    }
+   ],
+   "duration": {},
+   "flags": {},
+   "statuses": [],
+   "description": "",
+   "origin": null,
+   "tint": "#ffffff",
+   "type": "base",
+   "system": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

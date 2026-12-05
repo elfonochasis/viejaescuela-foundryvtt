@@ -1,0 +1,40 @@
+{
+ "_id": "DsMTyv8Wq7e8EDNW",
+ "_key": "!items!DsMTyv8Wq7e8EDNW",
+ "name": "Berlina",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/ciudad/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": 4,
+  "vehiculo": true,
+  "descripcion": "<p>Maniobrabilidad 4, velocidad 4. Coche corriente de cinco puertas.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

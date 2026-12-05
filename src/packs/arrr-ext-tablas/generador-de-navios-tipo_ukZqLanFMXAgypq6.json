@@ -1,0 +1,310 @@
+{
+ "_id": "ukZqLanFMXAgypq6",
+ "_key": "!tables!ukZqLanFMXAgypq6",
+ "name": "Generador de navíos: tipo",
+ "img": "systems/vieja-escuela/icons/arrr/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "kMz9pmI2AcY0NMg7",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.kMz9pmI2AcY0NMg7",
+   "type": "text",
+   "name": "Pinaza",
+   "description": "Pinaza",
+   "text": "Pinaza",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "MyJ1Y4CIDLZbXvhB",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.MyJ1Y4CIDLZbXvhB",
+   "type": "text",
+   "name": "Balandro",
+   "description": "Balandro",
+   "text": "Balandro",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "rm3r33UcOPgV1M71",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.rm3r33UcOPgV1M71",
+   "type": "text",
+   "name": "Bergantín",
+   "description": "Bergantín",
+   "text": "Bergantín",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vDo4d2xkAhY9dHtK",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.vDo4d2xkAhY9dHtK",
+   "type": "text",
+   "name": "Bricbarca",
+   "description": "Bricbarca",
+   "text": "Bricbarca",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "J2LxFLSqDxWRHs2t",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.J2LxFLSqDxWRHs2t",
+   "type": "text",
+   "name": "Carabela",
+   "description": "Carabela",
+   "text": "Carabela",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bZGYpO7oG258XlEp",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.bZGYpO7oG258XlEp",
+   "type": "text",
+   "name": "Carraca",
+   "description": "Carraca",
+   "text": "Carraca",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "odMsFJVITOk0IoNs",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.odMsFJVITOk0IoNs",
+   "type": "text",
+   "name": "Corbeta o fragata",
+   "description": "Corbeta o fragata",
+   "text": "Corbeta o fragata",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "fcgh0OtTBiFqcWDP",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.fcgh0OtTBiFqcWDP",
+   "type": "text",
+   "name": "Filibote",
+   "description": "Filibote",
+   "text": "Filibote",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "DtZHMfsCUt8r79fo",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.DtZHMfsCUt8r79fo",
+   "type": "text",
+   "name": "Galeón",
+   "description": "Galeón",
+   "text": "Galeón",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "mHsItbG60gezwqew",
+   "_key": "!tables.results!ukZqLanFMXAgypq6.mHsItbG60gezwqew",
+   "type": "text",
+   "name": "Navío de línea",
+   "description": "Navío de línea",
+   "text": "Navío de línea",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

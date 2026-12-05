@@ -1,5 +1,5 @@
 <div class="cab cab-japon">
-  <div class="cab-columna-vertical"><span>{{#if principal}}{{principal.name}}{{else}}Sin clase{{/if}}</span></div>
+  <div class="cab-columna-vertical" data-tooltip="{{principal.name}}"><span>{{#if principal}}{{ve-corto principal.name}}{{else}}Sin clase{{/if}}</span></div>
   <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
   <div class="cab-cuerpo">
     <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">

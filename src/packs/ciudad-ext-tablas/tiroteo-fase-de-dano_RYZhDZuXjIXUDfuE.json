@@ -1,0 +1,142 @@
+{
+ "_id": "RYZhDZuXjIXUDfuE",
+ "_key": "!tables!RYZhDZuXjIXUDfuE",
+ "name": "Tiroteo: fase de daño",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "q3sjVCGg0BWGSI5z",
+   "_key": "!tables.results!RYZhDZuXjIXUDfuE.q3sjVCGg0BWGSI5z",
+   "type": "text",
+   "name": "1d4 de daño; sigue en pie.",
+   "description": "1d4 de daño; sigue en pie.",
+   "text": "1d4 de daño; sigue en pie.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "i5G8e8ZKnPfHk8lu",
+   "_key": "!tables.results!RYZhDZuXjIXUDfuE.i5G8e8ZKnPfHk8lu",
+   "type": "text",
+   "name": "Pierde la mitad de sus PV; sigue en pie.",
+   "description": "Pierde la mitad de sus PV; sigue en pie.",
+   "text": "Pierde la mitad de sus PV; sigue en pie.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bnkduEVfmA4hH6f2",
+   "_key": "!tables.results!RYZhDZuXjIXUDfuE.bnkduEVfmA4hH6f2",
+   "type": "text",
+   "name": "Queda a 1 PV y cae retorciéndose.",
+   "description": "Queda a 1 PV y cae retorciéndose.",
+   "text": "Queda a 1 PV y cae retorciéndose.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "TVpsWla5raccRgu6",
+   "_key": "!tables.results!RYZhDZuXjIXUDfuE.TVpsWla5raccRgu6",
+   "type": "text",
+   "name": "Pierde todos sus PV",
+   "description": "Pierde todos sus PV: un PNJ muere, un PJ cae inconsciente.",
+   "text": "Pierde todos sus PV: un PNJ muere, un PJ cae inconsciente.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    30
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

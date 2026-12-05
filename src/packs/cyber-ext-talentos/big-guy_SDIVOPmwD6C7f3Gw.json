@@ -1,0 +1,65 @@
+{
+ "_id": "SDIVOPmwD6C7f3Gw",
+ "_key": "!items!SDIVOPmwD6C7f3Gw",
+ "name": "Big guy",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Híbrido de tres metros: desarmado 1d6, repites el dado de aguante quedándote el mejor, manejas armas grandes como medianas y tu piel da +1 DEF. Tu equipo cuesta el doble.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "restriccion": "Elephantman",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

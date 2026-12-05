@@ -1,0 +1,72 @@
+{
+ "_id": "wF602sLJuDNq3vDR",
+ "_key": "!actors!wF602sLJuDNq3vDR",
+ "name": "Demonio menor",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "system": {
+  "nivel": 2,
+  "pv": {
+   "valor": 12,
+   "max": 12,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 2,
+  "ins": 2,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 13,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "1d8",
+    "bono": 2,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Inmune al fuego.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Demonio menor",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "8vdqYRbSuuaLlsAc",
+ "_key": "!items!8vdqYRbSuuaLlsAc",
+ "name": "Guardaespaldas",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Al escoltar das protección igual a tu INS base +1 y solo sufres −1 a ATQ y DEF. Si te interpones ante un ataque, el atacante no gana ventaja contra ti.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El protector</em></p>",
+  "restriccion": "Protector",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

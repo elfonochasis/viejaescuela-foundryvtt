@@ -1,0 +1,590 @@
+{
+ "_id": "mX8JnHn2NMOGzfTa",
+ "_key": "!tables!mX8JnHn2NMOGzfTa",
+ "name": "Sucesos en alta mar",
+ "img": "systems/vieja-escuela/icons/arrr/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "OUIyWCnSFTfuTyc6",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.OUIyWCnSFTfuTyc6",
+   "type": "text",
+   "name": "Racha de viento",
+   "description": "Racha de viento: Manipulación 11 o −1 Velocidad; con pifia se quiebra un mástil.",
+   "text": "Racha de viento: Manipulación 11 o −1 Velocidad; con pifia se quiebra un mástil.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0ga0CiCiqHgmnKKq",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.0ga0CiCiqHgmnKKq",
+   "type": "text",
+   "name": "Fauna marina junto al casco",
+   "description": "Fauna marina junto al casco: tiburones, mantas, ballenas o delfines.",
+   "text": "Fauna marina junto al casco: tiburones, mantas, ballenas o delfines.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "76u7ibWkPrfEk0Pr",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.76u7ibWkPrfEk0Pr",
+   "type": "text",
+   "name": "Asoman los tentáculos de un monstruo marino.",
+   "description": "Asoman los tentáculos de un monstruo marino.",
+   "text": "Asoman los tentáculos de un monstruo marino.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ivUVlfWiNTPJPTEh",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.ivUVlfWiNTPJPTEh",
+   "type": "text",
+   "name": "¡Pirata a la vista! Usa el generador de navíos.",
+   "description": "¡Pirata a la vista! Usa el generador de navíos.",
+   "text": "¡Pirata a la vista! Usa el generador de navíos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "4y03ewwSehbXMUS6",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.4y03ewwSehbXMUS6",
+   "type": "text",
+   "name": "Un convoy mercante de 2d8 barcos.",
+   "description": "Un convoy mercante de 2d8 barcos.",
+   "text": "Un convoy mercante de 2d8 barcos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "73HqYMmkdQgMsRQA",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.73HqYMmkdQgMsRQA",
+   "type": "text",
+   "name": "La Flota del Tesoro española",
+   "description": "La Flota del Tesoro española: seis galeones.",
+   "text": "La Flota del Tesoro española: seis galeones.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "2j9wdoxfN6Pe28ow",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.2j9wdoxfN6Pe28ow",
+   "type": "text",
+   "name": "Un barco fantasma cruza por la popa y se esfuma.",
+   "description": "Un barco fantasma cruza por la popa y se esfuma.",
+   "text": "Un barco fantasma cruza por la popa y se esfuma.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "v2UucfzywAlgC7il",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.v2UucfzywAlgC7il",
+   "type": "text",
+   "name": "Niebla espesa",
+   "description": "Niebla espesa: Alerta con desventaja.",
+   "text": "Niebla espesa: Alerta con desventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "S2AdfuUXKahZR9RR",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.S2AdfuUXKahZR9RR",
+   "type": "text",
+   "name": "Tormenta eléctrica terrible.",
+   "description": "Tormenta eléctrica terrible.",
+   "text": "Tormenta eléctrica terrible.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yz12IRc4umOA02TE",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.yz12IRc4umOA02TE",
+   "type": "text",
+   "name": "Tormenta moderada.",
+   "description": "Tormenta moderada.",
+   "text": "Tormenta moderada.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "IIZfO5IEO02DtANu",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.IIZfO5IEO02DtANu",
+   "type": "text",
+   "name": "Arrecifes y escollos.",
+   "description": "Arrecifes y escollos.",
+   "text": "Arrecifes y escollos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    11
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "BZtc40A6SSJKYLFX",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.BZtc40A6SSJKYLFX",
+   "type": "text",
+   "name": "Atolón pelado donde descansar.",
+   "description": "Atolón pelado donde descansar.",
+   "text": "Atolón pelado donde descansar.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    12,
+    12
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7cL3q3Qrs90T4f2b",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.7cL3q3Qrs90T4f2b",
+   "type": "text",
+   "name": "Un náufrago hace señas desde un bote.",
+   "description": "Un náufrago hace señas desde un bote.",
+   "text": "Un náufrago hace señas desde un bote.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    13,
+    13
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "G3cxqnenvicDs5Pw",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.G3cxqnenvicDs5Pw",
+   "type": "text",
+   "name": "Islote frondoso que no figura en ningún mapa.",
+   "description": "Islote frondoso que no figura en ningún mapa.",
+   "text": "Islote frondoso que no figura en ningún mapa.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    14,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wTJdMZhvZI1zvkEv",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.wTJdMZhvZI1zvkEv",
+   "type": "text",
+   "name": "¡Motín contra el capitán!",
+   "description": "¡Motín contra el capitán!",
+   "text": "¡Motín contra el capitán!",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wU5n0vQb47OunsxU",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.wU5n0vQb47OunsxU",
+   "type": "text",
+   "name": "¡Hombre al agua! ¿Accidente o empujón?",
+   "description": "¡Hombre al agua! ¿Accidente o empujón?",
+   "text": "¡Hombre al agua! ¿Accidente o empujón?",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    16
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0EPspAda3IbbUVIC",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.0EPspAda3IbbUVIC",
+   "type": "text",
+   "name": "Restos de un naufragio a estribor.",
+   "description": "Restos de un naufragio a estribor.",
+   "text": "Restos de un naufragio a estribor.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    17,
+    17
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vpYxazWgmHgT8mLf",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.vpYxazWgmHgT8mLf",
+   "type": "text",
+   "name": "Pelea entre dos tripulantes.",
+   "description": "Pelea entre dos tripulantes.",
+   "text": "Pelea entre dos tripulantes.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    18,
+    18
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "nKju3jLfXf9Y13KP",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.nKju3jLfXf9Y13KP",
+   "type": "text",
+   "name": "Una bandada de aves se posa en las vergas.",
+   "description": "Una bandada de aves se posa en las vergas.",
+   "text": "Una bandada de aves se posa en las vergas.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    19,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "XfgwjnlvuKEKF6fz",
+   "_key": "!tables.results!mX8JnHn2NMOGzfTa.XfgwjnlvuKEKF6fz",
+   "type": "text",
+   "name": "¡Revienta un barril de pólvora! −1d6+1 Aguante y fuego a bor",
+   "description": "¡Revienta un barril de pólvora! −1d6+1 Aguante y fuego a bordo.",
+   "text": "¡Revienta un barril de pólvora! −1d6+1 Aguante y fuego a bordo.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

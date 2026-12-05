@@ -1,0 +1,131 @@
+{
+ "_id": "TDlD7OJ9ckNMXWPb",
+ "_key": "!items!TDlD7OJ9ckNMXWPb",
+ "name": "Mundano",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/magic-swirl.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 6,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "Las armas naturales y poderes sobrenaturales te hacen 1d4 extra (1d6 si el atacante es de nivel 4+, 1d8 si es de 8+). No ganas poderes al crear ni al subir; solo de grimorios o cambiando de esencia.",
+  "especial": "",
+  "simbolo": "Ω",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 0,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 0,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 0,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 0,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 0,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 0,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 0,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 0,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 0,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 0,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Humano corriente que intuye las sombras sin creérselas. «Esto no es real»: al superar una prueba de salud mental, tira tu F. Mág.: durante esos turnos la criatura que la provocó tiene −2 o desventaja contra ti. Nadie especial: los seres sobrenaturales necesitan Instintos de SAB contra 12 + tu nivel para notarte si te escondes. Ganas un trasfondo extra. Si te transformas en otra esencia, rehaces la ficha un nivel por debajo.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

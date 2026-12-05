@@ -1,0 +1,40 @@
+{
+ "_id": "GvTMwWej6GfFZ3h9",
+ "_key": "!items!GvTMwWej6GfFZ3h9",
+ "name": "Cerveza de manteca de las Serranías",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/revisada/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "1 mp",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Caliente y grasienta: +1 a Supervivencia contra el frío durante 4 horas.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

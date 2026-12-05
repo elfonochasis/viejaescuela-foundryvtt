@@ -1,0 +1,180 @@
+{
+ "_id": "UZe0zWMoy7mYDx8x",
+ "_key": "!items!UZe0zWMoy7mYDx8x",
+ "name": "Clérigo",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d6",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Solo armas contundentes; cualquier armadura.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Canalizar milagros",
+   "Leer runas"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "pod": 1,
+    "ins": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 0,
+    "pod": 2,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 0,
+    "pod": 4,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 1,
+    "pod": 5,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 1,
+    "pod": 7,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 2,
+    "pod": 8,
+    "ins": 5,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 2,
+    "pod": 10,
+    "ins": 6,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 3,
+    "pod": 12,
+    "ins": 7,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 3,
+    "pod": 14,
+    "ins": 8,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 4,
+    "pod": 15,
+    "ins": 9,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 11,
+    "atq": 4,
+    "pod": 17,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 12,
+    "atq": 5,
+    "pod": 19,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 13,
+    "atq": 5,
+    "pod": 20,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 14,
+    "atq": 6,
+    "pod": 22,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Guerreros de fe enviados por su iglesia a predicar con la palabra y, si hace falta, con la maza. A nivel 6 obtienen Espíritu inquebrantable.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

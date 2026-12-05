@@ -1,0 +1,72 @@
+{
+ "_id": "NNKcQ3mMytLvGuon",
+ "_key": "!actors!NNKcQ3mMytLvGuon",
+ "name": "Dron depredador",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cyber/robot-golem.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 10,
+   "max": 10,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 5,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Arma montada",
+    "dano": "según arma",
+    "bono": 1,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cyber",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Torreta blindada con patas, ideal como centinela. Mods 2, protocolos 2, dos armas, un blindaje. Precio 15.000 BY.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "prototypeToken": {
+  "name": "Dron depredador",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cyber/robot-golem.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

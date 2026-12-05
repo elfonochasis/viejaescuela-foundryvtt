@@ -225,7 +225,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-dinero { display: flex; align-items: center; gap: 6px; }
 .ve-dinero input { width: 90px; }
 .ve-ataques-pnj input { height: 26px; }
-.ve-ataque-nombre { flex: 1.4; } .ve-ataque-dano { width: 80px; } .ve-ataque-notas { flex: 2; } .ve-ataques-pnj .ve-num { width: 48px; }
+.ve-ataque-nombre { flex: 2.2; } .ve-ataque-dano { width: 80px; } .ve-ataque-notas { flex: 1.6; } .ve-ataques-pnj .ve-num { width: 48px; }
 
 /* ---------- Progresión ---------- */
 .ve-ejes-lista { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -399,3 +399,74 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .vieja-escuela abbr, .ve-tarjeta abbr, .ve-dialogo abbr { text-decoration: none; border: none; cursor: inherit; }
 .ve-ataques-pnj input { min-width: 0; }
 .ve-ataques-pnj .ve-fila > label { flex: 0 0 52px; }
+
+/* ---------- Objetos plegables (talentos, poderes, armas, equipo…) ---------- */
+.ve-items { list-style: none; margin: 0; padding: 0; }
+.ve-item { border-bottom: 1px solid var(--ve-linea-suave); }
+.ve-item:last-child { border-bottom: none; }
+.ve-item-cabecera { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 2px; }
+.ve-item-img { position: relative; flex: none; width: 30px; height: 30px; cursor: pointer; display: block; }
+.ve-item-img img { width: 30px; height: 30px; border: none; border-radius: var(--ve-radio); display: block; object-fit: cover; }
+.ve-item-img i { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; color: var(--ve-papel);
+  background: color-mix(in srgb, var(--ve-acento) 85%, transparent); border-radius: var(--ve-radio); opacity: 0; transition: opacity .12s; }
+.ve-item-img:hover i, .ve-item-img:focus-visible i { opacity: 1; }
+.ve-item-nombre { flex: 1 1 auto; min-width: 0; cursor: pointer; display: flex; flex-direction: column; line-height: 1.15; }
+.ve-item-nombre > span { font-family: var(--ve-fuente-titulo); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ve-item-nombre > span::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 7px; vertical-align: 3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); opacity: .45; transition: transform .15s; }
+.ve-item.abierto .ve-item-nombre > span::after { transform: rotate(45deg); vertical-align: 4px; }
+.ve-item-nombre small { font-size: 11.5px; color: var(--ve-tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ve-item-cabecera .ve-celda { flex: none; }
+.ve-item-cabecera .ve-celda-extra { flex: 0 1 auto; max-width: 34%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ve-item .ve-controles { flex: none; }
+.ve-item:hover .ve-controles, .ve-item.abierto .ve-controles, .ve-item:focus-within .ve-controles { opacity: 1; }
+.ve-item-cuerpo { display: none; margin: 0 2px 8px 38px; padding: 6px 10px 6px 12px; border-left: 2px solid var(--ve-acento);
+  background: color-mix(in srgb, var(--ve-papel) 86%, var(--ve-tinta) 4%); font-size: 13px; line-height: 1.4; }
+.ve-item.abierto .ve-item-cuerpo { display: block; animation: ve-desplegar .14s ease-out; }
+.ve-item-texto > :first-child { margin-top: 0; }
+.ve-item-texto > :last-child { margin-bottom: 0; }
+.ve-item-texto p { margin: 0 0 5px; }
+.ve-item-texto table { font-size: 12px; margin: 4px 0; }
+.ve-item-cuerpo footer { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ve-item.averiado .ve-item-nombre, .ve-item.apagado .ve-item-nombre, .ve-item.apagado .ve-item-img { opacity: .5; }
+.ve-item.averiado .ve-item-nombre > span { text-decoration: line-through; text-decoration-color: var(--ve-fallo); }
+.ve-item.sortable-chosen, .ve-item[draggable]:active { background: color-mix(in srgb, var(--ve-acento) 10%, transparent); }
+@keyframes ve-desplegar { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ve-item.abierto .ve-item-cuerpo { animation: none; } }
+
+.ve-cantidad { flex: none; display: inline-flex; align-items: center; border: 1px solid var(--ve-linea); border-radius: var(--ve-radio); font-family: var(--ve-fuente-num); }
+.ve-cantidad a { width: 18px; text-align: center; cursor: pointer; color: var(--ve-tinta-suave); user-select: none; }
+.ve-cantidad a:hover { color: var(--ve-acento); }
+.ve-cantidad b { min-width: 22px; text-align: center; font-weight: normal; }
+.ve-interruptor { flex: none; position: relative; display: inline-block; width: 28px; height: 15px; cursor: pointer; }
+.ve-interruptor input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.ve-interruptor i { position: absolute; inset: 0; border: 1.5px solid var(--ve-linea); border-radius: 15px; transition: background .15s; }
+.ve-interruptor i::after { content: ""; position: absolute; top: 1.5px; left: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--ve-tinta-suave); transition: transform .15s; }
+.ve-interruptor input:checked + i { background: var(--ve-acento-2); border-color: var(--ve-acento-2); }
+.ve-interruptor input:checked + i::after { transform: translateX(12px); background: var(--ve-papel); }
+.ve-interruptor-alerta input:checked + i { background: var(--ve-fallo); border-color: var(--ve-fallo); }
+.ve-interruptor input:focus-visible + i { outline: 2px solid var(--ve-acento); outline-offset: 1px; }
+.ve-fmag { margin: 0 0 6px; font-size: 13px; color: var(--ve-tinta-suave); }
+.ve-lista .ve-vacio .hint { display: block; font-size: 12px; }
+.ve-lista + .ve-lista { margin-top: 12px; }
+
+/* Zona de soltar: la hoja se ilumina al arrastrar algo sobre ella */
+.vieja-escuela.ve-hoja.ve-soltando .window-content { outline: 2px dashed var(--ve-acento); outline-offset: -6px; }
+.vieja-escuela.ve-hoja.ve-soltando .window-content::after {
+  content: "Suelta para añadir"; position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); pointer-events: none;
+  padding: 4px 14px; background: var(--ve-acento); color: var(--ve-papel); font-family: var(--ve-fuente-titulo); font-size: 13px; border-radius: var(--ve-radio); z-index: 20;
+}
+.vieja-escuela.ve-hoja .window-content { position: relative; }
+/* Columnas alineadas en la lista de armas */
+.ve-lista-arma .ve-celda-atq { width: 38px; }
+.ve-lista-arma .ve-celda-dano { width: 58px; }
+.ve-lista-arma .ve-item-cabecera .ve-celda-extra { width: 84px; max-width: none; text-align: left; }
+.ve-lista-arma .ve-celda-municion { width: 34px; flex: none; text-align: center; }
+.ve-lista-armadura .ve-celda { width: 38px; }
+.ve-lista-armadura .ve-item-cabecera .ve-celda-extra { width: 70px; max-width: none; }
+.ve-item-nombre { min-width: 90px; }
+.ve-item-datos { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0 0 4px; font-size: 12px; }
+.ve-item-datos div { display: flex; gap: 5px; }
+.ve-item-datos dt { color: var(--ve-tinta-suave); font-family: var(--ve-fuente-titulo); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
+.ve-item-datos dd { margin: 0; font-family: var(--ve-fuente-num); }
+.ve-item-datos + .ve-item-texto { border-top: 1px dotted var(--ve-linea-suave); padding-top: 4px; }

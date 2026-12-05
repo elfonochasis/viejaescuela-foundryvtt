@@ -1,0 +1,71 @@
+{
+ "_id": "lsW2Y4xqq0ECHLTR",
+ "_key": "!items!lsW2Y4xqq0ECHLTR",
+ "name": "Camuflaje y disfraz",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Con tiempo para preparar tu aspecto, ventaja para pasar desapercibido mientras no hagas nada violento ni llamativo. Si lo logras, gasta 1 PowerUp por persona para colar a alguien contigo.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>",
+  "restriccion": "Scanner",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "prueba:*",
+    "efecto": "ventaja",
+    "condicion": "no ser detectado"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

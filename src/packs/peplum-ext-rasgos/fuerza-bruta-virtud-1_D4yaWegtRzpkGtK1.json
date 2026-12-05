@@ -1,0 +1,31 @@
+{
+ "_id": "D4yaWegtRzpkGtK1",
+ "_key": "!items!D4yaWegtRzpkGtK1",
+ "name": "Fuerza bruta (virtud, −1)",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/peplum/despair.svg",
+ "system": {
+  "tipo": "rasgo",
+  "descripcion": "<p>Por 1 PEP ventaja en FUE, pero en Manipulación y destreza manual pifias con 1 o 2.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "_id": "RYzTVDGW3adFjHLt",
+ "_key": "!items!RYzTVDGW3adFjHLt",
+ "name": "Autoridad",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/cyber/flying-flag.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en CAR para intimidar a quien esté bajo tu jurisdicción; en la calle, 1 PowerUp convierte una intimidación en éxito. Incompatible con la tara Falta de empatía.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "restriccion": "Sía",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "atributo:car",
+    "efecto": "ventaja",
+    "condicion": "intimidar"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

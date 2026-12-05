@@ -75,7 +75,7 @@ export class HojaPersonaje extends HojaActorVE {
     ctx.ejes = amb.ejes.map(e => ({ ...e, item: S.ejes?.[e.key] ?? null }));
     ctx.principal = S.principal;
     ctx.nivelRomano = aRomano(S.nivel);
-    ctx.objetos = await prepararObjetos(a, (h) => this._enriquecer(h));
+    ctx.objetos = await prepararObjetos(a, (h) => this._enriquecer(h), this._abiertos);
     ctx.rasgosPorTipo = agrupar(ctx.objetos.rasgos, r => r.system.tipo || "secuela");
     ctx.efectos = efectosDe(a);
     ctx.notasEnriquecidas = await this._enriquecer(S.bio.notas);
@@ -93,9 +93,10 @@ export class HojaPersonaje extends HojaActorVE {
     const campos = amb.progresion?.campos ?? [];
     ctx.tablas = Object.values(S.ejes ?? {}).map(it => {
       const filas = it.system.progresion ?? [];
+      const filaActual = filaProgresion(filas, Math.max(1, S.nivel || 1));
       const usados = campos.filter(c => filas.some(f => f[c.key] !== undefined && f[c.key] !== null && f[c.key] !== ""));
       return { nombre: it.name, eje: it.system.eje, id: it.id, campos: usados, filas: filas.map(f => ({
-        nivel: f.nivel, actual: Number(f.nivel) === S.nivel, valores: usados.map(c => c.tipo === "dado" ? f[c.key] : firmar(f[c.key] ?? 0)),
+        nivel: f.nivel, actual: f === filaActual, valores: usados.map(c => c.tipo === "dado" ? f[c.key] : firmar(f[c.key] ?? 0)),
         marcas: [f.talento && "talento", f.trasfondo && "trasfondo", f.atributo && "atributo", f.poder && "poder", f.pvExtra && `+${f.pvExtra} PV`].filter(Boolean).join(" · ")
       })) };
     }).filter(t => t.filas.length && t.campos.length);
@@ -131,6 +132,11 @@ export class HojaPersonaje extends HojaActorVE {
         ui.notifications.info(`Implante instalado: pierdes Alma. Elige una Tara sintética (${taras.join(", ")}) en la pestaña Secuelas.`);
       }
       return res;
+    }
+    if (["talento", "poder", "rasgo"].includes(item.type) && item.parent !== this.document
+      && this.document.items.some(i => i.type === item.type && i.name === item.name)) {
+      ui.notifications.info(`${this.document.name} ya tiene «${item.name}».`);
+      return null;
     }
     return super._onDropItem(event, item);
   }

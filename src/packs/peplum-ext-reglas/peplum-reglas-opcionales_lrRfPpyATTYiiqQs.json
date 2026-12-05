@@ -1,0 +1,187 @@
+{
+ "_id": "lrRfPpyATTYiiqQs",
+ "_key": "!journal!lrRfPpyATTYiiqQs",
+ "name": "Péplum · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "iJN9QVjjVQiYsMc4",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.iJN9QVjjVQiYsMc4",
+   "name": "Escoltar",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Al inicio de tu turno, como acción gratuita, declaras que proteges a alguien cercano: gana +1 a la DEF (y a Instintos contra trampas, accidentes o emboscadas) y tú sufres −2 a ATQ y DEF. Varias escoltas se suman hasta +6, y sus escudos le cubren de proyectiles (hasta +4). Si os separáis demasiado, se pierde.</p><p>Gastando 1 PEP te interpones ante un ataque declarado contra tu protegido: lo recibes tú, con ventaja para el atacante, que ya no puede cambiar de acción.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El protector</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vCrJTsnEwHLJgtWB",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.vCrJTsnEwHLJgtWB",
+   "name": "Derribos, aturdimientos y desarmes",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>Derribo</strong>: Instintos de FUE contra 11 + mod. FUE + ATQ del atacante. Si fallas caes (1d3 extra según el suelo) y quedas con desventaja en ataques y movimiento; te atacan con ventaja. Levantarse gasta el movimiento y provoca ataque de oportunidad, salvo que lo hagas con una prueba de DES (si fallas, pierdes la segunda acción; con pifia, el ataque de oportunidad va con ventaja).</p><p><strong>Aturdimiento</strong>: Instintos de CON contra 11 + mod. FUE + ATQ del atacante. Aturdido, desventaja en todo salvo CON y te atacan con ventaja; al inicio de cada asalto repites la tirada (con ventaja si renuncias a actuar).</p><p><strong>Desarme</strong>: Instintos de DES contra 11 + ATQ + mod. FUE o DES del atacante. Desarmado peleas a mano limpia con −2 DEF frente a enemigos armados.</p><p class=\"ve-fuente\"><em>Fuente: Guía de ataques especiales (Péplum)</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "XSuiqv7AzmcKcJyp",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.XSuiqv7AzmcKcJyp",
+   "name": "Sustancias bárbaras",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Cada dosis de una sustancia con peligrosidad pide Instintos de CON contra 11 (+2 por cada sustancia combinada, aplicando la peligrosidad más alta). Si fallas, tira 1d20 en la tabla de intoxicación sumando la peligrosidad. Enlazar dosis retrasa los efectos secundarios, pero no los evita.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "QGCXf2XYAIUEd884",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.QGCXf2XYAIUEd884",
+   "name": "Reglas adicionales de combate",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<ul><li><strong>Contragolpe defensivo</strong>: +3 DEF hasta tu siguiente asalto; solo puedes contragolpear a quien falle contra ti.</li><li><strong>Daño letal obvio</strong>: un golpe en la cabeza es letal desde 5 (7 con casco parcial, 11 con completo); en el cuerpo, desde 7 (8 liviana, 9 ligera, 10 media, 11 pesada).</li><li><strong>Brazo útil</strong>: con un brazo libre, una vez por asalto +1 a atacar o +1 DEF contra un ataque, pero hasta tu siguiente turno el rango de crítico contra ti crece en uno (o +2 al daño). En forcejeos y equilibrio, 1 PEP da +2 (+3 con ambos brazos).</li><li><strong>Crítico ajustado</strong>: si solo un 20 alcanza la dificultad, confirma el crítico con otro d20 limpio.</li><li><strong>Medir el daño</strong>: superando la dificultad por 5 (armas no letales) o por 10 (letales), o con crítico, eliges cuánto daño haces.</li><li><strong>Muerte por daño masivo</strong>: un golpe de 8 o más que sea la mitad de tus PV máximos o más exige Instintos de CON contra 11 + el exceso sobre esa mitad (con ventaja si no era letal) o mueres en el acto.</li><li><strong>Excepciones a la indefensión leve</strong>: talentos de agilidad, DES 16+ o trasfondos de púgil o acróbata, sin protección media o pesada.</li></ul><p class=\"ve-fuente\"><em>Fuente: Péplum: Reglas adicionales</em></p>"
+   },
+   "sort": 300,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ibyQZaMMKPfsFqst",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.ibyQZaMMKPfsFqst",
+   "name": "Umbral de resistencia de las armas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Cada arma tiene un umbral (UdR): si fallas un ataque con un natural dentro de él, el arma queda <strong>quebrada</strong> (mitad de daño, −3 al ataque, mitad de alcance); si vuelve a pasar, <strong>destruida</strong>. Repararla cuesta un 40 % de su precio. Cada crítico enemigo resta 1 a la DEF de tu escudo y luego de tu armadura; a 0 se destruyen (reparar: 60 %).</p><p>UdR 1-2: daga, cestus, pugio, espada corta, honda, arco corto. 1-3: porra, hacha de mano, maza, arco largo, jabalina. 1-4: bastón, lanzas, picas, espada larga, grandes armas.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Reglas adicionales</em></p>"
+   },
+   "sort": 400,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ObBdNWyZCeYVLBNL",
+   "_key": "!journal.pages!lrRfPpyATTYiiqQs.ObBdNWyZCeYVLBNL",
+   "name": "Personajes multiclase",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Elige dos clases y toma un único talento de cada una (fijo u optativo). La primera es la principal: decide la rama y los avances. El DA es la media de ambos (d8 y d6 dan d6+1). A nivel 3 eliges talento solo de la principal. Los talentos «de batalla» no valen si la principal es Fortis, y los beneficios repetidos no se suman: se aplica el mejor.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Reglas adicionales</em></p>"
+   },
+   "sort": 500,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

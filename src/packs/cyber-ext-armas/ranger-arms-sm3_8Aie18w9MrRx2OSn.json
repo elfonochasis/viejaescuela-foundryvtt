@@ -1,0 +1,60 @@
+{
+ "_id": "8Aie18w9MrRx2OSn",
+ "_key": "!items!8Aie18w9MrRx2OSn",
+ "name": "Ranger Arms SM3",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d10",
+  "danoLejano": "",
+  "modos": {
+   "TT": "1d10",
+   "RF": "3d8"
+  },
+  "alcance": 500,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 5,
+   "max": 5
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "2.000 BY",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Encasquillamiento 1. Se oculta en: no.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

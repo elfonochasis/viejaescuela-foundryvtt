@@ -1,0 +1,84 @@
+{
+ "_id": "ouYH0ov5AcltW3iX",
+ "_key": "!actors!ouYH0ov5AcltW3iX",
+ "name": "Ak'ta, el que asola el rebaño",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 27,
+   "max": 27,
+   "formula": "6d8"
+  },
+  "def": 16,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 14,
+  "ataques": [
+   {
+    "nombre": "Garras",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   },
+   {
+    "nombre": "Salto y garras",
+    "dano": "1d10",
+    "bono": null,
+    "notas": "Instintos DES 11 para evitarlo"
+   },
+   {
+    "nombre": "Golpe de cordero",
+    "dano": "1d6",
+    "bono": null,
+    "notas": "a todos los que le rodean"
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Híbrido de hombre y oveja que masacra rebaños y pastores. Su aparición pide prueba de salud mental; la estampida, Instintos DES 11 cada asalto (1d6 y derribo). El fuego tiene un 50 % de prenderle la lana. Quien agite su cencerro y supere Comunicación 14 se convierte en su líder de manada. Huye al quedar con un tercio de sus PV.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Ak'ta, el que asola el rebaño",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

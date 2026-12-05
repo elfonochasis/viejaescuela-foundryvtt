@@ -25,7 +25,10 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
       efectoEditar: HojaActorVE.#efectoEditar,
       efectoCrear: HojaActorVE.#efectoCrear,
       abrirCompendio: HojaActorVE.#abrirCompendio,
-      cambiarImagen: HojaActorVE.#cambiarImagen
+      cambiarImagen: HojaActorVE.#cambiarImagen,
+      alternarItem: HojaActorVE.#alternarItem,
+      plegarTodo: HojaActorVE.#plegarTodo,
+      cantidad: HojaActorVE.#cantidad
     }
   };
 
@@ -33,6 +36,9 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
   _pestanas() { return []; }
 
   get amb() { return deActor(this.document); }
+
+  /** Ids de objetos desplegados; se conserva entre renderizados de la hoja. */
+  _abiertos = new Set();
 
   _initializeApplicationOptions(options) {
     const o = super._initializeApplicationOptions(options);
@@ -52,7 +58,9 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
       actor, system: actor.system, amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas: Object.values(tabs),
       editable: this.isEditable, owner: actor.isOwner, gm: game.user.isGM,
       ambientaciones: listaAmbientaciones().map(a => ({ id: a.id, nombre: a.corto || a.nombre, sel: a.id === amb.id })),
-      parcialCabecera: `ve-cab-${amb.tema}`
+      parcialCabecera: `ve-cab-${amb.tema}`,
+      extPacks: Object.fromEntries(["talentos", "poderes", "armas", "armaduras", "objetos", "implantes", "clases", "rasgos"]
+        .map(t => [t, compendio(amb, `ext-${t}`) ? `ext-${t}` : null]))
     });
     return ctx;
   }
@@ -75,12 +83,44 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
         if (item) ev.dataTransfer.setData("text/plain", JSON.stringify(item.toDragData()));
       });
     }
+    // Resaltar la hoja mientras se arrastra algo encima
+    if (this.isEditable && !this._dropListo) {
+      this._dropListo = true;
+      const el = this.element;
+      let n = 0;
+      el.addEventListener("dragenter", () => { n++; el.classList.add("ve-soltando"); });
+      el.addEventListener("dragleave", () => { if (--n <= 0) { n = 0; el.classList.remove("ve-soltando"); } });
+      el.addEventListener("drop", () => { n = 0; el.classList.remove("ve-soltando"); });
+    }
     // Clic derecho sobre un objeto: abrir su hoja
     for (const li of this.element.querySelectorAll("[data-item-id]")) {
       li.addEventListener("contextmenu", (ev) => { ev.preventDefault(); this.document.items.get(li.dataset.itemId)?.sheet.render(true); });
     }
   }
 
+  static #alternarItem(event, target) {
+    const li = target.closest("[data-item-id]");
+    if (!li) return;
+    const id = li.dataset.itemId;
+    const abierto = li.classList.toggle("abierto");
+    target.setAttribute("aria-expanded", String(abierto));
+    if (abierto) this._abiertos.add(id); else this._abiertos.delete(id);
+  }
+  static #plegarTodo(event, target) {
+    const lis = [...target.closest("section").querySelectorAll(".ve-item[data-item-id]")];
+    const abrir = lis.some(li => !li.classList.contains("abierto"));
+    for (const li of lis) {
+      li.classList.toggle("abierto", abrir);
+      li.querySelector("[aria-expanded]")?.setAttribute("aria-expanded", String(abrir));
+      if (abrir) this._abiertos.add(li.dataset.itemId); else this._abiertos.delete(li.dataset.itemId);
+    }
+  }
+  static async #cantidad(event, target) {
+    const item = this._itemDe(target);
+    if (!item) return;
+    const paso = Number(target.dataset.paso) * (event.shiftKey ? 5 : 1);
+    await item.update({ "system.cantidad": Math.max(0, (Number(item.system.cantidad) || 0) + paso) });
+  }
   static async #editarItem(event, target) { this._itemDe(target)?.sheet.render(true); }
   static async #chatItem(event, target) { this._itemDe(target)?.mostrar(); }
   static async #usarItem(event, target) { this._itemDe(target)?.usar(event); }
@@ -139,29 +179,49 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
 }
 
 /** Listas preparadas de objetos para las plantillas. */
-export async function prepararObjetos(actor, enriquecer) {
+export async function prepararObjetos(actor, enriquecer, abiertos = new Set()) {
   const out = { talentos: [], poderes: [], armas: [], armaduras: [], equipo: [], implantes: [], rasgos: [], clases: [] };
   const ord = (a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name);
   for (const it of [...actor.items].sort(ord)) {
-    const base = { id: it.id, name: it.name, img: it.img, type: it.type, system: it.system, etiquetas: it.etiquetas?.() ?? [] };
+    const S = it.system;
+    const base = {
+      id: it.id, name: it.name, img: it.img, type: it.type, system: S, etiquetas: it.etiquetas?.() ?? [],
+      abierto: abiertos.has(it.id), desc: S.descripcion ? await enriquecer(S.descripcion) : ""
+    };
+    const d = (k, v) => (v !== undefined && v !== null && v !== "" && v !== 0) ? [k, v] : null;
+    const datos = {
+      arma: () => [d("Daño", S.dano), d("Lejos", S.danoLejano), d("Alcance", S.alcance ? `${S.alcance} m` : ""), d("Crítico", S.critico ? `${S.critico}+` : ""),
+        d("Bono ATQ", S.bonoAtq ? firmar(S.bonoAtq) : ""), d("Munición", S.dadoMunicion), d("Bultos", S.bultos), d("Precio", S.precio)],
+      armadura: () => [d("Defensa", S.def ? `+${S.def}` : ""), d("Tipo", S.tipo), d("Mov. máx.", S.movMax), d("Bultos", S.bultos), d("Precio", S.precio)],
+      equipo: () => [d("Cantidad", S.cantidad), d("Dado de uso", S.dadoUso), d("Daño", S.dano), d("Cura", S.cura), d("Bultos", S.bultos), d("Precio", S.precio)],
+      poder: () => [d("Tipo", S.tipo !== "poder" ? S.tipo : ""), d("Daño", S.dano), d("Ataque", S.ataque), d("Escala", S.escala)],
+      implante: () => [d("Alma", S.alma), d("Daño", S.dano), d("Tara", S.tara), d("Precio", S.precio)]
+    }[it.type]?.().filter(Boolean) ?? [];
+    base.datos = datos;
+    if (S.usos?.max > 0) {
+      base.tieneUsos = true;
+      base.usosLista = Array.from({ length: S.usos.max }, (_, i) => i < S.usos.valor);
+    }
     switch (it.type) {
       case "talento":
-        base.desc = await enriquecer(it.system.descripcion);
-        base.tieneUsos = it.system.usos.max > 0;
-        base.usosLista = Array.from({ length: it.system.usos.max }, (_, i) => i < it.system.usos.valor);
+        base.sub = [S.restriccion, S.comun ? "común" : ""].filter(Boolean).join(" · ");
         out.talentos.push(base); break;
-      case "poder": base.desc = await enriquecer(it.system.descripcion); out.poderes.push(base); break;
+      case "poder":
+        base.sub = [S.tipo && S.tipo !== "poder" ? S.tipo : "", S.dano ? `daño ${S.dano}` : "", S.escala].filter(Boolean).join(" · ");
+        base.apagado = S.activo === false;
+        out.poderes.push(base); break;
       case "arma": {
-        const S = actor.system;
-        const atq = actor.type === "pnj" ? S.atq : (it.system.tipo === "dis" ? S.atqDis : S.atqCac);
-        base.atq = firmar((atq ?? 0) + (it.system.bonoAtq ?? 0));
-        base.modos = Object.entries(it.system.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ");
+        const A = actor.system;
+        const atq = actor.type === "personaje" ? (S.tipo === "dis" ? A.atqDis : A.atqCac) : A.atq;
+        base.atq = firmar((Number(atq) || 0) + (Number(S.bonoAtq) || 0));
+        base.modos = Object.entries(S.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ");
+        base.sub = S.tipo === "dis" ? "a distancia" : "cuerpo a cuerpo";
         out.armas.push(base); break;
       }
-      case "armadura": out.armaduras.push(base); break;
-      case "equipo": out.equipo.push(base); break;
-      case "implante": base.desc = await enriquecer(it.system.descripcion); out.implantes.push(base); break;
-      case "rasgo": base.desc = await enriquecer(it.system.descripcion); out.rasgos.push(base); break;
+      case "armadura": base.apagado = !S.equipada; out.armaduras.push(base); break;
+      case "equipo": base.sub = S.bultos ? `${S.bultos} bulto${S.bultos == 1 ? "" : "s"}` : ""; out.equipo.push(base); break;
+      case "implante": base.sub = [S.alma ? `${S.alma} ALMA` : "", S.abandonware ? "abandonware" : ""].filter(Boolean).join(" · "); out.implantes.push(base); break;
+      case "rasgo": out.rasgos.push(base); break;
       case "clase": out.clases.push(base); break;
     }
   }

@@ -1,0 +1,114 @@
+{
+ "_id": "PkeGFIJv54OXsmSR",
+ "_key": "!tables!PkeGFIJv54OXsmSR",
+ "name": "Generador de navíos: munición",
+ "img": "systems/vieja-escuela/icons/arrr/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "rlAtO7S7ARxhiyuV",
+   "_key": "!tables.results!PkeGFIJv54OXsmSR.rlAtO7S7ARxhiyuV",
+   "type": "text",
+   "name": "Solo balas de cañón.",
+   "description": "Solo balas de cañón.",
+   "text": "Solo balas de cañón.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "NVxPQZgmsWbLikHK",
+   "_key": "!tables.results!PkeGFIJv54OXsmSR.NVxPQZgmsWbLikHK",
+   "type": "text",
+   "name": "Cañones y metralla.",
+   "description": "Cañones y metralla.",
+   "text": "Cañones y metralla.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "c5k5Ce0UHC14j4nI",
+   "_key": "!tables.results!PkeGFIJv54OXsmSR.c5k5Ce0UHC14j4nI",
+   "type": "text",
+   "name": "Cañones, palanquetas y metralla.",
+   "description": "Cañones, palanquetas y metralla.",
+   "text": "Cañones, palanquetas y metralla.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

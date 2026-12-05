@@ -1,0 +1,40 @@
+{
+ "_id": "UY1Js2zmvyxCvMVP",
+ "_key": "!items!UY1Js2zmvyxCvMVP",
+ "name": "Furgoneta",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/ciudad/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": 4,
+  "vehiculo": true,
+  "descripcion": "<p>Maniobrabilidad 4, velocidad 3. Carga o pasajeros; se adapta como centro de vigilancia.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

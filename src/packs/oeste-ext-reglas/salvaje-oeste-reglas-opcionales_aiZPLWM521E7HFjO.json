@@ -1,0 +1,106 @@
+{
+ "_id": "aiZPLWM521E7HFjO",
+ "_key": "!journal!aiZPLWM521E7HFjO",
+ "name": "Salvaje Oeste · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "hgWs95AXPRU9AKPj",
+   "_key": "!journal.pages!aiZPLWM521E7HFjO.hgWs95AXPRU9AKPj",
+   "name": "Regla del dolor",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Al recibir daño que te deje por debajo de la mitad de tus PV, tira 1d20 + INS + CON contra 12 o pierdes el turno; por debajo de un cuarto, contra 16.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "m072OHQ8crj64XVX",
+   "_key": "!journal.pages!aiZPLWM521E7HFjO.m072OHQ8crj64XVX",
+   "name": "Alcance de las armas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Óptimo (+0) / largo (−3) / fuera de alcance. Derringer y recortada 10 / 25 / 40 m; revólver 40 / 70 / 100 m; escopeta de postas 60 / 90 / 120 m; escopeta con bala 100 / 150 / 200 m; rifle 150 / 200 / 280 m; con mira telescópica 200 / 250 / 300 m.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "8V42X9jjOp8ZRMCQ",
+   "_key": "!journal.pages!aiZPLWM521E7HFjO.8V42X9jjOp8ZRMCQ",
+   "name": "Lo sobrenatural en la frontera",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Los objetos mágicos los usa cualquiera, sin sintonizar, pero deben ser rarezas. La magia se limita a talentos y objetos; si se quieren conjuros, basta dar al Místico la progresión de POD del Hechicero.</p><p>Semillas de aventura: un corcel infernal que enloquece a los caballos en el solsticio; una curandera de los pantanos que exige pruebas; una secta enmascarada en una mina de plata agotada; el espíritu de un sioux disecado que quiere volver a casa.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

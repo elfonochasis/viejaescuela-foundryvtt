@@ -1,0 +1,48 @@
+{
+ "_id": "Z5L4eDOs3udfcxdO",
+ "_key": "!items!Z5L4eDOs3udfcxdO",
+ "name": "Vómito",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/revisada/magic-swirl.svg",
+ "system": {
+  "descripcion": "<p><strong>Talento demoníaco · 3 puntos de caos.</strong> Chorro ácido a 5 m: 1d6 (Instintos DES); puede corroer equipo.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "tipo": "demoníaco",
+  "activo": true,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 4900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

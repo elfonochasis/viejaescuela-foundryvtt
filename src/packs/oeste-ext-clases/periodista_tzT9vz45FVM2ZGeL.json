@@ -1,0 +1,136 @@
+{
+ "_id": "tzT9vz45FVM2ZGeL",
+ "_key": "!items!tzT9vz45FVM2ZGeL",
+ "name": "Periodista",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/oeste/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d4",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [
+   "Constante aprendizaje",
+   "¿Me lo explica de nuevo?",
+   "Educación previa",
+   "Déjamelo a mí"
+  ],
+  "eleccion": 2,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 0,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 1,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "ins": 4,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 2,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 3,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 3,
+    "ins": 6,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 4,
+    "ins": 7,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 5,
+    "ins": 8,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Cronista de un diario del Este y novelista a ratos, biógrafo a sueldo de pistoleros y sheriffs.</p><p class=\"ve-fuente\"><em>Fuente: Cuatro nuevas clases para Salvaje Oeste (orthanc)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

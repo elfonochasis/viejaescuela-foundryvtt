@@ -1,0 +1,40 @@
+{
+ "_id": "TcL2aASSf6mhMa9K",
+ "_key": "!items!TcL2aASSf6mhMa9K",
+ "name": "Cargas de pólvora y bala (12)",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/revisada/ammo-box.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "6 mp",
+  "dadoUso": "",
+  "usos": {
+   "valor": 12,
+   "max": 12
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Munición para armas de pólvora.</p><p class=\"ve-fuente\"><em>Fuente: ¡Pólvora!</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

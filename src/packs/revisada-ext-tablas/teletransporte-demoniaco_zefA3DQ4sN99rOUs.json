@@ -1,0 +1,170 @@
+{
+ "_id": "zefA3DQ4sN99rOUs",
+ "_key": "!tables!zefA3DQ4sN99rOUs",
+ "name": "Teletransporte demoníaco",
+ "img": "systems/vieja-escuela/icons/revisada/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "kG6RdJiOj4dvdY9S",
+   "_key": "!tables.results!zefA3DQ4sN99rOUs.kG6RdJiOj4dvdY9S",
+   "type": "text",
+   "name": "Viaje sin incidentes.",
+   "description": "Viaje sin incidentes.",
+   "text": "Viaje sin incidentes.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9h2e0pC4FMVJOAXl",
+   "_key": "!tables.results!zefA3DQ4sN99rOUs.9h2e0pC4FMVJOAXl",
+   "type": "text",
+   "name": "Algo falla",
+   "description": "Algo falla: la carga se daña o el pasajero sufre una deformación (−3 a un atributo y −2 CAR).",
+   "text": "Algo falla: la carga se daña o el pasajero sufre una deformación (−3 a un atributo y −2 CAR).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    17
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vXrhFz6t8dgT02qR",
+   "_key": "!tables.results!zefA3DQ4sN99rOUs.vXrhFz6t8dgT02qR",
+   "type": "text",
+   "name": "Algo falla de forma atroz",
+   "description": "Algo falla de forma atroz: daños irreparables o deformaciones graves (−3 a tres atributos y −4 CAR).",
+   "text": "Algo falla de forma atroz: daños irreparables o deformaciones graves (−3 a tres atributos y −4 CAR).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    18,
+    18
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yKwRis1v3hJ3Z7ff",
+   "_key": "!tables.results!zefA3DQ4sN99rOUs.yKwRis1v3hJ3Z7ff",
+   "type": "text",
+   "name": "El demonio llega, pero su carga o pasajero se pierde entre l",
+   "description": "El demonio llega, pero su carga o pasajero se pierde entre los planos.",
+   "text": "El demonio llega, pero su carga o pasajero se pierde entre los planos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    19,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "f46hTEasPFTrnKZP",
+   "_key": "!tables.results!zefA3DQ4sN99rOUs.f46hTEasPFTrnKZP",
+   "type": "text",
+   "name": "Ni el demonio ni su carga vuelven a aparecer.",
+   "description": "Ni el demonio ni su carga vuelven a aparecer.",
+   "text": "Ni el demonio ni su carga vuelven a aparecer.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "_id": "DcRLJ7M9b28M4bsY",
+ "_key": "!items!DcRLJ7M9b28M4bsY",
+ "name": "Furia salvaje",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/peplum/compass.svg",
+ "system": {
+  "descripcion": "<p>Por 1 PEP al inicio del asalto: inmune a efectos psicológicos, al dolor y al frío; −2 DEF, +2 a ATQ, a FUE, a CON y al daño de fuerza, y ganas Ataque encadenado. Si pifias golpeas a un aliado cercano salvo que alguien gaste 1 PEP. Entre 0 y −9 PV sigues en pie superando CON 11 − PV negativos cada asalto. Para salir, SAB 11 o 1 PEP.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>",
+  "restriccion": "Bárbaros",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

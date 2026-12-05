@@ -1,0 +1,134 @@
+{
+ "_id": "N3JgUkgFTd3JB6Z8",
+ "_key": "!items!N3JgUkgFTd3JB6Z8",
+ "name": "Neuro",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/cyber/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d4",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Armas ligeras.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Control neuronal",
+   "Truco de magia"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "300 + 2d6×100 bityens, o pistola con cargador ampliado, 3 cargadores, chaleco y 2 First Kiss; o pistola con silenciador, terminal, llave electrónica y 3 cargadores.",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "ins": 0,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 1,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 2,
+    "ins": 3,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 3,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 4,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 5,
+    "ins": 4,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 5,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 6,
+    "ins": 6,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Los «magos» de la era digital: dominan mentes a través de los implantes. Estafadores, predicadores, músicos… temidos por casi todos.</p><p class=\"ve-fuente\"><em>Fuente: ShadowCrawlers (Zerel)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

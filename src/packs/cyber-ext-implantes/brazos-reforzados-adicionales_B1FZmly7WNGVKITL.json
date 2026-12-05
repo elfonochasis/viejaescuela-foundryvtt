@@ -1,0 +1,35 @@
+{
+ "_id": "B1FZmly7WNGVKITL",
+ "_key": "!items!B1FZmly7WNGVKITL",
+ "name": "Brazos reforzados adicionales",
+ "type": "implante",
+ "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "system": {
+  "descripcion": "<p>Dos brazos más y un coprocesador: +2 al daño cuerpo a cuerpo, ventaja en FUE y dos ataques por asalto. Requiere esqueleto sintético adaptado.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "alma": 1,
+  "precio": "20.000",
+  "tara": "",
+  "averiado": false,
+  "abandonware": false,
+  "dano": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "_id": "7jj3k9AQrKx7uzSw",
+ "_key": "!actors!7jj3k9AQrKx7uzSw",
+ "name": "Bergantín de guerra",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "system": {
+  "ambientacion": "arrr",
+  "tipo": "barco",
+  "tamano": "Mediano",
+  "velocidad": 1,
+  "maniobrabilidad": 1,
+  "aguante": {
+   "valor": 9,
+   "max": 9
+  },
+  "tripulacion": {
+   "valor": 3,
+   "max": 3
+  },
+  "potencia": "1d4+2",
+  "def": 10,
+  "notas": "<p>Equilibrio entre velocidad y potencia de fuego; favorito de los piratas.</p><p>Mástiles: 2.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Bergantín de guerra",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

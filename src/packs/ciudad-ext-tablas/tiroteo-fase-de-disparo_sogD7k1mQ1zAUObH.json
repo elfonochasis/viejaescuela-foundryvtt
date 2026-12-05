@@ -1,0 +1,142 @@
+{
+ "_id": "sogD7k1mQ1zAUObH",
+ "_key": "!tables!sogD7k1mQ1zAUObH",
+ "name": "Tiroteo: fase de disparo",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "Kvj7vBylqQwHGYm6",
+   "_key": "!tables.results!sogD7k1mQ1zAUObH.Kvj7vBylqQwHGYm6",
+   "type": "text",
+   "name": "Fallo",
+   "description": "Fallo: no hay tirada de daño.",
+   "text": "Fallo: no hay tirada de daño.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "6FV2gKkpgdjFYS9m",
+   "_key": "!tables.results!sogD7k1mQ1zAUObH.6FV2gKkpgdjFYS9m",
+   "type": "text",
+   "name": "Daño con desventaja.",
+   "description": "Daño con desventaja.",
+   "text": "Daño con desventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "KvPSQK8BTU9IF3WF",
+   "_key": "!tables.results!sogD7k1mQ1zAUObH.KvPSQK8BTU9IF3WF",
+   "type": "text",
+   "name": "Daño normal.",
+   "description": "Daño normal.",
+   "text": "Daño normal.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    15
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qzFO38jrThnvQk6z",
+   "_key": "!tables.results!sogD7k1mQ1zAUObH.qzFO38jrThnvQk6z",
+   "type": "text",
+   "name": "Daño con ventaja.",
+   "description": "Daño con ventaja.",
+   "text": "Daño con ventaja.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    16,
+    30
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

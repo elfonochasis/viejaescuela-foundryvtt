@@ -1,0 +1,310 @@
+{
+ "_id": "mG7nsBCwNcFyT0ml",
+ "_key": "!tables!mG7nsBCwNcFyT0ml",
+ "name": "Trampas de mazmorra",
+ "img": "systems/vieja-escuela/icons/revisada/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "R9xnOfL3WZgCKTff",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.R9xnOfL3WZgCKTff",
+   "type": "text",
+   "name": "Losas falsas",
+   "description": "Losas falsas: el suelo cede sobre un foso de estacas. Detectar Alerta 13; evitar DES 11; 1d4.",
+   "text": "Losas falsas: el suelo cede sobre un foso de estacas. Detectar Alerta 13; evitar DES 11; 1d4.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "EOa21pot3R0ESUuZ",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.EOa21pot3R0ESUuZ",
+   "type": "text",
+   "name": "Virotes desde los muros a mitad de pasillo. Detectar Alerta ",
+   "description": "Virotes desde los muros a mitad de pasillo. Detectar Alerta 15; evitar DES 14; 1d4+1.",
+   "text": "Virotes desde los muros a mitad de pasillo. Detectar Alerta 15; evitar DES 14; 1d4+1.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "rYTYtJ0kr02cg8lS",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.rYTYtJ0kr02cg8lS",
+   "type": "text",
+   "name": "Paredes que se cierran sobre un suelo resbaladizo. Huir DES ",
+   "description": "Paredes que se cierran sobre un suelo resbaladizo. Huir DES 11; si resbalas, mueres aplastado.",
+   "text": "Paredes que se cierran sobre un suelo resbaladizo. Huir DES 11; si resbalas, mueres aplastado.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "NB1qSWi37CRJmOLB",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.NB1qSWi37CRJmOLB",
+   "type": "text",
+   "name": "Foso de brasas que hay que saltar con carrerilla. DES 12; 1d",
+   "description": "Foso de brasas que hay que saltar con carrerilla. DES 12; 1d4 por turno sobre el fuego.",
+   "text": "Foso de brasas que hay que saltar con carrerilla. DES 12; 1d4 por turno sobre el fuego.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "xMvOgdyj7xLcTXq8",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.xMvOgdyj7xLcTXq8",
+   "type": "text",
+   "name": "Cadáver con un ungüento envenenado en la mano. Detectar Supe",
+   "description": "Cadáver con un ungüento envenenado en la mano. Detectar Supervivencia 13; CON 14; 1 PV por sala recorrida, hasta 1d6.",
+   "text": "Cadáver con un ungüento envenenado en la mano. Detectar Supervivencia 13; CON 14; 1 PV por sala recorrida, hasta 1d6.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "euDsXb4pIkrmAqs7",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.euDsXb4pIkrmAqs7",
+   "type": "text",
+   "name": "Hueco con palanca lleno de gusanos chupasangre. CON 14; 1d4 ",
+   "description": "Hueco con palanca lleno de gusanos chupasangre. CON 14; 1d4 y CON 11 para no sufrir 1 más por la reacción.",
+   "text": "Hueco con palanca lleno de gusanos chupasangre. CON 14; 1d4 y CON 11 para no sufrir 1 más por la reacción.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qlthaNpbOQpEF0dK",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.qlthaNpbOQpEF0dK",
+   "type": "text",
+   "name": "Estatuas que tejen haces de luz y separan al grupo. Detectar",
+   "description": "Estatuas que tejen haces de luz y separan al grupo. Detectar Alerta 16; DES 15; 2d4+1.",
+   "text": "Estatuas que tejen haces de luz y separan al grupo. Detectar Alerta 16; DES 15; 2d4+1.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "22ZQDXxCANYm11rn",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.22ZQDXxCANYm11rn",
+   "type": "text",
+   "name": "Vapores casi invisibles que adormecen. Detectar Alerta 17; C",
+   "description": "Vapores casi invisibles que adormecen. Detectar Alerta 17; CON 12; desventaja el resto de la aventura (1d4 con pifia).",
+   "text": "Vapores casi invisibles que adormecen. Detectar Alerta 17; CON 12; desventaja el resto de la aventura (1d4 con pifia).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "qewqyUoqtS9tQvBW",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.qewqyUoqtS9tQvBW",
+   "type": "text",
+   "name": "Esfera viscosa que persigue y corroe todo el metal. Detectar",
+   "description": "Esfera viscosa que persigue y corroe todo el metal. Detectar Alerta 14; huir DES 15; el metal queda inservible.",
+   "text": "Esfera viscosa que persigue y corroe todo el metal. Detectar Alerta 14; huir DES 15; el metal queda inservible.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "LlFsxdjgiy7rhK24",
+   "_key": "!tables.results!mG7nsBCwNcFyT0ml.LlFsxdjgiy7rhK24",
+   "type": "text",
+   "name": "Cuchillas pendulares que se activan con el ruido. Detectar A",
+   "description": "Cuchillas pendulares que se activan con el ruido. Detectar Alerta 11; DES 14; 2d6.",
+   "text": "Cuchillas pendulares que se activan con el ruido. Detectar Alerta 11; DES 14; 2d6.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

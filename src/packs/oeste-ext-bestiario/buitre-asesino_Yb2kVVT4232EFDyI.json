@@ -1,0 +1,72 @@
+{
+ "_id": "Yb2kVVT4232EFDyI",
+ "_key": "!actors!Yb2kVVT4232EFDyI",
+ "name": "Buitre asesino",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/ninja-mask.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 4,
+   "max": 4,
+   "formula": ""
+  },
+  "def": 11,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 10,
+  "ataques": [
+   {
+    "nombre": "Picotazo",
+    "dano": "1d4",
+    "bono": 1,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Carroñero: ataca con ventaja a quien haya perdido la mitad de sus PV.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Buitre asesino",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/ninja-mask.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

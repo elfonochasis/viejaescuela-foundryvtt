@@ -1,0 +1,180 @@
+{
+ "_id": "thQxgfsaday2ziQ4",
+ "_key": "!items!thQxgfsaday2ziQ4",
+ "name": "Columbina",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d8",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "Cualquier arma y armadura.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Imposición de manos",
+   "Detectar el mal"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "pod": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 1,
+    "pod": 0,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "pod": 0,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 2,
+    "pod": 0,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "pod": 0,
+    "ins": 5,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "atq": 3,
+    "pod": 0,
+    "ins": 6,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "atq": 4,
+    "pod": 0,
+    "ins": 7,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "atq": 5,
+    "pod": 0,
+    "ins": 8,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "atq": 6,
+    "pod": 0,
+    "ins": 9,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "atq": 7,
+    "pod": 0,
+    "ins": 10,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 11,
+    "atq": 7,
+    "pod": 0,
+    "ins": 11,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   },
+   {
+    "nivel": 12,
+    "atq": 8,
+    "pod": 0,
+    "ins": 11,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 13,
+    "atq": 9,
+    "pod": 0,
+    "ins": 11,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 14,
+    "atq": 9,
+    "pod": 0,
+    "ins": 11,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Monjas guerreras que despertaron de una borrachera de días ante las puertas negras de su monasterio, con la misión de los Santos tatuada en la piel. Progresan como un guerrero; a nivel 6 obtienen Aura divina.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "_id": "fNtTu0X230r0PA0m",
+ "_key": "!items!fNtTu0X230r0PA0m",
+ "name": "Supervivencia nata",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>+1 a atacar y dañar con armas improvisadas.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>",
+  "restriccion": "Prostituta",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:*",
+    "efecto": "+1",
+    "condicion": "arma improvisada"
+   },
+   {
+    "ambito": "dano:*",
+    "efecto": "+1",
+    "condicion": "arma improvisada"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

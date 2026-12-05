@@ -1,0 +1,310 @@
+{
+ "_id": "bmWipngpq8zQme2B",
+ "_key": "!tables!bmWipngpq8zQme2B",
+ "name": "Generador de PNJ: rasgo físico",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "cC3uyrpXnN9iLCaY",
+   "_key": "!tables.results!bmWipngpq8zQme2B.cC3uyrpXnN9iLCaY",
+   "type": "text",
+   "name": "Cicatrices visibles",
+   "description": "Cicatrices visibles",
+   "text": "Cicatrices visibles",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "CvMbMYhp1cFVoyri",
+   "_key": "!tables.results!bmWipngpq8zQme2B.CvMbMYhp1cFVoyri",
+   "type": "text",
+   "name": "Muy alto",
+   "description": "Muy alto",
+   "text": "Muy alto",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ljYkdRuxzsOVaS4I",
+   "_key": "!tables.results!bmWipngpq8zQme2B.ljYkdRuxzsOVaS4I",
+   "type": "text",
+   "name": "Corpulento",
+   "description": "Corpulento",
+   "text": "Corpulento",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "tluHs4UKJtPQTnlt",
+   "_key": "!tables.results!bmWipngpq8zQme2B.tluHs4UKJtPQTnlt",
+   "type": "text",
+   "name": "Calvo o rapado",
+   "description": "Calvo o rapado",
+   "text": "Calvo o rapado",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "MGF6OuvmcLt6eSvk",
+   "_key": "!tables.results!bmWipngpq8zQme2B.MGF6OuvmcLt6eSvk",
+   "type": "text",
+   "name": "Bajo",
+   "description": "Bajo",
+   "text": "Bajo",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "RpyV11gOluoeb6s9",
+   "_key": "!tables.results!bmWipngpq8zQme2B.RpyV11gOluoeb6s9",
+   "type": "text",
+   "name": "Con sobrepeso",
+   "description": "Con sobrepeso",
+   "text": "Con sobrepeso",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "EntLo3MiWHHTiBzb",
+   "_key": "!tables.results!bmWipngpq8zQme2B.EntLo3MiWHHTiBzb",
+   "type": "text",
+   "name": "Tatuajes, piercings o pelo teñido",
+   "description": "Tatuajes, piercings o pelo teñido",
+   "text": "Tatuajes, piercings o pelo teñido",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "iFkO8ETb4DV2vNHj",
+   "_key": "!tables.results!bmWipngpq8zQme2B.iFkO8ETb4DV2vNHj",
+   "type": "text",
+   "name": "Muy delgado",
+   "description": "Muy delgado",
+   "text": "Muy delgado",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "LPeyI3nYi98c9Pdz",
+   "_key": "!tables.results!bmWipngpq8zQme2B.LPeyI3nYi98c9Pdz",
+   "type": "text",
+   "name": "En forma",
+   "description": "En forma",
+   "text": "En forma",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "pPRLOkEz4QSgyrw8",
+   "_key": "!tables.results!bmWipngpq8zQme2B.pPRLOkEz4QSgyrw8",
+   "type": "text",
+   "name": "Discapacidad visible",
+   "description": "Discapacidad visible",
+   "text": "Discapacidad visible",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

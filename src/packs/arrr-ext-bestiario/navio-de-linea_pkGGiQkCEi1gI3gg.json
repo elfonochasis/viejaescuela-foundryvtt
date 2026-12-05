@@ -1,0 +1,55 @@
+{
+ "_id": "pkGGiQkCEi1gI3gg",
+ "_key": "!actors!pkGGiQkCEi1gI3gg",
+ "name": "Navío de línea",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "system": {
+  "ambientacion": "arrr",
+  "tipo": "barco",
+  "tamano": "Grande",
+  "velocidad": 1,
+  "maniobrabilidad": -2,
+  "aguante": {
+   "valor": 21,
+   "max": 21
+  },
+  "tripulacion": {
+   "valor": 9,
+   "max": 9
+  },
+  "potencia": "3d8",
+  "def": 10,
+  "notas": "<p>Fortaleza flotante de 60 a 100 cañones.</p><p>Mástiles: 3.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 11000,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Navío de línea",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

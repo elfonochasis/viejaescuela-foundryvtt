@@ -1,0 +1,72 @@
+{
+ "_id": "8lwePoyQYbjXt7SB",
+ "_key": "!actors!8lwePoyQYbjXt7SB",
+ "name": "Parcarius",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 6,
+  "pv": {
+   "valor": 27,
+   "max": 27,
+   "formula": "6d8"
+  },
+  "def": 16,
+  "atq": 6,
+  "ins": 6,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque demoníaco",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>El Hijo de la fría muerte: encapuchado y enmascarado, con brazos que se vuelven hojas venenosas.</p><p><strong>Talentos demoníacos:</strong> Aguijón, Arma ×2, Armadura, Congelar ×2, Fantasma, Pacto de salvaguarda (frío) ×2, Regeneración demoníaca.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Parcarius",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

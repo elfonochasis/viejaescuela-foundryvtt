@@ -1,0 +1,79 @@
+{
+ "_id": "VypELhgahbpyAaHw",
+ "_key": "!journal!VypELhgahbpyAaHw",
+ "name": "Vieja Estrella · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "a77pGMpVwe9AWhQh",
+   "_key": "!journal.pages!VypELhgahbpyAaHw.a77pGMpVwe9AWhQh",
+   "name": "Diplomacia",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>La diplomacia usa Erudición: 1d20 + mod. CAR + Erudición + modificadores. La actitud de un PNJ (enemigo −2, no amistoso −1, neutral 0, amigable +1, aliado +2) modifica la tirada. Mejorar un grado pide superar varias tiradas (lo normal, tres por semana, mes o año según la escala); ayudar a su facción sin que lo pida resta 1 a la dificultad, y desatender sus peticiones puede volverlo hostil.</p><p class=\"ve-fuente\"><em>Fuente: Diplomacia e influencia (nuktum)</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "dIey6TK4Uz4OgPN1",
+   "_key": "!journal.pages!VypELhgahbpyAaHw.dIey6TK4Uz4OgPN1",
+   "name": "Influencia",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Los puntos de influencia se asignan a <strong>grupos</strong> (local, político, criminal, comunicaciones, económico, religioso, militar, científico…) concretados por especie o lugar: «Criminal (Estación 5)». Al crear el personaje: Mediador 1d8 en política de su cultura (+2 por nivel); Técnico 1d4 en su campo (+1); Soldado 1d4 militar (+1); Místico 1d6 en cualquiera (+2 en otras dos). Además, en cada nivel se puede subir +1 otra influencia. El DJ concede 1 a 3 puntos por favores hechos a un grupo.</p><p><strong>Chequeo</strong>: 1d20 + CAR contra la dificultad: rumores (sin tirada), ayuda menor 11, información interna o ayuda importante 14, intervenir en otros grupos 17, grandes recursos o gobiernos extranjeros 20. Zona de actividad rara −2, ajena −4, contraria −6; −1 por cada uso repetido en poco tiempo; gobiernos amigos −2 a la dificultad, neutrales +1, enemigos +2.</p><p><strong>Quemar influencia</strong>: tras fallar, puedes perder puntos para forzar el éxito, o quemar el doble del bono que quieras sumar. <strong>Intimidar</strong> con tus patrocinadores da +la mitad de los puntos quemados, pero crea resentimiento. Las presiones solo se ejercen entre grupos del mismo tipo.</p><p class=\"ve-fuente\"><em>Fuente: Diplomacia e influencia (nuktum)</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

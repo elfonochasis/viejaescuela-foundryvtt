@@ -1,0 +1,60 @@
+{
+ "_id": "yvUUS64OHTNYtCCm",
+ "_key": "!items!yvUUS64OHTNYtCCm",
+ "name": "Lanzallamas",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/ciudad/spear-hook.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "2d6+2",
+  "danoLejano": "",
+  "modos": {
+   "TT": "2d6+2",
+   "FA": "2d12"
+  },
+  "alcance": 20,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 30,
+   "max": 30
+  },
+  "dadoMunicion": "d10",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "3000 $",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Ignora armaduras; el blanco arde 1d6 asaltos. El depósito explota con una pifia.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

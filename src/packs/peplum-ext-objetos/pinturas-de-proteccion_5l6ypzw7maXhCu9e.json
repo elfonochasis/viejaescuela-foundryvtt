@@ -1,0 +1,40 @@
+{
+ "_id": "5l6ypzw7maXhCu9e",
+ "_key": "!items!5l6ypzw7maXhCu9e",
+ "name": "Pinturas de protección",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/peplum/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "5 m.o.",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Ritual de una hora y Supervivencia 11 (+2 a chamanes y druidas): +2 DEF durante 8 horas sin más armadura que una liviana. Efecto secundario: ninguno. Peligrosidad: nula.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

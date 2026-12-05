@@ -1,0 +1,48 @@
+{
+ "_id": "pvhRqKsoaRq7gjwg",
+ "_key": "!items!pvhRqKsoaRq7gjwg",
+ "name": "Teletransporte",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/revisada/lightning-helix.svg",
+ "system": {
+  "descripcion": "<p><strong>Talento demoníaco · 10+ puntos de caos.</strong> Aparece donde quiera de su plano; cada compra extra lleva 50 kg (tabla de teletransporte).</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "tipo": "demoníaco",
+  "activo": true,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 4400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "Ic9BT9KdaXuO8CFv",
+ "_key": "!items!Ic9BT9KdaXuO8CFv",
+ "name": "Bebedor de brebajes (virtud, −1)",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/peplum/despair.svg",
+ "system": {
+  "tipo": "rasgo",
+  "descripcion": "<p>Ventaja para resistir los efectos de encadenar o mezclar drogas.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

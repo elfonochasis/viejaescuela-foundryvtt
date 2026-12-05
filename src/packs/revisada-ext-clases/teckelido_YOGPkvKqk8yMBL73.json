@@ -1,0 +1,53 @@
+{
+ "_id": "YOGPkvKqk8yMBL73",
+ "_key": "!items!YOGPkvKqk8yMBL73",
+ "name": "Teckélido",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "eje": "raza",
+  "dg": "",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": 12,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Contorsionista",
+   "Mirada embaucadora"
+  ],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [],
+  "descripcion": "<p>Caniformes alargados de gran carisma, solicitados como diplomáticos. MOV 12 (24 a cuatro patas).</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

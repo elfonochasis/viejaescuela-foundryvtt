@@ -1,0 +1,57 @@
+{
+ "_id": "zSd5v4MRlGeAfMrQ",
+ "_key": "!items!zSd5v4MRlGeAfMrQ",
+ "name": "Koch MGL-4",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "granada",
+  "danoLejano": "",
+  "modos": {},
+  "alcance": 100,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 6,
+   "max": 6
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "4.000 BY",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Lanzagranadas de seis disparos con munición de cualquier tipo.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

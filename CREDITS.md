@@ -23,6 +23,20 @@ Las reglas y el contenido de los compendios proceden de los manuales de **Vieja 
 
 Los compendios resumen reglas, talentos, equipo y criaturas para jugar. No sustituyen a los manuales: apoya a sus autores.
 
+## Suplementos (compendios expandidos)
+
+Material de la comunidad y suplementos oficiales resumido en los compendios «Expandido». El nombre del autor figura cuando el propio documento lo indica; cada entrada del compendio cita su suplemento de origen.
+
+| Juego | Suplemento |
+|---|---|
+| Vieja Escuela | Advanced Vieja Escuela 2ª ed. · Catálogo de razas · Tomo de magia · ¡Pólvora! · Mænica Maleficarum · Aventuras e infortunios en Musgoseco · 10 trampas |
+| Salvaje Oeste | Suplemento de clases y reglas opcionales · Cuatro nuevas clases (orthanc) · Sombras en la planicie |
+| Vieja Ciudad | Ampliación de reglas (Oceanorrolero) · Cazadores y presas |
+| Péplum | El asesino · El protector · El bardo · El legionario · El hechicero · El espartano · Bárbaros · Reglas adicionales · Guía de ataques especiales |
+| Cyberpunk | Las reglas de la calle 1.5 (Adolfo MD) · Reglas hackeadas (Falenthal) · ShadowCrawlers y Gibson's guía de combate (Zerel) |
+| ¡Arrr! | Navíos de alta mar (orthanc) |
+| Vieja Estrella | Diplomacia e influencia (nuktum) |
+
 ## Iconos
 
 Iconos de [game-icons.net](https://game-icons.net), con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Se han recoloreado y compuesto sobre un fondo por ambientación. Autores: Lorc, Delapouite, Skoll, Sbed, Willdabeast, Badges, Zeromancer, SeregaCthtuf, John Colburn, DarkZaitzev, Cathelineau, Caro Asercion, Carl Olsen y Aussiesim.

@@ -1,0 +1,131 @@
+{
+ "_id": "udJdDDfpS4YWys5p",
+ "_key": "!items!udJdDDfpS4YWys5p",
+ "name": "Hombre de negro",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/magic-swirl.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 6,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "No puedes producir efectos sobrenaturales ante mortales, salvo que sean su objetivo directo sin más testigos o que pasen por algo mundano.",
+  "especial": "",
+  "simbolo": "Ø",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 1,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 2,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 3,
+    "fmag": "d4",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 4,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 5,
+    "fmag": "d4+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 6,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 7,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 8,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 9,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 10,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Trajeados grises que borran lo paranormal de la memoria colectiva. En línea: telepatía con otros hombres de negro a tu nivel en kilómetros. Aura de banalidad: a tu nivel en metros, todo poder cuesta la mitad de tu nivel en POD extra. Uno del montón: cada acción mundana ante mortales (comer, dormir, ver la tele) te da 1 POD. Poderes: Celeridad, Potencia, Psicomancia, Traslocación.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

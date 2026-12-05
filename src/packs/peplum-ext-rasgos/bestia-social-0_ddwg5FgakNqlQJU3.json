@@ -1,0 +1,31 @@
+{
+ "_id": "ddwg5FgakNqlQJU3",
+ "_key": "!items!ddwg5FgakNqlQJU3",
+ "name": "Bestia social (0)",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/peplum/despair.svg",
+ "system": {
+  "tipo": "rasgo",
+  "descripcion": "<p>+2 en el trato con animales y con quien tenga este rasgo; −2 con el resto.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

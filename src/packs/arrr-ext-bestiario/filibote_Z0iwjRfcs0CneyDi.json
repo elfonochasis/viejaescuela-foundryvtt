@@ -1,0 +1,55 @@
+{
+ "_id": "Z0iwjRfcs0CneyDi",
+ "_key": "!actors!Z0iwjRfcs0CneyDi",
+ "name": "Filibote",
+ "type": "vehiculo",
+ "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "system": {
+  "ambientacion": "arrr",
+  "tipo": "barco",
+  "tamano": "Mediano",
+  "velocidad": -1,
+  "maniobrabilidad": -2,
+  "aguante": {
+   "valor": 16,
+   "max": 16
+  },
+  "tripulacion": {
+   "valor": 6,
+   "max": 6
+  },
+  "potencia": "1d4",
+  "def": 10,
+  "notas": "<p>Carguero holandés que rara vez lleva artillería.</p><p>Mástiles: 3.</p><p class=\"ve-fuente\"><em>Fuente: Navíos de alta mar (orthanc)</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 10800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "prototypeToken": {
+  "name": "Filibote",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+  },
+  "actorLink": false,
+  "bar1": {
+   "attribute": "aguante"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

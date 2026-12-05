@@ -1,0 +1,76 @@
+{
+ "_id": "obecdEhZDL90BiyM",
+ "_key": "!items!obecdEhZDL90BiyM",
+ "name": "Furia",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "system": {
+  "descripcion": "<p>Sin armadura, entras en furia un minuto: ventaja en todo lo que dependa de la fuerza, ataques cuerpo a cuerpo incluidos. Al terminar caes inconsciente salvo que pases un turno sin atacar.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
+  "restriccion": "Bárbaro",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "ataque:cac",
+    "efecto": "ventaja",
+    "condicion": "en furia"
+   },
+   {
+    "ambito": "atributo:fue",
+    "efecto": "ventaja",
+    "condicion": "en furia"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

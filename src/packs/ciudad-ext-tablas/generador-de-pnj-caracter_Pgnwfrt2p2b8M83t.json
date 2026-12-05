@@ -1,0 +1,254 @@
+{
+ "_id": "Pgnwfrt2p2b8M83t",
+ "_key": "!tables!Pgnwfrt2p2b8M83t",
+ "name": "Generador de PNJ: carácter",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d8",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "k7UduWij0mM1Szlx",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.k7UduWij0mM1Szlx",
+   "type": "text",
+   "name": "Afable",
+   "description": "Afable",
+   "text": "Afable",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "m9gCJRbdN4bY1c3T",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.m9gCJRbdN4bY1c3T",
+   "type": "text",
+   "name": "Reservado",
+   "description": "Reservado",
+   "text": "Reservado",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "3cHAuXDMGhqWG9zU",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.3cHAuXDMGhqWG9zU",
+   "type": "text",
+   "name": "Arisco",
+   "description": "Arisco",
+   "text": "Arisco",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vvJ6Ff9VTLxzmeRy",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.vvJ6Ff9VTLxzmeRy",
+   "type": "text",
+   "name": "Honorable",
+   "description": "Honorable",
+   "text": "Honorable",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "jJa82lCOaJ5kTZBc",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.jJa82lCOaJ5kTZBc",
+   "type": "text",
+   "name": "Seductor",
+   "description": "Seductor",
+   "text": "Seductor",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "gFkuLLMRdhJXnJDU",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.gFkuLLMRdhJXnJDU",
+   "type": "text",
+   "name": "Cobarde",
+   "description": "Cobarde",
+   "text": "Cobarde",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Z62h8wrbSIUZxvYX",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.Z62h8wrbSIUZxvYX",
+   "type": "text",
+   "name": "Impulsivo",
+   "description": "Impulsivo",
+   "text": "Impulsivo",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "uZxEj0ExLAQ112b9",
+   "_key": "!tables.results!Pgnwfrt2p2b8M83t.uZxEj0ExLAQ112b9",
+   "type": "text",
+   "name": "Fiable",
+   "description": "Fiable",
+   "text": "Fiable",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

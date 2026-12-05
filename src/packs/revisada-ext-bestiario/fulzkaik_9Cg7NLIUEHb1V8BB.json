@@ -1,0 +1,72 @@
+{
+ "_id": "9Cg7NLIUEHb1V8BB",
+ "_key": "!actors!9Cg7NLIUEHb1V8BB",
+ "name": "Fulzkaik",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 4,
+   "max": 4,
+   "formula": "1d8"
+  },
+  "def": 11,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque demoníaco",
+    "dano": "1d6",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Nube verdosa con forma humana que deja un hedor a ventosidad allá donde pasa.</p><p><strong>Talentos demoníacos:</strong> Desconcertar, Levitar.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Fulzkaik",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

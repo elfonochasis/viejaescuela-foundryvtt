@@ -1,0 +1,72 @@
+{
+ "_id": "dJa3WZQ7EIGOQ0Us",
+ "_key": "!actors!dJa3WZQ7EIGOQ0Us",
+ "name": "Sectario caníbal",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/cultist.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 4,
+   "max": 4,
+   "formula": ""
+  },
+  "def": 10,
+  "atq": 1,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 10,
+  "ataques": [
+   {
+    "nombre": "Porra",
+    "dano": "1d6",
+    "bono": 1,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Golpea para dejar inconsciente y llevarse la comida a casa.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 900,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Sectario caníbal",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/cultist.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

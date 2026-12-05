@@ -1,0 +1,71 @@
+{
+ "_id": "SIt9e1CafkaMCJDL",
+ "_key": "!items!SIt9e1CafkaMCJDL",
+ "name": "Astucia animal",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/revisada/parrot-head.svg",
+ "system": {
+  "descripcion": "<p>Ventaja en Instintos de DES para esquivar trampas.</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>",
+  "restriccion": "Man'pache / Shempa",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "instintos:des",
+    "efecto": "ventaja",
+    "condicion": "trampas"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 4400,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

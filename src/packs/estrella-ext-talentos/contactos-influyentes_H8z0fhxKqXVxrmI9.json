@@ -1,0 +1,71 @@
+{
+ "_id": "H8z0fhxKqXVxrmI9",
+ "_key": "!items!H8z0fhxKqXVxrmI9",
+ "name": "Contactos influyentes",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/estrella/cultist.svg",
+ "system": {
+  "descripcion": "<p>Un contacto tuyo dentro de un grupo de influencia te da +1 a las pruebas de influencia o diplomacia dirigidas a ese grupo, siempre que puedas hablar con él.</p><p class=\"ve-fuente\"><em>Fuente: Diplomacia e influencia (nuktum)</em></p>",
+  "restriccion": "",
+  "comun": false,
+  "ventajas": [
+   {
+    "ambito": "prueba:*",
+    "efecto": "+1",
+    "condicion": "con apoyo de un contacto"
+   }
+  ],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 0,
+   "max": 0,
+   "reinicio": ""
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

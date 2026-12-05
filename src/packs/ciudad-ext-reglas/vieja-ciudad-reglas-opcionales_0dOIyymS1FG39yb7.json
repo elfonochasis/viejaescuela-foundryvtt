@@ -1,0 +1,160 @@
+{
+ "_id": "0dOIyymS1FG39yb7",
+ "_key": "!journal!0dOIyymS1FG39yb7",
+ "name": "Vieja Ciudad · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "FvRaQTNCtYqoWC8R",
+   "_key": "!journal.pages!0dOIyymS1FG39yb7.FvRaQTNCtYqoWC8R",
+   "name": "Aspectos de habilidad",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Cada habilidad con al menos 1 punto puede llevar una frase que explique de dónde viene («Trabajé para el narco del barrio» en Ratero). Si encaja, +1 a la tirada; o ventaja, bloqueando el aspecto hasta el final de la sesión. El DJ puede usarlo en tu contra (−1) aunque esté bloqueado. Se desbloquea antes si lo usas para crearte una desventaja con sentido.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: ampliación de reglas (Oceanorrolero)</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "1sXdJ0ro8qHnwT9N",
+   "_key": "!journal.pages!0dOIyymS1FG39yb7.1sXdJ0ro8qHnwT9N",
+   "name": "Vínculos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Anota modificadores de −3 a +3 con personas, alianzas o esencias; se suman a toda tirada dirigida a ellas. Al crear el personaje, un vínculo +1 y otro −1 (y siempre uno compensado por cada extra). Tu esencia suele empezar en +1. +3 confianza plena; +1 trato de igual a igual; 0 neutralidad interesada; −1 desconfianza y precios altos; −2 no negocian y te traicionarán si pueden; −3 hostilidad abierta.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "8DgbndAeICpphTkI",
+   "_key": "!journal.pages!0dOIyymS1FG39yb7.8DgbndAeICpphTkI",
+   "name": "Persecuciones",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Distancias: impacto, corta, media y fuera de alcance (fin). Cada asalto, conducción (Ciudadano + Maniobrabilidad contra la dificultad del tráfico; fallo pierde la velocidad, pifia te estrellas) y velocidad enfrentada (Ciudadano + Velocidad: el ganador acerca o aleja una distancia). A distancia de impacto, embestir es una tirada enfrentada que saca de la carretera al perdedor. <strong>A fondo</strong>: +2 Velocidad sin Maniobrabilidad; <strong>pisando huevos</strong>: lo contrario.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "iCHuX6j6FpfI3V0l",
+   "_key": "!journal.pages!0dOIyymS1FG39yb7.iCHuX6j6FpfI3V0l",
+   "name": "Tiroteos rápidos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Con ambos bandos a cubierto: iniciativa enfrentada; el ganador tira disparo (1d20 + ATQ dis. + DES) y luego daño en las tablas de tiroteo. Cada bando usa a su mejor tirador; el más numeroso suma +1 al disparo, y contra varios enemigos se aplica el daño restando 1 por cada uno tras el primero. Maniobras: fuego de cobertura (pierdes el turno, +1/+2/+3 luego), a ciegas (−2 tú y −2 al daño rival), disparo preciso (+2 disparo, −4 iniciativa), rápido (+2 iniciativa, −4 disparo).</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+   },
+   "sort": 300,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "gGy5UVT3QmyBXGvG",
+   "_key": "!journal.pages!0dOIyymS1FG39yb7.gGy5UVT3QmyBXGvG",
+   "name": "Dado de munición y enemigos rápidos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Dado de munición: con 1-2 baja un escalón (d12→d10→…→d4→vacío); en ráfaga tira dos veces y quédate el peor; en automático baja directamente.</p><p>Enemigos: nivel 1-10; ATQ e INS = nivel; DEF 10 + nivel; PV 6 + 2 por nivel; los sobrenaturales tienen tanto POD como su nivel y de uno a tres poderes por cada 4 niveles.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+   },
+   "sort": 400,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

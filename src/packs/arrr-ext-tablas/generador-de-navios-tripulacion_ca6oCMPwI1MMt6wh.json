@@ -1,0 +1,198 @@
+{
+ "_id": "ca6oCMPwI1MMt6wh",
+ "_key": "!tables!ca6oCMPwI1MMt6wh",
+ "name": "Generador de navíos: tripulación",
+ "img": "systems/vieja-escuela/icons/arrr/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "m6KnDzgfLdxsbWcr",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.m6KnDzgfLdxsbWcr",
+   "type": "text",
+   "name": "Tripulación −1.",
+   "description": "Tripulación −1.",
+   "text": "Tripulación −1.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bvr1xUpoAR6zARfl",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.bvr1xUpoAR6zARfl",
+   "type": "text",
+   "name": "Tripulación +0.",
+   "description": "Tripulación +0.",
+   "text": "Tripulación +0.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "yZDbMtGBy74llC3i",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.yZDbMtGBy74llC3i",
+   "type": "text",
+   "name": "Tripulación +2.",
+   "description": "Tripulación +2.",
+   "text": "Tripulación +2.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "4qrkqLRk8WepaAU8",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.4qrkqLRk8WepaAU8",
+   "type": "text",
+   "name": "Tripulación +3.",
+   "description": "Tripulación +3.",
+   "text": "Tripulación +3.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9adu6U1PP1cPIAio",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.9adu6U1PP1cPIAio",
+   "type": "text",
+   "name": "Tripulación +4.",
+   "description": "Tripulación +4.",
+   "text": "Tripulación +4.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "vIUj5zKDHuI1es1t",
+   "_key": "!tables.results!ca6oCMPwI1MMt6wh.vIUj5zKDHuI1es1t",
+   "type": "text",
+   "name": "Tripulación +5.",
+   "description": "Tripulación +5.",
+   "text": "Tripulación +5.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_id": "YSh7AB6cwB7Owaew",
+ "_key": "!actors!YSh7AB6cwB7Owaew",
+ "name": "Lady Mugre",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/revisada/hood.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 18,
+   "max": 18,
+   "formula": "4d8"
+  },
+  "def": 14,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Ataque demoníaco",
+    "dano": "1d8",
+    "bono": null,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "revisada",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Dama demoníaca de lujo harapiento, con cuerpo de babosa bajo la falda, que esparce enfermedades.</p><p><strong>Talentos demoníacos:</strong> Desconcertar (hedor), Movimiento de babosa, Trasfondo (noble), Plaga ×2.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 1300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "prototypeToken": {
+  "name": "Lady Mugre",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/revisada/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "_id": "pECVBKxIZ3WeDk9M",
+ "_key": "!items!pECVBKxIZ3WeDk9M",
+ "name": "OTs-21 Malysh",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "1d4",
+  "danoLejano": "",
+  "modos": {
+   "TT": "1d4"
+  },
+  "alcance": 15,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 5,
+   "max": 5
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "85 BY",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Encasquillamiento 2. Se oculta en: bolsillo.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

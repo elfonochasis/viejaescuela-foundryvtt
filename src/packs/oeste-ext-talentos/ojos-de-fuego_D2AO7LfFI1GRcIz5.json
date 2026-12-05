@@ -1,0 +1,65 @@
+{
+ "_id": "D2AO7LfFI1GRcIz5",
+ "_key": "!items!D2AO7LfFI1GRcIz5",
+ "name": "Ojos de fuego",
+ "type": "talento",
+ "img": "systems/vieja-escuela/icons/oeste/eye-target.svg",
+ "system": {
+  "descripcion": "<p>Dos veces al día, durante una hora, ves en la oscuridad con los ojos al rojo; quien intimides con ellos supera SAB 12 o queda atemorizado.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "restriccion": "Místico",
+  "comun": false,
+  "ventajas": [],
+  "critico": null,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "usos": {
+   "valor": 2,
+   "max": 2,
+   "reinicio": "dia"
+  },
+  "dg": "",
+  "salvavidas": false,
+  "encadenar": false,
+  "repetir": false,
+  "mitadDano": false,
+  "reduccionDano": "",
+  "defensaBase": null,
+  "mov": null,
+  "carga": "",
+  "poderPorNivel": null,
+  "pepExtra": 0,
+  "pvExtraNivel": 0,
+  "pvExtraInicial": "",
+  "anulaDosArmas": false,
+  "armasFuego": "",
+  "fuegoAutomatico": null,
+  "manoDelMuerto": false,
+  "iniciativaPrimero": false,
+  "sutileza": false,
+  "accion": "",
+  "implanteGratis": 0,
+  "descansoPV": "",
+  "exitoAuto": ""
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2800,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

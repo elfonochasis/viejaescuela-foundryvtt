@@ -1,0 +1,104 @@
+{
+ "_id": "SrJglz4SN8NlL7rY",
+ "_key": "!items!SrJglz4SN8NlL7rY",
+ "name": "Escaramuzador",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/peplum/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d6",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "Heros Habilis",
+  "armas": "Hasta protecciones ligeras; cualquier arma.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Diestro con X",
+   "Ligero de cascos"
+  ],
+  "talentosLista": [
+   "Coraje innato",
+   "Lucha sucia",
+   "Vínculo salvaje con X",
+   "Más que piel"
+  ],
+  "eleccion": 1,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "def": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 1,
+    "def": 0,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "def": 1,
+    "ins": 3,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 2,
+    "def": 1,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "def": 2,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Bárbaro táctico que busca la ventaja con astucia más que con músculo.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 700,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "_id": "wxDHoGWFjV0zh1vu",
+ "_key": "!tables!wxDHoGWFjV0zh1vu",
+ "name": "Generador de navíos: estado",
+ "img": "systems/vieja-escuela/icons/arrr/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "l5sMdgAoOF2fLegU",
+   "_key": "!tables.results!wxDHoGWFjV0zh1vu.l5sMdgAoOF2fLegU",
+   "type": "text",
+   "name": "Intacto.",
+   "description": "Intacto.",
+   "text": "Intacto.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "DHC0RPadSagJDY6D",
+   "_key": "!tables.results!wxDHoGWFjV0zh1vu.DHC0RPadSagJDY6D",
+   "type": "text",
+   "name": "Averiado",
+   "description": "Averiado: −1 Maniobrabilidad.",
+   "text": "Averiado: −1 Maniobrabilidad.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "iO9bucnlv7dapi9W",
+   "_key": "!tables.results!wxDHoGWFjV0zh1vu.iO9bucnlv7dapi9W",
+   "type": "text",
+   "name": "Ajado",
+   "description": "Ajado: −2 Aguante.",
+   "text": "Ajado: −2 Aguante.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "b5kakOOgagrOpqF7",
+   "_key": "!tables.results!wxDHoGWFjV0zh1vu.b5kakOOgagrOpqF7",
+   "type": "text",
+   "name": "Dañado",
+   "description": "Dañado: −2 Aguante, Velocidad y Maniobrabilidad.",
+   "text": "Dañado: −2 Aguante, Velocidad y Maniobrabilidad.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "15HGXtG64F0n8X3k",
+   "_key": "!tables.results!wxDHoGWFjV0zh1vu.15HGXtG64F0n8X3k",
+   "type": "text",
+   "name": "A la deriva",
+   "description": "A la deriva: −4 a todo y no puede navegar.",
+   "text": "A la deriva: −4 a todo y no puede navegar.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "arrr"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

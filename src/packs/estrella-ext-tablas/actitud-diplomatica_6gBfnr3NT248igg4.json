@@ -1,0 +1,170 @@
+{
+ "_id": "6gBfnr3NT248igg4",
+ "_key": "!tables!6gBfnr3NT248igg4",
+ "name": "Actitud diplomática",
+ "img": "systems/vieja-escuela/icons/estrella/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d5",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "UbKdNbPhT4jJGAj8",
+   "_key": "!tables.results!6gBfnr3NT248igg4.UbKdNbPhT4jJGAj8",
+   "type": "text",
+   "name": "Enemigo",
+   "description": "Enemigo: sabotea al personaje y a su facción, incluso por las armas. Modificador −2; subir de nivel de actitud exige 20.",
+   "text": "Enemigo: sabotea al personaje y a su facción, incluso por las armas. Modificador −2; subir de nivel de actitud exige 20.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "YvTDcwCdLA0XNHSz",
+   "_key": "!tables.results!6gBfnr3NT248igg4.YvTDcwCdLA0XNHSz",
+   "type": "text",
+   "name": "No amistoso",
+   "description": "No amistoso: usará sus recursos políticos, económicos y sociales en contra. −1; dificultad 17.",
+   "text": "No amistoso: usará sus recursos políticos, económicos y sociales en contra. −1; dificultad 17.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "d0nuGkT1ZrWihgTR",
+   "_key": "!tables.results!6gBfnr3NT248igg4.d0nuGkT1ZrWihgTR",
+   "type": "text",
+   "name": "Neutral",
+   "description": "Neutral: solo ayuda si gana el doble de lo que cuesta. 0; dificultad 14.",
+   "text": "Neutral: solo ayuda si gana el doble de lo que cuesta. 0; dificultad 14.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "of8efRn07nS8lBig",
+   "_key": "!tables.results!6gBfnr3NT248igg4.of8efRn07nS8lBig",
+   "type": "text",
+   "name": "Amigable",
+   "description": "Amigable: apoyo económico y político, nunca militar. +1; dificultad 11.",
+   "text": "Amigable: apoyo económico y político, nunca militar. +1; dificultad 11.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "5M3appB5UlgN9kfj",
+   "_key": "!tables.results!6gBfnr3NT248igg4.5M3appB5UlgN9kfj",
+   "type": "text",
+   "name": "Aliado",
+   "description": "Aliado: cualquier apoyo, también militar. +2.",
+   "text": "Aliado: cualquier apoyo, también militar. +2.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "estrella"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "_id": "QSYvdtOE0mWf0KZU",
+ "_key": "!journal!QSYvdtOE0mWf0KZU",
+ "name": "Vieja Escuela · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "uhPYK5liMHHdQt8f",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.uhPYK5liMHHdQt8f",
+   "name": "Atributos por reparto",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>En lugar de tirar 3d6, reparte una serie fija: <strong>épica</strong> 18, 16, 14, 12, 10, 8 o <strong>realista</strong> 14, 13, 12, 11, 10, 8.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "oTigGHAXcYKtHThq",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.oTigGHAXcYKtHThq",
+   "name": "Flancos y espalda",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Atacar a un enemigo trabado desde un lateral da +2 al ataque; por la espalda, +4.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "xaNSXDVH38Sx3hnz",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.xaNSXDVH38Sx3hnz",
+   "name": "Desgaste del equipo",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Cuando el DJ lo pida, el jugador hace una prueba con el objeto. Cada fallo es una marca de desgaste; con tres, se rompe. Un herrero o un kit de reparación puede arreglarlo.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "GjPvvqUUThRcXYIc",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.GjPvvqUUThRcXYIc",
+   "name": "Coberturas",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><strong>Parcial</strong> (cajas, barriles): +4 DEF mientras sigas detrás. <strong>Total</strong>: ni disparas ni te disparan a través de ella.</p><p><strong>Agacharse</strong>: convierte la parcial en total; puedes disparar el mismo turno con −2. Moverte agachado deja tu MOV en 6 (3 si eres pequeño). <strong>Saltar</strong> 3 m de lado: puedes disparar en el aire con −2 y acabas tumbado. <strong>Deslizarte</strong> tras una cobertura parcial también te deja en el suelo. <strong>Empujar</strong> a un enemigo (tirada contra su DEF) lo derriba, y gastará su siguiente acción en levantarse; mover una cobertura parcial exige una prueba y como mucho 3 m.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+   },
+   "sort": 300,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "BHBFS01Vi3PAFyND",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.BHBFS01Vi3PAFyND",
+   "name": "Ataque de oportunidad",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Si un enemigo trabado contigo se aleja, puedes atacarle una vez fuera de tu turno (solo a uno, aunque huyan varios).</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>"
+   },
+   "sort": 400,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ke6w3Rp4S7KeJKIY",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.ke6w3Rp4S7KeJKIY",
+   "name": "Magia por colores",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Los conjuros siguen naciendo de un nombre y de la negociación con el DJ (orientación: 1 POD por cada d6 de daño o curación, o por cada nivel afectado). Se clasifican en tres colores:</p><ul><li><strong>Blanca</strong>: proteger, sanar, detectar y conocer.</li><li><strong>Gris</strong>: alterar objetos y mentes y convocar elementos.</li><li><strong>Negra</strong>: nigromancia e invocaciones de más allá.</li></ul><p><strong>Trucos</strong>: efectos menores sin coste si el DJ lo acepta. <strong>Resistir</strong>: Instintos contra 10 + nivel del lanzador. Recuperar POD exige 8 horas de descanso.</p><p class=\"ve-fuente\"><em>Fuente: Tomo de magia</em></p>"
+   },
+   "sort": 500,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "xNWEsdZ2sKiuJkBH",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.xNWEsdZ2sKiuJkBH",
+   "name": "Corrupción por magia negra",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Tras cada conjuro de magia negra, prueba de SAB. Si fallas pierdes tantos puntos temporales de SAB como el nivel del conjuro; con un 1 natural, uno de ellos es permanente. Se recupera 1 punto por día de descanso completo o con un conjuro de restauración. Con SAB 2 el hechicero enloquece sin remedio.</p><p class=\"ve-fuente\"><em>Fuente: Tomo de magia</em></p>"
+   },
+   "sort": 600,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ttYca3UHXWXrc5DT",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.ttYca3UHXWXrc5DT",
+   "name": "Armas de pólvora",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Las armas de fuego ignoran la armadura y el escudo del blanco (a criaturas con caparazón natural aplica −2 DEF si dudas). Con 1 o 2 natural se encasquillan: el tirador pierde tantos asaltos como su recarga. Más allá del alcance se dispara con desventaja, y nunca a más del doble. La lluvia y la humedad pueden inutilizarlas. Pistola y arcabuz sirven de porra (1d4); el mosquete, de bastón (1d6).</p><p>Equivalencias modernas: sable = espada larga; ropera = espada corta; alabarda = mandoble; brigantina = anillos; coraza = mallas.</p><p class=\"ve-fuente\"><em>Fuente: ¡Pólvora!</em></p>"
+   },
+   "sort": 700,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "I5OHQOP2cPGUqEVC",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.I5OHQOP2cPGUqEVC",
+   "name": "Invocación de demonios",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>El ritual exige un lugar tranquilo, un octógono rúnico en el suelo y una hoguera de hierbas en su centro. El hechicero entra en trance y lanza <em>Invocar demonio</em>: 2 POD por cada nivel del demonio más un sacrificio a la altura (un mantra o un ayuno para nivel 1; un animal raro para 2-4; sangre querida o una mutilación menor para 5-7; un templo profanado o una mutilación grave para 8 o más).</p><p>Cada hora de búsqueda pide Instintos de SAB contra 10 + nivel del demonio; un fallo aborta el ritual. Al acabar, prueba de salud mental según el tiempo invertido: 1 hora (11, solo demonios memorizados o de grimorio), 2 horas (14, talentos al azar), 3 horas (17, la mitad de los puntos los eliges tú) o 4 horas (20, eliges todos).</p><p>El demonio aparece furioso dentro del octógono y no puede salir durante una hora salvo que se le permita. Tiene <strong>puntos de caos</strong> igual a tantos d8 como su nivel para comprar talentos demoníacos. Su nivel da su ATQ e INS, su DEF (10 + nivel) y sus dados de PV (d8 por nivel).</p><p>Hay dos salidas: <strong>pactar</strong> (Comunicación contra 10 + nivel, tirada en secreto; cumplida la tarea vuelve a su plano) o <strong>atarlo</strong> a un objeto.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>"
+   },
+   "sort": 800,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Mt8gcZtT5sf8JMYh",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.Mt8gcZtT5sf8JMYh",
+   "name": "Demonios atados y memorizados",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p><em>Atar demonio</em> cuesta 1 POD por nivel del demonio, que resiste con Instintos contra 10 + nivel del hechicero. El objeto debe llevar grabada la estrella de ocho puntas del caos; el demonio acude cuando su amo lo llama y algunos talentos funcionan sin que salga. Si el objeto se rompe, queda libre… y es vengativo.</p><p>Controlar un demonio ajeno exige tener su objeto y una tirada de CAR contra 10 + nivel del demonio (más el nivel de su amo si no lo entregó por voluntad). Fallo: te ataca; pifia: además se libera. Nadie controla más demonios que su nivel + modificador de CAR.</p><p>Todo demonio invocado queda <strong>memorizado</strong> (máximo nivel + mod. SAB): volver a invocarlo cuesta una hora, pero cada uno resta 1 CAR permanente. Los grimorios permiten traer sus demonios en una hora tras descifrarlos.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>"
+   },
+   "sort": 900,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ZLIWK8segh25UCl3",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.ZLIWK8segh25UCl3",
+   "name": "La Runa de la Vergüenza",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>En Musgoseco los crímenes graves (brujería, robo de ganado, tortilla sin cebolla…) se pagan en la Plaza de la Condenación: hoguera, hacha o <strong>trabajos a la comunidad</strong>. Quien elige lo último recibe la Runa tatuada y queda obligado a limpiar mazmorras. Paga un 50 % más en las tabernas y entrega el 20 % de cada botín a los Hostiarius.</p><ul><li><strong>Grupo cercano</strong>: al empezar cada mazmorra, 10 % de cruzarse con otra cuadrilla; 1d20 da su actitud (1 hostil, 10 neutral, 20 pesadamente servicial).</li><li><strong>Fin de misión</strong>: si se completa, +1 PX a cada miembro además de lo normal.</li><li><strong>Fin de la runa</strong>: a nivel 6 se borra en público y se gana el talento Antiguo portador de la runa.</li></ul><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+   },
+   "sort": 1000,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "y8TeGQSLZarFRLum",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.y8TeGQSLZarFRLum",
+   "name": "Borracheras",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Evitar la intoxicación exige Instintos de CON (11 o 14 con cerveza y vino, 14 o 17 con licores, según raza y trasfondo). Borracho: desventaja en Alerta, Manipulación e Instintos de DES y SAB durante 4 horas. Los pellejos admiten hasta 5 tragos de licor, pagando cada uno.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+   },
+   "sort": 1100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "cZfKqt4wivpPULLK",
+   "_key": "!journal.pages!QSYvdtOE0mWf0KZU.cZfKqt4wivpPULLK",
+   "name": "Híbridos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Elige una raza humanoide del manual y una del Catálogo de razas y toma un talento de cada una, o juega directamente una raza del catálogo. Se desaconsejan híbridos con menos de un 40 % humanoide.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+   },
+   "sort": 1200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

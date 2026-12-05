@@ -1,0 +1,78 @@
+{
+ "_id": "0KY40HjTkXspXrko",
+ "_key": "!actors!0KY40HjTkXspXrko",
+ "name": "Bípode Militech Jager IV",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cyber/hood.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 24,
+   "max": 24,
+   "formula": ""
+  },
+  "def": 14,
+  "atq": 1,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Lanzagranadas táctico",
+    "dano": "granada",
+    "bono": 1,
+    "notas": "alcance 150"
+   },
+   {
+    "nombre": "Golpe potenciado",
+    "dano": "1d6+2",
+    "bono": 1,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cyber",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Vehículo de combate urbano de 3 m. Dado estructural d8 (+2 por blindaje). Maniobrabilidad 5, velocidad 4. FUE con ventaja. 70.000 BY sin armas.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "prototypeToken": {
+  "name": "Bípode Militech Jager IV",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cyber/hood.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -117,6 +117,8 @@ export function registrarHelpersHandlebars() {
   H.registerHelper("ve-icono", n => icono(n));
   H.registerHelper("ve-rango", (n) => Array.from({ length: Math.max(0, Number(n) || 0) }, (_, i) => i));
   H.registerHelper("ve-mas", (a, b) => (Number(a) || 0) + (Number(b) || 0));
+  H.registerHelper("ve-concat", (...a) => a.slice(0, -1).map(x => x ?? "").join(""));
+  H.registerHelper("ve-corto", s => String(s ?? "").split(/\s*\/\s*/)[0]);
   H.registerHelper("ve-json", o => new H.SafeString(JSON.stringify(o ?? {}).replace(/&/g, "&amp;").replace(/'/g, "&#39;")));
   H.registerHelper("ve-default", (a, b) => (a === undefined || a === null || a === "" ? b : a));
   H.registerHelper("ve-svg", (n) => new H.SafeString(`<span class="ve-svg" style="--ve-svg:url('${icono(n)}')"></span>`));

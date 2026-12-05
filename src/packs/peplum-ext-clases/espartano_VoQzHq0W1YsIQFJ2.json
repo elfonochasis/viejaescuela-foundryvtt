@@ -1,0 +1,104 @@
+{
+ "_id": "VoQzHq0W1YsIQFJ2",
+ "_key": "!items!VoQzHq0W1YsIQFJ2",
+ "name": "Espartano",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/peplum/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d8",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "Heros Fortis",
+  "armas": "Cualquier arma o protección.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Coraje",
+   "Instrucción espartana"
+  ],
+  "talentosLista": [
+   "Adrenalina curativa",
+   "Curtido en la batalla",
+   "Defensa hoplita",
+   "Ira desatada"
+  ],
+  "eleccion": 1,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 1,
+    "def": 1,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 2,
+    "def": 1,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 3,
+    "atq": 3,
+    "def": 2,
+    "ins": 2,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 4,
+    "def": 2,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 5,
+    "atq": 5,
+    "def": 3,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Entrenado desde niño para la guerra: vuelve con tu escudo o sobre él.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El espartano</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

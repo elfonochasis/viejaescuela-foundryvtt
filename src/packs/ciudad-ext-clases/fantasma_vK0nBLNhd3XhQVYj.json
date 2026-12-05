@@ -1,0 +1,131 @@
+{
+ "_id": "vK0nBLNhd3XhQVYj",
+ "_key": "!items!vK0nBLNhd3XhQVYj",
+ "name": "Fantasma",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/ciudad/magic-swirl.svg",
+ "system": {
+  "eje": "esencia",
+  "dg": "",
+  "pvBase": 6,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "",
+  "armas": "",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [],
+  "talentosLista": [],
+  "eleccion": 0,
+  "equipoInicial": "",
+  "debilidad": "Incorpóreo: atraviesas sólidos en un recorrido de tu CON en metros o habitas un cuerpo mortal 10 minutos; esfuerzos mayores te cuestan 1 PV. Solo te daña la magia o armas encantadas, salvo que te corporeices.",
+  "especial": "",
+  "simbolo": "∂",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "pod": 2,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "pod": 3,
+    "fmag": "d6",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 3,
+    "pod": 5,
+    "fmag": "d6+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "pod": 7,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 5,
+    "pod": 9,
+    "fmag": "d8",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 6,
+    "pod": 11,
+    "fmag": "d8+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 7,
+    "pod": 13,
+    "fmag": "d10",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 8,
+    "pod": 15,
+    "fmag": "d10",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 9,
+    "pod": 18,
+    "fmag": "d10+1",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 10,
+    "pod": 21,
+    "fmag": "d12",
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Sombra: ante una desventaja tu lado oscuro te ofrece poder a cambio de cordura (−1→+1 por 1 SAB; −2→+2 por 1d3; desventaja→ventaja por 1d6, y con un 6 uno es permanente). Con SAB 3 o menos te vuelves espectro (PNJ). Pasión (amor, añoranza u odio): 1 POD al triunfar en acciones sociales, intelectuales o físicas relevantes. Cadenas (una a nivel 1, 4 y 8): solo descansando 8 horas junto a ellas recuperas nivel PV y 1 SAB. Tu capacidad de interactuar crece con el nivel: susurros (1), mover objetos pequeños (2), cortocircuitos (4), aparecerte en sueños (6), manifestarte (7) y corporeizarte (8-10). Con 4 PV o menos, interactuar pide INT 11/14/17/20.</p><p class=\"ve-fuente\"><em>Fuente: Vieja Ciudad: Cazadores y presas</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

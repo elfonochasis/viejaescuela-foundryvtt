@@ -1,0 +1,104 @@
+{
+ "_id": "3E2ukdp61CHFvv4l",
+ "_key": "!items!3E2ukdp61CHFvv4l",
+ "name": "Asesino",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/peplum/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d6",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "Heros Habilis",
+  "armas": "Armas y protecciones ligeras; ni casco ni escudo.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Discreción profesional",
+   "Letalidad"
+  ],
+  "talentosLista": [
+   "Diestro con X",
+   "Ligero de cascos",
+   "Lucha sucia",
+   "Sutileza"
+  ],
+  "eleccion": 1,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 0,
+    "def": 0,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 1,
+    "def": 0,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 3,
+    "atq": 1,
+    "def": 1,
+    "ins": 3,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 2,
+    "def": 1,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 5,
+    "atq": 2,
+    "def": 2,
+    "ins": 4,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Profesional del homicidio formado en Persia, en Judea o en la calle; casi siempre trabaja por oro.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El asesino</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

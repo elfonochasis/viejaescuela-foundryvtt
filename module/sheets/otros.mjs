@@ -33,7 +33,7 @@ export class HojaPnj extends HojaActorVE {
     const S = this.document.system;
     const amb = ctx.amb;
     ctx.ataques = S.ataques.map((a, i) => ({ ...a, i, bonoTxt: firmar(a.bono ?? S.atq) }));
-    ctx.objetos = await prepararObjetos(this.document, (h) => this._enriquecer(h));
+    ctx.objetos = await prepararObjetos(this.document, (h) => this._enriquecer(h), this._abiertos);
     ctx.notasEnriquecidas = await this._enriquecer(S.notas);
     ctx.efectos = efectosDe(this.document);
     ctx.defDes = amb.reglas?.objetivoAtaque === "des";

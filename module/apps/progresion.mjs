@@ -155,15 +155,21 @@ export async function prepararEje(actor, item) {
 }
 
 export async function anadirTalentosPorNombre(actor, amb, nombres) {
-  const pack = compendio(amb, "talentos");
-  if (!pack) return [];
-  const idx = await pack.getIndex();
+  // Busca primero en el compendio básico y después en el expandido.
+  const fuentes = [];
+  for (const t of ["talentos", "ext-talentos"]) {
+    const pack = compendio(amb, t);
+    if (pack) fuentes.push({ pack, idx: await pack.getIndex() });
+  }
+  if (!fuentes.length) return [];
   const docs = [];
   for (const n of nombres) {
     const base = normalizar(n);
-    if (actor.items.some(i => normalizar(i.name) === base)) continue;
-    const e = idx.find(x => normalizar(x.name) === base);
-    if (e) docs.push((await pack.getDocument(e._id)).toObject());
+    if (actor.items.some(i => normalizar(i.name) === base) || docs.some(d => normalizar(d.name) === base)) continue;
+    for (const { pack, idx } of fuentes) {
+      const e = idx.find(x => normalizar(x.name) === base);
+      if (e) { docs.push((await pack.getDocument(e._id)).toObject()); break; }
+    }
   }
   if (docs.length) await actor.createEmbeddedDocuments("Item", docs);
   return docs.map(d => d.name);

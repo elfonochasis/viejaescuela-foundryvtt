@@ -1,0 +1,59 @@
+{
+ "_id": "VScvr0A84I7EQz1V",
+ "_key": "!items!VScvr0A84I7EQz1V",
+ "name": "Hughes HLAW-18",
+ "type": "arma",
+ "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "system": {
+  "tipo": "dis",
+  "dano": "5d10",
+  "danoLejano": "",
+  "modos": {
+   "TT": "5d10"
+  },
+  "alcance": 625,
+  "cadencia": 1,
+  "trabado": 0,
+  "recarga": false,
+  "arrojadiza": false,
+  "manos": 1,
+  "categoria": "",
+  "defensaBono": 0,
+  "fuego": "",
+  "dificultadFija": null,
+  "cargador": {
+   "valor": 1,
+   "max": 1
+  },
+  "dadoMunicion": "",
+  "rafaga": false,
+  "revolver": false,
+  "rifle": false,
+  "precio": "6.500 BY",
+  "bultos": 1,
+  "equipada": true,
+  "bonoAtq": 0,
+  "bonoDano": "",
+  "critico": null,
+  "descripcion": "<p>Encasquillamiento 1. Se oculta en: no.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 3100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "_id": "GJXwi7f0Fxci7nFF",
+ "_key": "!items!GJXwi7f0Fxci7nFF",
+ "name": "Baja autoestima",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/cyber/android-mask.svg",
+ "system": {
+  "tipo": "tara",
+  "descripcion": "<p>Solo dispones de 2 PowerUps por sesión.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

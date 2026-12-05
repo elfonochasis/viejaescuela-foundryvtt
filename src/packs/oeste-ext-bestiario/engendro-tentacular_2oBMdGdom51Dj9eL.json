@@ -1,0 +1,72 @@
+{
+ "_id": "2oBMdGdom51Dj9eL",
+ "_key": "!actors!2oBMdGdom51Dj9eL",
+ "name": "Engendro tentacular",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/tentacle-strike.svg",
+ "system": {
+  "nivel": 4,
+  "pv": {
+   "valor": 30,
+   "max": 30,
+   "formula": ""
+  },
+  "def": 13,
+  "atq": 4,
+  "ins": 4,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 13,
+  "ataques": [
+   {
+    "nombre": "Tentáculos",
+    "dano": "1d6",
+    "bono": 4,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Si acierta puede apresar en lugar de dañar.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Engendro tentacular",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/tentacle-strike.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

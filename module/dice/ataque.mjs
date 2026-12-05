@@ -57,7 +57,7 @@ export async function atacar(actor, arma, opts = {}) {
     else bono = (tipo === "dis" ? S.atqDis : S.atqCac) + (arma.system.bonoAtq ?? 0);
     if (arma.system.critico) critico = Math.min(critico, arma.system.critico);
   }
-  if (!esPnj && amb.reglas?.atq === false) bono = tipo === "dis" ? S.mods.des : S.mods.fue;
+  // Sin ATQ propio (p. ej. Viejos Mitos): atqCac/atqDis ya valen FUE/DES + bonos, así que la hoja y la tirada coinciden.
 
   const objetivos = [...game.user.targets].map(t => t.actor).filter(Boolean);
   const objetivoUnico = objetivos.length === 1 ? objetivos[0] : null;

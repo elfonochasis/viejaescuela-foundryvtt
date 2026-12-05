@@ -1,0 +1,72 @@
+{
+ "_id": "Z5zHDgfGNEf2rgcq",
+ "_key": "!actors!Z5zHDgfGNEf2rgcq",
+ "name": "Fantasma de la planicie",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/oeste/ghost.svg",
+ "system": {
+  "nivel": 5,
+  "pv": {
+   "valor": 25,
+   "max": 25,
+   "formula": ""
+  },
+  "def": 15,
+  "atq": 5,
+  "ins": 5,
+  "des": null,
+  "mov": 10,
+  "iniciativa": 9,
+  "ataques": [
+   {
+    "nombre": "Sustraer vida",
+    "dano": "1d3",
+    "bono": 5,
+    "notas": "por asalto mientras agarra"
+   }
+  ],
+  "ambientacion": "oeste",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Solo se le puede herir mientras tiene agarrada a una víctima; si recibe un golpe, la suelta.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 500,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "prototypeToken": {
+  "name": "Fantasma de la planicie",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/oeste/ghost.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

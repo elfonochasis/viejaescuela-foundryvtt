@@ -1,0 +1,310 @@
+{
+ "_id": "y7mSwHNPba0qIlma",
+ "_key": "!tables!y7mSwHNPba0qIlma",
+ "name": "Críticos de Gibson",
+ "img": "systems/vieja-escuela/icons/cyber/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "qKWQIhw2SzjnfHX0",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.qKWQIhw2SzjnfHX0",
+   "type": "text",
+   "name": "Daño normal; el objetivo sale despedido 2 m.",
+   "description": "Daño normal; el objetivo sale despedido 2 m.",
+   "text": "Daño normal; el objetivo sale despedido 2 m.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "kVVTO3Oq765NVzx1",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.kVVTO3Oq765NVzx1",
+   "type": "text",
+   "name": "Daño normal y queda desarmado.",
+   "description": "Daño normal y queda desarmado.",
+   "text": "Daño normal y queda desarmado.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "tf7h7SexPVUTIoKw",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.tf7h7SexPVUTIoKw",
+   "type": "text",
+   "name": "Daño normal y cae al suelo.",
+   "description": "Daño normal y cae al suelo.",
+   "text": "Daño normal y cae al suelo.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "derribado"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "uB2fPtPGqbxn2MWd",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.uB2fPtPGqbxn2MWd",
+   "type": "text",
+   "name": "Daño normal; su blindaje pierde 1 DEF.",
+   "description": "Daño normal; su blindaje pierde 1 DEF.",
+   "text": "Daño normal; su blindaje pierde 1 DEF.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "O2Urv16sWb19YjXe",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.O2Urv16sWb19YjXe",
+   "type": "text",
+   "name": "Daño máximo +1.",
+   "description": "Daño máximo +1.",
+   "text": "Daño máximo +1.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    12
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "ZaPZyuaacfH64Tpy",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.ZaPZyuaacfH64Tpy",
+   "type": "text",
+   "name": "Daño máximo; el blindaje pierde 2 DEF.",
+   "description": "Daño máximo; el blindaje pierde 2 DEF.",
+   "text": "Daño máximo; el blindaje pierde 2 DEF.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    13,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FRnnTK9lrDljNJws",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.FRnnTK9lrDljNJws",
+   "type": "text",
+   "name": "Daño máximo; queda asustado (−2 a atacarte).",
+   "description": "Daño máximo; queda asustado (−2 a atacarte).",
+   "text": "Daño máximo; queda asustado (−2 a atacarte).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    16
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "N72aurf4BzHaNOes",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.N72aurf4BzHaNOes",
+   "type": "text",
+   "name": "Daño máximo; su blindaje queda inservible.",
+   "description": "Daño máximo; su blindaje queda inservible.",
+   "text": "Daño máximo; su blindaje queda inservible.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    17,
+    18
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "LI3KWB46MklHCxjp",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.LI3KWB46MklHCxjp",
+   "type": "text",
+   "name": "Impacto en zona vital",
+   "description": "Impacto en zona vital: daño ×3.",
+   "text": "Impacto en zona vital: daño ×3.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    19,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "LoyMVk4cY8zsX7N7",
+   "_key": "!tables.results!y7mSwHNPba0qIlma.LoyMVk4cY8zsX7N7",
+   "type": "text",
+   "name": "Tiro a la cabeza",
+   "description": "Tiro a la cabeza: muerte instantánea.",
+   "text": "Tiro a la cabeza: muerte instantánea.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

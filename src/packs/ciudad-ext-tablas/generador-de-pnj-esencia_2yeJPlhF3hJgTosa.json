@@ -1,0 +1,226 @@
+{
+ "_id": "2yeJPlhF3hJgTosa",
+ "_key": "!tables!2yeJPlhF3hJgTosa",
+ "name": "Generador de PNJ: esencia",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d10",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "xDxvQ8sVEHVYk1xW",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.xDxvQ8sVEHVYk1xW",
+   "type": "text",
+   "name": "Vampiro",
+   "description": "Vampiro",
+   "text": "Vampiro",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "rDBvYCUxgqaptIfv",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.rDBvYCUxgqaptIfv",
+   "type": "text",
+   "name": "Hombre lobo",
+   "description": "Hombre lobo",
+   "text": "Hombre lobo",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "4ibdOxiYfqkLna4Z",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.4ibdOxiYfqkLna4Z",
+   "type": "text",
+   "name": "Mago",
+   "description": "Mago",
+   "text": "Mago",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "q7psscSDQRsfw16P",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.q7psscSDQRsfw16P",
+   "type": "text",
+   "name": "Hada",
+   "description": "Hada",
+   "text": "Hada",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "APM3HCCa7P47D6a8",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.APM3HCCa7P47D6a8",
+   "type": "text",
+   "name": "Rara",
+   "description": "Rara: hombre de negro, nephilim, lilim o sempiterno (1d4).",
+   "text": "Rara: hombre de negro, nephilim, lilim o sempiterno (1d4).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "UbGDDqchAqc6QMmP",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.UbGDDqchAqc6QMmP",
+   "type": "text",
+   "name": "Mundano (1-3) o ungido (4) en 1d4.",
+   "description": "Mundano (1-3) o ungido (4) en 1d4.",
+   "text": "Mundano (1-3) o ungido (4) en 1d4.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "XalLYOwOpE0mTHVB",
+   "_key": "!tables.results!2yeJPlhF3hJgTosa.XalLYOwOpE0mTHVB",
+   "type": "text",
+   "name": "Mundano",
+   "description": "Mundano",
+   "text": "Mundano",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

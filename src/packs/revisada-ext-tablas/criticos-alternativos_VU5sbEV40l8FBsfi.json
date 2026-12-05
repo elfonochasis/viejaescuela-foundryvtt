@@ -1,0 +1,310 @@
+{
+ "_id": "VU5sbEV40l8FBsfi",
+ "_key": "!tables!VU5sbEV40l8FBsfi",
+ "name": "Críticos alternativos",
+ "img": "systems/vieja-escuela/icons/revisada/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d20",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "P7X64FJikooF51M9",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.P7X64FJikooF51M9",
+   "type": "text",
+   "name": "Daño normal y el objetivo sale despedido 3 m.",
+   "description": "Daño normal y el objetivo sale despedido 3 m.",
+   "text": "Daño normal y el objetivo sale despedido 3 m.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "Q8ggrgQNialJt0dQ",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.Q8ggrgQNialJt0dQ",
+   "type": "text",
+   "name": "Daño normal y el objetivo suelta el arma.",
+   "description": "Daño normal y el objetivo suelta el arma.",
+   "text": "Daño normal y el objetivo suelta el arma.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "shvZ6SZidOZwsWtl",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.shvZ6SZidOZwsWtl",
+   "type": "text",
+   "name": "Daño normal; su escudo se parte (sin escudo, el brazo queda ",
+   "description": "Daño normal; su escudo se parte (sin escudo, el brazo queda inútil).",
+   "text": "Daño normal; su escudo se parte (sin escudo, el brazo queda inútil).",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "KOb8x502E4nejW0Q",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.KOb8x502E4nejW0Q",
+   "type": "text",
+   "name": "Daño normal; su armadura pierde 1 punto de protección.",
+   "description": "Daño normal; su armadura pierde 1 punto de protección.",
+   "text": "Daño normal; su armadura pierde 1 punto de protección.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "LaEXJ0X8PmJ54guI",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.LaEXJ0X8PmJ54guI",
+   "type": "text",
+   "name": "Daño máximo +1.",
+   "description": "Daño máximo +1.",
+   "text": "Daño máximo +1.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    12
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FDAMvzhEvmk0tUub",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.FDAMvzhEvmk0tUub",
+   "type": "text",
+   "name": "Daño máximo; su armadura pierde 2 puntos.",
+   "description": "Daño máximo; su armadura pierde 2 puntos.",
+   "text": "Daño máximo; su armadura pierde 2 puntos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    13,
+    14
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "AOfjylxUSoSqofES",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.AOfjylxUSoSqofES",
+   "type": "text",
+   "name": "Daño máximo; el golpe lo deja impresionado",
+   "description": "Daño máximo; el golpe lo deja impresionado: −2 a sus ataques contra ti.",
+   "text": "Daño máximo; el golpe lo deja impresionado: −2 a sus ataques contra ti.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    15,
+    16
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wFBnqTCwOlSupand",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.wFBnqTCwOlSupand",
+   "type": "text",
+   "name": "Daño máximo; su armadura queda inservible.",
+   "description": "Daño máximo; su armadura queda inservible.",
+   "text": "Daño máximo; su armadura queda inservible.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    17,
+    18
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FBIvl6MtJ3hqhzUj",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.FBIvl6MtJ3hqhzUj",
+   "type": "text",
+   "name": "Golpe en un punto vital",
+   "description": "Golpe en un punto vital: daño ×3.",
+   "text": "Golpe en un punto vital: daño ×3.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    19,
+    19
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "sh9MeIwBmq6O2xlx",
+   "_key": "!tables.results!VU5sbEV40l8FBsfi.sh9MeIwBmq6O2xlx",
+   "type": "text",
+   "name": "Muerte instantánea. Contra criaturas enormes, daño ×3 y atur",
+   "description": "Muerte instantánea. Contra criaturas enormes, daño ×3 y aturdida 3 asaltos.",
+   "text": "Muerte instantánea. Contra criaturas enormes, daño ×3 y aturdida 3 asaltos.",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    20,
+    20
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": "aturdido"
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

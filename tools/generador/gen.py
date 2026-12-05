@@ -78,6 +78,11 @@ def icon_path(tema, gi_name):
     USED_ICONS.setdefault(tema, set()).add(gi_name)
     return f"systems/vieja-escuela/icons/{tema}/{base}.svg"
 
+def _vb(svg):
+    """Lado del viewBox del SVG de origen (algunos autores, como «badges», dibujan en 256)."""
+    m = re.search(r'viewBox="0 0 ([\d.]+) [\d.]+"', svg)
+    return float(m.group(1)) if m else 512.0
+
 def render_icons():
     for tema, names in USED_ICONS.items():
         bg, fg = ICON_THEME[tema]
@@ -89,7 +94,7 @@ def render_icons():
             glyph = [p for p in paths if p.strip() not in ("M0 0h512v512H0z",)]
             body = "".join(f'<path fill="{fg}" d="{d}"/>' for d in glyph)
             out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="44" fill="{bg}"/>'
-                   f'<g transform="translate(56 56) scale(.78)">{body}</g></svg>')
+                   f'<g transform="translate(56 56) scale({round(.78 * 512 / _vb(svg), 4)})">{body}</g></svg>')
             open(f"{SYS}/icons/{tema}/{gi_name.split('/')[1]}.svg", "w").write(out)
 
 STATUS_ICONS = {
@@ -145,6 +150,8 @@ def item_doc(amb, pack, typ, name, system, img, effects=None, sort=0):
     return doc
 
 def html(desc):
+    if desc.lstrip().startswith("<"):
+        return desc
     return "".join(f"<p>{p}</p>" for p in desc.split("\n") if p.strip())
 
 def build_setting(mod):
@@ -288,7 +295,7 @@ def build_setting(mod):
         icn = icon_path(tema, "delapouite/sailboat" if amb == "arrr" else "delapouite/spaceship")
         system = {"ambientacion": amb, "tipo": "barco" if amb == "arrr" else "nave", "tamano": v["tamano"], "velocidad": v["velocidad"], "maniobrabilidad": v["maniobrabilidad"],
                   "aguante": {"valor": v["aguante"], "max": v["aguante"]}, "tripulacion": {"valor": v["tripulacion"], "max": v["tripulacion"]}, "potencia": v["potencia"],
-                  "def": 10, "notas": ""}
+                  "def": 10, "notas": html(v.get("notas", ""))}
         docs.append({"_id": _id, "_key": f"!actors!{_id}", "name": v["nombre"], "type": "vehiculo", "img": icn, "system": system, "items": [], "effects": [],
                      "folder": None, "sort": 10000 + i * 100, "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}},
                      "prototypeToken": {"name": v["nombre"], "texture": {"src": icn}, "actorLink": False, "bar1": {"attribute": "aguante"}}, "_stats": stamp()})
@@ -307,7 +314,7 @@ def build_setting(mod):
                      "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()})
     if docs: packs["tablas"] = docs
     # ---------- Diario de referencia (generado a partir de las reglas) ----------
-    packs["referencia"] = [journal(mod)]
+    packs["referencia"] = [journal(mod)] if not getattr(mod, "EXTENDIDO", False) else ([reglas_journal(mod)] if getattr(mod, "REGLAS", None) else [])
     return packs
 
 def journal(mod):
@@ -361,7 +368,45 @@ def journal(mod):
     return {"_id": _id, "_key": f"!journal!{_id}", "name": f"Referencia: {A['corto']}", "pages": jpages, "folder": None, "sort": 0,
             "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()}
 
-PACK_TYPES = {"clases": ("Item", "Clases y orígenes"), "talentos": ("Item", "Talentos"), "poderes": ("Item", "Poderes y magia"), "implantes": ("Item", "Implantes"),
+
+class _ModExt:
+    """Une la ambientación base con su contenido expandido para reutilizar build_setting."""
+    EXTENDIDO = True
+    def __init__(self, base, ext):
+        self.AMB = base.AMB
+        for k in ("CLASES", "TALENTOS", "PODERES", "IMPLANTES", "RASGOS", "EQUIPO", "BESTIARIO", "VEHICULOS", "TABLAS", "REGLAS"):
+            v = getattr(ext, k, None)
+            if v:
+                setattr(self, k, [_con_fuente(k, x) for x in v] if k not in ("REGLAS",) else v)
+        for k in ("CLASES", "EQUIPO"):
+            if not getattr(self, k, None): setattr(self, k, [])
+
+def _con_fuente(k, x):
+    """Añade la fuente del suplemento al texto de cada entrada."""
+    if not isinstance(x, dict) or not x.get("fuente"):
+        return x
+    x = dict(x)
+    nota = f"<p class=\"ve-fuente\"><em>Fuente: {x['fuente']}</em></p>"
+    campo = {"EQUIPO": "notas", "BESTIARIO": "notas", "VEHICULOS": "notas"}.get(k, "desc")
+    if k == "TABLAS":
+        return x
+    txt = x.get(campo, "") or ""
+    x[campo] = (txt if txt.lstrip().startswith("<") else html(txt)) + nota
+    return x
+
+def reglas_journal(mod):
+    A = mod.AMB; amb = A["id"]
+    _id = fid(amb, "ext", "reglas")
+    pages = []
+    for i, (titulo, fuente, cuerpo) in enumerate(mod.REGLAS):
+        pid = fid(_id, "p", titulo)
+        pages.append({"_id": pid, "_key": f"!journal.pages!{_id}.{pid}", "name": titulo, "type": "text", "title": {"show": True, "level": 1},
+                      "text": {"format": 1, "content": cuerpo + f"<p class=\"ve-fuente\"><em>Fuente: {fuente}</em></p>"}, "sort": i * 100,
+                      "ownership": {"default": -1}, "flags": {}, "_stats": stamp()})
+    return {"_id": _id, "_key": f"!journal!{_id}", "name": f"{A['corto']} · Reglas opcionales", "pages": pages, "folder": None, "sort": 0,
+            "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()}
+
+PACK_TYPES = {"armas": ("Item", "Armas"), "armaduras": ("Item", "Protecciones"), "objetos": ("Item", "Equipo y objetos"), "reglas": ("JournalEntry", "Reglas opcionales"), "clases": ("Item", "Clases y orígenes"), "talentos": ("Item", "Talentos"), "poderes": ("Item", "Poderes y magia"), "implantes": ("Item", "Implantes"),
               "rasgos": ("Item", "Secuelas y rasgos"), "equipo": ("Item", "Equipo"), "bestiario": ("Actor", "Bestiario"), "tablas": ("RollTable", "Tablas"),
               "referencia": ("JournalEntry", "Referencia de reglas")}
 
@@ -390,7 +435,40 @@ def main():
             manifest_packs.append({"name": name, "label": f"{A['corto']} · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
                                    "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}, "flags": {"vieja-escuela": {"ambientacion": amb}}})
             folder_packs.append(name)
-        folders.append({"name": A["corto"], "sorting": "m", "color": ICON_THEME[A["tema"]][0], "packs": folder_packs})
+        sub = []
+        try:
+            ext = importlib.import_module(f"content.ext.{amb}")
+        except ModuleNotFoundError:
+            ext = None
+        if ext:
+            ext_packs = build_setting(_ModExt(mod, ext))
+            # El equipo expandido se separa en armas, protecciones y objetos; la referencia pasa a «reglas»
+            eq = ext_packs.pop("equipo", [])
+            for tipo, clave in (("arma", "armas"), ("armadura", "armaduras"), ("equipo", "objetos")):
+                ext_packs[clave] = [d for d in eq if d["type"] == tipo]
+            if "referencia" in ext_packs:
+                ext_packs["reglas"] = ext_packs.pop("referencia")
+            ext_names = []
+            for pname, docs in ext_packs.items():
+                typ, label = PACK_TYPES[pname]
+                name = f"{amb}-ext-{pname}"
+                d = f"{SYS}/src/packs/{name}"
+                shutil.rmtree(d, ignore_errors=True)
+                if not docs:
+                    continue
+                os.makedirs(d)
+                for doc in docs:
+                    raw = json.dumps(doc, ensure_ascii=False)
+                    nid = fid("ext", doc["_id"])
+                    raw = raw.replace(doc["_id"], nid)  # ids propios para no chocar con el compendio base
+                    doc = json.loads(raw)
+                    open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
+                manifest_packs.append({"name": name, "label": f"{A['corto']} · Expandido · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
+                                       "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}, "flags": {"vieja-escuela": {"ambientacion": amb, "expandido": True}}})
+                ext_names.append(name)
+            if ext_names:
+                sub.append({"name": "Expandido", "sorting": "m", "color": ICON_THEME[A["tema"]][1] if len(ICON_THEME[A["tema"]]) > 1 else ICON_THEME[A["tema"]][0], "packs": ext_names})
+        folders.append({"name": A["corto"], "sorting": "m", "color": ICON_THEME[A["tema"]][0], "packs": folder_packs, "folders": sub})
     os.makedirs(f"{SYS}/ambientaciones", exist_ok=True)
     for k, A in ambs.items():
         open(f"{SYS}/ambientaciones/{k}.json", "w", encoding="utf-8").write(json.dumps(A, ensure_ascii=False, indent=2))
@@ -404,7 +482,7 @@ def main():
     for k, g in STATUS_ICONS.items():
         svg = open(f"{GI}/{g}.svg", encoding="utf-8").read()
         paths = [p for p in re.findall(r'<path[^>]*?d="([^"]+)"', svg) if p.strip() != "M0 0h512v512H0z"]
-        open(f"{SYS}/icons/estados/{k}.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' + "".join(f'<path fill="#fff" d="{d}"/>' for d in paths) + "</svg>")
+        open(f"{SYS}/icons/estados/{k}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {int(_vb(svg))} {int(_vb(svg))}">' + "".join(f'<path fill="#fff" d="{d}"/>' for d in paths) + "</svg>")
     # iconos de interfaz neutros (glifo en currentColor para usar inline)
     ui = {"dado": "delapouite/dice-twenty-faces-twenty", "espadas": "lorc/crossed-swords", "escudo": "badges/shield", "corazon": "zeromancer/heart-plus",
           "cerebro": "lorc/brain", "moneda": "caro-asercion/coinflip", "nivel": "lorc/laurel-crown", "mochila": "lorc/knapsack", "libro": "lorc/open-book",
@@ -419,7 +497,7 @@ def main():
     for k, g in ui.items():
         svg = open(f"{GI}/{g}.svg", encoding="utf-8").read()
         paths = [p for p in re.findall(r'<path[^>]*?d="([^"]+)"', svg) if p.strip() != "M0 0h512v512H0z"]
-        open(f"{SYS}/icons/ui/{k}.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' + "".join(f'<path fill="currentColor" d="{d}"/>' for d in paths) + "</svg>")
+        open(f"{SYS}/icons/ui/{k}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {int(_vb(svg))} {int(_vb(svg))}">' + "".join(f'<path fill="currentColor" d="{d}"/>' for d in paths) + "</svg>")
     render_icons()
     json.dump({"packs": manifest_packs, "packFolders": [{"name": "Vieja Escuela", "sorting": "m", "color": "#1d1a16", "packs": [], "folders": folders}]},
               open(os.path.join(os.path.dirname(__file__), "packs_manifest.json"), "w"), ensure_ascii=False, indent=1)

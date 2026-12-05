@@ -224,17 +224,19 @@ export function filaProgresion(tabla, nivel) {
 }
 
 export function formulaIniciativa(modo, { des = 10, modDes = 0, nivel = 1, bono = 0, ventaja = false, primero = false, fija = null } = {}) {
-  if (fija !== null && fija !== undefined) return `${fija + bono + (primero ? 100 : 0)}`;
+  const sum = (n) => (Number(n) || 0) === 0 ? "" : ` ${n < 0 ? "-" : "+"} ${Math.abs(n)}`;
+  const extra = sum(bono) + (primero ? " + 100" : "");
+  if (fija !== null && fija !== undefined) return `${Number(fija) + (Number(bono) || 0) + (primero ? 100 : 0)}`;
   const d20 = ventaja ? "2d20kh" : "1d20";
-  const extra = (bono ? ` + ${bono}` : "") + (primero ? " + 100" : "");
+  // La fracción por Destreza deshace empates de forma estable.
+  const desempate = ` + ${((Number(des) || 0) / 100).toFixed(2)}`;
   switch (modo) {
-    case "1d20+des": return `${d20} + ${modDes}${extra}`;
-    case "des+nivel": return `${des + nivel}${extra} + ${des / 100}`;
-    case "1d20+des+nivel": return `${d20} + ${des + nivel}${extra}`;
+    case "1d20+des": return `${d20}${sum(modDes)}${extra}`;
+    case "des+nivel": return `${des + nivel}${extra}${desempate}`;
+    case "1d20+des+nivel": return `${d20}${sum(des + nivel)}${extra}`;
     case "des":
     default:
-      // Orden por Destreza; la fracción deshace empates de forma estable.
-      return ventaja ? `${des}${extra} + 1d10/100` : `${des}${extra} + ${(des / 100).toFixed(2)}`;
+      return ventaja ? `${des}${extra} + 1d10/100` : `${des}${extra}${desempate}`;
   }
 }
 

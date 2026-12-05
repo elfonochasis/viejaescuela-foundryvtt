@@ -1,0 +1,48 @@
+{
+ "_id": "VDL6TJ82O3HMOGiE",
+ "_key": "!items!VDL6TJ82O3HMOGiE",
+ "name": "Curación",
+ "type": "poder",
+ "img": "systems/vieja-escuela/icons/revisada/heart-plus.svg",
+ "system": {
+  "descripcion": "<p><strong>Talento demoníaco · 5+ puntos de caos.</strong> En una hora cura 1d6 PV por compra… dejando cicatrices.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
+  "tipo": "demoníaco",
+  "activo": true,
+  "coste": {
+   "recurso": "",
+   "cantidad": 0
+  },
+  "dano": "",
+  "curacion": false,
+  "ataque": "",
+  "escala": "",
+  "clase": "",
+  "atributo": "",
+  "sintonia": null,
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "reduccionDano": "",
+  "efectosNivel": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 1200,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

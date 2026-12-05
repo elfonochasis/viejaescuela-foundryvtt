@@ -1,0 +1,104 @@
+{
+ "_id": "Y7lVrwYTVL1ca5XR",
+ "_key": "!items!Y7lVrwYTVL1ca5XR",
+ "name": "Guerrero salvaje",
+ "type": "clase",
+ "img": "systems/vieja-escuela/icons/peplum/crossed-swords.svg",
+ "system": {
+  "eje": "clase",
+  "dg": "d8",
+  "pvBase": null,
+  "pvNivel": 0,
+  "mov": null,
+  "rama": "Heros Fortis",
+  "armas": "Cualquier arma o protección.",
+  "dinero": "",
+  "honor": null,
+  "talentosIniciales": [
+   "Coraje innato",
+   "Instrucción de X"
+  ],
+  "talentosLista": [
+   "Pertrechado para la guerra",
+   "Más que piel",
+   "Destructor",
+   "Furia salvaje"
+  ],
+  "eleccion": 1,
+  "equipoInicial": "",
+  "debilidad": "",
+  "especial": "",
+  "simbolo": "",
+  "pepPorNivel": null,
+  "sintetico": false,
+  "androide": false,
+  "armasFuego": "",
+  "progresion": [
+   {
+    "nivel": 1,
+    "atq": 1,
+    "def": 1,
+    "ins": 1,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 2,
+    "atq": 2,
+    "def": 1,
+    "ins": 2,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 3,
+    "atq": 3,
+    "def": 2,
+    "ins": 2,
+    "talento": true,
+    "trasfondo": false,
+    "atributo": false
+   },
+   {
+    "nivel": 4,
+    "atq": 4,
+    "def": 2,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": false,
+    "atributo": true
+   },
+   {
+    "nivel": 5,
+    "atq": 5,
+    "def": 3,
+    "ins": 3,
+    "talento": false,
+    "trasfondo": true,
+    "atributo": false
+   }
+  ],
+  "descripcion": "<p>Guerrero bárbaro de métodos primitivos y eficaces, amante del cuerpo a cuerpo.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "peplum"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

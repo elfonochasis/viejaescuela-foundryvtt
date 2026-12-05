@@ -1,0 +1,72 @@
+{
+ "_id": "Y6ddQuZuHBvqvKAP",
+ "_key": "!actors!Y6ddQuZuHBvqvKAP",
+ "name": "Dron herbívoro",
+ "type": "pnj",
+ "img": "systems/vieja-escuela/icons/cyber/robot-golem.svg",
+ "system": {
+  "nivel": 1,
+  "pv": {
+   "valor": 8,
+   "max": 8,
+   "formula": ""
+  },
+  "def": 12,
+  "atq": 0,
+  "ins": 1,
+  "des": null,
+  "mov": 10,
+  "iniciativa": null,
+  "ataques": [
+   {
+    "nombre": "Arma montada",
+    "dano": "según arma",
+    "bono": 0,
+    "notas": ""
+   }
+  ],
+  "ambientacion": "cyber",
+  "cordura": {
+   "dificultad": null,
+   "perdida": ""
+  },
+  "atributos": {},
+  "notas": "<p>Del tamaño de un perro; el más versátil. Mods 3, protocolos 2, un arma, un blindaje. Precio 10.000 BY.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>",
+  "rango": ""
+ },
+ "items": [],
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "prototypeToken": {
+  "name": "Dron herbívoro",
+  "texture": {
+   "src": "systems/vieja-escuela/icons/cyber/robot-golem.svg"
+  },
+  "actorLink": false,
+  "disposition": -1,
+  "displayBars": 20,
+  "bar1": {
+   "attribute": "pv"
+  },
+  "bar2": {
+   "attribute": null
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "_id": "8wkb5jTobTQ9yADG",
+ "_key": "!journal!8wkb5jTobTQ9yADG",
+ "name": "Cyberpunk · Reglas opcionales",
+ "pages": [
+  {
+   "_id": "obmJ80kpOTAlfxyv",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.obmJ80kpOTAlfxyv",
+   "name": "Atributos y habilidades hackeados",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Los atributos se rebautizan: Energía (FUE), Agudeza (DES), Batería (CON), Procesador (INT), Actitud (SAB) y Estilo (CAR). En vez de tirar, reparte modificadores que sumen +2, sin pasar de ±2.</p><p>Habilidades: 5 + INT puntos al crear, máximo 2 por habilidad. Las pruebas suman habilidad + el atributo que mejor encaje (Urban + DES para esconderse en callejones, Corporate + CAR para persuadir…), y las dificultades suben a 12, 15, 18 y 21. La percepción usa la habilidad del entorno + INT. INS = nivel para todos. Alma 5 + CAR; al bajar de 4 a 3 se gana una tara. 4 PowerUps por sesión, −1 por tara. 5 PX por misión.</p><p>Grados de éxito: cada escalón de dificultad superado cuenta como un éxito más. Pruebas extendidas: X éxitos antes de Y fallos; la pifia cuenta doble. Éxito con consecuencias: el DJ puede ofrecer el éxito a cambio de un precio.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "oXv55bMFYWbmeB9Q",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.oXv55bMFYWbmeB9Q",
+   "name": "Iniciativa, shock y frialdad",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Iniciativa: 1d8 + ATQ del arma con la que vas a atacar primero; el orden se mantiene todo el combate.</p><p>Shock: INS + SAB contra la dificultad del horror. Pifia: paralizado hasta que te saquen (un compañero puede despertarte con Savage + SAB) y pierdes 1 SAB permanente por cada 1 en 2d4. Fallo: desventaja salvo para huir y −1 SAB permanente con 1 en 1d4. Crítico: los que fallaron este turno repiten.</p><p>Frialdad = 10 + SAB. A 6-8 ganas un trauma y a 3-5 un segundo; a 2 o menos el personaje pasa al DJ. Con traumas, gastar tus primeros PowerUps da al DJ puntos de trauma para imponerte desventaja.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bsaYY4hWAycNxFvu",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.bsaYY4hWAycNxFvu",
+   "name": "Drones",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>En <strong>autopiloto</strong> hacen bien cualquier tarea simple para la que estén equipados. Por <strong>BCI</strong> el Output usa su Hardware más los bonos del dron, pierde su bono de DES a la DEF y cada turno elige si actúa él o la máquina. El blindaje de un dron suma PV en lugar de DEF (la DEF de la armadura − 10). Solo con MOV 20 ganan el +2 DEF por movimiento.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wPNjuX3lUXCyVD9e",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.wPNjuX3lUXCyVD9e",
+   "name": "Mantenimiento de implantes y vehículos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Con una pifia, un crítico enemigo o un pulso electromagnético, un implante puede fallar (1 en 1d6; 1d4 si es del mercado negro). Un operativo puede repararlo en misión con Hardware + INT 15 (18 si es de mercado negro); si no, cuesta un 10 % de su precio tras la misión.</p><p>Los vehículos dan cobertura: moto o ala delta ninguna; coche, furgoneta o lancha −4 a impactar; todoterreno o helicóptero, desventaja.</p><p class=\"ve-fuente\"><em>Fuente: Reglas hackeadas (Falenthal)</em></p>"
+   },
+   "sort": 300,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "zAEGoqkKR4kv3Tq0",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.zAEGoqkKR4kv3Tq0",
+   "name": "Las reglas de la calle",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Opcional: los personajes empiezan a nivel 2 con un implante gratis de hasta 2.500 BY y saben tantos idiomas extra como su mod. INT. El bono de atributo en una prueba nunca supera la puntuación de la habilidad.</p><p>Las armaduras no se apilan (salvo esqueleto sintético, Samegawa y piel de Elephantman). Las armas de filo restan 2 a la DEF de armaduras de su categoría. Atacar con arma a un desarmado da +2; disparar cuerpo a cuerpo, desventaja. Aplicar equipo médico exige Hardware. A 0 PV, Instintos CON 17 o 20 para seguir consciente (con desventaja); a los 10 asaltos mueres… salvo que llegue Trauma Team (1d6+1 minutos, 200 BY por minuto o 1.000 al mes): tira 1d10 y supera tu nivel de muerte (2 por minuto).</p><p>Estilo de vida mensual: lujoso 100.000 BY, alto 10.000, medio 5.000, bajo 1.000, okupa 100, calle gratis; hospital 500-1.000 por día (recuperas nivel × 2 PV). Tras pagar el primer mes, cada mes tira 1d10: si sale tu nivel o menos, lo mantienes gratis.</p><p>Vehículos: su DEF es la tirada de Hardware del piloto + Maniobrabilidad (+2 a velocidad de crucero). En lugar de PV tienen un dado estructural (d4 muy pequeño … d12 muy grande; cuerpo a cuerpo +1, ráfaga −1, automático −2, pesada −1, explosivos −2, blindaje +2). Con 2, dañado (−1 Velocidad y Maniobrabilidad, el dado baja un tipo); con 1, inutilizado.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+   },
+   "sort": 400,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "YnxKR9vgZSuMy9hr",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.YnxKR9vgZSuMy9hr",
+   "name": "Elephantmen",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Híbridos humano-animal criados como soldados por la corporación MAPPO, hoy ciudadanos vigilados. Solo pueden ser Backup, Microchip, Link o Sía. Dado de aguante un tipo mayor, ventaja en FUE y CON, +2 al daño cuerpo a cuerpo, talento Furia de MAPPO y una tara híbrida. No admiten implantes y curarlos es un escalón más difícil.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+   },
+   "sort": 500,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "7I78WtFaQCcUM0bQ",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.7I78WtFaQCcUM0bQ",
+   "name": "Códigos de riesgo y niveles de seguridad",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Un código de tres caracteres describe a los enemigos: habilidad (E novato +1 ATQ … A veterano +5 ATQ y +7 PV), armamento (5 manos desnudas … 1 armas de asalto o exóticas) y blindaje (E ropa, DEF 11-13 … A armadura de combate, DEF 20). Seguridad 0 a 4: desde cerraduras mecánicas (8) hasta seguridad total (23), trampas mortales (20), hielo negro y patrullas de 7-15 guardias de élite con drones.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>"
+   },
+   "sort": 600,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "53vxyKUncnD9lDAQ",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.53vxyKUncnD9lDAQ",
+   "name": "Combate en cuadrícula",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Casillas de 2 m, sin movimiento en diagonal; el terreno difícil cuesta el doble. Flanco +1, espalda +2. Encasquillar con 1 natural: DES 15 para arreglarlo; otro 1, el arma se rompe. Sigilo: DES contra INS del enemigo cada asalto. Granada fallada: 1d10 para ver dónde cae. A 0 PV, tres tiradas de salvación (10+ éxito; 1 cuenta como dos fallos, 20 como dos éxitos); mueres si bajas a −la mitad de tus PV.</p><p>Cirugía experta: al instalar un implante tira 1d6; si no supera tu Alma máxima, no pierdes Alma ni ganas tara. Atributos por reparto: 18-16-14-12-10-8 (cinemático) o 14-13-12-11-10-8 (realista).</p><p class=\"ve-fuente\"><em>Fuente: Gibson's guía de combate (Zerel)</em></p>"
+   },
+   "sort": 700,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "9Qxfi5lvRephzqkm",
+   "_key": "!journal.pages!8wkb5jTobTQ9yADG.9Qxfi5lvRephzqkm",
+   "name": "Magia y ocultación en la Sombra",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Los conjuros funcionan como en Vieja Escuela (forma, negociación con el DJ, 1 POD por d6, resistencia contra 10 + nivel). POD por nivel 1-10: humano 0-9, neuro 1-13, elfo 2-15, orco 0-11, enano 0-11, vampiro 1-14; los sintéticos no hacen magia.</p><p>Ocultar un arma con DES: pequeñas +1, medianas 0, grandes −1, pesadas −2.</p><p class=\"ve-fuente\"><em>Fuente: ShadowCrawlers (Zerel)</em></p>"
+   },
+   "sort": 800,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 0,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

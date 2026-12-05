@@ -1,0 +1,366 @@
+{
+ "_id": "LtT8Rxpraec3q3mS",
+ "_key": "!tables!LtT8Rxpraec3q3mS",
+ "name": "Generador de PNJ: motivación",
+ "img": "systems/vieja-escuela/icons/ciudad/dice-twenty-faces-twenty.svg",
+ "description": "",
+ "formula": "1d12",
+ "replacement": true,
+ "displayRoll": true,
+ "results": [
+  {
+   "_id": "XkOSmNSHOeFRYQGq",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.XkOSmNSHOeFRYQGq",
+   "type": "text",
+   "name": "Saldar una deuda",
+   "description": "Saldar una deuda",
+   "text": "Saldar una deuda",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    1,
+    1
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "FHltz2m8nZo5HDl0",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.FHltz2m8nZo5HDl0",
+   "type": "text",
+   "name": "Proteger a un ser querido",
+   "description": "Proteger a un ser querido",
+   "text": "Proteger a un ser querido",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    2,
+    2
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "EbKvs9IarTdQVW9X",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.EbKvs9IarTdQVW9X",
+   "type": "text",
+   "name": "Dinero",
+   "description": "Dinero",
+   "text": "Dinero",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    3,
+    3
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "RocnUrOWMHJ3haZm",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.RocnUrOWMHJ3haZm",
+   "type": "text",
+   "name": "Redención",
+   "description": "Redención",
+   "text": "Redención",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    4,
+    4
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "0icuSgyMjpWpUmpq",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.0icuSgyMjpWpUmpq",
+   "type": "text",
+   "name": "Venganza",
+   "description": "Venganza",
+   "text": "Venganza",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    5,
+    5
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wG5xljFTWH6cFfNZ",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.wG5xljFTWH6cFfNZ",
+   "type": "text",
+   "name": "Mantener el statu quo",
+   "description": "Mantener el statu quo",
+   "text": "Mantener el statu quo",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    6,
+    6
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "dxXjkFMEvt10D8V5",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.dxXjkFMEvt10D8V5",
+   "type": "text",
+   "name": "Sembrar el caos",
+   "description": "Sembrar el caos",
+   "text": "Sembrar el caos",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    7,
+    7
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "m61UygTfsm42HjEu",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.m61UygTfsm42HjEu",
+   "type": "text",
+   "name": "Conocimiento",
+   "description": "Conocimiento",
+   "text": "Conocimiento",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    8,
+    8
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "wVf5RnTmHtA05kPr",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.wVf5RnTmHtA05kPr",
+   "type": "text",
+   "name": "Huir de la ley",
+   "description": "Huir de la ley",
+   "text": "Huir de la ley",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    9,
+    9
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "mIWL0G6vTwABiL9J",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.mIWL0G6vTwABiL9J",
+   "type": "text",
+   "name": "Pasar desapercibido",
+   "description": "Pasar desapercibido",
+   "text": "Pasar desapercibido",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    10,
+    10
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "4SgoVr9972I9EFPT",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.4SgoVr9972I9EFPT",
+   "type": "text",
+   "name": "Prosperar",
+   "description": "Prosperar",
+   "text": "Prosperar",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    11,
+    11
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  },
+  {
+   "_id": "bwzX5uTD70iOHdzS",
+   "_key": "!tables.results!LtT8Rxpraec3q3mS.bwzX5uTD70iOHdzS",
+   "type": "text",
+   "name": "Cambio político o social",
+   "description": "Cambio político o social",
+   "text": "Cambio político o social",
+   "img": "icons/svg/d20-black.svg",
+   "range": [
+    12,
+    12
+   ],
+   "weight": 1,
+   "drawn": false,
+   "flags": {
+    "vieja-escuela": {
+     "estado": ""
+    }
+   },
+   "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "vieja-escuela",
+    "systemVersion": "1.0.0",
+    "createdTime": 1764950400000,
+    "modifiedTime": 1764950400000,
+    "lastModifiedBy": "veBuilder000000"
+   }
+  }
+ ],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "ciudad"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

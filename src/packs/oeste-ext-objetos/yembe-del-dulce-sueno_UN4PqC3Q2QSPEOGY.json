@@ -1,0 +1,40 @@
+{
+ "_id": "UN4PqC3Q2QSPEOGY",
+ "_key": "!items!UN4PqC3Q2QSPEOGY",
+ "name": "Yembé del dulce sueño",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/oeste/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "",
+  "dadoUso": "",
+  "usos": {
+   "valor": 0,
+   "max": 0
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>Su sonido duerme a todos a 20 m mientras siga tocando; solo despiertan si se les hiere. Hay que taparse los oídos antes de la primera nota.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 300,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "oeste"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

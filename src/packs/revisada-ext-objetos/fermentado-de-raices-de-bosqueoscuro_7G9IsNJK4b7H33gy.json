@@ -1,0 +1,40 @@
+{
+ "_id": "7G9IsNJK4b7H33gy",
+ "_key": "!items!7G9IsNJK4b7H33gy",
+ "name": "Fermentado de raíces de Bosqueoscuro",
+ "type": "equipo",
+ "img": "systems/vieja-escuela/icons/revisada/swap-bag.svg",
+ "system": {
+  "cantidad": 1,
+  "bultos": 1,
+  "precio": "4 mp",
+  "dadoUso": "",
+  "usos": {
+   "valor": 1,
+   "max": 1
+  },
+  "cura": "",
+  "maniobrabilidad": null,
+  "vehiculo": false,
+  "descripcion": "<p>+1 a Subterfugio 4 horas. Borracho: 25 % de insultar (fallas Comunicación y Manipulación).</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>"
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 2600,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "revisada"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}

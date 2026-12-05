@@ -75,6 +75,15 @@ Capturas generadas con las plantillas y estilos reales del sistema y con datos d
 | **Cosmophobia** ![Cosmophobia](docs/capturas/cosmo.png) | **Vieja Máscara** ![Vieja Máscara](docs/capturas/mascara.png) |
 | **Vieja Estrella** ![Vieja Estrella](docs/capturas/estrella.png) | **Viejos Mitos** ![Viejos Mitos](docs/capturas/mitos.png) |
 
+### Listas plegables
+
+Pestañas de Talentos y Equipo con un objeto desplegado. Hay una captura así por juego en `docs/capturas/*-objetos.png`.
+
+| | |
+|---|---|
+| **Vieja Escuela** ![Talentos y equipo en Vieja Escuela](docs/capturas/revisada-objetos.png) | **Cyberpunk** ![Talentos y equipo en Cyberpunk](docs/capturas/cyber-objetos.png) |
+| **Salvaje Oeste** ![Talentos y equipo en el Oeste](docs/capturas/oeste-objetos.png) | **Péplum** ![Talentos y equipo en Péplum](docs/capturas/peplum-objetos.png) |
+
 ## Cómo se juega
 
 ### Crear un personaje
@@ -119,6 +128,10 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 
 - Barras de token conectadas a PV, aguante, tripulación y reservas de grupo. Editarlas desde el HUD respeta reducciones y salvavidas.
 - Estados de cada juego en el HUD de token, con su efecto mecánico aplicado a las tiradas.
+- **Listas plegables**: talentos, poderes, armas, protecciones, equipo, implantes y secuelas se despliegan con un clic en el nombre para leer su descripción y sus datos (daño, alcance, bultos, precio, Alma…). La hoja recuerda qué tenías abierto y cada lista tiene un botón para desplegarlo o plegarlo todo.
+- **Enviar al chat** cualquier objeto con el icono del bocadillo; clic en su imagen para usarlo (atacar, tirar el dado de uso, lanzar el poder).
+- **Arrastrar y soltar**: suelta en la hoja talentos, poderes, armas, objetos, implantes o secuelas desde un compendio, la barra lateral u otra hoja. Las clases, razas, orígenes, esencias, máscaras o bioformas sustituyen a la anterior del mismo tipo (con confirmación) y preparan el nivel 1. La hoja se ilumina mientras arrastras y avisa si ya tienes ese talento.
+- Cantidades con botones − y + (Mayús: de 5 en 5), interruptores para equipar protecciones o marcar implantes averiados.
 - Arrastra cualquier objeto de la hoja a la barra de macros para usarlo desde ahí.
 - Clic derecho sobre un objeto de la hoja: abre su ficha.
 - Usos de talentos marcados con rombos clicables; recursos pequeños como casillas.
@@ -149,7 +162,23 @@ game.viejaEscuela.ambientacion();                 // ambientación activa
 
 ## Compendios
 
-Hay 83 compendios agrupados en la carpeta «Vieja Escuela», con una subcarpeta por juego: clases y orígenes, talentos, poderes, implantes, rasgos y secuelas, equipo, bestiario (PNJ, vehículos y naves), tablas aleatorias y una referencia rápida de reglas. En total suman unos 1100 documentos con iconos de game-icons.net tintados con la paleta de cada juego.
+Hay 125 compendios agrupados en la carpeta «Vieja Escuela», con una subcarpeta por juego: clases y orígenes, talentos, poderes, implantes, rasgos y secuelas, equipo, bestiario (PNJ, vehículos y naves), tablas aleatorias y una referencia rápida de reglas. En total suman unos 1600 documentos con iconos de game-icons.net tintados con la paleta de cada juego.
+
+### Compendios expandidos
+
+Dentro de la carpeta de cada juego, la subcarpeta **Expandido** reúne el material de los suplementos y fanzines publicados para ese juego, separado del manual básico para que cada mesa decida qué admite. Se nombran «*Juego* · Expandido · *Categoría*» (por ejemplo, *Vieja Escuela · Expandido · Clases* o *Cyberpunk · Expandido · Armas*) y cada documento termina indicando el suplemento del que procede.
+
+| Juego | Suplementos incluidos | Qué añaden |
+|---|---|---|
+| Vieja Escuela | Advanced Vieja Escuela, Catálogo de razas, Tomo de magia, ¡Pólvora!, Mænica Maleficarum, Aventuras e infortunios en Musgoseco, trampas | 34 clases y razas, 65 talentos, 53 hechizos y poderes demoníacos, armas de pólvora, objetos, demonios y criaturas, tablas |
+| Salvaje Oeste | Suplemento de clases y reglas opcionales, Cuatro nuevas clases, Sombras en la planicie | 8 clases, 32 talentos, objetos mágicos, bestiario sobrenatural, reglas |
+| Vieja Ciudad | Ampliación de reglas, Cazadores y presas | 5 esencias, afinidades, viajes espirituales, vehículos, armas, PNJ, tablas |
+| Péplum | El asesino, El protector, El bardo, El legionario, El hechicero, El espartano, Bárbaros, Reglas adicionales, Guía de ataques especiales | 9 clases, 24 talentos, rasgos bárbaros, sustancias, multiclase y ataques especiales |
+| Cyberpunk | Las reglas de la calle 1.5, Reglas hackeadas, ShadowCrawlers, Gibson's guía de combate | 12 clases y especies, 31 talentos, implantes, 36 armas y drones, taras, crítico de Gibson, reglas |
+| ¡Arrr! | Navíos de alta mar | 12 navíos listos para la batalla naval, generador y sucesos de travesía |
+| Vieja Estrella | Diplomacia e influencia | Talento y reglas de negociación |
+
+Las fichas buscan primero en el compendio básico y después en el expandido: los talentos iniciales de una clase del suplemento se añaden solos aunque solo existan en el compendio expandido, y las cabeceras de cada lista de la hoja tienen un acceso directo a ambos.
 
 **Los textos de los compendios son resúmenes de reglas redactados para este sistema**, no copias de los manuales. Cada documento recoge lo necesario para jugar (efecto, coste y condiciones) y remite al libro para el resto. Durante el desarrollo se comparó cada texto con los manuales originales, buscando fragmentos de seis palabras seguidas idénticos, y se reescribió todo lo que superaba un umbral bajo de coincidencia. Lo que aún coincide son términos de juego, números de tablas y nombres de reglas.
 
@@ -218,7 +247,7 @@ styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
 fonts/              27 familias tipográficas libres (OFL)
 icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
-src/packs/          fuente JSON de los 83 compendios
+src/packs/          fuente JSON de los 125 compendios (básicos y expandidos)
 ambientaciones/     cada juego en JSON, importable en la Forja
 docs/               esquema de ambientaciones y capturas
 tools/              compilación, comprobaciones, andamiaje, capturas y generador
@@ -230,4 +259,4 @@ tools/              compilación, comprobaciones, andamiaje, capturas y generado
 - Contenido de juego: Open Game License 1.0a ([LICENSE-OGL.md](LICENSE-OGL.md)) y las licencias que indica cada juego.
 - Iconos de [game-icons.net](https://game-icons.net) (CC BY 3.0) y tipografías con licencia OFL.
 
-Autores de los juegos, de los iconos y de las fuentes en [CREDITS.md](CREDITS.md). Los manuales de cada juego son la referencia completa: si te gusta alguno, apoya a sus autores.
+Autores de los juegos, de los suplementos, de los iconos y de las fuentes en [CREDITS.md](CREDITS.md). Los manuales de cada juego son la referencia completa: si te gusta alguno, apoya a sus autores.

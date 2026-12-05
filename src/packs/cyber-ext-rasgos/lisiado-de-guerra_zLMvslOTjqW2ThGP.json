@@ -1,0 +1,31 @@
+{
+ "_id": "zLMvslOTjqW2ThGP",
+ "_key": "!items!zLMvslOTjqW2ThGP",
+ "name": "Lisiado de guerra",
+ "type": "rasgo",
+ "img": "systems/vieja-escuela/icons/cyber/android-mask.svg",
+ "system": {
+  "tipo": "tara",
+  "descripcion": "<p>Elige vista, oído o extremidades: las pruebas relacionadas van con desventaja.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
+  "ventajas": []
+ },
+ "effects": [],
+ "folder": null,
+ "sort": 100,
+ "ownership": {
+  "default": 0
+ },
+ "flags": {
+  "vieja-escuela": {
+   "ambientacion": "cyber"
+  }
+ },
+ "_stats": {
+  "coreVersion": "14.371",
+  "systemId": "vieja-escuela",
+  "systemVersion": "1.0.0",
+  "createdTime": 1764950400000,
+  "modifiedTime": 1764950400000,
+  "lastModifiedBy": "veBuilder000000"
+ }
+}
