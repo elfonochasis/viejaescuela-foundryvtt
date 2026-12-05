@@ -115,7 +115,7 @@ export class HojaVehiculo extends HojaActorVE {
     cuerpo: { template: `${RUTA}/templates/actor/vehiculo.hbs`, scrollable: [".ve-contenido"] }
   };
   _pestanas() {
-    const t = [{ id: "datos", label: "Características", icono: "barco" }];
+    const t = [{ id: "datos", label: "Datos", icono: "barco" }];
     if (this.amb.subsistemas?.naval) t.push({ id: "batalla", label: "Batalla naval", icono: "espadas" });
     t.push({ id: "notas", label: "Notas", icono: "pluma" });
     return t;

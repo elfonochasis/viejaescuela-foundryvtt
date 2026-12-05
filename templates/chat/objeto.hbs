@@ -1,4 +1,5 @@
 <div class="ve-tarjeta ve-tema-{{tema}} ve-objeto-chat">
   <header class="ve-tarjeta-cabecera ve-con-img"><img src="{{item.img}}" alt=""><div><h3>{{item.name}}</h3>{{#if etiquetas.length}}<p class="ve-sub">{{#each etiquetas}}{{#unless @first}} · {{/unless}}{{this}}{{/each}}</p>{{/if}}</div></header>
   <div class="ve-texto">{{{descripcion}}}</div>
+  {{#if botones.length}}<footer class="ve-botones">{{#each botones}}<button type="button" data-ve-accion="{{accion}}" data-ve-datos='{{{ve-json datos}}}'>{{#if icono}}<span class="ve-svg" style="--ve-svg:url('{{ve-icono icono}}')"></span>{{/if}}{{etiqueta}}</button>{{/each}}</footer>{{/if}}
 </div>

@@ -20,11 +20,11 @@ const exe = candidatos.find(p => fs.existsSync(p));
 if (!exe) { console.error("No encuentro Chrome. Indica la ruta con CHROME=…"); process.exit(1); }
 const nav = await chromium.launch({ executablePath: exe, args: ["--allow-file-access-from-files", "--no-sandbox"] });
 const pag = await nav.newPage({ viewport: { width: 1220, height: 900 }, deviceScaleFactor: 1 });
-for (const f of fs.readdirSync(path.join(AQUI, "html")).filter(f => f.endsWith(".html"))) {
+for (const f of fs.readdirSync(path.join(AQUI, "html")).filter(f => f.endsWith(".html") && (process.env.TODO || !f.endsWith("-otros.html")))) {
   await pag.goto(`file://${path.join(AQUI, "html", f)}`);
   await pag.evaluate(() => document.fonts.ready);
   await pag.waitForTimeout(400);
-  const destino = path.join(DEST, f.replace(".html", ".png"));
+  const destino = f.endsWith("-otros.html") ? path.join(AQUI, "html", f.replace(".html", ".png")) : path.join(DEST, f.replace(".html", ".png"));
   await pag.screenshot({ path: destino, fullPage: true });
   console.log("captura:", path.relative(RAIZ, destino));
 }

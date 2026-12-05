@@ -112,15 +112,19 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 
 ## Automatizaciones
 
-- **Daño desde el chat**: botones ×1, ½, ×2 y Curar sobre los tokens seleccionados o apuntados. El daño respeta las reducciones de armadura y talentos. Los jugadores sin permisos sobre el objetivo usan un socket que ejecuta el DJ.
+- **Daño desde el chat**: botones ×1, ½, ×2 y Curar sobre los tokens seleccionados o, si no hay ninguno, sobre los marcados como objetivo. Cada tarjeta de daño aplicado tiene un botón **Deshacer** que devuelve los PV, la agonía, la Calma y los usos de talentos salvavidas a su valor anterior. El daño respeta las reducciones de armadura y talentos. Los jugadores sin permisos sobre el objetivo usan un socket que ejecuta el DJ.
 - **Ataques**: comparan con la DEF (o DES) de cada objetivo apuntado y marcan quién recibe el golpe. Cubren el selector de fuego (tiro a tiro, ráfaga, automático), apuntar, cobertura, sutileza, arma trabada, encasquillado y dado de munición.
 - **Críticos**: daño máximo +1 o doble máximo, según el juego.
 - **Pifias**: aplican *Guardia abierta* hasta el siguiente turno del atacante (desactivable).
-- **Agonía**: a 0 PV empieza la cuenta atrás de asaltos que marca el juego, con avisos en el chat. Los talentos salvavidas (Fervor fanático, La tumba puede esperar…) dejan al personaje a 1 PV si les quedan usos.
+- **Agonía**: a 0 PV empieza la cuenta atrás de asaltos que marca el juego, con avisos en el chat; al agotarse, el combatiente queda derrotado. *Estabilizarse* usa la dificultad del juego (10 + PV por debajo de 0 donde corresponde) y curar por encima de 0 limpia la agonía y los estados de caído, también desde el HUD del token. Los talentos salvavidas (Fervor fanático, La tumba puede esperar…) dejan al personaje a 1 PV si les quedan usos.
 - **Recursos del juego**: botón para repetir gastando Puntos Pulp!, Honor, Alma, Supervivencia o Péplum. Los Doblones de ¡Arrr! y los Continues de Nuestro Último Verano se juegan lanzando la moneda (1dc). La Calma de Cosmophobia baja con cada daño y, al llegar a 0, provoca la tirada de Pánico.
 - **Cordura y miedo**: cada juego usa su modo (pérdida de SAB, Calma, estados mentales de Mitos…) y tira en su tabla.
 - **Progresión**: *Subir de nivel* tira el dado de aguante con la regla del juego, aplica los hitos de la tabla (talento, trasfondo, atributo, poder, PV extra) y lo anuncia en el chat.
 - **Fin de sesión** (botón en el directorio de actores): reparte PX, restablece los recursos y usos de talentos de sesión y aventura, y rellena las reservas de grupo.
+- **Derrota de PNJ**: a 0 PV reciben el estado de caído y se marcan como derrotados en el registro de combate; si se curan o se deshace el daño, vuelven.
+- **Carga**: el estado *Sobrecargado* se aplica y se retira solo al coger o soltar equipo.
+- **Munición agotada**: cuando el dado de munición se acaba, el arma avisa antes de disparar hasta que vuelvas a escribir su dado (Mayús+clic dispara igualmente).
+- **Subida de nivel**: al alcanzar los PX necesarios, sus jugadores reciben un aviso privado (una vez por nivel).
 - **Iniciativa**: sigue la fórmula de cada juego (DES fija, 1d20+DES, con nivel…). Los PNJ pueden tener iniciativa fija.
 - **Duelos**: el duelo al sol del Oeste (rangos y tabla de daño) y el iaijutsu de Japón (SAB 11, golpes simultáneos, doble daño con más de 16).
 
@@ -129,7 +133,8 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 - Barras de token conectadas a PV, aguante, tripulación y reservas de grupo. Editarlas desde el HUD respeta reducciones y salvavidas.
 - Estados de cada juego en el HUD de token, con su efecto mecánico aplicado a las tiradas.
 - **Listas plegables**: talentos, poderes, armas, protecciones, equipo, implantes y secuelas se despliegan con un clic en el nombre para leer su descripción y sus datos (daño, alcance, bultos, precio, Alma…). La hoja recuerda qué tenías abierto y cada lista tiene un botón para desplegarlo o plegarlo todo.
-- **Enviar al chat** cualquier objeto con el icono del bocadillo; clic en su imagen para usarlo (atacar, tirar el dado de uso, lanzar el poder).
+- **Enviar al chat** cualquier objeto con el icono del bocadillo; la tarjeta lleva botones para atacar, usar el poder o el talento, tirar el dado de uso o consumir un objeto curativo desde el propio chat. Clic en la imagen del objeto para usarlo directamente.
+- **Filtro** en las listas con más de seis objetos, que se conserva al actualizar la hoja.
 - **Arrastrar y soltar**: suelta en la hoja talentos, poderes, armas, objetos, implantes o secuelas desde un compendio, la barra lateral u otra hoja. Las clases, razas, orígenes, esencias, máscaras o bioformas sustituyen a la anterior del mismo tipo (con confirmación) y preparan el nivel 1. La hoja se ilumina mientras arrastras y avisa si ya tienes ese talento.
 - Cantidades con botones − y + (Mayús: de 5 en 5), interruptores para equipar protecciones o marcar implantes averiados.
 - Arrastra cualquier objeto de la hoja a la barra de macros para usarlo desde ahí.
@@ -159,6 +164,9 @@ game.viejaEscuela.ambientacion();                 // ambientación activa
 | Cuenta atrás de agonía | Mundo | Cuenta los asaltos a 0 PV y avisa en el chat |
 | Talentos salvavidas automáticos | Mundo | Dejan al personaje a 1 PV si les quedan usos |
 | Dado de munición automático | Mundo | Lo tira después de cada disparo |
+| Tirar los PV al colocar PNJ | Mundo | Cada ficha sin vincular con PV en dados tira los suyos |
+| Derrota automática | Mundo | El PNJ a 0 PV queda marcado como derrotado en el combate |
+| «Sobrecargado» automático | Mundo | Aplica o retira el estado según los bultos y la capacidad de carga |
 
 ## Compendios
 

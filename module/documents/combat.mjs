@@ -25,7 +25,8 @@ export function registrarGanchosCombate() {
         const a = c.actor;
         if (!a || a.type !== "personaje") continue;
         const ag = a.system.estado?.agonia;
-        if (ag === null || ag === undefined || a.system.pv.valor > 0 || a.system.estado.estabilizado) continue;
+        // Sin cuenta (o ya agotada), con PV o estabilizado: no hay nada que descontar
+        if (ag === null || ag === undefined || ag <= 0 || a.system.pv.valor > 0 || a.system.estado.estabilizado) continue;
         const resto = ag - 1;
         await a.update({ "system.estado.agonia": resto });
         const amb = a.amb;
@@ -33,6 +34,7 @@ export function registrarGanchosCombate() {
           ? `<strong>${escapar(a.name)}</strong> se desangra: le quedan <strong>${resto}</strong> ${amb.terminos?.asaltos ?? "asaltos"} para recibir ayuda.`
           : `<strong>${escapar(a.name)}</strong> no ha recibido ayuda a tiempo. ${amb.reglas?.muerteNota ?? "Ha muerto."}`;
         await ChatMessage.create({ content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini ve-alerta"><p>${txt}</p></div>`, speaker: { alias: amb.terminos?.dj ?? "DJ" } });
+        if (resto <= 0) await c.update({ defeated: true }).catch(() => null);
       }
     }
   });

@@ -45,6 +45,8 @@ function actorJugador() {
 /** Acciones de los botones de las tarjetas de chat. */
 const ACCIONES = {
   async dano(message, d) {
+    const autor = d.actorUuid ? await fromUuid(d.actorUuid) : null;
+    if (autor && !autor.isOwner) return ui.notifications.warn("Solo quien controla al atacante puede tirar su daño.");
     const { tirarDano } = await import("./dice/ataque.mjs");
     return tirarDano(d);
   },
@@ -58,8 +60,10 @@ const ACCIONES = {
     const factor = Number(btn.dataset.factor ?? d.factor ?? 1);
     const cantidad = Math.floor(total * factor);
     const modo = btn.dataset.modo ?? "dano";
-    const objetivos = d.uuid ? [d.uuid] : canvas.tokens.controlled.map(t => t.actor?.uuid).filter(Boolean);
-    if (!objetivos.length) return ui.notifications.warn("Selecciona fichas en el lienzo o usa los botones por objetivo.");
+    // Por objetivo concreto; si no, las fichas seleccionadas; si no hay, las marcadas como objetivo
+    let objetivos = d.uuid ? [d.uuid] : canvas.tokens.controlled.map(t => t.actor?.uuid).filter(Boolean);
+    if (!objetivos.length) objetivos = [...game.user.targets].map(t => t.actor?.uuid).filter(Boolean);
+    if (!objetivos.length) return ui.notifications.warn("Selecciona o marca fichas en el lienzo, o usa los botones por objetivo.");
     for (const u of objetivos) await aplicarA(u, cantidad, modo);
   },
   async aplicarDanoTotal(message) {
@@ -110,6 +114,23 @@ const ACCIONES = {
     const actor = actorJugador();
     if (!actor) return ui.notifications.warn("Selecciona tu ficha.");
     return actor.tirarInstintos(d.atributo ?? "des", null, { dificultad: d.dificultad, subtitulo: d.origen ?? "" });
+  },
+  async deshacer(message, d, btn) {
+    const actor = d.uuid ? await fromUuid(d.uuid) : null;
+    if (!actor) return;
+    if (!actor.isOwner) return ui.notifications.warn("Solo el DJ o quien controla la ficha puede deshacer el daño.");
+    await actor.deshacerDano(d.previo ?? {});
+    btn.closest(".ve-tarjeta")?.classList.add("deshecho");
+    btn.replaceWith(Object.assign(document.createElement("span"), { className: "hint", textContent: "Deshecho." }));
+    if (message.isOwner) await message.update({ content: message.content.replace(/<footer class="ve-botones ve-botones-mini">[\s\S]*?<\/footer>/, '<p class="hint">Daño deshecho.</p>') }).catch(() => null);
+  },
+  /** Botones de la tarjeta de un objeto enviado al chat: usar, atacar, dado de uso. */
+  async usarObjeto(message, d) {
+    const item = d.uuid ? await fromUuid(d.uuid) : null;
+    if (!item) return ui.notifications.warn("El objeto ya no existe.");
+    if (!item.isOwner) return ui.notifications.warn("No controlas este objeto.");
+    if (d.modo === "dadoUso") return item.tirarDadoUso();
+    return item.usar(null);
   },
   async duelo(message, d, btn) {
     const { accionDuelo } = await import("./apps/duelo.mjs");

@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, icono, aRomano } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, icono, aRomano, normalizar } from "../helpers.mjs";
 import { deActor, lista as listaAmbientaciones, compendio } from "../config/registry.mjs";
 import { leerEvento } from "../dice/motor.mjs";
 
@@ -39,6 +39,9 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** Ids de objetos desplegados; se conserva entre renderizados de la hoja. */
   _abiertos = new Set();
+
+  /** Texto de los filtros de cada lista; también se conserva entre renderizados. */
+  _filtros = {};
 
   _initializeApplicationOptions(options) {
     const o = super._initializeApplicationOptions(options);
@@ -91,6 +94,20 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
       el.addEventListener("dragenter", () => { n++; el.classList.add("ve-soltando"); });
       el.addEventListener("dragleave", () => { if (--n <= 0) { n = 0; el.classList.remove("ve-soltando"); } });
       el.addEventListener("drop", () => { n = 0; el.classList.remove("ve-soltando"); });
+    }
+    // Filtros de las listas largas (no envían el formulario)
+    for (const inp of this.element.querySelectorAll("input.ve-filtro")) {
+      const lista = inp.closest(".ve-lista")?.querySelector(".ve-items");
+      const aplicar = () => {
+        const q = normalizar(inp.value);
+        this._filtros[inp.dataset.filtro] = inp.value;
+        for (const li of lista?.querySelectorAll(".ve-item") ?? []) li.hidden = !!q && !normalizar(li.querySelector(".ve-item-nombre")?.textContent).includes(q);
+      };
+      inp.value = this._filtros[inp.dataset.filtro] ?? "";
+      inp.addEventListener("input", aplicar);
+      inp.addEventListener("change", ev => ev.stopPropagation());
+      inp.addEventListener("keydown", ev => { if (ev.key === "Enter") ev.preventDefault(); });
+      if (inp.value) aplicar();
     }
     // Clic derecho sobre un objeto: abrir su hoja
     for (const li of this.element.querySelectorAll("[data-item-id]")) {

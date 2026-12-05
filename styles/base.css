@@ -81,6 +81,7 @@
   color: var(--ve-tinta-suave);
 }
 .ve-nav-item .ve-svg { width: 22px; height: 22px; }
+.ve-nav-texto { max-width: 100%; letter-spacing: min(var(--ve-tracking-titulo, 0em), .03em); hyphens: auto; -webkit-hyphens: auto; }
 .ve-nav-item:hover { color: var(--ve-tinta); }
 .ve-nav-item.active { color: var(--ve-acento); background: var(--ve-papel); }
 .ve-nav-item.active::after { content: ""; position: absolute; right: -1px; top: 6px; bottom: 6px; width: 3px; background: var(--ve-acento); }
@@ -470,3 +471,11 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-item-datos dt { color: var(--ve-tinta-suave); font-family: var(--ve-fuente-titulo); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-item-datos dd { margin: 0; font-family: var(--ve-fuente-num); }
 .ve-item-datos + .ve-item-texto { border-top: 1px dotted var(--ve-linea-suave); padding-top: 4px; }
+.ve-titulo-bloque .ve-filtro { margin-left: 12px; width: 130px; height: 22px; padding: 0 6px; font-family: var(--ve-fuente-texto); font-size: 12px; text-transform: none; letter-spacing: 0;
+  background: transparent; border: 1px solid var(--ve-linea); border-radius: var(--ve-radio); color: var(--ve-tinta); }
+.ve-titulo-bloque .ve-filtro:focus { outline: 1px solid var(--ve-acento); }
+.ve-item[hidden] { display: none; }
+.ve-botones-mini { margin-top: 4px; }
+.ve-botones-mini button { font-size: 11px; padding: 1px 8px; min-height: 0; line-height: 1.6; }
+.ve-dano-aplicado.deshecho { opacity: .55; }
+.ve-objeto-chat .ve-botones { margin-top: 6px; }

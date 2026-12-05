@@ -204,10 +204,20 @@ export class HojaPersonaje extends HojaActorVE {
     await this.document.update({ "system.dinero.valor": r.total });
     return r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.document }), flavor: `Dinero inicial (${formula}) ${D.moneda ?? ""}` });
   }
-  static async #estabilizar() {
+  static async #estabilizar(event) {
     const a = this.document;
-    const r = await a.tirarAtributo("con");
-    if (r?.exito) await a.update({ "system.estado.estabilizado": true });
+    const regla = String(this.amb.reglas?.estabilizar ?? "");
+    // «10 + PV por debajo de 0»: cuanto más hondo, más difícil
+    const dificultad = /^\s*10\s*\+/.test(regla) ? 10 + Math.max(0, -a.system.pv.valor) : undefined;
+    const { tirarPrueba } = await import("../dice/motor.mjs");
+    const r = await tirarPrueba({
+      actor: a, tipo: "atributo", subtipo: "con", clave: "con", event, titulo: "Estabilizarse", subtitulo: regla || "Prueba de Constitución",
+      partes: [{ etiqueta: "CON", valor: a.system.mods.con, siempre: true }], ambitos: ["atributo:con", "fisico"], dificultad
+    });
+    if (r?.exito) {
+      await a.update({ "system.estado.estabilizado": true });
+      if (CONFIG.statusEffects.some(e => e.id === "estabilizado")) await a.toggleStatusEffect("estabilizado", { active: true }).catch(() => null);
+    }
   }
 }
 

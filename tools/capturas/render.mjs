@@ -44,6 +44,9 @@ ${cssLinks}
 
 const sheetTpl = { cab: tpl("actor/cabecera.hbs"), nav: tpl("actor/nav.hbs"), cuerpo: tpl("actor/personaje.hbs") };
 const pnjTpl = { cab: tpl("actor/cabecera-pnj.hbs"), cuerpo: tpl("actor/pnj.hbs") };
+const vehTpl = { cab: tpl("actor/cabecera-vehiculo.hbs"), cuerpo: tpl("actor/vehiculo.hbs") };
+const grupoTpl = { cab: tpl("actor/cabecera-grupo.hbs"), cuerpo: tpl("actor/grupo.hbs") };
+const objetoTpl = tpl("chat/objeto.hbs"), aplicadoTpl = tpl("chat/dano-aplicado.hbs");
 const pruebaTpl = tpl("chat/prueba.hbs"), danoTpl = tpl("chat/dano.hbs"), monedaTpl = tpl("chat/moneda.hbs");
 
 const ICON = n => `file://${SYS}/icons/ui/${n}.svg`;
@@ -115,6 +118,23 @@ for (const f of fs.readdirSync(`${SYS}/ambientaciones`)) {
   try {
     for (const tab of ["talentos", "equipo"]) { const c = conTab(tab); objetosHtml += ventana(`vieja-escuela ve-hoja ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(c), sheetTpl.nav(c), sheetTpl.cuerpo(c), 560, 640); }
   } catch (e) { objetosHtml = `<pre style="color:red">${e.message}</pre>`; }
+  // Vehículo y grupo (solo para revisión visual: tools/capturas/html/<juego>-otros.html)
+  let otros = "";
+  try {
+    const nave = [...fix(leerPack(`${id}-bestiario`)), ...fix(leerPack(`${id}-ext-bestiario`))].find(a => a.type === "vehiculo");
+    const pest = (ids) => { const l = ids.map(([pid, label, ic], i) => ({ id: pid, label, iconoUrl: ICON(ic), cssClass: i === 0 ? "active" : "" })); return { pestanas: l, tabs: Object.fromEntries(l.map(x => [x.id, x])) }; };
+    if (nave) {
+      const vctx = { ...ctx, ...pest([["datos", "Características", "barco"], ["batalla", "Batalla naval", "espadas"], ["notas", "Notas", "pluma"]]), actor: { ...nave, id: "veh" }, system: { ...nave.system, penalizacionTripulacion: -2 }, tamanos: ["Pequeño", "Mediano", "Grande"], notasEnriquecidas: nave.system.notas };
+      otros += ventana(`vieja-escuela ve-hoja ve-vehiculo ve-tema-${amb.tema}`, vehTpl.cab(vctx), sheetTpl.nav(vctx), vehTpl.cuerpo(vctx), 620, 520);
+    }
+    const gctx = { ...ctx, ...pest([["miembros", "Miembros", "grupo"], ["base", "Base", "barco"], ["notas", "Notas", "pluma"]]), actor: { name: "La Banda", img: RETRATO, id: "grp" },
+      system: { grito: "¡Juntos hasta el final!", reserva: { valor: 2, max: 4 }, etiquetaReserva: "Reserva", moneda: true, objetivo: "Encontrar el tesoro", trasfondo: "", vinculos: "", base: {}, notas: "" },
+      pips: [true, true, false, false], miembros: [{ uuid: "a", name: ctx.actor.name, img: ctx.actor.img, pv: { valor: 9, max: 14 }, nivel: 3, apodo: "la Sombra", clase: clase?.name ?? "" }], sub: {} };
+    otros += ventana(`vieja-escuela ve-hoja ve-grupo ve-tema-${amb.tema}`, grupoTpl.cab(gctx), sheetTpl.nav(gctx), grupoTpl.cuerpo(gctx), 560, 520);
+    const it = equipo.find(i => i.type === "arma");
+    if (it) otros += `<div id="chat">${objetoTpl({ tema: amb.tema, item: it, descripcion: it.system.descripcion || "<p>Descripción del arma.</p>", etiquetas: ["Cuerpo a cuerpo", `Daño ${it.system.dano}`], botones: [{ accion: "usarObjeto", etiqueta: "Atacar", datos: {}, icono: "espadas" }] })}${aplicadoTpl({ tema: amb.tema, nombre: "Bandido", img: RETRATO, dano: 5, nuevo: 0, max: 5, etiqueta: "PV", notas: ["Firmeza: −1"], caido: true, deshacer: { uuid: "x", previo: {} } })}</div>`;
+  } catch (e) { otros += `<pre style="color:red">${e.message}</pre>`; }
+  fs.writeFileSync(`${OUT}/${id}-otros.html`, pagina(otros).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
   fs.writeFileSync(`${OUT}/${id}-objetos.html`, pagina(objetosHtml).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
   fs.writeFileSync(`${OUT}/${id}.html`, pagina(`${hoja}<div id="chat">${chat}</div>${pnjHtml}`).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
   console.log("ok", id, clase?.name, talentos.length, armas.length, best.length);

@@ -1,4 +1,5 @@
 <div class="ve-tarjeta ve-tema-{{tema}} ve-mini ve-dano-aplicado {{#if caido}}caido{{/if}}">
   <p><img src="{{img}}" alt=""><strong>{{nombre}}</strong> pierde <b>{{dano}}</b> {{etiqueta}} → {{nuevo}}/{{max}}</p>
   {{#if notas.length}}<ul class="ve-notas">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if deshacer}}<footer class="ve-botones ve-botones-mini"><button type="button" data-ve-accion="deshacer" data-ve-datos='{{{ve-json deshacer}}}' data-tooltip="Devuelve los PV y recursos al valor anterior"><i class="fa-solid fa-rotate-left"></i> Deshacer</button></footer>{{/if}}
 </div>

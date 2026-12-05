@@ -42,6 +42,21 @@ export function registrarAjustes() {
     hint: "Si el arma tiene dado de munición, se tira tras cada ataque (y se degrada con 1-2).",
     scope: "world", config: true, type: Boolean, default: true
   });
+  S.register(SYSTEM_ID, "pvAlColocar", {
+    name: "Tirar los PV de los PNJ al colocar sus fichas",
+    hint: "Si el PNJ tiene una fórmula de PV con dados, cada ficha sin vincular que se coloque en la escena tira sus propios PV.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  S.register(SYSTEM_ID, "derrotaAuto", {
+    name: "Marcar como derrotados a los PNJ a 0 PV",
+    hint: "En combate, el PNJ que llega a 0 PV queda marcado como derrotado en el registro de combate.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
+  S.register(SYSTEM_ID, "cargaAuto", {
+    name: "Aplicar «Sobrecargado» automáticamente",
+    hint: "Cuando los bultos superan la capacidad de carga, el personaje recibe el estado (si la ambientación lo usa).",
+    scope: "world", config: true, type: Boolean, default: true
+  });
   S.register(SYSTEM_ID, "versionBienvenida", { scope: "world", config: false, type: String, default: "" });
 }
 

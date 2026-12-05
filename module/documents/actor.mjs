@@ -13,6 +13,8 @@ export class VEActor extends Actor {
     let nuevo = isDelta ? Number(actual.valor) + Number(value) : Number(value);
     if (isBar && Number.isFinite(actual.max)) nuevo = Math.clamp(nuevo, attribute === "pv" ? -99 : 0, actual.max);
     if (attribute === "pv" && this.type === "personaje" && nuevo < actual.valor && isDelta) return this.recibirDano(actual.valor - nuevo, { ignorarReducciones: true });
+    // Curar desde el HUD también levanta la agonía y los estados de caído
+    if (attribute === "pv" && nuevo > actual.valor && actual.valor <= 0 && nuevo > 0) return this.curar(nuevo - actual.valor, { silencioso: true });
     const allowed = Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, { [`system.${attribute}.valor`]: nuevo }, this);
     return allowed !== false ? this.update({ [`system.${attribute}.valor`]: nuevo }) : this;
   }
@@ -105,9 +107,10 @@ export class VEActor extends Actor {
     let dano = Math.max(0, Math.floor(Number(cantidad) || 0));
     const notas = [];
     if (this.type === "vehiculo") {
-      const nuevo = S.aguante.valor - dano;
+      const previo = { "system.aguante.valor": S.aguante.valor };
+      const nuevo = Math.max(0, S.aguante.valor - dano);
       await this.update({ "system.aguante.valor": nuevo });
-      if (!silencioso) await this._notaDano(dano, notas, nuevo, S.aguante.max, "Aguante");
+      if (!silencioso) await this._notaDano(dano, notas, nuevo, S.aguante.max, "Aguante", previo);
       return { final: dano, notas };
     }
     if (!ignorarReducciones && this.type === "personaje") {
@@ -124,12 +127,15 @@ export class VEActor extends Actor {
       }
     }
     const actual = S.pv.valor;
+    // Estado previo para poder deshacer desde el chat
+    const previo = { "system.pv.valor": actual, "system.estado.agonia": S.estado?.agonia ?? null };
     let nuevo = actual - dano;
     // Talentos salvavidas (Fervor fanático, La tumba puede esperar)
     if (nuevo <= 0 && actual > 0 && this.type === "personaje" && ajuste("salvavidasAuto")) {
       const sv = this.items.find(i => i.type === "talento" && i.system.salvavidas && i.system.usos.valor > 0);
       if (sv) {
         nuevo = 1;
+        previo.salvavidas = { id: sv.id, usos: sv.system.usos.valor };
         await sv.update({ "system.usos.valor": sv.system.usos.valor - 1 });
         notas.push(`${sv.name}: se queda con 1 PV.`);
       }
@@ -141,20 +147,24 @@ export class VEActor extends Actor {
       if (this.type === "personaje" && amb.reglas?.muerteAsaltos) notas.push(`Incapacitado: tiene ${amb.reglas.muerteAsaltos} ${amb.terminos?.asaltos ?? "asaltos"} antes de morir.`);
       else if (amb.reglas?.muerteNota) notas.push(amb.reglas.muerteNota);
     }
-    if (this.type === "pnj") delete upd["system.estado.agonia"];
+    if (this.type === "pnj") { delete upd["system.estado.agonia"]; delete previo["system.estado.agonia"]; }
     await this.update(upd);
-    if (nuevo <= 0) await this.toggleStatusEffect?.(amb.estados?.includes("inconsciente") ? "inconsciente" : "incapacitado", { active: true, overlay: true }).catch(() => null);
+    if (nuevo <= 0 && actual > 0) {
+      await this.toggleStatusEffect?.(amb.estados?.includes("inconsciente") ? "inconsciente" : "incapacitado", { active: true, overlay: true }).catch(() => null);
+      if (this.type === "pnj" && ajuste("derrotaAuto") !== false) await this._marcarDerrota(true);
+    }
     // Cosmophobia: cada herida cuesta 1 Punto de Calma
     if (this.type === "personaje" && dano > 0) {
       const calma = (S.recursosCalc ?? []).find(r => r.perderAlDano);
       if (calma) {
+        previo[`system.recursos.${calma.key}.valor`] = calma.valor;
         const v = Math.max(0, calma.valor - calma.perderAlDano);
         await this.update({ [`system.recursos.${calma.key}.valor`]: v });
         notas.push(`Pierde ${calma.perderAlDano} ${calma.abbr}.`);
         if (v === 0 && calma.panicoACero) notas.push("¡Calma a 0: tirada de Pánico!");
       }
     }
-    if (!silencioso) await this._notaDano(dano, notas, nuevo, S.pv.max, "PV");
+    if (!silencioso) await this._notaDano(dano, notas, nuevo, S.pv.max, "PV", previo);
     if (notas.some(n => n.startsWith("¡Calma a 0"))) {
       const { tirarTablaAmb } = await import("../dice/cordura.mjs");
       await tirarTablaAmb(amb, "Pánico", { actor: this });
@@ -162,27 +172,60 @@ export class VEActor extends Actor {
     return { final: dano, notas };
   }
 
-  async curar(cantidad, { motivo = "" } = {}) {
+  async curar(cantidad, { motivo = "", silencioso = false } = {}) {
     const S = this.system;
+    cantidad = Math.max(0, Math.floor(Number(cantidad) || 0));
     if (this.type === "vehiculo") return this.update({ "system.aguante.valor": Math.min(S.aguante.max, S.aguante.valor + cantidad) });
-    const nuevo = Math.min(S.pv.max, S.pv.valor + cantidad);
+    const antes = S.pv.valor;
+    const nuevo = Math.min(S.pv.max, antes + cantidad);
+    const ganado = Math.max(0, nuevo - antes);
     const upd = { "system.pv.valor": nuevo };
-    if (nuevo > 0) upd["system.estado.agonia"] = null;
+    if (nuevo > 0 && this.type === "personaje") { upd["system.estado.agonia"] = null; upd["system.estado.estabilizado"] = false; }
     await this.update(upd);
-    if (nuevo > 0) for (const s of ["incapacitado", "inconsciente"]) if (this.statuses.has(s)) await this.toggleStatusEffect(s, { active: false }).catch(() => null);
+    if (nuevo > 0) {
+      for (const s of ["incapacitado", "inconsciente", "muerto", "estabilizado"]) if (this.statuses.has(s)) await this.toggleStatusEffect(s, { active: false }).catch(() => null);
+      if (antes <= 0) await this._marcarDerrota(false);
+    }
+    if (silencioso) return;
+    const texto = ganado ? `recupera <strong>${ganado}</strong> PV` : "no recupera PV (ya estaba al máximo)";
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p><strong>${escapar(this.name)}</strong> recupera <strong>${cantidad}</strong> PV${motivo ? ` (${escapar(motivo)})` : ""}: ${nuevo}/${S.pv.max}.</p></div>`
+      content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p><strong>${escapar(this.name)}</strong> ${texto}${motivo ? ` (${escapar(motivo)})` : ""}: ${nuevo}/${S.pv.max}.</p></div>`
     });
   }
 
-  async _notaDano(dano, notas, nuevo, max, etiqueta) {
+  /** Marca o desmarca como derrotado al combatiente de este actor en el combate activo. */
+  async _marcarDerrota(derrotado) {
+    const combate = game.combat;
+    if (!combate) return;
+    const tokenId = this.token?.id ?? null;
+    const cs = combate.combatants.filter(c => tokenId ? c.tokenId === tokenId : c.actorId === this.id);
+    for (const c of cs) if (c.defeated !== derrotado && c.isOwner) await c.update({ defeated: derrotado }).catch(() => null);
+  }
+
+  async _notaDano(dano, notas, nuevo, max, etiqueta, previo = null) {
     const amb = this.amb;
     const content = await renderTemplate(`${RUTA}/templates/chat/dano-aplicado.hbs`, {
-      tema: amb.tema, nombre: this.name, img: this.img, dano, nuevo, max, etiqueta, notas, caido: nuevo <= 0
+      tema: amb.tema, nombre: this.name, img: this.img, dano, nuevo, max, etiqueta, notas, caido: nuevo <= 0,
+      deshacer: previo ? { uuid: this.uuid, previo } : null
     });
     const susurro = this.type === "pnj" && !this.hasPlayerOwner ? ChatMessage.getWhisperRecipients("GM") : [];
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content, whisper: susurro });
+  }
+
+  /** Devuelve el actor al estado anterior a un daño (botón «Deshacer» de la tarjeta). */
+  async deshacerDano(previo = {}) {
+    const upd = Object.fromEntries(Object.entries(previo).filter(([k]) => k.startsWith("system.")));
+    if (previo.salvavidas) {
+      const sv = this.items.get(previo.salvavidas.id);
+      if (sv) await sv.update({ "system.usos.valor": previo.salvavidas.usos });
+    }
+    await this.update(upd);
+    const pv = upd["system.pv.valor"] ?? upd["system.aguante.valor"];
+    if (pv > 0) {
+      for (const s of ["incapacitado", "inconsciente"]) if (this.statuses.has(s)) await this.toggleStatusEffect(s, { active: false }).catch(() => null);
+      await this._marcarDerrota(false);
+    }
   }
 
   async aplicarVendas() {

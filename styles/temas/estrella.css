@@ -32,3 +32,5 @@
 .ve-tarjeta.ve-tema-estrella .ve-tarjeta-cabecera h3 { color: var(--ve-papel); }
 .ve-tarjeta.ve-tema-estrella .ve-tarjeta-cabecera .ve-sub { color: #9aa0c8; }
 .ve-tarjeta.ve-tema-estrella .ve-natural { clip-path: none; border-radius: 50%; background: var(--ve-tinta); color: var(--ve-mostaza); }
+.cab-estrella .cab-cuerpo { position: relative; z-index: 1; padding-right: 150px; }
+.cab-estrella .cab-datos { gap: 6px 12px; }

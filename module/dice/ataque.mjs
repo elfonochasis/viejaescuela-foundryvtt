@@ -59,6 +59,10 @@ export async function atacar(actor, arma, opts = {}) {
   }
   // Sin ATQ propio (p. ej. Viejos Mitos): atqCac/atqDis ya valen FUE/DES + bonos, así que la hoja y la tirada coinciden.
 
+  // Arma sin munición (el dado se agotó): avisar antes de tirar; Mayús dispara igualmente
+  if (arma?.getFlag?.(SYSTEM_ID, "municionAgotada") && !arma.system.dadoMunicion && !opts.event?.shiftKey) {
+    return ui.notifications.warn(`${arma.name}: sin munición. Recarga escribiendo de nuevo su dado de munición en la hoja del arma (Mayús+clic para disparar igualmente).`);
+  }
   const objetivos = [...game.user.targets].map(t => t.actor).filter(Boolean);
   const objetivoUnico = objetivos.length === 1 ? objetivos[0] : null;
   const ambitos = [`ataque:${tipo}`, "ataque:*", `dano:${tipo}`, "dano:*"];
@@ -162,14 +166,14 @@ export async function tirarDadoMunicion(item, { veces = 1, degradarYa = false } 
   if (!dado) return null;
   if (degradarYa) {
     const nuevo = degradarDado(dado);
-    await item.update({ [`system.${campo}`]: nuevo });
+    await item.update({ [`system.${campo}`]: nuevo, ...(nuevo ? {} : { [`flags.${SYSTEM_ID}.municionAgotada`]: true }) });
     return nuevo ? `${item.name}: el dado de munición baja a ${nuevo}.` : `${item.name}: ¡munición agotada!`;
   }
   let peor = Infinity;
   for (let i = 0; i < veces; i++) peor = Math.min(peor, (await new Roll(`1${dado}`).evaluate()).total);
   if (peor <= 2) {
     const nuevo = degradarDado(dado);
-    await item.update({ [`system.${campo}`]: nuevo });
+    await item.update({ [`system.${campo}`]: nuevo, ...(nuevo ? {} : { [`flags.${SYSTEM_ID}.municionAgotada`]: true }) });
     return nuevo ? `${item.name}: ${dado} → ${nuevo} (sacaste ${peor}).` : `${item.name}: ¡se ha agotado! (sacaste ${peor} en ${dado}).`;
   }
   return null;

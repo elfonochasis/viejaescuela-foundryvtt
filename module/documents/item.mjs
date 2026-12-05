@@ -20,7 +20,16 @@ export class VEItem extends Item {
   async mostrar() {
     const amb = this.amb;
     const descripcion = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.system.descripcion ?? "", { relativeTo: this });
-    const content = await renderTemplate(`${RUTA}/templates/chat/objeto.hbs`, { tema: amb.tema, item: this, descripcion, etiquetas: this.etiquetas() });
+    const botones = [];
+    if (this.parent) {
+      const uuid = this.uuid;
+      if (this.type === "arma") botones.push({ accion: "usarObjeto", etiqueta: "Atacar", datos: { uuid }, icono: "espadas" });
+      if (this.type === "poder") botones.push({ accion: "usarObjeto", etiqueta: this.system.curacion ? "Curar" : "Usar", datos: { uuid }, icono: "chispa" });
+      if (this.type === "equipo" && this.system.dadoUso) botones.push({ accion: "usarObjeto", etiqueta: `Dado de uso ${this.system.dadoUso}`, datos: { uuid, modo: "dadoUso" }, icono: "dado" });
+      if (this.type === "equipo" && this.system.cura) botones.push({ accion: "usarObjeto", etiqueta: `Usar (cura ${this.system.cura})`, datos: { uuid }, icono: "corazon" });
+      if (this.type === "talento" && (this.system.usos?.max > 0 || this.system.coste?.recurso)) botones.push({ accion: "usarObjeto", etiqueta: "Usar", datos: { uuid }, icono: "chispa" });
+    }
+    const content = await renderTemplate(`${RUTA}/templates/chat/objeto.hbs`, { tema: amb.tema, item: this, descripcion, etiquetas: this.etiquetas(), botones });
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.parent }), content, flags: { [SYSTEM_ID]: { tipo: "objeto" } } });
   }
 
@@ -69,30 +78,30 @@ export class VEItem extends Item {
       case "equipo":
         if (this.system.dadoUso) return this.tirarDadoUso();
         if (this.system.cura && actor) {
+          if (this.system.cantidad <= 0) return ui.notifications.warn(`${this.name}: no te queda ninguno.`);
           const { total } = await tirarSimple({ actor, formula: this.system.cura, titulo: this.name, subtitulo: "Curación" });
           await actor.curar(total, { motivo: this.name });
           if (this.system.cantidad > 0) await this.update({ "system.cantidad": this.system.cantidad - 1 });
           return;
         }
         return this.mostrar();
-      case "talento": return this.usarTalento(event);
+      case "talento": return this.usarTalento(event, { yaMostrado: event === null });
       case "poder": return this.usarPoder(event);
       default: return this.mostrar();
     }
   }
 
-  async usarTalento() {
+  async usarTalento(event, { yaMostrado = false } = {}) {
     const actor = this.parent;
     const s = this.system;
     if (s.accion === "transferirEsencia") return actor.transferirEsencia();
-    if (s.usos?.max > 0) {
-      if (s.usos.valor <= 0) return ui.notifications.warn(`${this.name}: no quedan usos.`);
-      await this.update({ "system.usos.valor": s.usos.valor - 1 });
-    }
-    if (s.coste?.recurso && s.coste.cantidad) {
+    if (s.usos?.max > 0 && s.usos.valor <= 0) return ui.notifications.warn(`${this.name}: no quedan usos.`);
+    // Primero el coste: si no se puede pagar, no se gasta el uso
+    if (s.coste?.recurso && s.coste.cantidad && actor) {
       const ok = await actor.gastarRecurso(s.coste.recurso, s.coste.cantidad);
       if (!ok) return;
     }
+    if (s.usos?.max > 0) await this.update({ "system.usos.valor": s.usos.valor - 1 });
     if (s.manoDelMuerto && actor) {
       // Afortunado: 3d20 y guardar los dos mejores
       const r = await new Roll("3d20").evaluate();
@@ -100,6 +109,10 @@ export class VEItem extends Item {
       await actor.update({ "system.estado.manoDelMuerto": v });
       await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${this.name}: guardas ${v.join(" y ")}` });
       return;
+    }
+    if (yaMostrado) {
+      const usos = s.usos?.max > 0 ? ` Le quedan ${this.system.usos.valor}/${s.usos.max}.` : "";
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>Usa <strong>${escapar(this.name)}</strong>.${usos}</p></div>` });
     }
     return this.mostrar();
   }
@@ -112,7 +125,7 @@ export class VEItem extends Item {
       const ok = await actor.gastarRecurso(s.coste.recurso, s.coste.cantidad);
       if (!ok) return;
     }
-    const datos = actor?.system?.datosFormula ?? {};
+    const datos = actor?.getRollData?.() ?? {};
     const notas = [];
     if (s.escala === "fmag" && actor?.system?.prog?.fmag) notas.push(`Fuerza mágica: ${actor.system.prog.fmag} por cada POD invertido.`);
     if (amb.reglas?.salvacionConjuro) notas.push(`Salvación de los objetivos: Instintos contra ${10 + (actor?.system?.nivel ?? 1)}.`);
@@ -132,7 +145,7 @@ export class VEItem extends Item {
         partes: [{ etiqueta: "ATQ", valor: actor.system.atq, siempre: true }, { etiqueta: "INT", valor: actor.system.mods.int, siempre: true }],
         botones: s.dano ? [{ accion: "danoFormula", etiqueta: "Daño mental", datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "cerebro" }] : []
       });
-    } else if (s.ataque === "dis" && actor) {
+    } else if (s.ataque === "dis" && actor && s.dano) {
       await tirarPrueba({
         actor, tipo: "ataque", titulo: this.name, subtitulo: "Poder a distancia", event,
         dificultad: [...game.user.targets][0]?.actor?.system?.def ?? null,
@@ -141,7 +154,7 @@ export class VEItem extends Item {
       });
     } else if (s.dano && actor) {
       const formula = String(s.dano).replace(/@nivel/g, actor.system.nivel ?? 1);
-      const { total } = await tirarSimple({ actor, formula, titulo: this.name, subtitulo: s.curacion ? "Curación" : "Daño", notas,
+      const { total } = await tirarSimple({ actor, formula, datos, titulo: this.name, subtitulo: s.curacion ? "Curación" : "Daño", notas,
         botones: s.curacion ? [] : [{ accion: "aplicarDanoTotal", etiqueta: "Aplicar a objetivos", datos: {}, icono: "espadas" }] });
       if (s.curacion) await actor.curar(total, { motivo: this.name });
     } else {

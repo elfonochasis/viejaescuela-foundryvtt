@@ -137,9 +137,6 @@ Hooks.on("renderActorDirectory", (app, html) => {
   destino.append(barra);
 });
 
-// Las hojas de actor añaden la clase de la ambientación (para colores personalizados)
-Hooks.on("renderHojaActorVE", () => {});
-
 // Arrastrar un objeto de una hoja a la barra de macros
 Hooks.on("hotbarDrop", (bar, data, slot) => {
   if (data.type !== "Item" || !data.uuid || data.uuid.startsWith("Compendium")) return;
@@ -161,14 +158,54 @@ Hooks.on("updateActor", (actor, changes) => {
   }
 });
 
-// Las fichas de tokens de PNJ con PV por dados: tirar al colocarlas (opcional, solo si el máximo es 0)
+// Fichas de PNJ con PV por dados: cada ficha sin vincular tira los suyos al colocarse (ajuste «pvAlColocar»)
 Hooks.on("createToken", async (token, options, userId) => {
   if (game.user.id !== userId || !game.user.isGM) return;
   const a = token.actor;
-  if (a?.type !== "pnj" || token.actorLink) return;
+  if (a?.type !== "pnj" || token.actorLink || ajuste("pvAlColocar") === false) return;
   const S = a.system;
   if (S.pv.formula && /d\d/.test(S.pv.formula)) {
     const r = await new Roll(S.pv.formula).evaluate();
     await a.update({ "system.pv.max": r.total, "system.pv.valor": r.total });
+  }
+});
+
+// «Sobrecargado» automático: se sincroniza con la carga cuando cambian los objetos o los atributos
+async function sincronizarCarga(actor) {
+  if (actor?.type !== "personaje" || !actor.isOwner || ajuste("cargaAuto") === false) return;
+  if (!CONFIG.statusEffects.some(e => e.id === "sobrecargado")) return;
+  const S = actor.system;
+  if (S.carga === null || S.carga === undefined) return;
+  const debe = !!S.sobrecargado;
+  if (debe !== actor.statuses.has("sobrecargado")) await actor.toggleStatusEffect("sobrecargado", { active: debe }).catch(() => null);
+}
+for (const h of ["createItem", "updateItem", "deleteItem"]) {
+  Hooks.on(h, (item, a, b, userId) => {
+    const uid = typeof b === "string" ? b : userId;
+    if (uid === game.user.id && item.parent instanceof Actor) sincronizarCarga(item.parent);
+  });
+}
+Hooks.on("updateActor", (actor, changes, options, userId) => {
+  if (userId === game.user.id && (foundry.utils.hasProperty(changes, "system.atributos") || foundry.utils.hasProperty(changes, "system.recursos"))) sincronizarCarga(actor);
+});
+
+// Aviso (una vez por nivel) cuando un personaje reúne los PX para subir
+Hooks.on("updateActor", async (actor, changes, options, userId) => {
+  if (userId !== game.user.id || actor.type !== "personaje" || !foundry.utils.hasProperty(changes, "system.px")) return;
+  const S = actor.system;
+  if (!S.puedeSubir || actor.getFlag(SYSTEM_ID, "avisoNivel") === S.nivel) return;
+  await actor.setFlag(SYSTEM_ID, "avisoNivel", S.nivel);
+  const amb = actor.amb;
+  const destinatarios = game.users.filter(u => actor.testUserPermission(u, "OWNER")).map(u => u.id);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }), whisper: destinatarios,
+    content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini"><p><strong>${escapar(actor.name)}</strong> tiene ${S.px}/${S.pxUmbral} PX: puede subir a ${escapar(amb.terminos?.nivel ?? "nivel")} ${S.nivel + 1}. Usa <em>Subir de nivel</em> en la pestaña Progresión.</p></div>`
+  });
+});
+
+// Al recargar (volver a escribir el dado de munición) se quita la marca de arma agotada
+Hooks.on("preUpdateItem", (item, changes) => {
+  if (item.type === "arma" && foundry.utils.getProperty(changes, "system.dadoMunicion") && item.getFlag(SYSTEM_ID, "municionAgotada")) {
+    foundry.utils.setProperty(changes, `flags.${SYSTEM_ID}.-=municionAgotada`, null);
   }
 });

@@ -2,6 +2,7 @@
      y un modo: armas | armaduras | equipo | talentos | poderes | implantes | rasgos --}}
 <section class="ve-bloque ve-lista ve-lista-{{tipo}}" data-drop-tipo="{{tipo}}">
   <h3 class="ve-titulo-bloque">{{titulo}}{{#if extra}} <span class="hint">{{extra}}</span>{{/if}}
+    {{#if (ve-gt lista.length 6)}}<input class="ve-filtro" type="search" placeholder="Filtrar…" aria-label="Filtrar {{titulo}}" data-filtro="{{tipo}}">{{/if}}
     <span class="ve-acciones-titulo">
       {{#if lista.length}}<a data-action="plegarTodo" data-tooltip="Desplegar o plegar todo"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></a>{{/if}}
       {{#if pack}}<a data-action="abrirCompendio" data-pack="{{pack}}" data-tooltip="Compendio de {{@root.amb.corto}}"><i class="fa-solid fa-book-open"></i></a>{{/if}}
