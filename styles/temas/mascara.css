@@ -1,0 +1,31 @@
+/* VIEJA MÁSCARA — cómic de superhéroes de la Edad de Plata: CMYK, puntos Ben-Day, viñetas y bocadillos. */
+.ve-tema-mascara, body.ve-ui[data-ve-tema="mascara"] {
+  --ve-papel: #fffdf2; --ve-papel-2: #fff2b8; --ve-tinta: #111; --ve-tinta-suave: #444;
+  --ve-acento: #e4007c; --ve-acento-2: #00a3e0; --ve-amarillo: #ffde00;
+  --ve-fuente-titulo: "Bangers", cursive; --ve-fuente-texto: "Comic Neue", sans-serif; --ve-fuente-num: "Bangers", cursive;
+  --ve-mayus-titulo: uppercase; --ve-tracking-titulo: .05em; --ve-radio: 0;
+  --ve-textura: radial-gradient(rgba(0,163,224,.16) 1.3px, transparent 1.6px) 0 0 / 7px 7px;
+}
+.ve-tema-mascara .ve-contenido .ve-bloque { background: var(--ve-papel); border: 3px solid var(--ve-tinta); padding: 6px 10px 8px; box-shadow: 4px 4px 0 var(--ve-tinta); }
+.ve-tema-mascara .ve-titulo-bloque { display: inline-flex; background: var(--ve-amarillo); border: 2px solid var(--ve-tinta); padding: 0 8px; margin: -16px 0 6px -16px; font-size: 19px; transform: rotate(-1.5deg); }
+.ve-tema-mascara .ve-nav { background: var(--ve-acento-2); border-right: 3px solid var(--ve-tinta); }
+.ve-tema-mascara .ve-nav-item { color: #fff; font-size: 13px; }
+.ve-tema-mascara .ve-nav-item.active { background: var(--ve-amarillo); color: var(--ve-tinta); border-top: 3px solid var(--ve-tinta); border-bottom: 3px solid var(--ve-tinta); }
+.ve-tema-mascara .ve-nav-item.active::after { display: none; }
+.ve-tema-mascara .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 50%/40%; background: #fff; }
+.ve-tema-mascara .ve-carta { background: #fff; border: 2px solid var(--ve-tinta); border-radius: 16px; position: relative; }
+.ve-tema-mascara button { border-width: 2px; box-shadow: 2px 2px 0 var(--ve-tinta); }
+.ve-tema-mascara button:hover { background: var(--ve-acento); color: #fff; border-color: var(--ve-tinta); }
+.cab-mascara { padding: 0 !important; display: block !important; }
+.cab-mascara .cab-portada { display: flex; gap: 14px; align-items: center; padding: 12px 18px 12px 66px; position: relative; background: linear-gradient(100deg, var(--ve-amarillo) 0 18%, transparent 18%), radial-gradient(rgba(228,0,124,.22) 1.4px, transparent 1.7px) 0 0 / 6px 6px; border-bottom: 3px solid var(--ve-tinta); }
+.cab-mascara .cab-numero { position: absolute; left: 10px; top: 8px; font-family: var(--ve-fuente-titulo); font-size: 34px; color: var(--ve-acento); -webkit-text-stroke: 1.5px var(--ve-tinta); }
+.cab-mascara .cab-retrato { border: 3px solid var(--ve-tinta) !important; transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--ve-acento); filter: saturate(1.5) contrast(1.15); }
+.cab-mascara .cab-nombre { font-size: 40px; color: var(--ve-acento-2); -webkit-text-stroke: 1px var(--ve-tinta); text-shadow: 3px 3px 0 var(--ve-tinta); letter-spacing: .04em; }
+.cab-mascara .cab-bocadillo { margin: 0 0 6px; align-self: flex-start; background: #fff; border: 2px solid var(--ve-tinta); border-radius: 18px; padding: 3px 12px; position: relative; font-weight: 700; }
+.cab-mascara .cab-bocadillo::after { content: ""; position: absolute; left: 18px; bottom: -10px; border: 6px solid transparent; border-top: 8px solid var(--ve-tinta); border-left-width: 2px; }
+.cab-mascara .cab-onomatopeya { position: absolute; right: 16px; top: 10px; font-family: var(--ve-fuente-titulo); font-size: 34px; color: var(--ve-amarillo); -webkit-text-stroke: 2px var(--ve-tinta); text-shadow: 3px 3px 0 var(--ve-acento); transform: rotate(8deg); }
+.ve-tarjeta.ve-tema-mascara { border: 3px solid var(--ve-tinta); box-shadow: 4px 4px 0 var(--ve-tinta); background-color: #fff; }
+.ve-tarjeta.ve-tema-mascara .ve-tarjeta-cabecera { background: var(--ve-amarillo); margin: -8px -10px 8px; padding: 3px 10px; border-bottom: 3px solid var(--ve-tinta); }
+.ve-tarjeta.ve-tema-mascara .ve-veredicto { font-size: 26px; color: var(--ve-amarillo) !important; -webkit-text-stroke: 1.5px var(--ve-tinta); text-shadow: 2px 2px 0 var(--ve-acento); transform: rotate(-5deg); }
+.ve-tarjeta.ve-tema-mascara.es-fallo .ve-veredicto { text-shadow: 2px 2px 0 var(--ve-acento-2); }
+.ve-tarjeta.ve-tema-mascara .ve-natural { clip-path: polygon(50% 0, 63% 25%, 95% 15%, 78% 45%, 100% 70%, 68% 72%, 60% 100%, 45% 76%, 12% 92%, 25% 62%, 0 40%, 32% 32%); border: none; background: var(--ve-acento); color: #fff; width: 50px; height: 50px; }

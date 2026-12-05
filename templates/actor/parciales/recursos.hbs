@@ -1,0 +1,16 @@
+<ul class="ve-recursos">
+  {{#each recursos}}
+  <li class="ve-recurso ve-recurso-{{key}} {{#if moneda}}ve-recurso-moneda{{/if}}" data-tooltip="{{nota}}">
+    <span class="ve-recurso-nombre"><abbr>{{abbr}}</abbr> {{label}}</span>
+    {{#if puntos}}
+    <span class="ve-pips">{{#each puntos}}<a class="ve-pip {{#if this}}lleno{{/if}}" data-action="recurso" data-clave="{{../key}}" data-valor="{{@index}}"></a>{{/each}}</span>
+    {{else}}
+    <span class="ve-recurso-valores">
+      <a class="ve-paso" data-action="recurso" data-clave="{{key}}" data-tooltip="Clic: −1 · Mayús+clic: +1">±</a>
+      <input class="ve-num" type="number" name="system.recursos.{{key}}.valor" value="{{valor}}">
+      {{#unless contador}}<span class="ve-sep">/</span><span class="ve-max">{{max}}</span>{{/unless}}
+    </span>
+    {{/if}}
+  </li>
+  {{/each}}
+</ul>

@@ -1,0 +1,194 @@
+{
+  "id": "estrella",
+  "nombre": "Vieja Estrella",
+  "corto": "Vieja Estrella",
+  "genero": "Ópera espacial",
+  "tema": "estrella",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Tripulante",
+    "pjs": "Tripulación",
+    "grupo": "Tripulación",
+    "moneda": "CR"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -2
+      ],
+      [
+        4,
+        6,
+        -1
+      ],
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        15,
+        17,
+        1
+      ],
+      [
+        18,
+        18,
+        2
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Percibir, oír, buscar, registrar"
+      },
+      {
+        "key": "comunicacion",
+        "label": "Comunicación",
+        "hint": "Influenciar, motivar, engañar, entenderse"
+      },
+      {
+        "key": "erudicion",
+        "label": "Erudición",
+        "hint": "Lenguas alienígenas, leyes, historia, astrografía"
+      },
+      {
+        "key": "subterfugio",
+        "label": "Subterfugio",
+        "hint": "Silencio, sombras, robar"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Rastrear, orientarse, forrajear"
+      },
+      {
+        "key": "tecnologia",
+        "label": "Tecnología",
+        "hint": "Pilotar, reparar, abrir puertas, hackear"
+      }
+    ],
+    "puntos": "4+@mods.int",
+    "maxCreacion": 1,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "bioforma",
+      "label": "Bioforma"
+    },
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      },
+      {
+        "key": "pod",
+        "label": "Poder",
+        "abbr": "POD"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "insSumaSab": true,
+    "mov": 12,
+    "px": "10",
+    "carga": "10+@mods.fue",
+    "iniciativa": "des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "danoMinimo": 1,
+    "muerteAsaltos": 10,
+    "notaNiveles": "Talento adicional a niveles 4 y 8. Trasfondo adicional a niveles 6 y 10."
+  },
+  "recursos": [],
+  "poderModificador": true,
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "aturdido",
+    "sin-oxigeno",
+    "ingravidez",
+    "derribado",
+    "envenenado"
+  ],
+  "subsistemas": {
+    "naves": true,
+    "misticismo": true,
+    "burocracia": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "3d6*10",
+    "moneda": "CR"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "5*@n",
+      "def": "10+@n"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

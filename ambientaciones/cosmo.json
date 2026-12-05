@@ -1,0 +1,251 @@
+{
+  "id": "cosmo",
+  "nombre": "Cosmophobia",
+  "corto": "Cosmophobia",
+  "genero": "Horror espacial corporativo",
+  "tema": "cosmo",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "DC",
+    "djLargo": "Director Corporativo",
+    "pj": "Tripulante",
+    "pjs": "Tripulación",
+    "grupo": "Tripulación",
+    "moneda": "₳"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ],
+    "maxExtra": [
+      [
+        19,
+        30,
+        4
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Observar, percibir y reaccionar ante los acontecimientos"
+      },
+      {
+        "key": "atletismo",
+        "label": "Atletismo",
+        "hint": "Trepar, saltar, nadar, moverse en silencio"
+      },
+      {
+        "key": "conocimientos",
+        "label": "Conocimientos",
+        "hint": "Cultura, educación, resolver problemas intelectuales"
+      },
+      {
+        "key": "precision",
+        "label": "Precisión",
+        "hint": "Maña y habilidad manual"
+      },
+      {
+        "key": "relaciones",
+        "label": "Relaciones",
+        "hint": "Dialogar, convencer, negociar"
+      },
+      {
+        "key": "tecnologia",
+        "label": "Tecnología",
+        "hint": "Operar y reparar dispositivos"
+      }
+    ],
+    "puntos": "3",
+    "maxCreacion": 1,
+    "max": 10,
+    "porNivel": 2,
+    "atributoMasHabilidad": true
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dgReparto",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": "10+@mods.des",
+    "px": "10",
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "trasfondoSinBono": true,
+    "dadoUso": true,
+    "muerteAsaltos": 10,
+    "notaNiveles": "Nuevo talento de clase (u otra, si encaja) a nivel 4. Al subir, reparte el Dado de Aguante entre PV y PC."
+  },
+  "recursos": [
+    {
+      "key": "calma",
+      "label": "Puntos de Calma",
+      "abbr": "PC",
+      "max": "@dgMax + @mods.sab",
+      "maxEditable": true,
+      "reinicio": "nunca",
+      "recuperaDia": "@nivel",
+      "uso": "ventaja",
+      "barra": true,
+      "perderAlDano": 1,
+      "panicoACero": true,
+      "noSi": "sintetico",
+      "nota": "Gasta 1 para tirar con ventaja. Pierdes 1 cada vez que sufres daño. A 0 (o con pifia en INS de SAB): tirada de Pánico."
+    }
+  ],
+  "cordura": {
+    "modo": "calma",
+    "recurso": "calma",
+    "niveles": [
+      [
+        "Levemente extraño o inquietante",
+        11,
+        "1d4"
+      ],
+      [
+        "Misterioso y perturbador",
+        14,
+        "1d6"
+      ],
+      [
+        "Alucinante y pavoroso",
+        17,
+        "1d8"
+      ],
+      [
+        "Desafía la realidad: horror absoluto",
+        20,
+        "1d10"
+      ]
+    ]
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "adrenalina",
+    "hiperventilando",
+    "paralizado-miedo",
+    "huida",
+    "sin-oxigeno",
+    "radiacion",
+    "ingravidez",
+    "infectado"
+  ],
+  "subsistemas": {
+    "dadoUso": true,
+    "entorno": [
+      "Asfixia",
+      "Deshidratación",
+      "Gravedad",
+      "Hambre",
+      "Presión",
+      "Radiación",
+      "Temperaturas extremas"
+    ],
+    "estructuras": true,
+    "naves": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "1d6*100",
+    "moneda": "₳"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "5*@n",
+      "def": "10+@n",
+      "iniciativa": "10+@n"
+    },
+    "iniciativaFija": true
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

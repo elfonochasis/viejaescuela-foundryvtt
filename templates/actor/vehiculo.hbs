@@ -1,0 +1,42 @@
+<div class="ve-contenido">
+  <section class="tab ve-tab {{tabs.datos.cssClass}}" data-group="primary" data-tab="datos">
+    <section class="ve-bloque ve-fila-campos">
+      <h3 class="ve-titulo-bloque">Características</h3>
+      <label>Tamaño <select name="system.tamano">{{#each tamanos}}<option value="{{this}}" {{#if (ve-eq this ../system.tamano)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>Velocidad <input class="ve-num" type="number" name="system.velocidad" value="{{system.velocidad}}"></label>
+      <label>Maniobrabilidad <input class="ve-num" type="number" name="system.maniobrabilidad" value="{{system.maniobrabilidad}}"></label>
+      <label>Potencia de fuego <input type="text" name="system.potencia" value="{{system.potencia}}"></label>
+      <label>Defensa <input class="ve-num" type="number" name="system.def" value="{{system.def}}"></label>
+      {{#if (ve-eq system.penalizacionTripulacion -2)}}<p class="ve-aviso-mini">Falta tripulación: −2 a velocidad y disparos.</p>{{/if}}
+      {{#if (ve-eq system.penalizacionTripulacion "desventaja")}}<p class="ve-aviso-mini">Menos de la mitad de la tripulación: desventaja.</p>{{/if}}
+      <div class="ve-botonera">
+        <button type="button" data-action="canones"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'fuego'}}')"></span> Disparar</button>
+        <button type="button" data-action="maniobra"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'barco'}}')"></span> Maniobra</button>
+      </div>
+    </section>
+  </section>
+  {{#if tabs.batalla}}
+  <section class="tab ve-tab {{tabs.batalla.cssClass}}" data-group="primary" data-tab="batalla">
+    <section class="ve-bloque ve-batalla">
+      <h3 class="ve-titulo-bloque">Batalla naval narrativa</h3>
+      <div class="ve-fila-campos">
+        <label>Enemigo <input type="text" name="system.batalla.enemigo" value="{{system.batalla.enemigo}}"></label>
+        <label>Tamaño enemigo <select name="system.batalla.enemigoTamano">{{#each tamanos}}<option value="{{this}}" {{#if (ve-eq this ../system.batalla.enemigoTamano)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+        <label class="ancho">Objetivo del capitán <input type="text" name="system.batalla.objetivo" value="{{system.batalla.objetivo}}" placeholder="Escapar, abordar, hundirlo…"></label>
+      </div>
+      <button type="button" data-action="batalla"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span> Comenzar batalla</button>
+      {{#if system.batalla.activa}}
+      <div class="ve-marcador">
+        <div><span>Éxitos ({{system.batalla.objetivoExitos}})</span><a class="ve-pips grandes" data-action="contador" data-campo="exitos" data-tooltip="Clic: +1 · Mayús+clic: −1">{{#each pipsExitos}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</a></div>
+        <div><span>Fallos ({{system.batalla.objetivoFallos}})</span><a class="ve-pips grandes fallos" data-action="contador" data-campo="fallos">{{#each pipsFallos}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</a></div>
+      </div>
+      <button type="button" data-action="escena"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'dado'}}')"></span> ¿A qué puesto afecta? (1d6)</button>
+      <ol class="ve-posiciones">{{#each posiciones}}<li>{{this}}</li>{{/each}}</ol>
+      {{/if}}
+    </section>
+  </section>
+  {{/if}}
+  <section class="tab ve-tab {{tabs.notas.cssClass}}" data-group="primary" data-tab="notas">
+    <section class="ve-bloque"><prose-mirror name="system.notas" button="true" editable="{{editable}}" toggled="false" value="{{system.notas}}">{{{notasEnriquecidas}}}</prose-mirror></section>
+  </section>
+</div>

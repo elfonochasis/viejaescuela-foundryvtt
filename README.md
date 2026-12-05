@@ -1,0 +1,233 @@
+# Vieja Escuela para Foundry VTT
+
+Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edición revisada) y a sus trece juegos hermanos en un mismo mundo. Todas las ambientaciones comparten un motor de reglas (d20 contra 11, ventaja y desventaja, trasfondos, talentos, instintos y agonía). Lo que cambia de un juego a otro se describe como datos: terminología, atributos, progresión, recursos, estados y subsistemas. Además, cada juego tiene una identidad visual propia en su hoja de personaje, sus PNJ, sus tarjetas de chat, sus diálogos y la interfaz.
+
+![Salvaje Oeste: hoja de personaje, tarjetas de chat y PNJ](docs/capturas/oeste.png)
+
+## Índice
+
+- [Instalación](#instalación)
+- [Las catorce ambientaciones](#las-catorce-ambientaciones)
+- [Galería](#galería)
+- [Cómo se juega](#cómo-se-juega)
+- [Automatizaciones](#automatizaciones)
+- [Calidad de vida](#calidad-de-vida)
+- [Ajustes](#ajustes)
+- [Compendios](#compendios)
+- [Crear nuevas versiones del juego](#crear-nuevas-versiones-del-juego)
+- [Desarrollo](#desarrollo)
+- [Publicación automática](#publicación-automática)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Licencias y créditos](#licencias-y-créditos)
+
+## Instalación
+
+**Desde Foundry** (recomendado): ve a *Sistemas de juego → Instalar sistema* y pega la URL de manifiesto de la última versión:
+
+```
+https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/system.json
+```
+
+Foundry avisará de las actualizaciones, que se publican automáticamente con cada commit (ver [Publicación automática](#publicación-automática)).
+
+**Manual**: descarga `vieja-escuela.zip` de la última release y descomprímelo en `Data/systems/vieja-escuela/`.
+
+**Desde el código fuente**: clona el repositorio en `Data/systems/vieja-escuela` y compila los compendios, que no se versionan en formato LevelDB:
+
+```bash
+cd tools && npm install && npm run packs
+```
+
+Después crea un mundo con el sistema **Vieja Escuela** y elige el juego en *Configurar ajustes → Vieja Escuela → Ambientación activa*.
+
+## Las catorce ambientaciones
+
+Cada actor guarda su propia ambientación, así que en un mismo mundo pueden convivir un samurái y un pistolero, cada uno con su hoja. La ambientación activa del mundo decide la de los actores nuevos y el aspecto de la interfaz.
+
+| Juego | Aspecto | Reglas propias que automatiza el sistema |
+|---|---|---|
+| **Vieja Escuela** (revisada) | Manual impreso a una tinta, filetes dobles y capitulares en bermellón | Clase + origen, habilidades, Poder y conjuros negociados, vendas |
+| **Japón Feudal** | Papel washi, tinta sumi, sello hanko con el Honor y texto vertical | Honor y Voluntad, duelo iaijutsu, guerra, posición defensiva |
+| **Pulp** | Portada de revista de los años 30, estallido con los Puntos Pulp! | Puntos Pulp!, competencia con armas de fuego, objetos pulp |
+| **Salvaje Oeste** | Cartel de «Se busca» con tipos de madera y clavos | Duelo al sol, trabado, abanicar, apuntar, caballo, DEF 14 |
+| **Zombies** | Ficha de refugio militar, cinta de peligro, plantilla estarcida | Puntos de Supervivencia, infección, estados alterados y secuelas mentales |
+| **Vieja Ciudad** | Noir de neón ámbar con tipografía Bodoni | Esencia tras la Máscara (piezas de ajedrez), Fuerza Mágica, Alianza del grupo |
+| **Péplum** | Mármol, capitales romanas, greca y corona de laurel | Ramas Fortis, Habilis y Felix, Puntos Péplum, moral, favor divino |
+| **Nuestro Último Verano** | Libreta cuadriculada, polaroid con celo y fosforito | Sin niveles, ataques contra DES, reserva de Continues de la pandilla |
+| **Cyberpunk** | Terminal de neón con escaneo y glitch en las pifias | Alma, implantes y taras sintéticas, PowerUps, selector de fuego |
+| **¡Arrr!** | Carta náutica con rosa de los vientos, latón y lacre | Doblones (moneda al aire), barcos y batalla naval, heridas de guerra |
+| **Cosmophobia** | Consola ámbar de carguero con franjas de riesgo | Puntos de Calma, pánico y trauma, dado de uso, naves |
+| **Vieja Máscara** | Cómic de la Edad de Plata: puntos Ben-Day, bocadillos y onomatopeyas | Energía, poderes que escalan con el nivel, trasfondos con nombre |
+| **Vieja Estrella** | Ópera espacial setentera con franjas naranja, rojo y mostaza | Bioforma + clase, modificador de POD, naves, misticismo |
+| **Viejos Mitos** | Expediente de los años 20: mecanografía, clip y sello de tinta | Estados mentales según la SAB, marcas, hechizos y libros, DC 13 |
+
+## Galería
+
+Capturas generadas con las plantillas y estilos reales del sistema y con datos de sus compendios (`npm run capturas`). En cada una aparecen la hoja de personaje, tres tarjetas de chat (éxito, pifia y daño) y un PNJ del bestiario.
+
+| | |
+|---|---|
+| **Vieja Escuela** ![Vieja Escuela](docs/capturas/revisada.png) | **Japón Feudal** ![Japón Feudal](docs/capturas/japon.png) |
+| **Pulp** ![Pulp](docs/capturas/pulp.png) | **Salvaje Oeste** ![Salvaje Oeste](docs/capturas/oeste.png) |
+| **Zombies** ![Zombies](docs/capturas/zombies.png) | **Vieja Ciudad** ![Vieja Ciudad](docs/capturas/ciudad.png) |
+| **Péplum** ![Péplum](docs/capturas/peplum.png) | **Nuestro Último Verano** ![Nuestro Último Verano](docs/capturas/verano.png) |
+| **Cyberpunk** ![Cyberpunk](docs/capturas/cyber.png) | **¡Arrr!** ![¡Arrr!](docs/capturas/arrr.png) |
+| **Cosmophobia** ![Cosmophobia](docs/capturas/cosmo.png) | **Vieja Máscara** ![Vieja Máscara](docs/capturas/mascara.png) |
+| **Vieja Estrella** ![Vieja Estrella](docs/capturas/estrella.png) | **Viejos Mitos** ![Viejos Mitos](docs/capturas/mitos.png) |
+
+## Cómo se juega
+
+### Crear un personaje
+
+1. Crea un actor de tipo **Personaje**. La hoja muestra un aviso de personaje nuevo.
+2. Pulsa **Tirar atributos**. Se usa el método del juego (3d6 siete veces descartando la peor, 4d6 quitando el dado menor…) y un diálogo te deja asignar cada resultado a un atributo.
+3. Arrastra desde el compendio la **clase** (y el origen, la bioforma o la máscara si el juego los usa). Se calculan solos los PV iniciales, el Honor y los talentos iniciales.
+4. Reparte habilidades, escribe trasfondos y elige equipo. Las armas del compendio llegan equipadas.
+
+### La hoja de personaje
+
+La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
+
+### Tiradas
+
+- Clic en un **atributo**, **habilidad**, **instinto** o **arma**.
+- El diálogo de tirada propone como casillas las ventajas de los talentos que encajan con la tirada, suma los trasfondos (+2 o ventaja, según el juego), aplica los estados del personaje y ofrece la escala de dificultad de esa ambientación.
+- **Mayús** tira sin diálogo, **Ctrl** con ventaja y **Alt** con desventaja. Si desactivas el diálogo en los ajustes, Mayús hace lo contrario.
+- La tarjeta del chat indica éxito, fallo, crítico o pifia y el margen del resultado, y desglosa los modificadores.
+
+### PNJ, vehículos y grupos
+
+- **PNJ / Criatura**: ataques editables en línea. *Generar por nivel* calcula ATQ, INS, DEF y PV con las fórmulas del juego. *Provocar cordura* publica en el chat la llamada a la prueba con su dificultad y pérdida. Al colocar un token sin vincular, se tiran sus PV.
+- **Vehículo / Nave**: aguante, tripulación, potencia de fuego, maniobras y batalla naval narrativa con marcador de éxitos y fallos.
+- **Grupo**: banda, tripulación o pandilla, con reserva común (Continues, Alianza…), base, grito de guerra y miembros que se añaden arrastrándolos.
+
+## Automatizaciones
+
+- **Daño desde el chat**: botones ×1, ½, ×2 y Curar sobre los tokens seleccionados o apuntados. El daño respeta las reducciones de armadura y talentos. Los jugadores sin permisos sobre el objetivo usan un socket que ejecuta el DJ.
+- **Ataques**: comparan con la DEF (o DES) de cada objetivo apuntado y marcan quién recibe el golpe. Cubren el selector de fuego (tiro a tiro, ráfaga, automático), apuntar, cobertura, sutileza, arma trabada, encasquillado y dado de munición.
+- **Críticos**: daño máximo +1 o doble máximo, según el juego.
+- **Pifias**: aplican *Guardia abierta* hasta el siguiente turno del atacante (desactivable).
+- **Agonía**: a 0 PV empieza la cuenta atrás de asaltos que marca el juego, con avisos en el chat. Los talentos salvavidas (Fervor fanático, La tumba puede esperar…) dejan al personaje a 1 PV si les quedan usos.
+- **Recursos del juego**: botón para repetir gastando Puntos Pulp!, Honor, Alma, Supervivencia o Péplum. Los Doblones de ¡Arrr! y los Continues de Nuestro Último Verano se juegan lanzando la moneda (1dc). La Calma de Cosmophobia baja con cada daño y, al llegar a 0, provoca la tirada de Pánico.
+- **Cordura y miedo**: cada juego usa su modo (pérdida de SAB, Calma, estados mentales de Mitos…) y tira en su tabla.
+- **Progresión**: *Subir de nivel* tira el dado de aguante con la regla del juego, aplica los hitos de la tabla (talento, trasfondo, atributo, poder, PV extra) y lo anuncia en el chat.
+- **Fin de sesión** (botón en el directorio de actores): reparte PX, restablece los recursos y usos de talentos de sesión y aventura, y rellena las reservas de grupo.
+- **Iniciativa**: sigue la fórmula de cada juego (DES fija, 1d20+DES, con nivel…). Los PNJ pueden tener iniciativa fija.
+- **Duelos**: el duelo al sol del Oeste (rangos y tabla de daño) y el iaijutsu de Japón (SAB 11, golpes simultáneos, doble daño con más de 16).
+
+## Calidad de vida
+
+- Barras de token conectadas a PV, aguante, tripulación y reservas de grupo. Editarlas desde el HUD respeta reducciones y salvavidas.
+- Estados de cada juego en el HUD de token, con su efecto mecánico aplicado a las tiradas.
+- Arrastra cualquier objeto de la hoja a la barra de macros para usarlo desde ahí.
+- Clic derecho sobre un objeto de la hoja: abre su ficha.
+- Usos de talentos marcados con rombos clicables; recursos pequeños como casillas.
+- La hoja de objeto incluye un editor de la tabla de progresión (con opción de pegar una tabla copiada), de las ventajas que sugiere cada talento en las tiradas y de los modos de fuego.
+- Opción por cliente para vestir toda la interfaz (chat, barra lateral, pausa) con la tipografía y la paleta del juego activo.
+- Mensaje de bienvenida para el DJ con accesos directos en cada versión nueva.
+- API para macros:
+
+```js
+game.viejaEscuela.tirarTabla("Pánico", actor);   // tabla del juego del actor
+game.viejaEscuela.finDeSesion();
+game.viejaEscuela.forja();
+game.viejaEscuela.usarObjeto("Actor.xxx.Item.yyy");
+game.viejaEscuela.ambientacion();                 // ambientación activa
+```
+
+## Ajustes
+
+| Ajuste | Ámbito | Qué hace |
+|---|---|---|
+| Ambientación activa | Mundo | Juego por defecto: reglas, terminología, compendios sugeridos y aspecto |
+| Vestir la interfaz con el tema | Cliente | Aplica la tipografía y la paleta del juego al chat, la barra lateral y los diálogos |
+| Abrir diálogo antes de tirar | Cliente | Cambia el comportamiento de Mayús |
+| Guardia abierta automática | Mundo | Aplica el estado al pifiar un ataque |
+| Cuenta atrás de agonía | Mundo | Cuenta los asaltos a 0 PV y avisa en el chat |
+| Talentos salvavidas automáticos | Mundo | Dejan al personaje a 1 PV si les quedan usos |
+| Dado de munición automático | Mundo | Lo tira después de cada disparo |
+
+## Compendios
+
+Hay 84 compendios agrupados en la carpeta «Vieja Escuela», con una subcarpeta por juego: clases y orígenes, talentos, poderes, implantes, rasgos y secuelas, equipo, bestiario (PNJ, vehículos y naves), tablas aleatorias y una referencia rápida de reglas. En total suman unos 1100 documentos con iconos de game-icons.net tintados con la paleta de cada juego.
+
+**Los textos de los compendios son resúmenes de reglas redactados para este sistema**, no copias de los manuales. Cada documento recoge lo necesario para jugar (efecto, coste y condiciones) y remite al libro para el resto. Durante el desarrollo se comparó cada texto con los manuales originales, buscando fragmentos de seis palabras seguidas idénticos, y se reescribió todo lo que superaba un umbral bajo de coincidencia. Lo que aún coincide son términos de juego, números de tablas y nombres de reglas.
+
+## Crear nuevas versiones del juego
+
+### Sin programar: la Forja
+
+El botón **Forja** del directorio de actores abre el editor de ambientaciones. Desde ahí puedes:
+
+- clonar cualquier juego como punto de partida (las variantes heredan los compendios del original);
+- cambiar su nombre, términos (cómo se llaman el DJ, los PJ, la moneda o el asalto), paleta de colores, tema visual, reglas y recursos, en un formulario o en el JSON completo;
+- ver al momento cómo queda la interfaz con el tema elegido;
+- exportar e importar la ambientación como JSON para compartirla;
+- crear compendios de mundo vacíos para rellenarlos con tus clases, talentos y criaturas.
+
+### Con herramientas
+
+Requiere Node 20 o superior:
+
+```bash
+cd tools && npm install
+npm run nueva -- vikingos --desde revisada --nombre "Vieja Escuela Vikingos" --tema-nuevo
+npm run validar -- vikingos
+npm run packs        # compila src/packs → packs (LevelDB)
+npm run unpack       # extrae los compendios a JSON tras editarlos en Foundry
+npm run comprobar    # módulos, plantillas, manifiesto y ambientaciones
+npm run capturas     # regenera docs/capturas (usa Chrome; ruta con CHROME=…)
+```
+
+`nueva` crea el JSON de reglas, las carpetas de compendio y, con `--tema-nuevo`, un esqueleto de CSS con todas las variables y una cabecera de hoja, y registra ambos en el sistema. El esquema completo está en [docs/AMBIENTACIONES.md](docs/AMBIENTACIONES.md).
+
+## Desarrollo
+
+- **Arquitectura**: ApplicationV2 + HandlebarsApplicationMixin para hojas y aplicaciones, TypeDataModel para los datos y DialogV2 para los diálogos. No hay dependencias de terceros en tiempo de ejecución.
+- **Reglas como datos**: `module/config/ambientaciones.mjs` contiene los catorce juegos y `module/config/registry.mjs` los completa con los valores base y las ambientaciones de la Forja.
+- **Temas**: `styles/base.css` define los componentes con variables (`--ve-papel`, `--ve-tinta`, `--ve-acento`, `--ve-acento-2`, `--ve-fuente-*`, `--ve-textura`). Cada `styles/temas/<juego>.css` les da valor y añade su decoración, y `templates/actor/cabeceras/<juego>.hbs` define la cabecera propia.
+- **Contenido**: `tools/generador/` (Python 3) produce las ambientaciones, la fuente JSON de los compendios y los iconos tintados. Para regenerarlo hace falta un clon de [game-icons/icons](https://github.com/game-icons/icons):
+
+```bash
+GAME_ICONS=/ruta/a/icons python3 tools/generador/gen.py
+cd tools && npm run packs
+```
+
+- **Recarga en caliente**: el manifiesto activa `hotReload` para CSS, plantillas y traducciones.
+
+## Publicación automática
+
+El flujo `.github/workflows/release.yml` se ejecuta con cada push a `main`:
+
+1. **Comprobar**: `npm run comprobar` (si falla, no se publica nada).
+2. **Compilar** los compendios desde `src/packs`.
+3. **Versionar**: toma MAYOR.MENOR de `system.json` y usa como parche el número de ejecución (`1.0.37`, `1.0.38`…). Para un salto de versión mayor o menor, cambia `version` en `system.json`.
+4. **Escribir** en `system.json` las URL de proyecto, manifiesto y descarga de esa versión.
+5. **Publicar** la release `vX.Y.Z` con `vieja-escuela.zip` y `system.json`. Las notas se generan con los mensajes de commit desde la versión anterior.
+
+Para que un commit no genere release, incluye `[skip release]` en el mensaje. También se puede lanzar a mano desde la pestaña *Actions* (*Run workflow*). El flujo solo necesita el permiso `contents: write`, que concede el `GITHUB_TOKEN` del propio repositorio.
+
+## Estructura del repositorio
+
+```
+.github/workflows/  publicación automática
+module/             lógica: datos, documentos, hojas, motor de tiradas, chat, Forja
+module/config/      ambientaciones integradas, registro, temas y ajustes
+templates/          hojas, cabeceras por juego, tarjetas de chat, diálogos y Forja
+styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
+fonts/              27 familias tipográficas libres (OFL)
+icons/              iconos tintados por juego, de estados y de interfaz
+lang/               traducción al español
+src/packs/          fuente JSON de los 84 compendios
+ambientaciones/     cada juego en JSON, importable en la Forja
+docs/               esquema de ambientaciones y capturas
+tools/              compilación, comprobaciones, andamiaje, capturas y generador
+```
+
+## Licencias y créditos
+
+- Código: MIT ([LICENSE](LICENSE)).
+- Contenido de juego: Open Game License 1.0a ([LICENSE-OGL.md](LICENSE-OGL.md)) y las licencias que indica cada juego.
+- Iconos de [game-icons.net](https://game-icons.net) (CC BY 3.0) y tipografías con licencia OFL.
+
+Autores de los juegos, de los iconos y de las fuentes en [CREDITS.md](CREDITS.md). Los manuales de cada juego son la referencia completa: si te gusta alguno, apoya a sus autores.

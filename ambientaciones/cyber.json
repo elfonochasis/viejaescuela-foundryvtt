@@ -1,0 +1,225 @@
+{
+  "id": "cyber",
+  "nombre": "Vieja Escuela: Cyberpunk",
+  "corto": "Cyberpunk",
+  "genero": "Cyberpunk",
+  "tema": "cyber",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "Arquitecto",
+    "djLargo": "Arquitecto",
+    "pj": "Runner",
+    "pjs": "Runners",
+    "grupo": "Equipo",
+    "moneda": "bityens",
+    "asalto": "asalto (3 s)"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "corporate",
+        "label": "Corporate",
+        "hint": "Reputación corporativa, contactos y equipo legal"
+      },
+      {
+        "key": "cyber",
+        "label": "Cyber",
+        "hint": "Informática, programación, datos, la Red"
+      },
+      {
+        "key": "hardware",
+        "label": "Hardware",
+        "hint": "Pilotar, explosivos, armería, mecánica, implantes, cerraduras"
+      },
+      {
+        "key": "punk",
+        "label": "Punk",
+        "hint": "Mercado negro, bandas, bajos fondos"
+      },
+      {
+        "key": "savage",
+        "label": "Savage",
+        "hint": "Supervivencia fuera de la ciudad, caza, rastreo, escalada"
+      },
+      {
+        "key": "urban",
+        "label": "Urban",
+        "hint": "La jungla de asfalto: quién es quién"
+      }
+    ],
+    "puntos": "6",
+    "maxCreacion": 2,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "pxTaraInexperiencia": 2,
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "muerteAsaltos": 10,
+    "selectorFuego": true,
+    "encasquillar": 1,
+    "implantesMax": 4,
+    "notaNiveles": "Nuevo talento a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10."
+  },
+  "recursos": [
+    {
+      "key": "alma",
+      "label": "Alma",
+      "abbr": "ALMA",
+      "max": "4",
+      "reinicio": "nunca",
+      "uso": "contador",
+      "barra": false,
+      "calculado": "alma",
+      "nota": "4 menos un punto por implante instalado. No se recupera."
+    },
+    {
+      "key": "powerups",
+      "label": "PowerUps",
+      "abbr": "POW",
+      "max": "@recursos.alma.valor",
+      "reinicio": "sesion",
+      "uso": "ventaja",
+      "barra": true,
+      "nota": "Gasta 1 para tirar con ventaja, anular una desventaja propia, causar desventaja a un oponente o activar talentos."
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "encasquillado",
+    "colocado",
+    "abstinencia",
+    "hielo-negro",
+    "implante-averiado",
+    "cobertura-parcial"
+  ],
+  "subsistemas": {
+    "implantes": true,
+    "taras": [
+      "Falta de creatividad",
+      "Falta de empatía",
+      "Inexperiencia",
+      "Pérdida de recuerdos"
+    ],
+    "selectorFuego": true,
+    "hacking": true,
+    "drogas": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "500+4d6*100",
+    "moneda": "bityens"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "10+@n"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

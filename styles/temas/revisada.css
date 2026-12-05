@@ -1,0 +1,30 @@
+/* VIEJA ESCUELA REVISADA — manual de rol de los ochenta impreso a una tinta:
+   papel ahuesado, capitulares en bermellón y filetes dobles de imprenta. */
+.ve-tema-revisada, body.ve-ui[data-ve-tema="revisada"] {
+  --ve-papel: #efe6d2; --ve-papel-2: #e5d9bd; --ve-tinta: #1d1a16; --ve-tinta-suave: #62584a;
+  --ve-acento: #a5281b; --ve-acento-2: #6b5a3a;
+  --ve-fuente-titulo: "IM Fell English", serif; --ve-fuente-texto: "EB Garamond", serif; --ve-fuente-num: "EB Garamond", serif;
+  --ve-textura: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.ve-tema-revisada .ve-titulo-bloque { border-bottom: 3px double var(--ve-tinta); font-variant: small-caps; font-size: 19px; }
+.ve-tema-revisada .ve-titulo-bloque::first-letter { color: var(--ve-acento); font-size: 1.25em; }
+.ve-tema-revisada .ve-nav { background: transparent; border-right: 3px double var(--ve-tinta); }
+.ve-tema-revisada .ve-nav-item { font-variant: small-caps; font-size: 12px; }
+.ve-tema-revisada .ve-nav-item.active { background: transparent; }
+.ve-tema-revisada .ve-nav-item.active::after { width: 0; height: 0; top: 50%; right: -1px; background: none; border: 7px solid transparent; border-right-color: var(--ve-tinta); transform: translateY(-50%); }
+.ve-tema-revisada .ve-stat { border-radius: 0; border-color: var(--ve-tinta); }
+.ve-tema-revisada .ve-carta { background: transparent; border: none; border-top: 1px solid var(--ve-tinta); border-radius: 0; padding: 6px 2px; }
+.ve-tema-revisada .ve-carta h4 { font-variant: small-caps; }
+/* Cabecera: retrato enmarcado como grabado y capitular */
+.cab-revisada { padding: 14px 18px 12px !important; }
+.cab-revisada .cab-retrato { margin: 0; width: 104px; display: flex; flex-direction: column; gap: 4px; border: none !important; background: none !important; height: auto !important; }
+.cab-revisada .cab-retrato img { width: 104px; height: 118px; border: 1px solid var(--ve-tinta); outline: 1px solid var(--ve-tinta); outline-offset: 3px; filter: sepia(.35) contrast(1.05); }
+.cab-revisada figcaption { font-size: 11px; text-align: center; font-style: italic; display: flex; flex-direction: column; margin-top: 6px; }
+.cab-revisada .cab-capitular { margin: 0; font-family: var(--ve-fuente-titulo); font-style: italic; color: var(--ve-acento); font-size: 14px; }
+.cab-revisada .cab-nombre { font-size: 34px; font-variant: small-caps; }
+.cab-revisada .cab-filete { height: 5px; border-top: 2px solid var(--ve-tinta); border-bottom: 1px solid var(--ve-tinta); width: 100%; }
+.cab-revisada .cab-pv span { color: var(--ve-acento) !important; }
+.ve-tarjeta.ve-tema-revisada { border-width: 1px; outline: 1px solid var(--ve-tinta); outline-offset: -4px; padding: 10px 12px; }
+.ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera { border-bottom: 3px double var(--ve-tinta); }
+.ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera h3 { font-variant: small-caps; }
+.ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera h3::first-letter { color: var(--ve-acento); }

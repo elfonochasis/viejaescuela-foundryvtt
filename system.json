@@ -1,29 +1,1673 @@
 {
-  "name": "viejaescuela",
+  "id": "vieja-escuela",
   "title": "Vieja Escuela",
-  "description": "The Vieja Escuela system for FoundryVTT!",
   "version": "1.0.0",
-  "minimumCoreVersion": "0.5.5",
-  "compatibleCoreVersion": "0.7.7",
-  "templateVersion": 2,
-  "author": "Elfonochasis",
-  "esmodules": ["module/viejaescuela.js"],
-  "styles": ["css/viejaescuela.css","node_modules/rpg-awesome/css/rpg-awesome.min.css"],
-  "scripts": [],
-  "packs": [],
+  "description": "Sistema para jugar a Vieja Escuela (edición revisada) y a sus juegos derivados: Japón Feudal, Pulp, Salvaje Oeste, Zombies, Vieja Ciudad, Péplum, Nuestro Último Verano, Cyberpunk, ¡Arrr!, Cosmophobia, Vieja Máscara, Vieja Estrella y Viejos Mitos. Hojas temáticas por ambientación, compendios, automatización de tiradas y una Forja para crear nuevas versiones.",
+  "authors": [
+    {
+      "name": "Comunidad Vieja Escuela"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "module/ve.mjs"
+  ],
+  "styles": [
+    "styles/fonts.css",
+    "styles/base.css",
+    "styles/temas/revisada.css",
+    "styles/temas/japon.css",
+    "styles/temas/pulp.css",
+    "styles/temas/oeste.css",
+    "styles/temas/zombies.css",
+    "styles/temas/ciudad.css",
+    "styles/temas/peplum.css",
+    "styles/temas/verano.css",
+    "styles/temas/cyber.css",
+    "styles/temas/arrr.css",
+    "styles/temas/cosmo.css",
+    "styles/temas/mascara.css",
+    "styles/temas/estrella.css",
+    "styles/temas/mitos.css",
+    "styles/interfaz.css"
+  ],
   "languages": [
     {
       "lang": "es",
-      "name": "Spanish",
+      "name": "Español",
       "path": "lang/es.json"
     }
   ],
-  "gridDistance": 5,
-  "gridUnits": "mts",
-  "primaryTokenAttribute": "health",
-  "secondaryTokenAttribute": "power",
-  "url": "",
-  "manifest": "",
-  "download": "",
-  "license": "LICENSE.txt"
+  "documentTypes": {
+    "Actor": {
+      "personaje": {
+        "htmlFields": [
+          "bio.notas"
+        ]
+      },
+      "pnj": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "vehiculo": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "grupo": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "clase": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "talento": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "poder": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "arma": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "armadura": {},
+      "equipo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "implante": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "rasgo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "revisada-clases",
+      "label": "Vieja Escuela · Clases y orígenes",
+      "path": "packs/revisada-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "revisada-talentos",
+      "label": "Vieja Escuela · Talentos",
+      "path": "packs/revisada-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "revisada-poderes",
+      "label": "Vieja Escuela · Poderes y magia",
+      "path": "packs/revisada-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "revisada-equipo",
+      "label": "Vieja Escuela · Equipo",
+      "path": "packs/revisada-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "revisada-bestiario",
+      "label": "Vieja Escuela · Bestiario",
+      "path": "packs/revisada-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "revisada-referencia",
+      "label": "Vieja Escuela · Referencia de reglas",
+      "path": "packs/revisada-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "revisada"
+        }
+      }
+    },
+    {
+      "name": "japon-clases",
+      "label": "Japón Feudal · Clases y orígenes",
+      "path": "packs/japon-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "japon"
+        }
+      }
+    },
+    {
+      "name": "japon-talentos",
+      "label": "Japón Feudal · Talentos",
+      "path": "packs/japon-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "japon"
+        }
+      }
+    },
+    {
+      "name": "japon-equipo",
+      "label": "Japón Feudal · Equipo",
+      "path": "packs/japon-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "japon"
+        }
+      }
+    },
+    {
+      "name": "japon-bestiario",
+      "label": "Japón Feudal · Bestiario",
+      "path": "packs/japon-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "japon"
+        }
+      }
+    },
+    {
+      "name": "japon-referencia",
+      "label": "Japón Feudal · Referencia de reglas",
+      "path": "packs/japon-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "japon"
+        }
+      }
+    },
+    {
+      "name": "pulp-clases",
+      "label": "Pulp! · Clases y orígenes",
+      "path": "packs/pulp-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "pulp-talentos",
+      "label": "Pulp! · Talentos",
+      "path": "packs/pulp-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "pulp-poderes",
+      "label": "Pulp! · Poderes y magia",
+      "path": "packs/pulp-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "pulp-equipo",
+      "label": "Pulp! · Equipo",
+      "path": "packs/pulp-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "pulp-bestiario",
+      "label": "Pulp! · Bestiario",
+      "path": "packs/pulp-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "pulp-referencia",
+      "label": "Pulp! · Referencia de reglas",
+      "path": "packs/pulp-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "pulp"
+        }
+      }
+    },
+    {
+      "name": "oeste-clases",
+      "label": "Salvaje Oeste · Clases y orígenes",
+      "path": "packs/oeste-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "oeste"
+        }
+      }
+    },
+    {
+      "name": "oeste-talentos",
+      "label": "Salvaje Oeste · Talentos",
+      "path": "packs/oeste-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "oeste"
+        }
+      }
+    },
+    {
+      "name": "oeste-equipo",
+      "label": "Salvaje Oeste · Equipo",
+      "path": "packs/oeste-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "oeste"
+        }
+      }
+    },
+    {
+      "name": "oeste-bestiario",
+      "label": "Salvaje Oeste · Bestiario",
+      "path": "packs/oeste-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "oeste"
+        }
+      }
+    },
+    {
+      "name": "oeste-referencia",
+      "label": "Salvaje Oeste · Referencia de reglas",
+      "path": "packs/oeste-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "oeste"
+        }
+      }
+    },
+    {
+      "name": "zombies-clases",
+      "label": "Zombies · Clases y orígenes",
+      "path": "packs/zombies-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "zombies-talentos",
+      "label": "Zombies · Talentos",
+      "path": "packs/zombies-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "zombies-equipo",
+      "label": "Zombies · Equipo",
+      "path": "packs/zombies-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "zombies-bestiario",
+      "label": "Zombies · Bestiario",
+      "path": "packs/zombies-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "zombies-tablas",
+      "label": "Zombies · Tablas",
+      "path": "packs/zombies-tablas",
+      "type": "RollTable",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "zombies-referencia",
+      "label": "Zombies · Referencia de reglas",
+      "path": "packs/zombies-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "zombies"
+        }
+      }
+    },
+    {
+      "name": "ciudad-clases",
+      "label": "Vieja Ciudad · Clases y orígenes",
+      "path": "packs/ciudad-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "ciudad-talentos",
+      "label": "Vieja Ciudad · Talentos",
+      "path": "packs/ciudad-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "ciudad-poderes",
+      "label": "Vieja Ciudad · Poderes y magia",
+      "path": "packs/ciudad-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "ciudad-equipo",
+      "label": "Vieja Ciudad · Equipo",
+      "path": "packs/ciudad-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "ciudad-bestiario",
+      "label": "Vieja Ciudad · Bestiario",
+      "path": "packs/ciudad-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "ciudad-referencia",
+      "label": "Vieja Ciudad · Referencia de reglas",
+      "path": "packs/ciudad-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "ciudad"
+        }
+      }
+    },
+    {
+      "name": "peplum-clases",
+      "label": "Péplum · Clases y orígenes",
+      "path": "packs/peplum-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "peplum-talentos",
+      "label": "Péplum · Talentos",
+      "path": "packs/peplum-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "peplum-poderes",
+      "label": "Péplum · Poderes y magia",
+      "path": "packs/peplum-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "peplum-equipo",
+      "label": "Péplum · Equipo",
+      "path": "packs/peplum-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "peplum-bestiario",
+      "label": "Péplum · Bestiario",
+      "path": "packs/peplum-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "peplum-referencia",
+      "label": "Péplum · Referencia de reglas",
+      "path": "packs/peplum-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "peplum"
+        }
+      }
+    },
+    {
+      "name": "verano-clases",
+      "label": "Último Verano · Clases y orígenes",
+      "path": "packs/verano-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "verano"
+        }
+      }
+    },
+    {
+      "name": "verano-talentos",
+      "label": "Último Verano · Talentos",
+      "path": "packs/verano-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "verano"
+        }
+      }
+    },
+    {
+      "name": "verano-equipo",
+      "label": "Último Verano · Equipo",
+      "path": "packs/verano-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "verano"
+        }
+      }
+    },
+    {
+      "name": "verano-bestiario",
+      "label": "Último Verano · Bestiario",
+      "path": "packs/verano-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "verano"
+        }
+      }
+    },
+    {
+      "name": "verano-referencia",
+      "label": "Último Verano · Referencia de reglas",
+      "path": "packs/verano-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "verano"
+        }
+      }
+    },
+    {
+      "name": "cyber-clases",
+      "label": "Cyberpunk · Clases y orígenes",
+      "path": "packs/cyber-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-talentos",
+      "label": "Cyberpunk · Talentos",
+      "path": "packs/cyber-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-implantes",
+      "label": "Cyberpunk · Implantes",
+      "path": "packs/cyber-implantes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-rasgos",
+      "label": "Cyberpunk · Secuelas y rasgos",
+      "path": "packs/cyber-rasgos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-equipo",
+      "label": "Cyberpunk · Equipo",
+      "path": "packs/cyber-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-bestiario",
+      "label": "Cyberpunk · Bestiario",
+      "path": "packs/cyber-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "cyber-referencia",
+      "label": "Cyberpunk · Referencia de reglas",
+      "path": "packs/cyber-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cyber"
+        }
+      }
+    },
+    {
+      "name": "arrr-clases",
+      "label": "¡Arrr! · Clases y orígenes",
+      "path": "packs/arrr-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "arrr-talentos",
+      "label": "¡Arrr! · Talentos",
+      "path": "packs/arrr-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "arrr-rasgos",
+      "label": "¡Arrr! · Secuelas y rasgos",
+      "path": "packs/arrr-rasgos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "arrr-equipo",
+      "label": "¡Arrr! · Equipo",
+      "path": "packs/arrr-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "arrr-bestiario",
+      "label": "¡Arrr! · Bestiario",
+      "path": "packs/arrr-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "arrr-referencia",
+      "label": "¡Arrr! · Referencia de reglas",
+      "path": "packs/arrr-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "arrr"
+        }
+      }
+    },
+    {
+      "name": "cosmo-clases",
+      "label": "Cosmophobia · Clases y orígenes",
+      "path": "packs/cosmo-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "cosmo-talentos",
+      "label": "Cosmophobia · Talentos",
+      "path": "packs/cosmo-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "cosmo-equipo",
+      "label": "Cosmophobia · Equipo",
+      "path": "packs/cosmo-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "cosmo-bestiario",
+      "label": "Cosmophobia · Bestiario",
+      "path": "packs/cosmo-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "cosmo-tablas",
+      "label": "Cosmophobia · Tablas",
+      "path": "packs/cosmo-tablas",
+      "type": "RollTable",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "cosmo-referencia",
+      "label": "Cosmophobia · Referencia de reglas",
+      "path": "packs/cosmo-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "cosmo"
+        }
+      }
+    },
+    {
+      "name": "mascara-clases",
+      "label": "Vieja Máscara · Clases y orígenes",
+      "path": "packs/mascara-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "mascara-talentos",
+      "label": "Vieja Máscara · Talentos",
+      "path": "packs/mascara-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "mascara-poderes",
+      "label": "Vieja Máscara · Poderes y magia",
+      "path": "packs/mascara-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "mascara-equipo",
+      "label": "Vieja Máscara · Equipo",
+      "path": "packs/mascara-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "mascara-bestiario",
+      "label": "Vieja Máscara · Bestiario",
+      "path": "packs/mascara-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "mascara-referencia",
+      "label": "Vieja Máscara · Referencia de reglas",
+      "path": "packs/mascara-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mascara"
+        }
+      }
+    },
+    {
+      "name": "estrella-clases",
+      "label": "Vieja Estrella · Clases y orígenes",
+      "path": "packs/estrella-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "estrella-talentos",
+      "label": "Vieja Estrella · Talentos",
+      "path": "packs/estrella-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "estrella-poderes",
+      "label": "Vieja Estrella · Poderes y magia",
+      "path": "packs/estrella-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "estrella-equipo",
+      "label": "Vieja Estrella · Equipo",
+      "path": "packs/estrella-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "estrella-bestiario",
+      "label": "Vieja Estrella · Bestiario",
+      "path": "packs/estrella-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "estrella-referencia",
+      "label": "Vieja Estrella · Referencia de reglas",
+      "path": "packs/estrella-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "estrella"
+        }
+      }
+    },
+    {
+      "name": "mitos-clases",
+      "label": "Viejos Mitos · Clases y orígenes",
+      "path": "packs/mitos-clases",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-talentos",
+      "label": "Viejos Mitos · Talentos",
+      "path": "packs/mitos-talentos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-poderes",
+      "label": "Viejos Mitos · Poderes y magia",
+      "path": "packs/mitos-poderes",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-rasgos",
+      "label": "Viejos Mitos · Secuelas y rasgos",
+      "path": "packs/mitos-rasgos",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-equipo",
+      "label": "Viejos Mitos · Equipo",
+      "path": "packs/mitos-equipo",
+      "type": "Item",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-bestiario",
+      "label": "Viejos Mitos · Bestiario",
+      "path": "packs/mitos-bestiario",
+      "type": "Actor",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-tablas",
+      "label": "Viejos Mitos · Tablas",
+      "path": "packs/mitos-tablas",
+      "type": "RollTable",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    },
+    {
+      "name": "mitos-referencia",
+      "label": "Viejos Mitos · Referencia de reglas",
+      "path": "packs/mitos-referencia",
+      "type": "JournalEntry",
+      "system": "vieja-escuela",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "vieja-escuela": {
+          "ambientacion": "mitos"
+        }
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Vieja Escuela",
+      "sorting": "m",
+      "color": "#1d1a16",
+      "packs": [],
+      "folders": [
+        {
+          "name": "Vieja Escuela",
+          "sorting": "m",
+          "color": "#1d1a16",
+          "packs": [
+            "revisada-clases",
+            "revisada-talentos",
+            "revisada-poderes",
+            "revisada-equipo",
+            "revisada-bestiario",
+            "revisada-referencia"
+          ]
+        },
+        {
+          "name": "Japón Feudal",
+          "sorting": "m",
+          "color": "#b7282e",
+          "packs": [
+            "japon-clases",
+            "japon-talentos",
+            "japon-equipo",
+            "japon-bestiario",
+            "japon-referencia"
+          ]
+        },
+        {
+          "name": "Pulp!",
+          "sorting": "m",
+          "color": "#c8102e",
+          "packs": [
+            "pulp-clases",
+            "pulp-talentos",
+            "pulp-poderes",
+            "pulp-equipo",
+            "pulp-bestiario",
+            "pulp-referencia"
+          ]
+        },
+        {
+          "name": "Salvaje Oeste",
+          "sorting": "m",
+          "color": "#5a2a12",
+          "packs": [
+            "oeste-clases",
+            "oeste-talentos",
+            "oeste-equipo",
+            "oeste-bestiario",
+            "oeste-referencia"
+          ]
+        },
+        {
+          "name": "Zombies",
+          "sorting": "m",
+          "color": "#3b4220",
+          "packs": [
+            "zombies-clases",
+            "zombies-talentos",
+            "zombies-equipo",
+            "zombies-bestiario",
+            "zombies-tablas",
+            "zombies-referencia"
+          ]
+        },
+        {
+          "name": "Vieja Ciudad",
+          "sorting": "m",
+          "color": "#15161c",
+          "packs": [
+            "ciudad-clases",
+            "ciudad-talentos",
+            "ciudad-poderes",
+            "ciudad-equipo",
+            "ciudad-bestiario",
+            "ciudad-referencia"
+          ]
+        },
+        {
+          "name": "Péplum",
+          "sorting": "m",
+          "color": "#a4492f",
+          "packs": [
+            "peplum-clases",
+            "peplum-talentos",
+            "peplum-poderes",
+            "peplum-equipo",
+            "peplum-bestiario",
+            "peplum-referencia"
+          ]
+        },
+        {
+          "name": "Último Verano",
+          "sorting": "m",
+          "color": "#1f3a93",
+          "packs": [
+            "verano-clases",
+            "verano-talentos",
+            "verano-equipo",
+            "verano-bestiario",
+            "verano-referencia"
+          ]
+        },
+        {
+          "name": "Cyberpunk",
+          "sorting": "m",
+          "color": "#0b0d10",
+          "packs": [
+            "cyber-clases",
+            "cyber-talentos",
+            "cyber-implantes",
+            "cyber-rasgos",
+            "cyber-equipo",
+            "cyber-bestiario",
+            "cyber-referencia"
+          ]
+        },
+        {
+          "name": "¡Arrr!",
+          "sorting": "m",
+          "color": "#1c2a44",
+          "packs": [
+            "arrr-clases",
+            "arrr-talentos",
+            "arrr-rasgos",
+            "arrr-equipo",
+            "arrr-bestiario",
+            "arrr-referencia"
+          ]
+        },
+        {
+          "name": "Cosmophobia",
+          "sorting": "m",
+          "color": "#0d0b07",
+          "packs": [
+            "cosmo-clases",
+            "cosmo-talentos",
+            "cosmo-equipo",
+            "cosmo-bestiario",
+            "cosmo-tablas",
+            "cosmo-referencia"
+          ]
+        },
+        {
+          "name": "Vieja Máscara",
+          "sorting": "m",
+          "color": "#e4007c",
+          "packs": [
+            "mascara-clases",
+            "mascara-talentos",
+            "mascara-poderes",
+            "mascara-equipo",
+            "mascara-bestiario",
+            "mascara-referencia"
+          ]
+        },
+        {
+          "name": "Vieja Estrella",
+          "sorting": "m",
+          "color": "#10142e",
+          "packs": [
+            "estrella-clases",
+            "estrella-talentos",
+            "estrella-poderes",
+            "estrella-equipo",
+            "estrella-bestiario",
+            "estrella-referencia"
+          ]
+        },
+        {
+          "name": "Viejos Mitos",
+          "sorting": "m",
+          "color": "#2d3a2b",
+          "packs": [
+            "mitos-clases",
+            "mitos-talentos",
+            "mitos-poderes",
+            "mitos-rasgos",
+            "mitos-equipo",
+            "mitos-bestiario",
+            "mitos-tablas",
+            "mitos-referencia"
+          ]
+        }
+      ]
+    }
+  ],
+  "socket": true,
+  "grid": {
+    "distance": 1.5,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "pv",
+  "secondaryTokenAttribute": null,
+  "initiative": "1d20 + @mods.des",
+  "background": "icons/ui/dado.svg",
+  "url": "https://github.com/elfonochasis/viejaescuela-foundryvtt",
+  "manifest": "https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/vieja-escuela.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "styles",
+        "templates",
+        "lang"
+      ]
+    }
+  },
+  "bugs": "https://github.com/elfonochasis/viejaescuela-foundryvtt/issues"
 }

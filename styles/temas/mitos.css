@@ -1,0 +1,39 @@
+/* VIEJOS MITOS — expediente de investigación de los años 20: cartulina, mecanografía, clip y sello de tinta. */
+.ve-tema-mitos, body.ve-ui[data-ve-tema="mitos"] {
+  --ve-papel: #e6dfcf; --ve-papel-2: #d8cfb9; --ve-tinta: #22261f; --ve-tinta-suave: #5e6155;
+  --ve-acento: #8b1e1e; --ve-acento-2: #3c5a3a;
+  --ve-fuente-titulo: "Poiret One", sans-serif; --ve-fuente-texto: "Special Elite", monospace; --ve-fuente-num: "Special Elite", monospace;
+  --ve-tracking-titulo: .12em; --ve-radio: 0;
+  --ve-textura: radial-gradient(circle at 94% 96%, rgba(110,80,30,.16) 0 30px, transparent 34px), radial-gradient(circle at 94% 96%, transparent 34px, rgba(110,80,30,.12) 35px 37px, transparent 38px), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.ve-tema-mitos.ve-hoja { font-size: 13px; }
+.ve-tema-mitos .ve-titulo-bloque { font-weight: 700; font-size: 19px; border-bottom: 1px solid var(--ve-tinta); text-transform: uppercase; }
+.ve-tema-mitos .ve-titulo-bloque::after { content: ""; flex: 1; border-bottom: 1px dashed var(--ve-tinta-suave); margin-bottom: 5px; order: 2; }
+.ve-tema-mitos .ve-titulo-bloque .ve-acciones-titulo { order: 3; }
+.ve-tema-mitos .ve-nav { background: var(--ve-acento-2); border-right: none; padding-top: 18px; }
+.ve-tema-mitos .ve-nav-item { color: #d9e0cf; font-weight: 700; margin-left: 8px; }
+.ve-tema-mitos .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-tinta); border-radius: 6px 0 0 6px; }
+.ve-tema-mitos .ve-nav-item.active::after { display: none; }
+.ve-tema-mitos .ve-stat { border: 1px solid var(--ve-tinta); background: rgba(255,255,255,.25); }
+.ve-tema-mitos .ve-stat dt { font-family: var(--ve-fuente-texto); }
+.ve-tema-mitos .ve-carta { background: #f2ecdd; border: none; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.ve-tema-mitos .ve-carta h4 { font-weight: 700; }
+.ve-tema-mitos .ve-estado-mental { font-family: var(--ve-fuente-texto); color: var(--ve-acento); border-color: var(--ve-acento); }
+.cab-mitos { padding: 16px 18px 12px !important; display: block !important; }
+.cab-mitos .cab-expediente { display: flex; gap: 14px; align-items: center; position: relative; background: #efe7d2; padding: 12px 14px; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+.cab-mitos .cab-expediente::before { content: ""; position: absolute; left: 18px; top: -12px; width: 120px; height: 14px; background: #efe7d2; border-radius: 6px 6px 0 0; box-shadow: 0 -1px 2px rgba(0,0,0,.12); }
+.cab-mitos .cab-clip { position: absolute; left: 30px; top: -16px; width: 22px; height: 52px; z-index: 2; background: #777; -webkit-mask: url("../../icons/ui/clip.svg") center / contain no-repeat; mask: url("../../icons/ui/clip.svg") center / contain no-repeat; transform: rotate(-8deg); }
+.cab-mitos .cab-retrato { width: 88px !important; height: 110px !important; border: 6px solid #fbf8ef !important; box-shadow: 1px 2px 4px rgba(0,0,0,.3); filter: grayscale(1) sepia(.3) contrast(1.1); transform: rotate(-2deg); }
+.cab-mitos .cab-mecanografia { margin: 0; font-family: var(--ve-fuente-texto); font-size: 11px; color: var(--ve-tinta-suave); }
+.cab-mitos .cab-nombre { font-size: 30px; font-weight: 700; }
+.cab-mitos .cab-sello-rojo { position: absolute; right: 14px; top: 10px; font-family: var(--ve-fuente-texto); font-size: 17px; text-transform: uppercase; color: var(--ve-acento); border: 3px double var(--ve-acento); padding: 2px 10px; transform: rotate(-12deg); opacity: .8; mix-blend-mode: multiply; }
+.ve-tarjeta.ve-tema-mitos { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.ve-tarjeta.ve-tema-mitos .ve-tarjeta-cabecera h3 { font-weight: 700; }
+.ve-tarjeta.ve-tema-mitos .ve-natural { clip-path: none; border: 1px solid var(--ve-tinta); }
+.ve-tarjeta.ve-tema-mitos.es-fallo .ve-veredicto { border: 2px solid currentColor; padding: 0 6px; transform: rotate(-6deg); font-family: var(--ve-fuente-texto); }
+/* Poiret solo en títulos: lo pequeño, a máquina de escribir */
+.ve-tema-mitos .ve-nav-item, .ve-tema-mitos button, .ve-tema-mitos .ve-stat dt, .ve-tema-mitos .cab-datos label > span,
+.ve-tema-mitos .ve-subtitulo, .ve-tema-mitos .ve-bio-campos label, .ve-tema-mitos .ve-fila-campos label, .ve-tema-mitos .ve-eje-label,
+.ve-tema-mitos .ve-atributo-nombre abbr, .ve-tema-mitos .ve-recurso-nombre abbr { font-family: "Special Elite", monospace; letter-spacing: .02em; }
+.ve-tema-mitos .ve-nav-item { font-size: 10.5px; }
+.ve-tarjeta.ve-tema-mitos { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }

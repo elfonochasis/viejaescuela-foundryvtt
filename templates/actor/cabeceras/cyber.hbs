@@ -1,0 +1,16 @@
+<div class="cab cab-cyber">
+  <div class="cab-retrato-marco"><img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen"><span class="cab-scan"></span></div>
+  <div class="cab-cuerpo">
+    <p class="cab-id">ID://{{actor.id}} &gt; {{#if principal}}{{principal.name}}{{else}}SIN_CLASE{{/if}}</p>
+    <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="HANDLE" data-glitch="{{actor.name}}">
+    <div class="cab-datos">
+      <label><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+      <label><span>LVL</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
+      <label><span>XP</span><input type="number" name="system.px" value="{{system.px}}"></label>
+      <label><span>DEF</span><b class="cab-valor">{{system.def}}</b></label>
+    </div>
+    {{#each recursos}}{{#if (ve-eq key "alma")}}
+    <div class="cab-alma" data-tooltip="Alma: 4 menos un punto por implante"><span>ALMA</span>{{#each (ve-rango 4)}}<i class="{{#if (ve-lt this ../valor)}}on{{/if}}"></i>{{/each}}</div>
+    {{/if}}{{/each}}
+  </div>
+</div>

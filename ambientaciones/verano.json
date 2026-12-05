@@ -1,0 +1,201 @@
+{
+  "id": "verano",
+  "nombre": "Nuestro Último Verano",
+  "corto": "Último Verano",
+  "genero": "Aventuras juveniles en los 80",
+  "tema": "verano",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "Director",
+    "djLargo": "Director",
+    "pj": "Chaval/a",
+    "pjs": "Pandilla",
+    "grupo": "Pandilla",
+    "moneda": "duros"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alloro",
+        "label": "Al loro",
+        "hint": "Percibir peligros, oír ruidos, buscar cosas ocultas"
+      },
+      {
+        "key": "empollon",
+        "label": "Empollón",
+        "hint": "Cultura general, historia, ciencia, idiomas"
+      },
+      {
+        "key": "manitas",
+        "label": "Manitas",
+        "hint": "Cerraduras, mecanismos, aparatos electrónicos"
+      },
+      {
+        "key": "ninja",
+        "label": "Ninja",
+        "hint": "Moverse en silencio, ocultarse, robar"
+      },
+      {
+        "key": "palique",
+        "label": "Palique",
+        "hint": "Influir, motivar, entenderse con otros"
+      },
+      {
+        "key": "rambo",
+        "label": "Rambo",
+        "hint": "Rastros, comida o agua, orientarse, encender fuego"
+      }
+    ],
+    "puntos": "6",
+    "maxCreacion": 4,
+    "max": 6,
+    "porNivel": 0
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complejo",
+        11
+      ],
+      [
+        "Difícil",
+        14
+      ],
+      [
+        "Muy difícil",
+        17
+      ],
+      [
+        "Casi imposible",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "pvBase+con",
+    "pvSubida": null,
+    "defensa": {
+      "modo": "valor",
+      "atributo": "des"
+    },
+    "objetivoAtaque": "des",
+    "atq": false,
+    "ins": true,
+    "mov": 10,
+    "px": null,
+    "sinNiveles": true,
+    "iniciativa": "des",
+    "critico": 20,
+    "nivelMax": 1,
+    "descansoPV": "1",
+    "descansoHoras": 8,
+    "vendas": "1d3",
+    "vendasDificultad": 11,
+    "muerteAsaltos": 10,
+    "muerteNota": "A 0 PV quedas fuera de juego (no necesariamente muerto): inconsciente, huyes a casa, paralizado por el miedo…",
+    "desarmado": "1",
+    "piedras": "1d2",
+    "conducir": true,
+    "progresionNota": "Sin niveles: entre episodios el Director puede conceder otro talento, puntos de habilidad o un trasfondo."
+  },
+  "recursos": [],
+  "cordura": {
+    "modo": "verano",
+    "perdida": "1d3",
+    "permanente": 0,
+    "miedoInstintos": "sab"
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "miedo",
+    "castigado",
+    "fuera-de-juego",
+    "derribado"
+  ],
+  "subsistemas": {
+    "grupo": {
+      "tipo": "pandilla",
+      "recurso": "Continues",
+      "abbr": "CONT",
+      "moneda": true,
+      "base": true
+    },
+    "conducir": true,
+    "vinculos": true,
+    "apodo": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "",
+    "moneda": "duros",
+    "etiqueta": "Paga"
+  },
+  "pnj": {
+    "generador": {
+      "pv": "6",
+      "des": "10"
+    },
+    "defensaDes": true,
+    "sinNivel": true
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

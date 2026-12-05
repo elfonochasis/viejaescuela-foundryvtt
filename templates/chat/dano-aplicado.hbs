@@ -1,0 +1,4 @@
+<div class="ve-tarjeta ve-tema-{{tema}} ve-mini ve-dano-aplicado {{#if caido}}caido{{/if}}">
+  <p><img src="{{img}}" alt=""><strong>{{nombre}}</strong> pierde <b>{{dano}}</b> {{etiqueta}} → {{nuevo}}/{{max}}</p>
+  {{#if notas.length}}<ul class="ve-notas">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+</div>

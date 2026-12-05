@@ -1,0 +1,234 @@
+{
+  "id": "mitos",
+  "nombre": "Viejos Mitos",
+  "corto": "Viejos Mitos",
+  "genero": "Horror cósmico lovecraftiano",
+  "tema": "mitos",
+  "licencia": "OGL 1.0a — grapas&mapas",
+  "terminos": {
+    "dj": "Gran Antiguo",
+    "djLargo": "Gran Antiguo",
+    "pj": "Investigador",
+    "pjs": "Investigadores",
+    "grupo": "Círculo",
+    "moneda": ""
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": null,
+  "dificultad": {
+    "base": 13,
+    "escala": [
+      [
+        "Compleja o apresurada",
+        13
+      ],
+      [
+        "Difícil o bajo estrés",
+        16
+      ],
+      [
+        "Muy difícil o bajo mucho estrés",
+        19
+      ],
+      [
+        "Extremadamente difícil o en tiempo récord",
+        22
+      ]
+    ],
+    "categoriaExtra": true,
+    "exitoConCoste": true
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": []
+  },
+  "reglas": {
+    "pvInicial": "1d6+4+con",
+    "pvSubida": null,
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": false,
+    "ins": false,
+    "mov": 10,
+    "px": "10",
+    "pxSesion": "1-3",
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "nivelMax": 5,
+    "descansoPV": "1+max(0,@mods.con)",
+    "descansoHoras": 6,
+    "primerosAuxilios": {
+      "dificultad": 13,
+      "cura": "1d4",
+      "atributo": "int"
+    },
+    "estabilizar": "10 + PV por debajo de 0 (CON)",
+    "muerteAsaltos": 10,
+    "esquivar": true,
+    "apuntar": true,
+    "notaNiveles": "Cuarto talento a nivel 3 y quinto a nivel 5. +1 Poder por nivel."
+  },
+  "recursos": [
+    {
+      "key": "poder",
+      "label": "Poder",
+      "abbr": "POD",
+      "max": "@nivel*@poderPorNivel",
+      "reinicio": "dia",
+      "uso": "gasto",
+      "barra": true,
+      "nota": "El Poder es igual a tu nivel (el doble con Consonancia sobrenatural). Lanzar hechizos cuesta cordura."
+    }
+  ],
+  "cordura": {
+    "modo": "mitos",
+    "estados": [
+      [
+        9,
+        99,
+        "Sin efectos",
+        ""
+      ],
+      [
+        7,
+        8,
+        "Confusión",
+        "Desventaja en todas las pruebas de Inteligencia."
+      ],
+      [
+        5,
+        6,
+        "Intranquilidad",
+        "Desventaja en INT, SAB y CAR; ventaja en ataques cuerpo a cuerpo."
+      ],
+      [
+        3,
+        4,
+        "Trastorno",
+        "Desventaja en todas las pruebas."
+      ],
+      [
+        1,
+        2,
+        "Demencia",
+        "El investigador pasa a manos del Gran Antiguo."
+      ],
+      [
+        -99,
+        0,
+        "Muerte",
+        ""
+      ]
+    ],
+    "reaccion": true,
+    "marcaSi": 4,
+    "colapso": true,
+    "terapia": 2
+  },
+  "estados": [
+    "incapacitado",
+    "estabilizado",
+    "guardia-abierta",
+    "paralizado-miedo",
+    "huida",
+    "furia-ciega",
+    "colapso",
+    "esquivando",
+    "apuntando",
+    "apresado"
+  ],
+  "subsistemas": {
+    "hechizos": true,
+    "libros": true,
+    "artefactos": true,
+    "marcas": true
+  },
+  "dinero": {
+    "modo": "nivel",
+    "dado": "1d20",
+    "tabla": [
+      [
+        2,
+        "Vagabundo"
+      ],
+      [
+        9,
+        "Pobre"
+      ],
+      [
+        14,
+        "Propietario"
+      ],
+      [
+        17,
+        "Acomodado"
+      ],
+      [
+        19,
+        "Pudiente"
+      ],
+      [
+        20,
+        "Rico"
+      ]
+    ]
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "pv": "@nd8",
+      "def": "10+@n",
+      "iniciativa": "@n"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

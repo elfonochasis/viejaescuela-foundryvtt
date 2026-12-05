@@ -1,0 +1,29 @@
+<div class="ve-tarjeta ve-tema-{{tema}} ve-prueba {{#if (ve-eq exito true)}}es-exito{{/if}}{{#if (ve-eq exito false)}}es-fallo{{/if}}{{#if critico}} es-critico{{/if}}{{#if pifia}} es-pifia{{/if}}">
+  <header class="ve-tarjeta-cabecera">
+    <h3>{{titulo}}</h3>
+    {{#if subtitulo}}<p class="ve-sub">{{subtitulo}}</p>{{/if}}
+  </header>
+  <div class="ve-tirada-fila">
+    <div class="ve-natural" data-tooltip="Resultado del dado">{{natural}}</div>
+    <div class="ve-total-bloque">
+      <span class="ve-total">{{total}}</span>
+      {{#if (ve-ne dificultad null)}}<span class="ve-contra">contra {{dificultad}}</span>{{/if}}
+    </div>
+    {{#if veredicto}}<div class="ve-veredicto">{{veredicto}}</div>{{/if}}
+  </div>
+  {{#if grado}}<p class="ve-grado">{{grado}}</p>{{/if}}
+  {{#if partes.length}}<ul class="ve-partes">{{#each partes}}<li><span>{{etiqueta}}</span><b>{{valor}}</b></li>{{/each}}</ul>{{/if}}
+  {{#if objetivos.length}}
+  <ul class="ve-objetivos">
+    {{#each objetivos}}<li class="{{#if impacta}}impacta{{else}}falla{{/if}}" data-ve-objetivo="{{uuid}}"><img src="{{img}}" alt=""><span>{{nombre}}</span><em>DEF {{def}}</em><b>{{#if impacta}}Impacta{{else}}Falla{{/if}}</b></li>{{/each}}
+  </ul>
+  {{/if}}
+  {{#if notas.length}}<ul class="ve-notas">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{{cuerpo}}}
+  <details class="ve-detalle-tirada"><summary>Tirada</summary>{{{tirada}}}</details>
+  {{#if botones.length}}
+  <footer class="ve-botones">
+    {{#each botones}}<button type="button" data-ve-accion="{{accion}}" data-ve-datos='{{{ve-json datos}}}'>{{#if icono}}<span class="ve-svg" style="--ve-svg:url('{{ve-icono icono}}')"></span>{{/if}}{{etiqueta}}</button>{{/each}}
+  </footer>
+  {{/if}}
+</div>

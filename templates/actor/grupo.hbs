@@ -1,0 +1,31 @@
+<div class="ve-contenido">
+  <section class="tab ve-tab {{tabs.miembros.cssClass}}" data-group="primary" data-tab="miembros">
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Miembros <span class="hint">arrastra personajes aquí</span></h3>
+      <ul class="ve-miembros">
+        {{#each miembros}}
+        <li><img src="{{img}}" alt="" data-action="abrirMiembro" data-uuid="{{uuid}}"><div><strong>{{name}}</strong>{{#if apodo}} «{{apodo}}»{{/if}}<span class="hint">{{clase}} · PV {{pv.valor}}/{{pv.max}}</span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}">×</a></li>
+        {{else}}<li class="ve-vacio">Arrastra fichas de personaje desde el directorio.</li>{{/each}}
+      </ul>
+      <div class="ve-fila-campos">
+        <label class="ancho">Objetivo <input type="text" name="system.objetivo" value="{{system.objetivo}}"></label>
+        <label class="ancho">Trasfondo común <input type="text" name="system.trasfondo" value="{{system.trasfondo}}"></label>
+        <label class="ancho">Vínculos <input type="text" name="system.vinculos" value="{{system.vinculos}}"></label>
+        <label>Reserva máxima <input class="ve-num" type="number" name="system.reserva.max" value="{{system.reserva.max}}"></label>
+        <label>Nombre de la reserva <input type="text" name="system.reserva.etiqueta" value="{{system.reserva.etiqueta}}" placeholder="{{system.etiquetaReserva}}"></label>
+      </div>
+    </section>
+  </section>
+  <section class="tab ve-tab {{tabs.base.cssClass}}" data-group="primary" data-tab="base">
+    <section class="ve-bloque ve-fila-campos">
+      <h3 class="ve-titulo-bloque">Base / centro de reunión</h3>
+      <label class="ancho">Nombre <input type="text" name="system.base.nombre" value="{{system.base.nombre}}"></label>
+      <label class="ancho">Descripción <input type="text" name="system.base.descripcion" value="{{system.base.descripcion}}"></label>
+      <label class="ancho">Característica <input type="text" name="system.base.rasgo" value="{{system.base.rasgo}}" placeholder="Biblioteca, equipo médico, defensas arcanas…"></label>
+      <button type="button" data-action="base"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Reunión en la base (recuperar PV)</button>
+    </section>
+  </section>
+  <section class="tab ve-tab {{tabs.notas.cssClass}}" data-group="primary" data-tab="notas">
+    <section class="ve-bloque"><prose-mirror name="system.notas" button="true" editable="{{editable}}" toggled="false" value="{{system.notas}}">{{{notasEnriquecidas}}}</prose-mirror></section>
+  </section>
+</div>

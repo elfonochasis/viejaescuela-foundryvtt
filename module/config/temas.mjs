@@ -1,0 +1,23 @@
+/**
+ * Temas visuales disponibles. Cada clave necesita:
+ *   styles/temas/<clave>.css            (paleta, tipografía y decoración)
+ *   templates/actor/cabeceras/<clave>.hbs (cabecera de la hoja de personaje)
+ * `npm run nueva` (tools/) añade aquí los temas nuevos automáticamente.
+ */
+export const TEMAS = {
+  revisada: "Grimorio (espada y brujería)",
+  japon: "Washi y sumi (Japón feudal)",
+  pulp: "Revista pulp",
+  oeste: "Cartel de «Se busca»",
+  zombies: "Manual de campaña",
+  ciudad: "Noche de neón (fantasía urbana)",
+  peplum: "Mármol e inscripción",
+  verano: "Libreta escolar ochentera",
+  cyber: "Terminal de neón",
+  arrr: "Carta náutica",
+  cosmo: "Terminal ámbar corporativo",
+  mascara: "Cómic de superhéroes",
+  estrella: "Ópera espacial setentera",
+  mitos: "Expediente de investigación",
+  // ↑ temas nuevos encima de esta línea
+};

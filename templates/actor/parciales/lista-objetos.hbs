@@ -1,0 +1,34 @@
+<section class="ve-bloque ve-lista-{{tipo}}">
+  <h3 class="ve-titulo-bloque">{{titulo}}
+    <span class="ve-acciones-titulo">
+      <a data-action="abrirCompendio" data-pack="{{pack}}" data-tooltip="Abrir el compendio"><i class="fa-solid fa-book-open"></i></a>
+      {{#if editable}}<a data-action="crearItem" data-tipo="{{tipo}}" data-tooltip="Añadir"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </span>
+  </h3>
+  <ol class="ve-filas">
+    {{#each lista}}
+    <li class="ve-fila" data-item-id="{{id}}" draggable="true">
+      <img src="{{img}}" alt="">
+      <a class="ve-fila-nombre" data-action="usarItem" data-tooltip="{{#if ../armas}}Atacar{{else if system.dadoUso}}Tirar dado de uso{{else}}Usar / mostrar{{/if}}">{{name}}</a>
+      {{#if ../armas}}
+        <span class="ve-celda ve-celda-atq">{{atq}}</span>
+        <span class="ve-celda ve-celda-dano">{{system.dano}}</span>
+        <span class="ve-celda ve-celda-extra">{{#if modos}}{{modos}}{{else if system.alcance}}{{system.alcance}} m{{/if}}{{#if system.trabado}} · trab. {{system.trabado}}{{/if}}</span>
+        {{#if system.dadoMunicion}}<span class="ve-dado-uso" data-tooltip="Dado de munición">{{system.dadoMunicion}}</span>{{/if}}
+      {{/if}}
+      {{#if ../armaduras}}
+        <span class="ve-celda">+{{system.def}}</span><span class="ve-celda ve-celda-extra">{{system.tipo}}</span>
+        <label class="ve-check" data-tooltip="Equipada"><input type="checkbox" {{#if system.equipada}}checked{{/if}} data-action="toggleItem" data-campo="system.equipada"></label>
+      {{/if}}
+      {{#if ../equipo}}
+        <span class="ve-celda" data-tooltip="Cantidad">×{{system.cantidad}}</span>
+        {{#if system.dadoUso}}<span class="ve-dado-uso" data-tooltip="Dado de uso">{{system.dadoUso}}</span>{{/if}}
+        {{#if system.cura}}<span class="ve-etiqueta">cura {{system.cura}}</span>{{/if}}
+      {{/if}}
+      <span class="ve-controles"><a data-action="chatItem"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
+    </li>
+    {{else}}
+    <li class="ve-vacio">Nada por aquí.</li>
+    {{/each}}
+  </ol>
+</section>

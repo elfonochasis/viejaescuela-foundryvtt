@@ -1,0 +1,7 @@
+<div class="ve-tarjeta ve-tema-{{tema}} ve-simple">
+  <header class="ve-tarjeta-cabecera"><h3>{{titulo}}</h3>{{#if subtitulo}}<p class="ve-sub">{{subtitulo}}</p>{{/if}}</header>
+  <div class="ve-tirada-fila"><div class="ve-total-grande">{{total}}</div></div>
+  {{#if notas.length}}<ul class="ve-notas">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  <details class="ve-detalle-tirada"><summary>Tirada</summary>{{{tirada}}}</details>
+  {{#if botones.length}}<footer class="ve-botones">{{#each botones}}<button type="button" data-ve-accion="{{accion}}" data-ve-datos='{{{ve-json datos}}}'>{{#if icono}}<span class="ve-svg" style="--ve-svg:url('{{ve-icono icono}}')"></span>{{/if}}{{etiqueta}}</button>{{/each}}</footer>{{/if}}
+</div>

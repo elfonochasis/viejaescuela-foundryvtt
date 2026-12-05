@@ -1,0 +1,137 @@
+from .common import *
+
+AMB = {
+    "id": "cosmo", "nombre": "Cosmophobia", "corto": "Cosmophobia", "genero": "Horror espacial corporativo", "tema": "cosmo",
+    "licencia": "OGL 1.0a",
+    "terminos": {"dj": "DC", "djLargo": "Director Corporativo", "pj": "Tripulante", "pjs": "Tripulación", "grupo": "Tripulación", "moneda": "₳"},
+    "atributos": {"metodo": "3d6x7", "tabla": MOD_AMPLIA, "maxExtra": [[19, 30, 4]]},
+    "habilidades": {"lista": [
+        H("alerta", "Alerta", "Observar, percibir y reaccionar ante los acontecimientos"), H("atletismo", "Atletismo", "Trepar, saltar, nadar, moverse en silencio"),
+        H("conocimientos", "Conocimientos", "Cultura, educación, resolver problemas intelectuales"), H("precision", "Precisión", "Maña y habilidad manual"),
+        H("relaciones", "Relaciones", "Dialogar, convencer, negociar"), H("tecnologia", "Tecnología", "Operar y reparar dispositivos")],
+        "puntos": "3", "maxCreacion": 1, "max": 10, "porNivel": 2, "atributoMasHabilidad": True},
+    "dificultad": {"base": 11, "escala": DIFICULTAD_CLASICA},
+    "ejes": [{"key": "clase", "label": "Clase", "principal": True}],
+    "progresion": {"campos": [{"key": "atq", "label": "Ataque", "abbr": "ATQ"}, {"key": "ins", "label": "Instintos", "abbr": "INS"}]},
+    "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dgReparto", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
+               "atq": True, "ins": True, "mov": "10+@mods.des", "px": "10", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
+               "descansoPV": "@nivel", "trasfondoSinBono": True, "dadoUso": True, "muerteAsaltos": 10,
+               "notaNiveles": "Nuevo talento de clase (u otra, si encaja) a nivel 4. Al subir, reparte el Dado de Aguante entre PV y PC."},
+    "recursos": [{"key": "calma", "label": "Puntos de Calma", "abbr": "PC", "max": "@dgMax + @mods.sab", "maxEditable": True, "reinicio": "nunca", "recuperaDia": "@nivel",
+                  "uso": "ventaja", "barra": True, "perderAlDano": 1, "panicoACero": True, "noSi": "sintetico",
+                  "nota": "Gasta 1 para tirar con ventaja. Pierdes 1 cada vez que sufres daño. A 0 (o con pifia en INS de SAB): tirada de Pánico."}],
+    "cordura": {"modo": "calma", "recurso": "calma", "niveles": [["Levemente extraño o inquietante", 11, "1d4"], ["Misterioso y perturbador", 14, "1d6"],
+                                                                 ["Alucinante y pavoroso", 17, "1d8"], ["Desafía la realidad: horror absoluto", 20, "1d10"]]},
+    "estados": ["incapacitado", "guardia-abierta", "adrenalina", "hiperventilando", "paralizado-miedo", "huida", "sin-oxigeno", "radiacion", "ingravidez", "infectado"],
+    "subsistemas": {"dadoUso": True, "entorno": ["Asfixia", "Deshidratación", "Gravedad", "Hambre", "Presión", "Radiación", "Temperaturas extremas"],
+                    "estructuras": True, "naves": True},
+    "dinero": {"modo": "monedas", "formula": "1d6*100", "moneda": "₳"},
+    "pnj": {"generador": {"atq": "@n", "ins": "@n", "pv": "5*@n", "def": "10+@n", "iniciativa": "10+@n"}, "iniciativaFija": True},
+}
+
+def P(*f): return prog_tabla(["atq", "ins"], f, {4: "talento"})
+def C(n, dg, din, tals, desc, prog, **k): return dict(nombre=n, eje="clase", dg=dg, dinero=din, eleccion=2, talentosLista=tals, desc=desc, prog=prog, **k)
+CLASES = [
+    C("Científico", "d4", "1d6*100", ["Académico", "Analista", "Autocontrol", "Médico"], "Desvelas las leyes y misterios del universo.",
+      P((0,0),(0,0),(0,1),(1,1),(1,2),(1,2),(2,3),(2,3),(3,4),(3,5))),
+    C("Colono", "d6", "1d6*100", ["Mula de carga", "Paranoia", "Salud de hierro", "Tipo duro"], "Minero asteroidal, técnico hidropónico, terraformador.",
+      P((0,0),(0,1),(1,1),(1,2),(2,2),(2,3),(3,4),(3,5),(4,6),(5,7))),
+    C("Corporativo", "d4", "3d6*100", ["Conexiones corporativas", "Labia", "Recursos financieros", "Sin escrúpulos"], "Representa a la Compañía; para ella, la tripulación es material reemplazable.",
+      P((0,0),(0,0),(1,0),(1,1),(2,1),(2,1),(3,2),(3,2),(4,3),(5,3))),
+    C("Marine", "d8", "1d6*100", ["Especialista en arma", "Intimidante", "Letal", "Ventaja táctica"], "Otra cacería de bichos.",
+      P((1,0),(2,1),(3,2),(4,3),(5,4),(6,5),(7,6),(8,7),(9,8),(10,9))),
+    C("Oficial de seguridad", "d6", "1d6*100", ["Autoridad", "Confidentes", "Perceptivo", "Técnica de reducción"], "Mantiene a raya a colonos y tripulantes en nombre de la Compañía.",
+      P((0,0),(1,1),(2,1),(3,2),(4,2),(5,3),(6,4),(7,5),(8,6),(9,7))),
+    C("Sintético", "d8", "1d3*100", ["Capacidad sobrehumana", "Chasis sintético", "Más humano que los humanos", "Programación subvertida"],
+      "Persona artificial. No tiene Puntos de Calma ni hace INS de SAB ante situaciones estresantes.", P((0,1),(1,2),(1,3),(2,4),(2,5),(3,6),(4,7),(5,8),(6,9),(7,10)), sintetico=True),
+    C("Tripulante", "d6", "1d6*100", ["Capitán", "Especialista en actividad extravehicular", "Oficial", "«Relájate, colega»"], "Pilotos, navegantes, mecánicos, operadores.",
+      P((0,0),(0,1),(1,1),(1,2),(2,2),(2,3),(3,4),(3,5),(4,6),(5,7))),
+]
+
+TALENTOS = [
+    tal("Académico", "Ventaja en Conocimientos sobre cuestiones científicas.", [V("habilidad:conocimientos", "ventaja", "ciencia")], restriccion="Científico"),
+    tal("Analista", "Tras un turno estudiando una criatura o artefacto alienígena y superar INT + Alerta, haces una pregunta que el DC debe responder con sinceridad.", restriccion="Científico"),
+    tal("Autocontrol", "Mantienes la cabeza fría: ventaja en Instintos de SAB bajo presión y al tirar Pánico.", [V("cordura", "ventaja"), V("panico", "ventaja")], restriccion="Científico"),
+    tal("Médico", "Ventaja en INT + Precisión para primeros auxilios y en la tirada de curación (1d4, o 1d6 con botiquín).", [V("habilidad:precision", "ventaja", "primeros auxilios")], restriccion="Científico"),
+    tal("Mula de carga", "Puedes portar tantos objetos como FUE + 3.", carga="@atributos.fue.valor+3", restriccion="Colono"),
+    tal("Paranoia", "Ventaja en Alerta para detectar peligros o amenazas.", [V("habilidad:alerta", "ventaja", "peligros")], restriccion="Colono"),
+    tal("Salud de hierro", "Tras un día de descanso recuperas el doble de tu nivel en PV.", restriccion="Colono", descansoPV="2*@nivel"),
+    tal("Tipo duro", "Ventaja en CON para resistir esfuerzos prolongados, radiación, enfermedades.", [V("atributo:con", "ventaja"), V("instintos:con", "ventaja")], restriccion="Colono"),
+    tal("Conexiones corporativas", "Una vez por sesión obtienes un favor, información confidencial o recursos de otros empleados.", usos={"max": 1, "reinicio": "sesion"}, restriccion="Corporativo"),
+    tal("Labia", "Ventaja en Relaciones para persuadir.", [V("habilidad:relaciones", "ventaja", "persuadir")], restriccion="Corporativo"),
+    tal("Recursos financieros", "Al comienzo de cada partida recibes 1d6×100 ₳ adicionales.", restriccion="Corporativo"),
+    tal("Sin escrúpulos", "Si te van a herir, puedes interponer a alguien cercano para que se lleve el golpe.", restriccion="Corporativo"),
+    tal("Especialista en arma", "Con un tipo de arma (fusiles de asalto, ametralladoras…) +2 a impactar y al daño.", [V("ataque:*", "+2", "arma de especialidad"), V("dano:*", "+2", "arma de especialidad")], restriccion="Marine"),
+    tal("Intimidante", "Ventaja en Relaciones para intimidar y amenazar.", [V("habilidad:relaciones", "ventaja", "intimidar")], restriccion="Marine"),
+    tal("Letal", "+2 a todas las tiradas de daño.", efectos=[["system.bonos.dano", 2]], restriccion="Marine"),
+    tal("Ventaja táctica", "Ventaja en las tiradas de Iniciativa.", [V("iniciativa", "ventaja")], restriccion="Marine"),
+    tal("Autoridad", "Ventaja en Relaciones para imponer tu jurisdicción y asumir el mando.", [V("habilidad:relaciones", "ventaja", "autoridad")], restriccion="Oficial de seguridad"),
+    tal("Confidentes", "Una vez por sesión pides favores, información o recursos a tu red criminal.", usos={"max": 1, "reinicio": "sesion"}, restriccion="Oficial de seguridad"),
+    tal("Perceptivo", "Ventaja en INT + Alerta para descubrir indicios o evidencias.", [V("habilidad:alerta", "ventaja", "pistas")], restriccion="Oficial de seguridad"),
+    tal("Técnica de reducción", "Sabes inmovilizar sin matar: ventaja cuerpo a cuerpo cuando buscas reducir o atrapar.", [V("ataque:cac", "ventaja", "someter")], restriccion="Oficial de seguridad"),
+    tal("Capacidad sobrehumana", "Elige un atributo y súmale +3 (19+ da modificador +4).", restriccion="Sintético"),
+    tal("Chasis sintético", "Cuerpo fabricado: +2 DEF y Dado de Aguante d10.", efectos=[["system.bonos.def", 2]], dg="d10", restriccion="Sintético"),
+    tal("Más humano que los humanos", "Tu apariencia es completamente humana.", restriccion="Sintético"),
+    tal("Programación subvertida", "Libertad de acción completa… y la Agencia te persigue.", restriccion="Sintético"),
+    tal("Capitán", "A bordo, ventaja en Relaciones para imponer tu autoridad.", [V("habilidad:relaciones", "ventaja", "a bordo")], restriccion="Tripulante"),
+    tal("Especialista en actividad extravehicular", "Estás hecho a la ingravidez: la baja gravedad no te penaliza.", restriccion="Tripulante"),
+    tal("Oficial", "Elige puesto (Piloto, Oficial de sistemas, Ingeniero): ventaja en sus tareas.", [V("habilidad:tecnologia", "ventaja", "tu puesto")], restriccion="Tripulante"),
+    tal("«Relájate, colega»", "Gastando un asalto hablando con otro personaje, haz que su INS de SAB o su Pánico sea con ventaja.", restriccion="Tripulante"),
+]
+
+TABLAS = [
+    {"nombre": "Pánico", "formula": "1d6", "resultados": [
+        [1, 1, "El miedo te dispara: todo lo que hagas en esta escena va con ventaja.", "adrenalina"],
+        [2, 2, "Respiras hondo y sigues: sin efecto.", ""],
+        [3, 3, "Te falta el aire y te tiemblan las manos: desventaja en todo durante la escena.", "hiperventilando"],
+        [4, 4, "Pasas el asalto chillando; quien te oiga pierde 1 PC.", ""],
+        [5, 5, "Te quedas helado: no actúas hasta que acabe la escena.", "paralizado-miedo"],
+        [6, 6, "Sales corriendo y golpeas a quien se cruce; si algo te corta el paso, te haces 1d4 contra él.", "huida"]]},
+    {"nombre": "Trauma mental", "formula": "1d6", "resultados": [
+        [1, 1, "Fobia: ante ella pierdes 1d4 PC y todo con desventaja.", ""], [2, 2, "Inseguridad: pifias con 1-2 natural.", ""],
+        [3, 3, "Pesadillas: INS SAB 14+ al dormir o no recuperas PV ni PC y pierdes 1 PC.", ""],
+        [4, 4, "Cobardía: iniciativa con desventaja.", ""], [5, 5, "Drogadicción: sin tu dosis diaria pierdes 1 PC y no recuperas PC.", ""],
+        [6, 6, "Amnesia: no recuerdas tu identidad ni a tus compañeros.", ""]]},
+]
+
+EQUIPO = [
+    arma("Pistola", "1d6", "dis", alcance=30, dadoMunicion="d8"), arma("Revólver", "1d6+1", "dis", alcance=25, dadoMunicion="d6"),
+    arma("Escopeta", "1d8", "dis", danoLejano="1d4", alcance=15, dadoMunicion="d6", notas="1d8 a corta / 1d4 a larga"),
+    arma("Fusil de asalto", "1d8", "dis", alcance=100, dadoMunicion="d10", rafaga=True), arma("Ametralladora", "2d6", "dis", alcance=120, dadoMunicion="d12", rafaga=True),
+    arma("Lanzallamas", "2d6", "dis", alcance=10, dadoMunicion="d6"), arma("Pistola de clavos", "1d4", "dis", alcance=10, dadoMunicion="d8"),
+    arma("Cuchillo", "1d4"), arma("Machete", "1d6"), arma("Herramienta pesada", "1d6"), arma("Cortador de plasma", "2d6", dadoMunicion="d6"),
+    armadura("Traje de vacío", 1, tipo="ligera"), armadura("Traje de vacío reforzado", 3, tipo="media"), armadura("Armadura táctica", 2, tipo="media"),
+    equipo("Botiquín", cura="1d6", dadoUso="d6"), equipo("Oxígeno (botella)", dadoUso="d8"), equipo("Raciones", dadoUso="d8"), equipo("Linterna", dadoUso="d10"),
+    equipo("Detector de movimiento", dadoUso="d8"), equipo("Tranquilizantes", dadoUso="d6"), equipo("Bengalas", dadoUso="d6"), equipo("Kit de herramientas"),
+    equipo("Munición (cargadores)", dadoUso="d10"), equipo("Combustible", dadoUso="d12"),
+]
+
+BESTIARIO = [pnj(n, nv, pv, nv, d, ataques, notas, iniciativa=10 + nv) for n, nv, pv, d, ataques, notas in [
+    ("Aberración cósmica", 10, 50, 20, [A("Tentáculos por todas partes", "muerte")], "No puede morir: a 0 PV se retira a otra realidad."),
+    ("Agente", 4, 20, 14, [A("Revólver", "1d6+1"), A("Puños", "1d3")], ""),
+    ("Cascarón", 3, 15, 13, [A("Mordisco", "1d8", notas="+ infección: INS CON 17+ o cascarón en 1d4 h")], "Humanos contagiados por un patógeno cerebral."),
+    ("Centinela", 5, 25, 15, [A("Cuchillas", "2d6")], ""),
+    ("Ciborg", 4, 20, 14, [A("Cañón implantado", "1d10"), A("Cuchillas retráctiles", "1d6")], ""),
+    ("Criminal", 2, 10, 12, [A("Pistola", "1d6"), A("Puños", "1d3")], ""),
+    ("Colono", 2, 10, 12, [A("Herramienta", "1d6")], ""),
+    ("Cultista", 2, 10, 12, [A("Revólver", "1d6+1"), A("Hacha", "1d8")], ""),
+    ("Ejecutivo de la corporación", 4, 20, 14, [A("Pistola", "1d6")], ""),
+    ("Entomorfo: larva", 1, 5, 11, [A("Mordisco", "1d4")], ""),
+    ("Entomorfo: obrera", 4, 20, 14, [A("Mordisco", "1d10", notas="+ toxina: INS CON 14+ o parálisis 1d4 h")], ""),
+    ("Entomorfo: zángano", 6, 30, 16, [A("Mordisco", "2d8")], ""),
+    ("Entomorfo: reina", 8, 40, 18, [A("Mordisco", "3d8"), A("Aguijón", "1d4", notas="+ inserta un huevo que eclosiona en 1d4 h")], ""),
+    ("Goo negro", 7, 35, 17, [A("Absorber", "2d10", notas="por turno; el daño se suma a sus PV")], ""),
+    ("Eso (pequeño)", 2, 10, 12, [A("Mordisco", "1d6")], ""), ("Eso (medio)", 4, 20, 14, [A("Golpe", "1d10")], ""), ("Eso (grande)", 6, 30, 16, [A("Tentáculo", "2d8")], ""),
+    ("Marine", 3, 15, 13, [A("Fusil de asalto", "1d8"), A("Cuchillo", "1d4")], "DEF 15 con armadura táctica."),
+    ("Micosimbionte", 6, 30, 16, [A("Arma eléctrica", "2d8"), A("Pinzas", "1d8")], ""),
+    ("Nimrodiano", 5, 25, 15, [A("Arma de plasma", "3d6"), A("Arma exótica", "2d6"), A("Garras", "1d6")], "DEF 17 con armadura."),
+    ("Pirata", 3, 15, 13, [A("Escopeta", "1d8"), A("Machete", "1d6")], "DEF 16 con traje de vacío reforzado."),
+    ("Progenitor", 9, 45, 19, [A("Arma energética", "3d10"), A("Golpe", "2d8")], ""),
+    ("Pulpo espacial: cría", 1, 5, 11, [A("Presa", "—", notas="inmoviliza; desventaja en todo lo físico")], ""),
+    ("Pulpo espacial: adulto", 3, 15, 13, [A("Tentáculo", "1d6"), A("Pico", "1d8")], "Nube de tinta: +3 DEF."),
+    ("Pulpo espacial: anciano", 5, 25, 15, [A("Constricción", "1d10"), A("Pico", "2d6")], "Chorro de tinta: ciega 1d4 turnos."),
+    ("Sintético", 2, 10, 12, [A("Golpe", "1d3")], ""), ("Sintético de combate", 3, 15, 13, [A("Fusil de asalto", "1d8"), A("Cuchillo", "1d4")], ""),
+    ("Sintético rebelde", 5, 25, 15, [A("Herramienta", "2d6"), A("Golpe", "1d6")], ""), ("Tripulante", 2, 10, 12, [A("Herramienta", "1d6")], ""),
+    ("Xenoparásito: anfitrión infectado", 4, 20, 14, [A("Tentáculo", "1d8", notas="+ presa: INS FUE 14+")], "")]]
+for b in BESTIARIO:
+    b["estres"] = {"dificultad": 17, "perdida": "1d8"} if b["nombre"].startswith(("Aberr", "Entomorfo", "Goo", "Eso", "Progenitor", "Xeno", "Cascar", "Micosim")) else None

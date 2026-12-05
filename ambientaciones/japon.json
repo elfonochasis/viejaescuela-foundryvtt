@@ -1,0 +1,218 @@
+{
+  "id": "japon",
+  "nombre": "Vieja Escuela: Japón Feudal",
+  "corto": "Japón Feudal",
+  "genero": "Chanbara / Sengoku",
+  "tema": "japon",
+  "licencia": "OGL 1.0a — Darío Palacios",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Personaje",
+    "pjs": "Personajes",
+    "grupo": "Clan",
+    "moneda": "Ryō",
+    "asalto": "asalto"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Advertir lo que sucede alrededor, evitar emboscadas"
+      },
+      {
+        "key": "callejeo",
+        "label": "Callejeo",
+        "hint": "Moverse por entornos urbanos o rurales, contactos, mercado clandestino"
+      },
+      {
+        "key": "corte",
+        "label": "Corte",
+        "hint": "Reputación e interacción con el círculo más elitista"
+      },
+      {
+        "key": "guerra",
+        "label": "Guerra",
+        "hint": "Tiradas estratégicas en escaramuzas y grandes batallas"
+      },
+      {
+        "key": "manipulacion",
+        "label": "Manipulación",
+        "hint": "Maña, precisión y habilidad manual"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Caza, rastreo, recolección"
+      }
+    ],
+    "puntos": "4",
+    "maxCreacion": 1,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "vendas": "1d4",
+    "muerteAsaltos": 10,
+    "dosArmasDesventaja": true,
+    "talentosEleccion": 2,
+    "notaNiveles": "Nuevo talento a nivel 5 y 10. Nuevo trasfondo a nivel 10."
+  },
+  "recursos": [
+    {
+      "key": "honor",
+      "label": "Honor",
+      "abbr": "HON",
+      "max": "",
+      "reinicio": "nunca",
+      "uso": "contador",
+      "barra": false,
+      "nota": "Campesinos y monjes empiezan con 0; samuráis y cortesanos con 2. A 0 hay que reparar el honor (seppuku o hacerse rōnin)."
+    },
+    {
+      "key": "voluntad",
+      "label": "Voluntad",
+      "abbr": "VOL",
+      "max": "",
+      "reinicio": "sesion",
+      "uso": "gasto",
+      "barra": false,
+      "nota": "Se gasta para éxitos directos en negociaciones y contactos (talentos)."
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "envenenado",
+    "aturdido",
+    "derribado",
+    "posicion-defensiva",
+    "deshonrado"
+  ],
+  "subsistemas": {
+    "duelo": "japon",
+    "honor": true,
+    "guerra": true,
+    "posicionDefensiva": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "",
+    "moneda": "Ryō",
+    "divisas": "1 Ryō = 4 Bu = 16 Shu"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "10"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

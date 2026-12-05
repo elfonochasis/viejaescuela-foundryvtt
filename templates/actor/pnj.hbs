@@ -1,0 +1,53 @@
+<div class="ve-contenido">
+  <section class="tab ve-tab {{tabs.perfil.cssClass}}" data-group="primary" data-tab="perfil">
+    <section class="ve-bloque ve-bloque-estadisticas">
+      <h3 class="ve-titulo-bloque">Ataques {{#if editable}}<span class="ve-acciones-titulo"><a data-action="addAtaque" data-tooltip="Añadir ataque"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
+      <ol class="ve-filas ve-ataques-pnj">
+        {{#each ataques}}
+        <li class="ve-fila">
+          <a class="ve-tirable" data-action="atacarPnj" data-indice="{{i}}" data-tooltip="Atacar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span></a>
+          <input type="text" name="system.ataques.{{i}}.nombre" value="{{nombre}}" class="ve-ataque-nombre">
+          <label data-tooltip="Bono de ataque (vacío: el del PNJ)"><input type="number" name="system.ataques.{{i}}.bono" value="{{bono}}" placeholder="{{../system.atq}}" class="ve-num"></label>
+          <input type="text" name="system.ataques.{{i}}.dano" value="{{dano}}" class="ve-ataque-dano" data-tooltip="Daño">
+          <input type="text" name="system.ataques.{{i}}.notas" value="{{notas}}" class="ve-ataque-notas" placeholder="efecto especial">
+          <a class="ve-menos" data-action="delAtaque" data-indice="{{i}}">×</a>
+        </li>
+        {{else}}<li class="ve-vacio">Sin ataques.</li>{{/each}}
+      </ol>
+      <div class="ve-botonera">
+        {{#if usaIns}}<button type="button" data-action="instintosPnj" data-clave="des"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Instintos</button>{{/if}}
+        {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> Provocar {{#if (ve-eq amb.cordura.modo "calma")}}estrés{{else}}prueba de cordura{{/if}}</button>{{/if}}
+        {{#unless sinNivel}}<button type="button" data-action="generar" data-tooltip="Calcula ATQ, INS, DEF y PV a partir del nivel"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'forja'}}')"></span> Generar por nivel</button>{{/unless}}
+        <button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Tirar PV</button>
+      </div>
+    </section>
+    {{#if usaCordura}}
+    <section class="ve-bloque ve-fila-campos">
+      <h3 class="ve-titulo-bloque">Horror</h3>
+      <label>Dificultad <input type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}" class="ve-num"></label>
+      <label>Pérdida <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}" placeholder="1d6"></label>
+      <label>Fórmula de PV <input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="3d8"></label>
+    </section>
+    {{/if}}
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Atributos <span class="hint">opcionales</span></h3>
+      <div class="ve-atributos-pnj">{{#each atributosPnj}}<label><span>{{abbr}}</span><input type="number" name="system.atributos.{{key}}" value="{{valor}}" class="ve-num"></label>{{/each}}</div>
+      {{#if rangos}}<label class="ve-rango">Rango <select name="system.rango"><option value=""></option>{{#each rangos}}<option value="{{this}}" {{#if (ve-eq this ../system.rango)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>{{/if}}
+    </section>
+  </section>
+  <section class="tab ve-tab {{tabs.objetos.cssClass}}" data-group="primary" data-tab="objetos">
+    {{> ve-lista-objetos titulo="Armas" tipo="arma" lista=objetos.armas pack="equipo" armas=true}}
+    {{> ve-lista-objetos titulo="Equipo" tipo="equipo" lista=objetos.equipo pack="equipo" equipo=true}}
+    <section class="ve-bloque"><h3 class="ve-titulo-bloque">Talentos y poderes</h3>
+      <ol class="ve-filas">{{#each objetos.talentos}}<li class="ve-fila" data-item-id="{{id}}"><img src="{{img}}" alt=""><a class="ve-fila-nombre" data-action="chatItem">{{name}}</a><span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></li>{{/each}}
+      {{#each objetos.poderes}}<li class="ve-fila" data-item-id="{{id}}"><img src="{{img}}" alt=""><a class="ve-fila-nombre" data-action="usarItem">{{name}}</a><span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></li>{{/each}}</ol>
+    </section>
+  </section>
+  <section class="tab ve-tab {{tabs.notas.cssClass}}" data-group="primary" data-tab="notas">
+    <section class="ve-bloque">
+      <prose-mirror name="system.notas" button="true" editable="{{editable}}" toggled="false" value="{{system.notas}}">{{{notasEnriquecidas}}}</prose-mirror>
+      <div class="ve-ambientacion-actor"><label>Ambientación <select name="system.ambientacion">{{#each ambientaciones}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nombre}}</option>{{/each}}</select></label></div>
+    </section>
+  </section>
+  <section class="tab ve-tab {{tabs.efectos.cssClass}}" data-group="primary" data-tab="efectos">{{> ve-efectos}}</section>
+</div>

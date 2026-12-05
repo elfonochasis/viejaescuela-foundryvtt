@@ -1,0 +1,35 @@
+/* NUESTRO ÚLTIMO VERANO — libreta cuadriculada de los 80: bolígrafo azul, fosforito rosa, polaroid y celo. */
+.ve-tema-verano, body.ve-ui[data-ve-tema="verano"] {
+  --ve-papel: #fbfaf4; --ve-papel-2: #f1eee2; --ve-tinta: #1f3a93; --ve-tinta-suave: #5b6aa3;
+  --ve-acento: #ff4f9a; --ve-acento-2: #00b3c7; --ve-exito: #009b6b; --ve-fallo: #e0245e;
+  --ve-fuente-titulo: "Bungee", sans-serif; --ve-fuente-texto: "Courier Prime", monospace; --ve-fuente-num: "Bungee", sans-serif;
+  --ve-mayus-titulo: uppercase; --ve-radio: 4px;
+  --ve-textura: linear-gradient(90deg, transparent 38px, rgba(255,79,154,.35) 38px 39px, transparent 39px), linear-gradient(rgba(31,58,147,.09) 1px, transparent 1px) 0 0 / 100% 20px, linear-gradient(90deg, rgba(31,58,147,.09) 1px, transparent 1px) 0 0 / 20px 100%;
+}
+.ve-tema-verano .ve-titulo-bloque { border: none; display: inline-flex; padding: 0 6px; background: linear-gradient(transparent 45%, rgba(255,79,154,.45) 45% 90%, transparent 90%); transform: rotate(-1deg); font-size: 16px; }
+.ve-tema-verano .ve-bloque > .ve-titulo-bloque { margin-bottom: 10px; }
+.ve-tema-verano .ve-nav { background: var(--ve-tinta); border-right: none; }
+.ve-tema-verano .ve-nav-item { color: #b9c4ee; font-size: 9.5px; }
+.ve-tema-verano .ve-nav-item.active { background: var(--ve-acento-2); color: #fff; transform: rotate(-3deg); border-radius: 4px; }
+.ve-tema-verano .ve-nav-item.active::after { display: none; }
+.ve-tema-verano .ve-stat { background: #fff; border: 2px solid var(--ve-tinta); border-radius: 8px; transform: rotate(var(--giro, -1deg)); }
+.ve-tema-verano .ve-stat:nth-child(2n) { --giro: 1.2deg; }
+.ve-tema-verano .ve-carta { background: #fffbd1; border: none; box-shadow: 1px 2px 4px rgba(0,0,0,.15); transform: rotate(-.4deg); }
+.ve-tema-verano .ve-carta:nth-child(3n) { background: #d9f7fb; transform: rotate(.5deg); }
+.ve-tema-verano .ve-carta:nth-child(3n+2) { background: #ffe0ee; }
+.ve-tema-verano button { border-width: 2px; border-radius: 20px; }
+.cab-verano { padding: 14px 18px !important; gap: 20px !important; }
+.cab-verano .cab-polaroid { background: #fff; padding: 8px 8px 4px; box-shadow: 2px 3px 8px rgba(0,0,0,.25); transform: rotate(-4deg); position: relative; display: flex; flex-direction: column; flex: none; }
+.cab-verano .cab-polaroid img { width: 92px; height: 92px; object-fit: cover; border: none; filter: saturate(1.25) sepia(.15); cursor: pointer; }
+.cab-verano .cab-polaroid input { width: 92px; border: none; background: transparent; text-align: center; font-family: "Courier Prime", monospace; font-size: 14px; color: var(--ve-tinta); }
+.cab-verano .cab-celo { position: absolute; top: -8px; left: 30px; width: 46px; height: 16px; background: rgba(255,255,220,.75); transform: rotate(6deg); box-shadow: 0 0 1px rgba(0,0,0,.2); }
+.cab-verano .cab-nombre { font-family: "Bungee", sans-serif; font-size: 26px; color: var(--ve-tinta); }
+.cab-verano .cab-subrayado { margin: 0; font-style: italic; text-decoration: underline wavy var(--ve-acento); text-underline-offset: 4px; }
+.cab-verano .cab-pegatina { background: var(--ve-acento-2); color: #fff !important; padding: 2px 10px; border-radius: 20px; transform: rotate(-2deg); }
+.cab-verano .cab-pegatina:nth-child(2) { background: var(--ve-acento); transform: rotate(2deg); }
+.cab-verano .cab-pegatina span { color: #fff !important; }
+.cab-verano .cab-pegatina input { background: rgba(255,255,255,.85); border: none; }
+.cab-verano .cab-pegatina .cab-valor { color: #fff !important; }
+.ve-tarjeta.ve-tema-verano { border: 2px solid var(--ve-tinta); border-radius: 8px; background-size: 100% 20px, 20px 100%; }
+.ve-tarjeta.ve-tema-verano .ve-tarjeta-cabecera { border-bottom: 2px dashed var(--ve-acento); }
+.ve-tarjeta.ve-tema-verano .ve-natural { clip-path: none; border-radius: 6px; border: 2px solid var(--ve-tinta); background: #fff; }

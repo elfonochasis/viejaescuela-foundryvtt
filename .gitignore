@@ -1,0 +1,16 @@
+# Dependencias y artefactos de construcción
+node_modules/
+tools/node_modules/
+tools/capturas/html/
+__pycache__/
+*.pyc
+# Los compendios LevelDB se compilan desde src/packs (en local con `npm run packs` y en cada release)
+packs/
+*.zip
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Clon local de game-icons para el generador
+tools/generador/game-icons/

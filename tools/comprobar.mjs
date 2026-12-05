@@ -1,0 +1,57 @@
+/**
+ * Comprobaciones rápidas antes de publicar (las ejecuta también la integración continua):
+ *  1. Todos los módulos se cargan y sus imports existen (con un Foundry simulado).
+ *  2. Todas las plantillas Handlebars compilan y se renderizan con los helpers del sistema.
+ *  3. system.json apunta a archivos que existen y cada compendio tiene su fuente en src/packs.
+ *  4. Todas las ambientaciones pasan la validación.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import Handlebars from "handlebars";
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const recorrer = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? recorrer(path.join(d, e.name)) : [path.join(d, e.name)]);
+let errores = 0;
+const fallo = (m) => { errores++; console.error("✘", m); };
+
+// 1. Módulos
+const manejador = {
+  get(t, p) { if (p === Symbol.toPrimitive) return () => ""; if (p === "prototype") return t.prototype; if (p in t) return t[p]; return simulado(); },
+  apply() { return simulado(); }, construct() { return simulado(); }
+};
+function simulado() { const f = function () {}; f.prototype = {}; return new Proxy(f, manejador); }
+for (const g of ["foundry", "Hooks", "Actor", "Item", "Combatant", "ChatMessage", "Roll", "CONFIG", "game", "ui", "TextEditor", "fromUuid", "Combat", "TokenDocument", "ActiveEffect", "Macro"]) globalThis[g] = simulado();
+const modulos = recorrer(path.join(RAIZ, "module")).filter(f => f.endsWith(".mjs"));
+for (const m of modulos) { try { await import(pathToFileURL(m)); } catch (e) { fallo(`${path.relative(RAIZ, m)}: ${e.message}`); } }
+console.log(`✔ ${modulos.length} módulos`);
+
+// 2. Plantillas
+globalThis.Handlebars = Handlebars;
+globalThis.foundry = { utils: { escapeHTML: s => String(s), getProperty: (o, p) => p.split(".").reduce((a, k) => a?.[k], o) } };
+const H = await import(pathToFileURL(path.join(RAIZ, "module", "helpers.mjs")));
+H.registrarHelpersHandlebars();
+const tpl = path.join(RAIZ, "templates");
+for (const f of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) Handlebars.registerPartial(`ve-cab-${f.replace(".hbs", "")}`, fs.readFileSync(path.join(tpl, "actor", "cabeceras", f), "utf8"));
+for (const [k, f] of [["ve-lista-objetos", "lista-objetos"], ["ve-efectos", "efectos"], ["ve-recursos", "recursos"]]) Handlebars.registerPartial(k, fs.readFileSync(path.join(tpl, "actor", "parciales", `${f}.hbs`), "utf8"));
+const ctx = { parcialCabecera: "ve-cab-revisada", system: { pv: {}, ejes: {}, prog: {}, bio: {}, atributos: {}, recursos: {}, cordura: {}, batalla: {}, reserva: {}, base: {}, usos: {}, modos: {}, progresion: [{ nivel: 1 }], ventajas: [{}] },
+  amb: { reglas: {}, terminos: {}, cordura: {} }, actor: {}, item: {}, tabs: {}, objetos: {}, combate: {}, px: {}, recursos: [{ key: "a", puntos: [true] }], lista: [{ system: {} }],
+  tablas: [{ filas: [{ valores: [1] }], campos: [{}] }], botones: [{ datos: { a: 1 } }], partes: [{}], ataques: [{}], atributos: [{}], habilidades: [{}], ejes: [{ item: { system: {} } }], sel: { terminos: {}, reglas: {}, colores: {} } };
+const plantillas = recorrer(tpl).filter(f => f.endsWith(".hbs"));
+for (const f of plantillas) { try { Handlebars.compile(fs.readFileSync(f, "utf8"))(ctx); } catch (e) { fallo(`${path.relative(RAIZ, f)}: ${e.message.split("\n")[0]}`); } }
+console.log(`✔ ${plantillas.length} plantillas`);
+
+// 3. Manifiesto
+const sys = JSON.parse(fs.readFileSync(path.join(RAIZ, "system.json"), "utf8"));
+for (const f of [...sys.esmodules, ...sys.styles, ...sys.languages.map(l => l.path)]) if (!fs.existsSync(path.join(RAIZ, f))) fallo(`system.json cita ${f}, que no existe`);
+for (const p of sys.packs) if (!fs.existsSync(path.join(RAIZ, "src", "packs", p.name))) fallo(`falta la fuente del compendio ${p.name}`);
+for (const t of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) if (!sys.styles.includes(`styles/temas/${t.replace(".hbs", ".css")}`)) fallo(`el tema ${t} no tiene CSS registrado`);
+console.log(`✔ system.json (${sys.packs.length} compendios)`);
+
+// 4. Ambientaciones
+try { execFileSync(process.execPath, [path.join(RAIZ, "tools", "validar-ambientacion.mjs")], { stdio: "pipe" }); console.log("✔ ambientaciones"); }
+catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
+
+if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
+console.log("\nTodo en orden.");

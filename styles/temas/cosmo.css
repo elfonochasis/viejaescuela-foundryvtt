@@ -1,0 +1,38 @@
+/* COSMOPHOBIA — consola de carguero espacial: fósforo ámbar, rejilla técnica y franjas de riesgo. */
+.ve-tema-cosmo, body.ve-ui[data-ve-tema="cosmo"] {
+  --ve-papel: #12100b; --ve-papel-2: #0d0b07; --ve-tinta: #ffb000; --ve-tinta-suave: #a47418;
+  --ve-acento: #ff6a00; --ve-acento-2: #ffd27a; --ve-exito: #9be35b; --ve-fallo: #ff4a2a;
+  --ve-fuente-titulo: "Barlow Condensed", sans-serif; --ve-fuente-texto: "IBM Plex Mono", monospace; --ve-fuente-num: "IBM Plex Mono", monospace;
+  --ve-mayus-titulo: uppercase; --ve-tracking-titulo: .14em; --ve-radio: 0;
+  --ve-linea: rgba(255,176,0,.4); --ve-linea-suave: rgba(255,176,0,.14);
+  --ve-textura: linear-gradient(rgba(255,176,0,.05) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255,176,0,.05) 1px, transparent 1px) 0 0 / 24px 24px, radial-gradient(ellipse at center, rgba(255,176,0,.06), transparent 70%);
+}
+.ve-tema-cosmo.ve-hoja { font-size: 12.5px; }
+.ve-tema-cosmo .ve-contenido, .ve-tema-cosmo.ve-tarjeta { text-shadow: 0 0 4px rgba(255,176,0,.35); }
+.ve-tema-cosmo input, .ve-tema-cosmo select, .ve-tema-cosmo textarea { background: #070604; color: var(--ve-tinta); border-color: rgba(255,176,0,.35); }
+.ve-tema-cosmo .ve-titulo-bloque { font-weight: 600; font-size: 17px; border-bottom: 1px solid var(--ve-tinta); }
+.ve-tema-cosmo .ve-titulo-bloque::after { content: ""; flex: 0 0 34px; height: 9px; align-self: center; background: repeating-linear-gradient(-45deg, var(--ve-tinta) 0 4px, transparent 4px 8px); margin-left: auto; order: 9; }
+.ve-tema-cosmo .ve-nav { background: #070604; border-right: 1px solid var(--ve-tinta); }
+.ve-tema-cosmo .ve-nav-item { color: #8a6415; }
+.ve-tema-cosmo .ve-nav-item.active { background: var(--ve-tinta); color: #120e05; }
+.ve-tema-cosmo .ve-nav-item.active::after { display: none; }
+.ve-tema-cosmo .ve-stat { border-color: var(--ve-tinta); position: relative; }
+.ve-tema-cosmo .ve-stat::before { content: ""; position: absolute; left: -1px; top: -1px; width: 6px; height: 6px; border-left: 2px solid var(--ve-acento-2); border-top: 2px solid var(--ve-acento-2); }
+.ve-tema-cosmo .ve-carta { background: rgba(255,176,0,.04); border: 1px solid rgba(255,176,0,.35); }
+.ve-tema-cosmo button { color: var(--ve-tinta); border-color: var(--ve-tinta); font-weight: 600; }
+.ve-tema-cosmo button:hover { background: var(--ve-tinta); color: #120e05; text-shadow: none; }
+.ve-tema-cosmo .ve-pip, .ve-tema-cosmo .ve-pips i { border-radius: 0; height: 10px; border-color: var(--ve-tinta); }
+.ve-tema-cosmo .ve-pip.lleno, .ve-tema-cosmo .ve-pips i.lleno { background: var(--ve-tinta); }
+.cab-cosmo { flex-direction: column; align-items: stretch !important; gap: 0 !important; padding: 0 !important; }
+.cab-cosmo .cab-banda-sup { margin: 0; display: flex; justify-content: space-between; padding: 3px 14px; background: repeating-linear-gradient(-45deg, var(--ve-tinta) 0 10px, #120e05 10px 20px); }
+.cab-cosmo .cab-banda-sup span { background: #120e05; color: var(--ve-tinta); padding: 0 8px; font-family: var(--ve-fuente-titulo); letter-spacing: .2em; font-size: 12px; }
+.cab-cosmo .cab-fila { display: flex; gap: 14px; align-items: center; padding: 12px 16px; }
+.cab-cosmo .cab-retrato { border: 1px solid var(--ve-tinta) !important; filter: grayscale(1) sepia(1) hue-rotate(-12deg) saturate(3) brightness(.85) contrast(1.2); }
+.cab-cosmo .cab-nombre { font-family: var(--ve-fuente-titulo); font-size: 32px; font-weight: 600; text-transform: uppercase; }
+.cab-cosmo .cab-puesto { margin: 0; font-size: 11px; letter-spacing: .1em; color: var(--ve-tinta-suave); }
+.cab-cosmo .cab-calma { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--ve-fuente-titulo); letter-spacing: .2em; font-size: 11px; }
+.cab-cosmo .cab-medidor { width: 26px; height: 74px; border: 1px solid var(--ve-tinta); position: relative; background: repeating-linear-gradient(0deg, transparent 0 6px, rgba(255,176,0,.25) 6px 7px); }
+.cab-cosmo .cab-medidor i { position: absolute; left: 2px; right: 2px; bottom: 2px; background: var(--ve-tinta); box-shadow: 0 0 10px var(--ve-tinta); max-height: calc(100% - 4px); }
+.ve-tarjeta.ve-tema-cosmo { border: 1px solid var(--ve-tinta); }
+.ve-tarjeta.ve-tema-cosmo .ve-tarjeta-cabecera { border-bottom: none; padding-bottom: 8px; background: repeating-linear-gradient(-45deg, var(--ve-tinta) 0 4px, transparent 4px 8px) bottom / 100% 4px no-repeat; }
+.ve-tarjeta.ve-tema-cosmo .ve-natural { clip-path: none; background: transparent; }

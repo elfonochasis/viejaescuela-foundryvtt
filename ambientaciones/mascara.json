@@ -1,0 +1,225 @@
+{
+  "id": "mascara",
+  "nombre": "Vieja Máscara",
+  "corto": "Vieja Máscara",
+  "genero": "Superhéroes",
+  "tema": "mascara",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "Dibujante",
+    "djLargo": "Dibujante",
+    "pj": "Héroe",
+    "pjs": "Héroes",
+    "grupo": "Supergrupo",
+    "moneda": "$",
+    "asalto": "viñeta",
+    "asaltos": "viñetas",
+    "turno": "página"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -2
+      ],
+      [
+        4,
+        6,
+        -1
+      ],
+      [
+        7,
+        10,
+        0
+      ],
+      [
+        11,
+        14,
+        1
+      ],
+      [
+        15,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "ciudadano",
+        "label": "Ciudadano",
+        "hint": "Orientarse y seguir rastros en la ciudad"
+      },
+      {
+        "key": "detective",
+        "label": "Detective",
+        "hint": "Atención, buscar pistas, detalles ocultos"
+      },
+      {
+        "key": "profesor",
+        "label": "Profesor",
+        "hint": "Cultura general, idiomas, historia, ciencia"
+      },
+      {
+        "key": "ingeniero",
+        "label": "Ingeniero",
+        "hint": "Superordenadores, máquinas y programas"
+      },
+      {
+        "key": "idolo",
+        "label": "Ídolo",
+        "hint": "Fama, motivar, comprender, engañar"
+      },
+      {
+        "key": "sombra",
+        "label": "Sombra",
+        "hint": "Ocultarse, aparecer de la nada, moverse sin ser detectado"
+      }
+    ],
+    "puntos": "6",
+    "maxCreacion": 4,
+    "max": 10,
+    "porNivel": 2,
+    "porNivelNota": "+1 a dos habilidades"
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Desafiante o que requiera ritmo",
+        11
+      ],
+      [
+        "Difícil o angustiosa",
+        14
+      ],
+      [
+        "Muy difícil o bajo mucho estrés",
+        17
+      ],
+      [
+        "Al límite de lo humano",
+        20
+      ],
+      [
+        "Sobrehumana",
+        23
+      ],
+      [
+        "Difícil hasta para un héroe",
+        26
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ene",
+        "label": "Energía",
+        "abbr": "ENE"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "iniciativa": "des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "1d3+@nivel",
+    "curacionProfesor": "1d3",
+    "muerteAsaltos": 0,
+    "muerteNota": "A 0 PV caes inconsciente; una página entera así y quedas fuera de juego.",
+    "danoDesarmado": "1d3",
+    "danoArma": "1d6",
+    "efectosCriticoPifia": true,
+    "notaNiveles": "Nuevo poder a niveles 3, 6 y 9 (puede ser de otra clase: escala como nivel 1)."
+  },
+  "recursos": [
+    {
+      "key": "ene",
+      "label": "Energía",
+      "abbr": "ENE",
+      "max": "@prog.ene + 2",
+      "reinicio": "descanso",
+      "uso": "gasto",
+      "barra": true,
+      "nota": "Cada poder activo cuesta 1 de Energía."
+    }
+  ],
+  "cordura": {
+    "modo": "ninguno"
+  },
+  "estados": [
+    "inconsciente",
+    "guardia-abierta",
+    "aturdido",
+    "debilitado",
+    "poder-anulado",
+    "volando",
+    "controlado-mental",
+    "derribado"
+  ],
+  "subsistemas": {
+    "trasfondosNombrados": [
+      "Origen",
+      "Sin la máscara",
+      "Relaciones",
+      "Lema"
+    ],
+    "poderesEscalan": true,
+    "villanos": true
+  },
+  "dinero": {
+    "modo": "ninguno"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "10+@n"
+    },
+    "rangos": [
+      "Secuaz",
+      "Villano",
+      "Archienemigo"
+    ]
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

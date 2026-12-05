@@ -1,0 +1,4 @@
+<div class="ve-tarjeta ve-tema-{{tema}} ve-objeto-chat">
+  <header class="ve-tarjeta-cabecera ve-con-img"><img src="{{item.img}}" alt=""><div><h3>{{item.name}}</h3>{{#if etiquetas.length}}<p class="ve-sub">{{#each etiquetas}}{{#unless @first}} · {{/unless}}{{this}}{{/each}}</p>{{/if}}</div></header>
+  <div class="ve-texto">{{{descripcion}}}</div>
+</div>

@@ -1,0 +1,198 @@
+{
+  "id": "pulp",
+  "nombre": "Vieja Escuela Pulp!",
+  "corto": "Pulp!",
+  "genero": "Aventura pulp de los años 30",
+  "tema": "pulp",
+  "licencia": "OGL 1.0a — Ramon Balcells",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Héroe",
+    "pjs": "Héroes",
+    "grupo": "Expedición",
+    "moneda": "$"
+  },
+  "atributos": {
+    "metodo": "4d6dlx6",
+    "tabla": [
+      [
+        3,
+        3,
+        -2
+      ],
+      [
+        4,
+        6,
+        -1
+      ],
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        15,
+        17,
+        1
+      ],
+      [
+        18,
+        18,
+        2
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Percibir peligros, oír ruidos, buscar cosas ocultas"
+      },
+      {
+        "key": "comunicacion",
+        "label": "Comunicación",
+        "hint": "Influir, motivar, entenderse con otros"
+      },
+      {
+        "key": "manipulacion",
+        "label": "Manipulación",
+        "hint": "Cerraduras, mecanismos, explosivos, equipo científico"
+      },
+      {
+        "key": "erudicion",
+        "label": "Erudición",
+        "hint": "Lenguas muertas, jeroglíficos, historia"
+      },
+      {
+        "key": "subterfugio",
+        "label": "Subterfugio",
+        "hint": "Moverse en silencio, ocultarse, robar"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Seguir rastros, encontrar agua, orientarse"
+      }
+    ],
+    "puntos": "4",
+    "maxCreacion": 1,
+    "max": 5,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "pulp",
+        "label": "Puntos Pulp!",
+        "abbr": "pP!"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg+con",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "carga": "@atributos.fue.valor",
+    "iniciativa": "des",
+    "declaracionInversa": true,
+    "critico": 20,
+    "nivelMax": 5,
+    "descansoPV": "@nivel",
+    "vendas": "1d4",
+    "muerteAsaltos": 10,
+    "armasFuegoSinCompetencia": "desventaja"
+  },
+  "recursos": [
+    {
+      "key": "pulp",
+      "label": "Puntos Pulp!",
+      "abbr": "pP!",
+      "max": "@prog.pulp",
+      "reinicio": "sesion",
+      "uso": "gasto",
+      "barra": true
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "envenenado",
+    "aturdido",
+    "derribado",
+    "cegado"
+  ],
+  "subsistemas": {
+    "competenciaArmasFuego": true,
+    "objetosPulp": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "3d8*100",
+    "moneda": "$"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "10"
+    },
+    "nivelMax": 5
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

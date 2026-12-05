@@ -1,0 +1,21 @@
+{
+  "name": "vieja-escuela-tools",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de mantenimiento del sistema Vieja Escuela para Foundry VTT",
+  "scripts": {
+    "packs": "node build-packs.mjs",
+    "unpack": "node build-packs.mjs --unpack",
+    "nueva": "node nueva-ambientacion.mjs",
+    "validar": "node validar-ambientacion.mjs",
+    "comprobar": "node comprobar.mjs",
+    "capturas": "node capturas/capturar.mjs"
+  },
+  "dependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.0"
+  },
+  "devDependencies": {
+    "handlebars": "^4.7.8",
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,36 @@
+/* ¡ARRR! — carta náutica: pergamino, azul marino, latón y lacre; rosa de los vientos y doblones. */
+.ve-tema-arrr, body.ve-ui[data-ve-tema="arrr"] {
+  --ve-papel: #e8dcc0; --ve-papel-2: #dacba5; --ve-tinta: #1c2a44; --ve-tinta-suave: #5a6377;
+  --ve-acento: #7c1d1d; --ve-acento-2: #a07a2c;
+  --ve-fuente-titulo: "Pirata One", serif; --ve-fuente-texto: "IM Fell DW Pica", serif; --ve-fuente-num: "IM Fell DW Pica", serif;
+  --ve-radio: 0;
+  --ve-textura: repeating-linear-gradient(0deg, transparent 0 59px, rgba(28,42,68,.07) 59px 60px), repeating-linear-gradient(90deg, transparent 0 59px, rgba(28,42,68,.07) 59px 60px), radial-gradient(ellipse at 30% 30%, transparent 40%, rgba(120,80,20,.2) 100%);
+}
+.ve-tema-arrr.ve-hoja { font-size: 14.5px; }
+.ve-tema-arrr .ve-titulo-bloque { font-size: 22px; border-bottom: none; padding-bottom: 6px; background: linear-gradient(90deg, var(--ve-tinta), transparent) bottom / 100% 1px no-repeat; }
+.ve-tema-arrr .ve-titulo-bloque::before { content: ""; width: 16px; height: 16px; align-self: center; background: var(--ve-acento); -webkit-mask: url("../../icons/ui/rosa-vientos.svg") center / contain no-repeat; mask: url("../../icons/ui/rosa-vientos.svg") center / contain no-repeat; }
+.ve-tema-arrr .ve-nav { background: var(--ve-tinta); border-right: 4px double var(--ve-acento-2); }
+.ve-tema-arrr .ve-nav-item { color: #b8c0d0; font-size: 13px; }
+.ve-tema-arrr .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-acento); }
+.ve-tema-arrr .ve-nav-item.active::after { display: none; }
+.ve-tema-arrr .ve-stat { border: 1px solid var(--ve-tinta); border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
+.ve-tema-arrr .ve-carta { background: rgba(255,250,235,.4); border: 1px solid var(--ve-acento-2); }
+.ve-tema-arrr .ve-pip, .ve-tema-arrr .ve-pips i { border-color: var(--ve-acento-2); }
+.ve-tema-arrr .ve-pip.lleno, .ve-tema-arrr .ve-pips i.lleno { background: radial-gradient(circle at 35% 35%, #f4d77a, #a07a2c 70%); border-color: #7b5c1d; }
+.cab-arrr { padding: 14px 18px !important; overflow: hidden; }
+.cab-arrr .cab-rosa { position: absolute; right: -30px; top: -34px; width: 170px; height: 170px; opacity: .14; background: var(--ve-tinta); -webkit-mask: url("../../icons/ui/rosa-vientos.svg") center / contain no-repeat; mask: url("../../icons/ui/rosa-vientos.svg") center / contain no-repeat; transform: rotate(14deg); pointer-events: none; }
+.cab-arrr .cab-retrato { border-radius: 50%; border: 3px solid var(--ve-acento-2) !important; box-shadow: 0 0 0 2px var(--ve-tinta); filter: sepia(.4); }
+.cab-arrr .cab-rol { margin: 0; font-style: italic; color: var(--ve-acento); }
+.cab-arrr .cab-nombre { font-size: 36px; }
+.cab-arrr .cab-doblones { display: flex; gap: 3px; flex-wrap: wrap; max-width: 110px; position: relative; }
+.cab-arrr .cab-doblones i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px dashed var(--ve-acento-2); }
+.cab-arrr .cab-doblones i.on { border: 1.5px solid #7b5c1d; background: radial-gradient(circle at 35% 35%, #f9e08f, #b58a2b 65%, #7b5c1d); box-shadow: inset 0 0 0 3px rgba(255,255,255,.18); }
+.ve-tarjeta.ve-tema-arrr { border: 1px solid var(--ve-tinta); box-shadow: inset 0 0 18px rgba(120,80,20,.25); }
+.ve-tarjeta.ve-tema-arrr .ve-tarjeta-cabecera h3 { font-size: 22px; }
+.ve-tarjeta.ve-tema-arrr .ve-natural { clip-path: none; border-radius: 50%; background: var(--ve-acento); color: #f3e4c3; border-color: #4f1010; }
+.ve-tarjeta.ve-tema-arrr .ve-moneda-cara span { background: radial-gradient(circle at 35% 30%, #f9e08f, #b58a2b 65%, #7b5c1d); border-color: #7b5c1d; }
+/* La letra gótica solo para títulos: rótulos pequeños y abreviaturas en Fell, que se leen mejor */
+.ve-tema-arrr .ve-nav-item, .ve-tema-arrr button, .ve-tema-arrr .ve-stat dt, .ve-tema-arrr .ve-atributo-nombre abbr,
+.ve-tema-arrr .cab-datos label > span, .ve-tema-arrr .ve-recurso-nombre abbr, .ve-tema-arrr .ve-subtitulo,
+.ve-tema-arrr .ve-bio-campos label, .ve-tema-arrr .ve-fila-campos label, .ve-tema-arrr .ve-eje-label { font-family: "IM Fell DW Pica", serif; }
+.ve-tema-arrr .ve-atributo-nombre abbr { font-size: 17px; letter-spacing: .08em; }

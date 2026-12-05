@@ -1,0 +1,33 @@
+/* SALVAJE OESTE — cartel de «Se busca»: tipos de madera, sepia y clavos en las esquinas. */
+.ve-tema-oeste, body.ve-ui[data-ve-tema="oeste"] {
+  --ve-papel: #e9d8b4; --ve-papel-2: #dcc597; --ve-tinta: #2a1a0e; --ve-tinta-suave: #6b4f33;
+  --ve-acento: #8a3b12; --ve-acento-2: #4f5a3a;
+  --ve-fuente-titulo: "Rye", serif; --ve-fuente-texto: "Old Standard TT", serif; --ve-fuente-num: "Old Standard TT", serif;
+  --ve-tracking-titulo: .03em; --ve-radio: 0;
+  --ve-textura: radial-gradient(ellipse at center, transparent 55%, rgba(90,50,10,.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.ve-tema-oeste .ve-titulo-bloque { justify-content: center; text-align: center; border-bottom: none; position: relative; font-size: 18px; }
+.ve-tema-oeste .ve-titulo-bloque::before, .ve-tema-oeste .ve-titulo-bloque::after { content: "✦"; color: var(--ve-acento); font-size: 11px; }
+.ve-tema-oeste .ve-titulo-bloque .ve-acciones-titulo { position: absolute; right: 0; }
+.ve-tema-oeste .ve-nav { background: #3b2616 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='300'><filter id='m'><feTurbulence baseFrequency='.02 .6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 0 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"); border-right: 3px solid #1a0f07; }
+.ve-tema-oeste .ve-nav-item { color: #d8c39a; font-size: 10px; }
+.ve-tema-oeste .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-acento); }
+.ve-tema-oeste .ve-nav-item.active::after { display: none; }
+.ve-tema-oeste .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 0; }
+.ve-tema-oeste .ve-stat dt { font-family: "Old Standard TT", serif; text-transform: uppercase; letter-spacing: .12em; }
+.ve-tema-oeste .ve-pip, .ve-tema-oeste .ve-pips i { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); border-radius: 0; border: none; background: color-mix(in srgb, var(--ve-tinta) 25%, transparent); }
+.ve-tema-oeste .ve-pip.lleno, .ve-tema-oeste .ve-pips i.lleno { background: #b08a2c; }
+.cab-oeste { flex-direction: column; align-items: center !important; gap: 0 !important; padding: 12px 18px 8px !important; text-align: center; }
+.cab-oeste::before, .cab-oeste::after { content: ""; position: absolute; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #a8a8a8, #3a3a3a); }
+.cab-oeste::before { left: 8px; } .cab-oeste::after { right: 8px; }
+.cab-oeste .cab-se-busca { margin: 0; font-family: "Rye", serif; font-size: 34px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; }
+.cab-oeste .cab-cartel { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; }
+.cab-oeste .cab-retrato { width: 100px !important; height: 110px !important; border: 3px solid var(--ve-tinta) !important; filter: sepia(.8) contrast(1.2) brightness(.95); }
+.cab-oeste .cab-nombre { font-family: "Rye", serif; font-size: 28px; text-align: left; }
+.cab-oeste .cab-alias { margin: 0; font-style: italic; }
+.cab-oeste .cab-recompensa { margin: 6px 0 0; font-family: "Rye", serif; font-size: 18px; color: var(--ve-acento); border-top: 2px solid var(--ve-tinta); border-bottom: 2px solid var(--ve-tinta); padding: 2px 16px; }
+.cab-oeste .cab-recompensa input { width: 60px; background: transparent; border: none; font-family: "Rye", serif; font-size: 20px; color: var(--ve-acento); }
+.ve-tarjeta.ve-tema-oeste { border: 2px solid var(--ve-tinta); text-align: left; }
+.ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera { text-align: center; border-bottom: 2px solid var(--ve-tinta); }
+.ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera h3 { text-transform: uppercase; }
+.ve-tarjeta.ve-tema-oeste .ve-natural { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }

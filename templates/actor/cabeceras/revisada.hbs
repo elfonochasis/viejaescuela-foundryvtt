@@ -1,0 +1,14 @@
+<div class="cab cab-revisada">
+  <figure class="cab-retrato"><img src="{{actor.img}}" alt="" data-action="cambiarImagen"><figcaption>{{#each ejes}}{{#if item}}<span>{{item.name}}</span>{{/if}}{{/each}}</figcaption></figure>
+  <div class="cab-cuerpo">
+    <p class="cab-capitular">{{ve-default t.pj "Aventurero"}} de nivel {{nivelRomano}}</p>
+    <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">
+    <div class="cab-filete"></div>
+    <div class="cab-datos">
+      <label class="cab-pv"><span>Puntos de vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+      <label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
+      <label><span>PX</span><input type="number" name="system.px" value="{{system.px}}"></label>
+      <label><span>DEF</span><b class="cab-valor">{{system.def}}</b></label>
+    </div>
+  </div>
+</div>

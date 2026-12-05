@@ -1,0 +1,171 @@
+import { SYSTEM_ID, RUTA, escapar, evaluar, degradarDado, firmar, normalizar, ABREV_ATRIBUTO } from "../helpers.mjs";
+import { deItem } from "../config/registry.mjs";
+import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
+
+const renderTemplate = foundry.applications.handlebars.renderTemplate;
+
+export class VEItem extends Item {
+  get amb() {
+    return deItem(this);
+  }
+
+  async _preCreate(data, options, user) {
+    if ((await super._preCreate(data, options, user)) === false) return false;
+    if (!this.getFlag(SYSTEM_ID, "ambientacion") && !this.parent) {
+      this.updateSource({ [`flags.${SYSTEM_ID}.ambientacion`]: game.settings.get(SYSTEM_ID, "ambientacion") });
+    }
+  }
+
+  /** Muestra el objeto en el chat con su descripción. */
+  async mostrar() {
+    const amb = this.amb;
+    const descripcion = await foundry.applications.ux.TextEditor.implementation.enrichHTML(this.system.descripcion ?? "", { relativeTo: this });
+    const content = await renderTemplate(`${RUTA}/templates/chat/objeto.hbs`, { tema: amb.tema, item: this, descripcion, etiquetas: this.etiquetas() });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.parent }), content, flags: { [SYSTEM_ID]: { tipo: "objeto" } } });
+  }
+
+  etiquetas() {
+    const s = this.system;
+    const t = [];
+    switch (this.type) {
+      case "arma":
+        t.push(s.tipo === "dis" ? "Distancia" : "Cuerpo a cuerpo", `Daño ${s.dano}`);
+        if (s.alcance) t.push(`${s.alcance} m`);
+        if (s.trabado) t.push(`Trabado ${s.trabado === 1 ? "1" : "1-" + s.trabado}`);
+        if (s.defensaBono) t.push(`Def. +${s.defensaBono}`);
+        if (s.categoria) t.push(s.categoria);
+        break;
+      case "armadura": t.push(`Def. +${s.def}`, s.tipo); break;
+      case "talento":
+        if (s.restriccion) t.push(s.restriccion);
+        if (s.coste?.recurso) t.push(`Coste ${s.coste.cantidad} ${s.coste.recurso.toUpperCase()}`);
+        if (s.usos?.max) t.push(`${s.usos.valor}/${s.usos.max} por ${s.usos.reinicio || "uso"}`);
+        if (s.critico) t.push(`Crítico ${s.critico}-20`);
+        break;
+      case "poder":
+        if (s.coste?.cantidad) t.push(`${s.coste.cantidad} ${s.coste.recurso.toUpperCase()}`);
+        if (s.dano) t.push(`${s.curacion ? "Cura" : "Daño"} ${s.dano}`);
+        if (s.clase) t.push(s.clase);
+        if (s.cordura?.dificultad) t.push(`Cordura ${s.cordura.dificultad}+ (${s.cordura.perdida})`);
+        break;
+      case "equipo":
+        if (s.dadoUso) t.push(`Dado de uso ${s.dadoUso}`);
+        if (s.cura) t.push(`Cura ${s.cura}`);
+        if (s.precio) t.push(s.precio);
+        break;
+      case "implante": t.push(s.alma ? `−${s.alma} Alma` : "Sin coste de Alma"); if (s.averiado) t.push("Averiado"); break;
+    }
+    return t.filter(Boolean);
+  }
+
+  /** Acción principal desde la hoja. */
+  async usar(event) {
+    const actor = this.parent;
+    switch (this.type) {
+      case "arma": {
+        const { atacar } = await import("../dice/ataque.mjs");
+        return atacar(actor, this, { event });
+      }
+      case "equipo":
+        if (this.system.dadoUso) return this.tirarDadoUso();
+        if (this.system.cura && actor) {
+          const { total } = await tirarSimple({ actor, formula: this.system.cura, titulo: this.name, subtitulo: "Curación" });
+          await actor.curar(total, { motivo: this.name });
+          if (this.system.cantidad > 0) await this.update({ "system.cantidad": this.system.cantidad - 1 });
+          return;
+        }
+        return this.mostrar();
+      case "talento": return this.usarTalento(event);
+      case "poder": return this.usarPoder(event);
+      default: return this.mostrar();
+    }
+  }
+
+  async usarTalento() {
+    const actor = this.parent;
+    const s = this.system;
+    if (s.accion === "transferirEsencia") return actor.transferirEsencia();
+    if (s.usos?.max > 0) {
+      if (s.usos.valor <= 0) return ui.notifications.warn(`${this.name}: no quedan usos.`);
+      await this.update({ "system.usos.valor": s.usos.valor - 1 });
+    }
+    if (s.coste?.recurso && s.coste.cantidad) {
+      const ok = await actor.gastarRecurso(s.coste.recurso, s.coste.cantidad);
+      if (!ok) return;
+    }
+    if (s.manoDelMuerto && actor) {
+      // Afortunado: 3d20 y guardar los dos mejores
+      const r = await new Roll("3d20").evaluate();
+      const v = r.dice[0].results.map(x => x.result).sort((a, b) => b - a).slice(0, 2);
+      await actor.update({ "system.estado.manoDelMuerto": v });
+      await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${this.name}: guardas ${v.join(" y ")}` });
+      return;
+    }
+    return this.mostrar();
+  }
+
+  async usarPoder(event) {
+    const actor = this.parent;
+    const s = this.system;
+    const amb = this.amb;
+    if (s.activo && s.coste?.recurso && s.coste.cantidad) {
+      const ok = await actor.gastarRecurso(s.coste.recurso, s.coste.cantidad);
+      if (!ok) return;
+    }
+    const datos = actor?.system?.datosFormula ?? {};
+    const notas = [];
+    if (s.escala === "fmag" && actor?.system?.prog?.fmag) notas.push(`Fuerza mágica: ${actor.system.prog.fmag} por cada POD invertido.`);
+    if (amb.reglas?.salvacionConjuro) notas.push(`Salvación de los objetivos: Instintos contra ${10 + (actor?.system?.nivel ?? 1)}.`);
+    // Prueba de poder (Vieja Estrella) o ataque mental (Vieja Máscara)
+    if (s.tipo === "mistico" && actor) {
+      const at = s.atributo || "sab";
+      await tirarPrueba({
+        actor, tipo: "poder", titulo: this.name, subtitulo: "Prueba de Poder", event, notas,
+        partes: [{ etiqueta: "POD", valor: Number(actor.system.prog?.pod) || 0, siempre: true }, { etiqueta: ABREV_ATRIBUTO[at], valor: actor.system.mods[at], siempre: true }],
+        ambitos: ["poder"]
+      });
+    } else if (s.ataque === "mental" && actor) {
+      const objetivo = [...game.user.targets][0]?.actor;
+      const dc = objetivo ? 10 + (objetivo.system.mods?.sab ?? 0) : null;
+      const r = await tirarPrueba({
+        actor, tipo: "poder", titulo: this.name, subtitulo: "Ataque mental", event, dificultad: dc, notas,
+        partes: [{ etiqueta: "ATQ", valor: actor.system.atq, siempre: true }, { etiqueta: "INT", valor: actor.system.mods.int, siempre: true }],
+        botones: s.dano ? [{ accion: "danoFormula", etiqueta: "Daño mental", datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "cerebro" }] : []
+      });
+    } else if (s.ataque === "dis" && actor) {
+      await tirarPrueba({
+        actor, tipo: "ataque", titulo: this.name, subtitulo: "Poder a distancia", event,
+        dificultad: [...game.user.targets][0]?.actor?.system?.def ?? null,
+        partes: [{ etiqueta: "ATQ", valor: actor.system.atqDis, siempre: true }], ambitos: ["ataque:dis"],
+        botones: [{ accion: "danoFormula", etiqueta: "Daño", datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "fuego" }]
+      });
+    } else if (s.dano && actor) {
+      const formula = String(s.dano).replace(/@nivel/g, actor.system.nivel ?? 1);
+      const { total } = await tirarSimple({ actor, formula, titulo: this.name, subtitulo: s.curacion ? "Curación" : "Daño", notas,
+        botones: s.curacion ? [] : [{ accion: "aplicarDanoTotal", etiqueta: "Aplicar a objetivos", datos: {}, icono: "espadas" }] });
+      if (s.curacion) await actor.curar(total, { motivo: this.name });
+    } else {
+      await this.mostrar();
+    }
+    // Magia peligrosa: prueba de cordura
+    if (s.cordura?.dificultad && actor) await actor.pruebaCordura({ dificultad: s.cordura.dificultad, perdida: s.cordura.perdida, origen: `Lanzar ${this.name}` });
+  }
+
+  /** Dado de uso: con 1-2 baja un escalón; con d4 y 1-2, se agota. */
+  async tirarDadoUso() {
+    const dado = this.system.dadoUso;
+    if (!dado) return;
+    const roll = await new Roll(`1${dado}`).evaluate();
+    let texto = `Sigue en ${dado}.`;
+    let agotado = false;
+    if (roll.total <= 2) {
+      const nuevo = degradarDado(dado);
+      if (nuevo) texto = `Baja a ${nuevo}.`;
+      else { texto = "¡Agotado!"; agotado = true; }
+      await this.update({ "system.dadoUso": nuevo });
+    }
+    const amb = this.amb;
+    const content = `<div class="ve-tarjeta ve-tema-${amb.tema} ve-dado-uso"><header class="ve-tarjeta-cabecera"><h3>${escapar(this.name)}</h3><p class="ve-sub">Dado de uso ${dado}</p></header>${await roll.render()}<p class="ve-veredicto ${agotado ? "fallo" : roll.total <= 2 ? "aviso" : "exito"}">${texto}</p></div>`;
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.parent }), content, rolls: [roll] });
+  }
+}

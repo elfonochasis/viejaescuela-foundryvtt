@@ -1,0 +1,235 @@
+{
+  "id": "ciudad",
+  "nombre": "Vieja Ciudad",
+  "corto": "Vieja Ciudad",
+  "genero": "Fantasía urbana noir",
+  "tema": "ciudad",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Personaje",
+    "pjs": "Personajes",
+    "grupo": "Alianza",
+    "moneda": "$",
+    "asalto": "asalto (3 s)"
+  },
+  "atributos": {
+    "metodo": "4d6dlx6",
+    "tabla": [
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        4,
+        5,
+        -2
+      ],
+      [
+        6,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        18,
+        3
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "ratero",
+        "label": "Ratero",
+        "hint": "Mercado negro, esconder cosas, dedos rápidos"
+      },
+      {
+        "key": "politico",
+        "label": "Político",
+        "hint": "Seducir, engañar, sacar información"
+      },
+      {
+        "key": "manitas",
+        "label": "Manitas",
+        "hint": "Montar, reparar y operar máquinas"
+      },
+      {
+        "key": "ciudadano",
+        "label": "Ciudadano",
+        "hint": "Moverse por las calles: zonas, comercios, rutas y volante"
+      },
+      {
+        "key": "ocultista",
+        "label": "Ocultista",
+        "hint": "Saber esotérico y olfato para lo sobrenatural"
+      },
+      {
+        "key": "veterano",
+        "label": "Veterano",
+        "hint": "Vida a la intemperie, fuera del asfalto"
+      }
+    ],
+    "puntos": "6",
+    "maxCreacion": 2,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ],
+    "exitoParcial": true
+  },
+  "ejes": [
+    {
+      "key": "esencia",
+      "label": "Esencia",
+      "principal": true,
+      "nota": "Lo que eres"
+    },
+    {
+      "key": "mascara",
+      "label": "Máscara",
+      "nota": "Quién finges ser"
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      },
+      {
+        "key": "def",
+        "label": "Defensa",
+        "abbr": "DEF"
+      },
+      {
+        "key": "pod",
+        "label": "Poder máximo",
+        "abbr": "POD"
+      },
+      {
+        "key": "fmag",
+        "label": "Fuerza mágica",
+        "abbr": "F.MÁG",
+        "tipo": "dado"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "pvBase+con",
+    "pvSubida": "eje",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "7+@nivel",
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "muerteAsaltos": 10,
+    "selectorFuego": true,
+    "encasquillar": 1,
+    "dadoMunicion": true,
+    "notaNiveles": "Nuevo poder a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10. Aumento de PV de la Máscara a 3, 5, 7 y 9."
+  },
+  "recursos": [
+    {
+      "key": "pod",
+      "label": "Poder",
+      "abbr": "POD",
+      "max": "@prog.pod",
+      "reinicio": "nunca",
+      "uso": "gasto",
+      "barra": true,
+      "nota": "Cada Esencia recupera POD a su manera: sangre, tótem, canalización o pactos."
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6,
+    "danoMental": true
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "encasquillado",
+    "sangrando",
+    "abstinencia",
+    "transformado",
+    "cobertura-parcial",
+    "aturdido"
+  ],
+  "subsistemas": {
+    "grupo": {
+      "tipo": "alianza",
+      "recurso": "Puntos de Alianza",
+      "abbr": "PA"
+    },
+    "selectorFuego": true,
+    "dadoMunicion": true,
+    "poderesNegociados": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "2d8*100",
+    "moneda": "$"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "6+2*@n",
+      "def": "10+@n"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

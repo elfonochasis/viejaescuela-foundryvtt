@@ -1,0 +1,68 @@
+<div class="ve-dialogo-tirada ve-tema-{{tema}}">
+  {{#if partes.length}}
+  <ul class="ve-partes">{{#each partes}}<li><span>{{etiqueta}}</span><b>{{txt}}</b></li>{{/each}}</ul>
+  {{/if}}
+
+  <div class="form-group">
+    <label>Dificultad</label>
+    <div class="form-fields">
+      <input type="number" name="dificultad" value="{{opciones.dificultad}}" placeholder="—">
+      <select class="ve-escala">
+        <option value="">Escala…</option>
+        {{#each escala}}<option value="{{this.[1]}}">{{this.[1]}}+ · {{this.[0]}}</option>{{/each}}
+      </select>
+    </div>
+  </div>
+
+  {{#if atributos.length}}
+  <div class="form-group">
+    <label>Sumar atributo</label>
+    <select name="atributo"><option value="">—</option>{{#each atributos}}<option value="{{key}}" {{#if sel}}selected{{/if}}>{{label}} ({{mod}})</option>{{/each}}</select>
+  </div>
+  {{/if}}
+
+  {{#unless amb.reglas.trasfondoSinBono}}
+  <div class="form-group">
+    <label>Trasfondo</label>
+    <select name="trasfondo">
+      <option value="0">No aplica</option>
+      <option value="+2">Relacionado: +2</option>
+      <option value="ventaja">Muy relacionado: ventaja</option>
+      <option value="-2">Le perjudica: −2</option>
+      <option value="desventaja">Le perjudica mucho: desventaja</option>
+    </select>
+  </div>
+  {{#if trasfondos.length}}<p class="ve-chips">{{#each trasfondos}}<span class="ve-chip">{{this}}</span>{{/each}}</p>{{/if}}
+  {{/unless}}
+
+  {{#if sug.length}}
+  <fieldset class="ve-sugerencias">
+    <legend>Talentos y rasgos</legend>
+    {{#each sug}}
+    <label class="ve-check"><input type="checkbox" name="sug.{{id}}" {{#if siempre}}checked{{/if}}> <strong>{{item}}</strong>: {{efecto}}{{#if condicion}} <span class="hint">({{condicion}})</span>{{/if}}</label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
+  {{#if estados.length}}
+  <fieldset class="ve-sugerencias ve-estados-dialogo">
+    <legend>Estados</legend>
+    {{#each estados}}<p>{{etiqueta}}: <strong>{{efecto}}</strong></p>{{/each}}
+    <label class="ve-check"><input type="checkbox" name="ignorarEstados"> Ignorar estados</label>
+  </fieldset>
+  {{/if}}
+
+  <div class="form-group">
+    <label>Modificador</label>
+    <input type="number" name="mod" value="0" step="1">
+  </div>
+
+  {{#if mano.length}}
+  <div class="form-group">
+    <label>Valor guardado</label>
+    <select name="mano"><option value="">Tirar el dado</option>{{#each mano}}<option value="{{this}}">Usar {{this}}</option>{{/each}}</select>
+  </div>
+  {{/if}}
+
+  {{{extraHtml}}}
+</div>

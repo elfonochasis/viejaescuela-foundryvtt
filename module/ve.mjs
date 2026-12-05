@@ -1,0 +1,174 @@
+/**
+ * Vieja Escuela — sistema para Foundry VTT (v13-v14).
+ * Un núcleo de reglas común y catorce ambientaciones descritas como datos.
+ */
+import { SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.mjs";
+import { registrarAjustes, ajuste } from "./config/settings.mjs";
+import { activa, obtener, todas, deActor, invalidarCache } from "./config/registry.mjs";
+import { ESTADOS, ORDEN_AMBIENTACIONES } from "./config/ambientaciones.mjs";
+import { PersonajeData, PnjData, VehiculoData, GrupoData } from "./data/actor.mjs";
+import { ClaseData, TalentoData, PoderData, ArmaData, ArmaduraData, EquipoData, ImplanteData, RasgoData } from "./data/item.mjs";
+import { VEActor } from "./documents/actor.mjs";
+import { VEItem } from "./documents/item.mjs";
+import { VECombatant, registrarGanchosCombate } from "./documents/combat.mjs";
+import { HojaPersonaje } from "./sheets/personaje.mjs";
+import { HojaPnj, HojaVehiculo, HojaGrupo } from "./sheets/otros.mjs";
+import { HojaObjeto } from "./sheets/item.mjs";
+import { registrarChat, registrarSocket } from "./chat.mjs";
+import { ForjaAmbientaciones } from "./apps/forja.mjs";
+import { finDeSesion } from "./apps/sesion.mjs";
+import { TEMAS as TEMAS_DISPONIBLES } from "./config/temas.mjs";
+
+const TEMAS = Object.keys(TEMAS_DISPONIBLES);
+
+Hooks.once("init", async () => {
+  console.log(`${SYSTEM_ID} | Inicializando Vieja Escuela`);
+  registrarAjustes();
+  registrarHelpersHandlebars();
+  const amb = activa();
+
+  CONFIG.Actor.documentClass = VEActor;
+  CONFIG.Item.documentClass = VEItem;
+  CONFIG.Combatant.documentClass = VECombatant;
+  Object.assign(CONFIG.Actor.dataModels, { personaje: PersonajeData, pnj: PnjData, vehiculo: VehiculoData, grupo: GrupoData });
+  Object.assign(CONFIG.Item.dataModels, {
+    clase: ClaseData, talento: TalentoData, poder: PoderData, arma: ArmaData, armadura: ArmaduraData, equipo: EquipoData, implante: ImplanteData, rasgo: RasgoData
+  });
+  CONFIG.Actor.trackableAttributes = {
+    personaje: { bar: ["pv"], value: ["nivel", "px"] },
+    pnj: { bar: ["pv"], value: ["nivel", "def"] },
+    vehiculo: { bar: ["aguante", "tripulacion"], value: ["velocidad"] },
+    grupo: { bar: ["reserva"], value: [] }
+  };
+  CONFIG.Combat.initiative = { formula: "1d20", decimals: 2 };
+
+  // Estados de la ambientación activa (con su mecánica en el motor de tiradas)
+  const ids = new Set(["incapacitado", "guardia-abierta", ...(amb.estados ?? [])]);
+  CONFIG.statusEffects = [...ids].filter(id => ESTADOS[id]).map(id => ({ id, name: ESTADOS[id].label, img: `${RUTA}/icons/estados/${id}.svg` }));
+  CONFIG.specialStatusEffects.DEFEATED = amb.estados?.includes("inconsciente") ? "inconsciente" : "incapacitado";
+
+  // Hojas
+  const DSC = foundry.applications.apps.DocumentSheetConfig;
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaPersonaje, { types: ["personaje"], makeDefault: true, label: "Vieja Escuela: personaje" });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaPnj, { types: ["pnj"], makeDefault: true, label: "Vieja Escuela: PNJ" });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaVehiculo, { types: ["vehiculo"], makeDefault: true, label: "Vieja Escuela: vehículo" });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaGrupo, { types: ["grupo"], makeDefault: true, label: "Vieja Escuela: grupo" });
+  DSC.registerSheet(Item, SYSTEM_ID, HojaObjeto, { makeDefault: true, label: "Vieja Escuela: objeto" });
+
+  // Plantillas y parciales
+  const parciales = Object.fromEntries(TEMAS.map(t => [`ve-cab-${t}`, `${RUTA}/templates/actor/cabeceras/${t}.hbs`]));
+  Object.assign(parciales, {
+    "ve-lista-objetos": `${RUTA}/templates/actor/parciales/lista-objetos.hbs`,
+    "ve-efectos": `${RUTA}/templates/actor/parciales/efectos.hbs`,
+    "ve-recursos": `${RUTA}/templates/actor/parciales/recursos.hbs`
+  });
+  await foundry.applications.handlebars.loadTemplates(parciales);
+  await foundry.applications.handlebars.loadTemplates([
+    `${RUTA}/templates/chat/prueba.hbs`, `${RUTA}/templates/chat/dano.hbs`, `${RUTA}/templates/chat/simple.hbs`, `${RUTA}/templates/dialogos/tirada.hbs`
+  ]);
+
+  registrarGanchosCombate();
+  registrarChat();
+
+  game.viejaEscuela = {
+    ambientacion: activa, obtener, todas, deActor,
+    forja: () => new ForjaAmbientaciones().render(true),
+    finDeSesion,
+    usarObjeto: async (uuid) => (await fromUuid(uuid))?.usar?.(),
+    tirarTabla: async (nombre, actor = null) => (await import("./dice/cordura.mjs")).tirarTablaAmb(actor ? deActor(actor) : activa(), nombre, { actor })
+  };
+});
+
+Hooks.once("setup", () => {
+  invalidarCache();
+  aplicarTema();
+});
+
+Hooks.once("ready", async () => {
+  registrarSocket();
+  // Bienvenida para el DJ con accesos directos
+  if (game.user.isGM && ajuste("versionBienvenida") !== game.system.version) {
+    const amb = activa();
+    await ChatMessage.create({
+      whisper: [game.user.id], speaker: { alias: "Vieja Escuela" },
+      content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>Vieja Escuela ${game.system.version}</h3><p class="ve-sub">Ambientación activa: ${escapar(amb.nombre)}</p></header>
+        <ul class="ve-notas"><li>Cambia de juego en <em>Configurar ajustes → Vieja Escuela</em>.</li><li>Cada juego tiene sus compendios en la carpeta «Vieja Escuela».</li>
+        <li>Desde el directorio de actores: <strong>Forja</strong> (crear o adaptar ambientaciones) y <strong>Fin de sesión</strong> (PX y recursos).</li>
+        <li>Clic en un atributo, habilidad o arma para tirar · Mayús: sin diálogo · Ctrl: ventaja · Alt: desventaja.</li></ul></div>`
+    });
+    await game.settings.set(SYSTEM_ID, "versionBienvenida", game.system.version);
+  }
+});
+
+/** Aplica tipografía y paleta de la ambientación activa a toda la interfaz. */
+function aplicarTema() {
+  const amb = activa();
+  document.body.dataset.veTema = amb.tema;
+  document.body.dataset.veAmb = amb.id;
+  if (ajuste("temaInterfaz") !== false) document.body.classList.add("ve-ui");
+  // Colores personalizados de ambientaciones creadas con la Forja
+  const reglas = [];
+  for (const a of Object.values(todas())) {
+    const c = a.colores;
+    if (!c || a.integrada !== false) continue;
+    const v = [];
+    if (c.papel) v.push(`--ve-papel:${c.papel}`);
+    if (c.tinta) v.push(`--ve-tinta:${c.tinta}`);
+    if (c.acento) v.push(`--ve-acento:${c.acento}`);
+    if (c.acento2) v.push(`--ve-acento-2:${c.acento2}`);
+    if (v.length) reglas.push(`.ve-amb-${a.id}, body[data-ve-amb="${a.id}"].ve-ui{${v.join(";")}}`);
+  }
+  let st = document.getElementById("ve-colores-personalizados");
+  if (!st) { st = document.createElement("style"); st.id = "ve-colores-personalizados"; document.head.append(st); }
+  st.textContent = reglas.join("\n");
+}
+
+// Accesos directos del DJ en el directorio de actores
+Hooks.on("renderActorDirectory", (app, html) => {
+  if (!game.user.isGM) return;
+  const raiz = html instanceof HTMLElement ? html : html[0];
+  if (raiz.querySelector(".ve-atajos")) return;
+  const barra = document.createElement("div");
+  barra.className = "ve-atajos";
+  barra.innerHTML = `<button type="button" data-ve="forja"><i class="fa-solid fa-hammer"></i> Forja</button><button type="button" data-ve="sesion"><i class="fa-solid fa-moon"></i> Fin de sesión</button>`;
+  barra.querySelector('[data-ve="forja"]').addEventListener("click", () => game.viejaEscuela.forja());
+  barra.querySelector('[data-ve="sesion"]').addEventListener("click", () => finDeSesion());
+  const destino = raiz.querySelector(".directory-header") ?? raiz.querySelector("header") ?? raiz;
+  destino.append(barra);
+});
+
+// Las hojas de actor añaden la clase de la ambientación (para colores personalizados)
+Hooks.on("renderHojaActorVE", () => {});
+
+// Arrastrar un objeto de una hoja a la barra de macros
+Hooks.on("hotbarDrop", (bar, data, slot) => {
+  if (data.type !== "Item" || !data.uuid || data.uuid.startsWith("Compendium")) return;
+  (async () => {
+    const item = await fromUuid(data.uuid);
+    if (!item?.parent) return;
+    const command = `game.viejaEscuela.usarObjeto("${data.uuid}");`;
+    let macro = game.macros.find(m => m.command === command);
+    macro ??= await Macro.create({ name: `${item.parent.name}: ${item.name}`, type: "script", img: item.img, command });
+    game.user.assignHotbarMacro(macro, slot);
+  })();
+  return false;
+});
+
+// Al cambiar la ambientación de un actor concreto, su hoja se reabre con el nuevo tema
+Hooks.on("updateActor", (actor, changes) => {
+  if (foundry.utils.hasProperty(changes, "system.ambientacion") && actor.sheet?.rendered) {
+    actor.sheet.close().then(() => actor.sheet.render(true));
+  }
+});
+
+// Las fichas de tokens de PNJ con PV por dados: tirar al colocarlas (opcional, solo si el máximo es 0)
+Hooks.on("createToken", async (token, options, userId) => {
+  if (game.user.id !== userId || !game.user.isGM) return;
+  const a = token.actor;
+  if (a?.type !== "pnj" || token.actorLink) return;
+  const S = a.system;
+  if (S.pv.formula && /d\d/.test(S.pv.formula)) {
+    const r = await new Roll(S.pv.formula).evaluate();
+    await a.update({ "system.pv.max": r.total, "system.pv.valor": r.total });
+  }
+});

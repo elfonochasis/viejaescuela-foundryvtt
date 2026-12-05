@@ -1,0 +1,52 @@
+import { SYSTEM_ID, escapar } from "../helpers.mjs";
+import { ajuste } from "../config/settings.mjs";
+
+export class VECombatant extends Combatant {
+  /** Cada actor calcula su propia fórmula (orden por DES, d20+DES, DES+nivel, iniciativa fija…). */
+  _getInitiativeFormula() {
+    return this.actor?.system?.iniciativaFormula || super._getInitiativeFormula();
+  }
+}
+
+/** Ganchos de combate: guardia abierta, cuenta atrás de agonía, limpieza al acabar. */
+export function registrarGanchosCombate() {
+  Hooks.on("updateCombat", async (combat, changed) => {
+    if (!game.users.activeGM?.isSelf) return;
+    if (!("turn" in changed) && !("round" in changed)) return;
+    // Al empezar el turno de un combatiente, se recompone de la pifia
+    const actual = combat.combatant?.actor;
+    if (actual?.statuses?.has("guardia-abierta") && ajuste("guardiaAbierta")) {
+      await actual.toggleStatusEffect("guardia-abierta", { active: false }).catch(() => null);
+    }
+    if (actual?.statuses?.has("apuntando")) await actual.toggleStatusEffect("apuntando", { active: false }).catch(() => null);
+    // Cuenta atrás de agonía al cambiar de asalto
+    if ("round" in changed && ajuste("cuentaAtras")) {
+      for (const c of combat.combatants) {
+        const a = c.actor;
+        if (!a || a.type !== "personaje") continue;
+        const ag = a.system.estado?.agonia;
+        if (ag === null || ag === undefined || a.system.pv.valor > 0 || a.system.estado.estabilizado) continue;
+        const resto = ag - 1;
+        await a.update({ "system.estado.agonia": resto });
+        const amb = a.amb;
+        const txt = resto > 0
+          ? `<strong>${escapar(a.name)}</strong> se desangra: le quedan <strong>${resto}</strong> ${amb.terminos?.asaltos ?? "asaltos"} para recibir ayuda.`
+          : `<strong>${escapar(a.name)}</strong> no ha recibido ayuda a tiempo. ${amb.reglas?.muerteNota ?? "Ha muerto."}`;
+        await ChatMessage.create({ content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini ve-alerta"><p>${txt}</p></div>`, speaker: { alias: amb.terminos?.dj ?? "DJ" } });
+      }
+    }
+  });
+
+  Hooks.on("deleteCombat", async (combat) => {
+    if (!game.users.activeGM?.isSelf) return;
+    for (const c of combat.combatants) {
+      const a = c.actor;
+      if (!a) continue;
+      if (a.type === "personaje" && a.system.estado?.vendasUsadas) await a.update({ "system.estado.vendasUsadas": false });
+      for (const it of a.items) {
+        if (it.type === "talento" && it.system.usos.reinicio === "combate" && it.system.usos.valor < it.system.usos.max) await it.update({ "system.usos.valor": it.system.usos.max });
+      }
+      for (const s of ["guardia-abierta", "apuntando", "arma-trabada", "encasquillado"]) if (a.statuses?.has(s)) await a.toggleStatusEffect(s, { active: false }).catch(() => null);
+    }
+  });
+}

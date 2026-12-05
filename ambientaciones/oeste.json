@@ -1,0 +1,237 @@
+{
+  "id": "oeste",
+  "nombre": "Vieja Escuela: Salvaje Oeste",
+  "corto": "Salvaje Oeste",
+  "genero": "Western",
+  "tema": "oeste",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Personaje",
+    "pjs": "Personajes",
+    "grupo": "Banda",
+    "moneda": ""
+  },
+  "atributos": {
+    "metodo": "4d6dlx6",
+    "tabla": [
+      [
+        3,
+        3,
+        -2
+      ],
+      [
+        4,
+        6,
+        -1
+      ],
+      [
+        7,
+        14,
+        0
+      ],
+      [
+        15,
+        17,
+        1
+      ],
+      [
+        18,
+        18,
+        2
+      ]
+    ],
+    "repetirSi": "ningún 15+ o suma de modificadores negativa"
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Observar, percibir y reaccionar"
+      },
+      {
+        "key": "comunicacion",
+        "label": "Comunicación",
+        "hint": "Dialogar, convencer, oratoria"
+      },
+      {
+        "key": "manipulacion",
+        "label": "Manipulación",
+        "hint": "Maña, precisión y habilidad manual"
+      },
+      {
+        "key": "erudicion",
+        "label": "Erudición",
+        "hint": "Cultura, conocimientos, educación"
+      },
+      {
+        "key": "subterfugio",
+        "label": "Subterfugio",
+        "hint": "Sigilo, robo, actuar sin ser visto"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Rastrear, cazar, sobrevivir"
+      }
+    ],
+    "puntos": "4",
+    "maxCreacion": 1,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 10,
+    "escala": [
+      [
+        "Fácil",
+        5
+      ],
+      [
+        "Normal",
+        10
+      ],
+      [
+        "Difícil",
+        15
+      ],
+      [
+        "Muy difícil",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 14
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "pxSesion": "1-5",
+    "carga": "5+@mods.fue",
+    "cargaNota": "Dos armas y 5 ± FUE objetos; el resto en las alforjas.",
+    "iniciativa": "1d20+des",
+    "critico": 20,
+    "criticoDano": "maxx2",
+    "nivelMax": 10,
+    "descansoPV": "@nivel",
+    "vendas": "1d4",
+    "muerteAsaltos": 0,
+    "muerteNota": "A 0 PV cae inconsciente; sin atención médica en horas, muere.",
+    "notaNiveles": "Nuevo talento de clase a nivel 5."
+  },
+  "recursos": [
+    {
+      "key": "fichaDuelo",
+      "label": "Ficha de duelo",
+      "abbr": "DUELO",
+      "max": "1",
+      "reinicio": "aventura",
+      "uso": "gasto",
+      "barra": false,
+      "nota": "Permite proponer un duelo; una por aventura."
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "envenenado",
+    "arma-trabada",
+    "apuntando",
+    "derribado",
+    "a-caballo"
+  ],
+  "subsistemas": {
+    "duelo": "oeste",
+    "trabado": true,
+    "abanicar": true,
+    "apuntar": true,
+    "caballo": true
+  },
+  "dinero": {
+    "modo": "nivel",
+    "tabla": [
+      [
+        1,
+        "Vagabundo"
+      ],
+      [
+        2,
+        "Pobre"
+      ],
+      [
+        3,
+        "Propietario"
+      ],
+      [
+        4,
+        "Acomodado"
+      ],
+      [
+        5,
+        "Pudiente"
+      ],
+      [
+        6,
+        "Rico"
+      ]
+    ],
+    "dado": "1d6"
+  },
+  "procedencia": {
+    "label": "Etnia",
+    "opciones": [
+      "Blanco",
+      "Chino",
+      "Indio",
+      "Mexicano",
+      "Negro"
+    ]
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "12"
+    },
+    "iniciativaFija": true
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

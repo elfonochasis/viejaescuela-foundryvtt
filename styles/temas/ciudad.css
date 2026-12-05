@@ -1,0 +1,37 @@
+/* VIEJA CIUDAD — fantasía urbana noir: oscuridad de neón ámbar, Bodoni de cartel y piezas de ajedrez. */
+.ve-tema-ciudad, body.ve-ui[data-ve-tema="ciudad"] {
+  --ve-papel: #17181f; --ve-papel-2: #101117; --ve-tinta: #e8e2d4; --ve-tinta-suave: #9a9486;
+  --ve-acento: #e0a339; --ve-acento-2: #b8344c; --ve-exito: #6fbf8a; --ve-fallo: #e0566b;
+  --ve-fuente-titulo: "Bodoni Moda", serif; --ve-fuente-texto: "Libre Franklin", sans-serif; --ve-fuente-num: "Bodoni Moda", serif;
+  --ve-tracking-titulo: .06em; --ve-radio: 0;
+  --ve-textura: linear-gradient(180deg, rgba(224,163,57,.06), transparent 160px), repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px);
+}
+.ve-tema-ciudad.ve-hoja { font-size: 13px; }
+.ve-tema-ciudad input, .ve-tema-ciudad select, .ve-tema-ciudad textarea { background: #0d0e13; color: var(--ve-tinta); border-color: #3a3b45; }
+.ve-tema-ciudad .ve-titulo-bloque { font-style: italic; font-size: 20px; border-bottom: 1px solid var(--ve-acento); color: var(--ve-acento); }
+.ve-tema-ciudad .ve-nav { background: #0b0c10; border-right: 1px solid #2a2b33; }
+.ve-tema-ciudad .ve-nav-item.active { background: transparent; color: var(--ve-acento); text-shadow: 0 0 10px rgba(224,163,57,.6); }
+.ve-tema-ciudad .ve-nav-item.active::after { background: var(--ve-acento); box-shadow: 0 0 8px var(--ve-acento); }
+.ve-tema-ciudad .ve-stat { border-color: #3a3b45; background: #0f1015; }
+.ve-tema-ciudad .ve-stat-def { border-color: var(--ve-acento); }
+.ve-tema-ciudad .ve-carta { background: #1e1f27; border-color: #33343e; }
+.ve-tema-ciudad button { border-color: var(--ve-acento); color: var(--ve-acento); }
+.ve-tema-ciudad button:hover { background: var(--ve-acento); color: #111; }
+.ve-tema-ciudad .ve-carta header img, .ve-tema-ciudad .ve-fila img { filter: none; }
+.cab-ciudad { padding: 16px 18px !important; background: linear-gradient(90deg, #0b0c10 0 30%, transparent 70%); }
+.cab-ciudad .cab-retrato { width: 96px !important; height: 120px !important; border: none !important; filter: grayscale(1) contrast(1.25); clip-path: polygon(0 0, 100% 0, 100% 86%, 82% 100%, 0 100%); }
+.cab-ciudad .cab-nombre { font-size: 34px; font-style: italic; font-weight: 500; color: var(--ve-tinta); }
+.cab-ciudad .cab-doble { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--ve-fuente-titulo); font-size: 16px; }
+.cab-ciudad .cab-esencia { color: var(--ve-acento-2); font-style: italic; }
+.cab-ciudad .cab-tras { color: var(--ve-tinta-suave); font-size: 12px; }
+.cab-ciudad .cab-mascara { color: var(--ve-acento); display: inline-flex; align-items: center; gap: 4px; }
+.cab-ciudad .cab-pieza { width: 16px; height: 16px; display: inline-block; background: currentColor; -webkit-mask: var(--pieza) center / contain no-repeat; mask: var(--pieza) center / contain no-repeat; --pieza: url("../../icons/ui/chess-pawn.svg"); }
+.cab-ciudad .cab-pieza-rey { --pieza: url("../../icons/ui/chess-king.svg"); }
+.cab-ciudad .cab-pieza-reina { --pieza: url("../../icons/ui/chess-queen.svg"); }
+.cab-ciudad .cab-pieza-torre { --pieza: url("../../icons/ui/chess-rook.svg"); }
+.cab-ciudad .cab-pieza-alfil { --pieza: url("../../icons/ui/chess-bishop.svg"); }
+.cab-ciudad .cab-pieza-caballo { --pieza: url("../../icons/ui/chess-knight.svg"); }
+.ve-tarjeta.ve-tema-ciudad { border: 1px solid #3a3b45; border-left: 3px solid var(--ve-acento); box-shadow: 0 0 0 1px #000; }
+.ve-tarjeta.ve-tema-ciudad .ve-tarjeta-cabecera { border-bottom-color: #3a3b45; }
+.ve-tarjeta.ve-tema-ciudad .ve-tarjeta-cabecera h3 { font-style: italic; color: var(--ve-acento); }
+.ve-tarjeta.ve-tema-ciudad .ve-natural { background: #0b0c10; border-color: var(--ve-acento); color: var(--ve-acento); }

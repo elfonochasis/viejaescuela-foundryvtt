@@ -1,0 +1,25 @@
+/* Interfaz general vestida con la ambientación activa (ajuste «Vestir la interfaz»).
+   Toque ligero: no sustituye el tema de Foundry, solo acentos, tipografía de títulos y mensajes. */
+body.ve-ui {
+  --color-text-hyperlink: var(--ve-acento);
+}
+body.ve-ui #chat-log .chat-message.ve-mensaje,
+body.ve-ui .chat-popout .chat-message.ve-mensaje {
+  border-left: 3px solid var(--ve-acento);
+}
+body.ve-ui #chat-log .chat-message .message-header .message-sender {
+  font-family: var(--ve-fuente-titulo, inherit);
+  letter-spacing: var(--ve-tracking-titulo, 0);
+}
+body.ve-ui #sidebar-tabs > .ui-control.active,
+body.ve-ui #sidebar-tabs [data-tab].active { color: var(--ve-acento); }
+body.ve-ui .ve-directorio-botones { display: flex; gap: 4px; padding: 4px 8px; }
+body.ve-ui .ve-directorio-botones button {
+  flex: 1; font-family: var(--ve-fuente-titulo, inherit); letter-spacing: var(--ve-tracking-titulo, 0);
+  text-transform: var(--ve-mayus-titulo, none); border-color: var(--ve-acento);
+}
+body.ve-ui #hotbar .macro .ve-svg { color: var(--ve-acento); }
+/* Barras de token con el acento de la ambientación en el HUD */
+body.ve-ui #token-hud .attribute input { font-family: var(--ve-fuente-num, inherit); }
+/* Pausa: el emblema toma la tipografía del juego */
+body.ve-ui #pause figcaption { font-family: var(--ve-fuente-titulo, inherit); text-transform: var(--ve-mayus-titulo, none); letter-spacing: var(--ve-tracking-titulo, 0); }

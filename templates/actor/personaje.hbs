@@ -1,0 +1,314 @@
+<div class="ve-contenido">
+
+  {{!-- ============ FICHA ============ --}}
+  <section class="tab ve-tab {{tabs.ficha.cssClass}}" data-group="primary" data-tab="ficha">
+    {{#if sinPV}}
+    <aside class="ve-aviso">
+      <p><strong>Personaje nuevo.</strong> Tira los atributos y arrastra una {{#each ejes}}{{#if principal}}{{label}}{{/if}}{{/each}} desde el compendio: los PV, el honor y los talentos iniciales se calculan solos.</p>
+      <div class="ve-botonera">
+        <button type="button" data-action="tirarAtributos"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'dado'}}')"></span> Tirar atributos</button>
+        <button type="button" data-action="abrirCompendio" data-pack="clases"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'libro'}}')"></span> Abrir clases</button>
+      </div>
+    </aside>
+    {{/if}}
+
+    <div class="ve-rejilla-ficha">
+      <section class="ve-bloque ve-atributos">
+        <h3 class="ve-titulo-bloque">Atributos</h3>
+        <ol class="ve-lista-atributos">
+          {{#each atributos}}
+          <li class="ve-atributo {{#if danado}}danado{{/if}}">
+            <a class="ve-tirable ve-atributo-nombre" data-action="tirarAtributo" data-clave="{{key}}" data-tooltip="Prueba de {{label}}">
+              <abbr>{{abbr}}</abbr><span>{{label}}</span>
+            </a>
+            <input class="ve-num" type="number" name="system.atributos.{{key}}.valor" value="{{valor}}" data-tooltip="Valor">
+            <span class="ve-mod" data-tooltip="Modificador">{{mod}}</span>
+            {{#if (ve-or danado (ve-eq key "sab"))}}
+            <label class="ve-temp" data-tooltip="Pérdida temporal"><span>−</span><input type="number" name="system.atributos.{{key}}.temp" value="{{temp}}" min="0"></label>
+            {{/if}}
+          </li>
+          {{/each}}
+        </ol>
+        {{#if estadoMental}}<p class="ve-estado-mental" data-tooltip="{{estadoMental.efecto}}">Estado mental: <strong>{{estadoMental.nombre}}</strong></p>{{/if}}
+      </section>
+
+      <section class="ve-bloque ve-combate">
+        <h3 class="ve-titulo-bloque">Combate</h3>
+        <dl class="ve-stats">
+          <div class="ve-stat ve-stat-def"><dt>{{combate.defLabel}}</dt><dd>{{combate.def}}</dd></div>
+          {{#if combate.usaAtq}}
+          <div class="ve-stat"><dt>ATQ</dt><dd>{{combate.atq}}</dd></div>
+          <div class="ve-stat"><dt>CaC</dt><dd>{{combate.atqCac}}</dd></div>
+          <div class="ve-stat"><dt>Dist.</dt><dd>{{combate.atqDis}}</dd></div>
+          {{/if}}
+          {{#if combate.usaIns}}<div class="ve-stat"><dt>INS</dt><dd>{{combate.ins}}</dd></div>{{/if}}
+          <div class="ve-stat"><dt>MOV</dt><dd>{{combate.mov}}</dd></div>
+          <div class="ve-stat"><dt>Crít.</dt><dd>{{combate.critico}}</dd></div>
+        </dl>
+        <div class="ve-botonera ve-acciones-combate">
+          <button type="button" data-action="tirarIniciativa"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Iniciativa</button>
+          <button type="button" data-action="ataqueDesarmado"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span> Desarmado</button>
+          {{#if amb.reglas.vendas}}<button type="button" data-action="vendas"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Vendas</button>{{/if}}
+          {{#if sub.duelo}}<button type="button" data-action="duelo"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'duelo'}}')"></span> Duelo</button>{{/if}}
+          {{#if (ve-or sub.conducir amb.reglas.conducir)}}<button type="button" data-action="conducir"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Conducir</button>{{/if}}
+        </div>
+        {{#if agonia}}<p class="ve-agonia">Agonía: <strong>{{agonia}}</strong> {{t.asaltos}} para recibir ayuda. <a data-action="estabilizar">Intentar estabilizar (CON)</a></p>{{/if}}
+
+        {{#if combate.usaIns}}
+        <h4 class="ve-subtitulo">Instintos <span class="hint">INS + atributo</span></h4>
+        {{else}}
+        <h4 class="ve-subtitulo">Resistir <span class="hint">prueba de atributo</span></h4>
+        {{/if}}
+        <div class="ve-instintos">
+          {{#each instintosAtributos}}<button type="button" class="ve-chip" data-action="tirarInstintos" data-clave="{{key}}">{{abbr}}</button>{{/each}}
+        </div>
+        <div class="ve-botonera">
+          {{#if (ve-ne amb.cordura.modo "ninguno")}}<button type="button" data-action="cordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'cerebro'}}')"></span> {{#if (ve-eq amb.cordura.modo "calma")}}Estrés{{else}}Salud mental{{/if}}</button>{{/if}}
+          {{#if amb.cordura.moral}}<button type="button" data-action="moral"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Moral</button>{{/if}}
+          <button type="button" data-action="descansar" data-tipo="dia"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'luna'}}')"></span> Descansar</button>
+        </div>
+      </section>
+
+      {{#if recursos.length}}
+      <section class="ve-bloque ve-recursos-bloque">
+        <h3 class="ve-titulo-bloque">Recursos</h3>
+        {{> ve-recursos}}
+      </section>
+      {{/if}}
+
+      {{#if usaHabilidades}}
+      <section class="ve-bloque ve-habilidades">
+        <h3 class="ve-titulo-bloque">Habilidades <span class="hint">{{puntosHabilidad.gastados}} puntos</span></h3>
+        <ol class="ve-lista-habilidades">
+          {{#each habilidades}}
+          <li>
+            <a class="ve-tirable" data-action="tirarHabilidad" data-clave="{{key}}" data-tooltip="{{hint}}">{{label}}</a>
+            <input class="ve-num" type="number" name="system.habilidades.{{key}}" value="{{valor}}" min="0" max="{{../puntosHabilidad.max}}">
+          </li>
+          {{/each}}
+        </ol>
+      </section>
+      {{/if}}
+
+      <section class="ve-bloque ve-trasfondos">
+        <h3 class="ve-titulo-bloque">Trasfondos {{#if editable}}<a class="ve-mas" data-action="trasfondoMas" data-tooltip="Añadir trasfondo">+</a>{{/if}}</h3>
+        {{#if trasfondosNombrados.length}}
+        <dl class="ve-trasfondos-nombrados">
+          {{#each trasfondosNombrados}}<dt>{{n}}</dt><dd><input type="text" name="system.trasfondosNombrados.{{n}}" value="{{valor}}"></dd>{{/each}}
+        </dl>
+        {{/if}}
+        <ul class="ve-lista-trasfondos">
+          {{#each trasfondos}}
+          <li><input type="text" name="system.trasfondos.{{i}}" value="{{t}}" placeholder="A qué se dedicaba antes de la aventura…"><a class="ve-menos" data-action="trasfondoMenos" data-indice="{{i}}">×</a></li>
+          {{else}}
+          <li class="hint">Un trasfondo relacionado da +2 a la tirada; muy relacionado, ventaja.</li>
+          {{/each}}
+        </ul>
+        {{#if manoDelMuerto}}<p class="ve-mano">Mano del muerto: {{#each manoDelMuerto}}<span class="ve-dado-guardado">{{this}}</span>{{/each}}</p>{{/if}}
+      </section>
+    </div>
+  </section>
+
+  {{!-- ============ TALENTOS ============ --}}
+  <section class="tab ve-tab {{tabs.talentos.cssClass}}" data-group="primary" data-tab="talentos">
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Talentos
+        <span class="ve-acciones-titulo">
+          <a data-action="abrirCompendio" data-pack="talentos" data-tooltip="Abrir el compendio de talentos"><i class="fa-solid fa-book-open"></i></a>
+          {{#if editable}}<a data-action="crearItem" data-tipo="talento" data-tooltip="Nuevo talento"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </span>
+      </h3>
+      <ul class="ve-cartas">
+        {{#each objetos.talentos}}
+        <li class="ve-carta" data-item-id="{{id}}" draggable="true">
+          <header>
+            <img src="{{img}}" alt="">
+            <h4><a data-action="usarItem">{{name}}</a></h4>
+            {{#if tieneUsos}}<span class="ve-usos" data-action="usoItem" data-tooltip="Clic: gastar · Mayús+clic: recuperar">{{#each usosLista}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</span>{{/if}}
+            <span class="ve-controles"><a data-action="chatItem" data-tooltip="Al chat"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
+          </header>
+          <div class="ve-carta-texto">{{{desc}}}</div>
+          {{#if etiquetas.length}}<footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>{{/if}}
+        </li>
+        {{else}}
+        <li class="ve-vacio">Arrastra talentos desde el compendio de {{amb.corto}}.</li>
+        {{/each}}
+      </ul>
+    </section>
+    {{#if mostrarPoderes}}
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Poderes y magia
+        <span class="ve-acciones-titulo">
+          <a data-action="abrirCompendio" data-pack="poderes" data-tooltip="Abrir el compendio de poderes"><i class="fa-solid fa-book-open"></i></a>
+          {{#if editable}}<a data-action="crearItem" data-tipo="poder" data-tooltip="Nuevo poder"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </span>
+      </h3>
+      {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
+      <ul class="ve-cartas">
+        {{#each objetos.poderes}}
+        <li class="ve-carta ve-poder" data-item-id="{{id}}" draggable="true">
+          <header>
+            <img src="{{img}}" alt="">
+            <h4><a data-action="usarItem" data-tooltip="Usar">{{name}}</a></h4>
+            <span class="ve-controles"><a data-action="chatItem"><i class="fa-solid fa-comment"></i></a><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span>
+          </header>
+          <div class="ve-carta-texto">{{{desc}}}</div>
+          {{#if etiquetas.length}}<footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>{{/if}}
+        </li>
+        {{else}}
+        <li class="ve-vacio">Sin poderes.</li>
+        {{/each}}
+      </ul>
+    </section>
+    {{/if}}
+  </section>
+
+  {{!-- ============ EQUIPO ============ --}}
+  <section class="tab ve-tab {{tabs.equipo.cssClass}}" data-group="primary" data-tab="equipo">
+    <div class="ve-equipo-cabecera">
+      {{#if carga}}
+      <div class="ve-carga {{#if carga.sobre}}sobre{{/if}}" data-tooltip="{{#if carga.sobre}}Sobrecargado: desventaja en ataques y movimiento{{else}}Bultos cargados{{/if}}">
+        <span>Carga</span><div class="ve-barra"><i style="width:{{carga.pct}}%"></i></div><strong>{{carga.bultos}}/{{carga.max}}</strong>
+      </div>
+      {{/if}}
+      <div class="ve-dinero">
+        {{#if (ve-eq dinero.modo "monedas")}}
+        <label>{{ve-default dinero.etiqueta "Dinero"}}</label><input type="number" name="system.dinero.valor" value="{{system.dinero.valor}}"><span>{{dinero.moneda}}</span>
+        <a data-action="dinero" data-tooltip="Tirar dinero inicial"><i class="fa-solid fa-dice"></i></a>
+        {{else if (ve-eq dinero.modo "nivel")}}
+        <label>Nivel adquisitivo</label>
+        <select name="system.dinero.nivel"><option value=""></option>{{#each dinero.tabla}}<option value="{{this.[1]}}" {{#if (ve-eq this.[1] ../system.dinero.nivel)}}selected{{/if}}>{{this.[1]}}</option>{{/each}}</select>
+        <a data-action="dinero" data-tooltip="Tirar nivel adquisitivo"><i class="fa-solid fa-dice"></i></a>
+        {{/if}}
+      </div>
+    </div>
+    {{> ve-lista-objetos titulo="Armas" tipo="arma" lista=objetos.armas pack="equipo" armas=true}}
+    {{> ve-lista-objetos titulo="Protecciones" tipo="armadura" lista=objetos.armaduras pack="equipo" armaduras=true}}
+    {{> ve-lista-objetos titulo="Equipo" tipo="equipo" lista=objetos.equipo pack="equipo" equipo=true}}
+  </section>
+
+  {{!-- ============ IMPLANTES ============ --}}
+  {{#if tabs.implantes}}
+  <section class="tab ve-tab {{tabs.implantes.cssClass}}" data-group="primary" data-tab="implantes">
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Implantes <span class="hint">{{system.implantesCuenta}} instalados</span>
+        <span class="ve-acciones-titulo"><a data-action="abrirCompendio" data-pack="implantes"><i class="fa-solid fa-book-open"></i></a></span></h3>
+      <ul class="ve-cartas">
+        {{#each objetos.implantes}}
+        <li class="ve-carta ve-implante {{#if system.averiado}}averiado{{/if}}" data-item-id="{{id}}">
+          <header><img src="{{img}}" alt=""><h4><a data-action="chatItem">{{name}}</a></h4>
+            <label class="ve-check" data-tooltip="Falla el mantenimiento: pierde sus beneficios"><input type="checkbox" {{#if system.averiado}}checked{{/if}} data-action="toggleItem" data-campo="system.averiado"> averiado</label>
+            <span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></header>
+          <div class="ve-carta-texto">{{{desc}}}</div>
+          <footer>{{#each etiquetas}}<span class="ve-etiqueta">{{this}}</span>{{/each}}</footer>
+        </li>
+        {{else}}<li class="ve-vacio">Carne y hueso. Por ahora.</li>{{/each}}
+      </ul>
+    </section>
+  </section>
+  {{/if}}
+
+  {{!-- ============ SECUELAS ============ --}}
+  <section class="tab ve-tab {{tabs.secuelas.cssClass}}" data-group="primary" data-tab="secuelas">
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">{{tabs.secuelas.label}}
+        <span class="ve-acciones-titulo">
+          <a data-action="abrirCompendio" data-pack="rasgos"><i class="fa-solid fa-book-open"></i></a>
+          {{#if editable}}<a data-action="crearItem" data-tipo="rasgo"><i class="fa-solid fa-plus"></i></a>{{/if}}
+        </span>
+      </h3>
+      {{#each rasgosPorTipo}}
+      <h4 class="ve-subtitulo">{{tipo}}</h4>
+      <ul class="ve-cartas">
+        {{#each items}}
+        <li class="ve-carta ve-rasgo" data-item-id="{{id}}"><header><img src="{{img}}" alt=""><h4><a data-action="chatItem">{{name}}</a></h4>
+          <span class="ve-controles"><a data-action="editarItem"><i class="fa-solid fa-pen"></i></a><a data-action="borrarItem"><i class="fa-solid fa-trash"></i></a></span></header>
+          <div class="ve-carta-texto">{{{desc}}}</div></li>
+        {{/each}}
+      </ul>
+      {{else}}
+      <p class="ve-vacio">Sin secuelas, fobias, taras ni cicatrices… de momento.</p>
+      {{/each}}
+    </section>
+  </section>
+
+  {{!-- ============ PROGRESIÓN ============ --}}
+  <section class="tab ve-tab {{tabs.progresion.cssClass}}" data-group="primary" data-tab="progresion">
+    <section class="ve-bloque ve-ejes">
+      <h3 class="ve-titulo-bloque">Origen y clase</h3>
+      <div class="ve-ejes-lista">
+        {{#each ejes}}
+        <div class="ve-eje">
+          <span class="ve-eje-label">{{label}}</span>
+          {{#if item}}
+          <div class="ve-eje-item" data-item-id="{{item.id}}"><img src="{{item.img}}" alt=""><a data-action="editarItem">{{item.name}}</a>
+            {{#if item.system.dg}}<span class="ve-etiqueta">DA {{item.system.dg}}</span>{{/if}}{{#if item.system.rama}}<span class="ve-etiqueta">{{item.system.rama}}</span>{{/if}}
+            <a class="ve-menos" data-action="borrarItem">×</a></div>
+          {{else}}
+          <a class="ve-eje-vacio" data-action="abrirCompendio" data-pack="clases">Arrastra aquí una {{label}}</a>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{#if principal.system.armas}}<p class="hint"><strong>Armas y protecciones:</strong> {{principal.system.armas}}</p>{{/if}}
+      {{#if principal.system.debilidad}}<p class="hint"><strong>Debilidad:</strong> {{principal.system.debilidad}}</p>{{/if}}
+    </section>
+
+    {{#unless px.sinNiveles}}
+    <section class="ve-bloque ve-px">
+      <h3 class="ve-titulo-bloque">Experiencia</h3>
+      <div class="ve-px-fila">
+        <label>{{ve-default t.nivel "Nivel"}} <input class="ve-num" type="number" name="system.nivel" value="{{system.nivel}}" min="1"></label>
+        <label>PX <input class="ve-num" type="number" name="system.px" value="{{system.px}}" min="0"></label>
+        <div class="ve-barra ve-barra-px"><i style="width:{{px.pct}}%"></i><span>{{px.valor}} / {{px.umbral}}</span></div>
+        <button type="button" class="{{#if px.puede}}ve-destacado{{/if}}" data-action="subirNivel"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'nivel'}}')"></span> Subir de nivel</button>
+      </div>
+      {{#if notaNiveles}}<p class="hint">{{notaNiveles}}</p>{{/if}}
+    </section>
+    {{else}}
+    <section class="ve-bloque"><p class="hint">{{notaNiveles}}</p></section>
+    {{/unless}}
+
+    {{#each tablas}}
+    <section class="ve-bloque ve-tabla-avance">
+      <h3 class="ve-titulo-bloque">Tabla de avance · {{nombre}}</h3>
+      <table>
+        <thead><tr><th>Nv.</th>{{#each campos}}<th>{{abbr}}</th>{{/each}}<th>Hitos</th></tr></thead>
+        <tbody>{{#each filas}}<tr class="{{#if actual}}actual{{/if}}"><td>{{nivel}}</td>{{#each valores}}<td>{{this}}</td>{{/each}}<td class="ve-hitos">{{marcas}}</td></tr>{{/each}}</tbody>
+      </table>
+    </section>
+    {{/each}}
+  </section>
+
+  {{!-- ============ HISTORIA ============ --}}
+  <section class="tab ve-tab {{tabs.bio.cssClass}}" data-group="primary" data-tab="bio">
+    <section class="ve-bloque ve-bio">
+      <div class="ve-bio-campos">
+        <label>Apodo<input type="text" name="system.bio.apodo" value="{{system.bio.apodo}}"></label>
+        <label>Concepto<input type="text" name="system.bio.concepto" value="{{system.bio.concepto}}"></label>
+        {{#if procedencia}}
+        <label>{{procedencia.label}}<select name="system.bio.procedencia"><option value=""></option>{{#each procedencia.opciones}}<option value="{{this}}" {{#if (ve-eq this ../system.bio.procedencia)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+        {{else}}
+        <label>Procedencia<input type="text" name="system.bio.procedencia" value="{{system.bio.procedencia}}"></label>
+        {{/if}}
+        <label>Género<input type="text" name="system.bio.genero" value="{{system.bio.genero}}"></label>
+        <label>Edad<input type="text" name="system.bio.edad" value="{{system.bio.edad}}"></label>
+        <label>Aspecto<input type="text" name="system.bio.aspecto" value="{{system.bio.aspecto}}"></label>
+        <label class="ancho">Ambiciones y objetivos<input type="text" name="system.bio.ambiciones" value="{{system.bio.ambiciones}}"></label>
+        <label class="ancho">Vínculos<input type="text" name="system.bio.vinculos" value="{{system.bio.vinculos}}"></label>
+      </div>
+      <h4 class="ve-subtitulo">Notas</h4>
+      <prose-mirror name="system.bio.notas" button="true" editable="{{editable}}" toggled="false" value="{{system.bio.notas}}">{{{notasEnriquecidas}}}</prose-mirror>
+      <div class="ve-ambientacion-actor">
+        <label>Ambientación de este personaje
+          <select name="system.ambientacion">{{#each ambientaciones}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nombre}}</option>{{/each}}</select>
+        </label>
+      </div>
+    </section>
+  </section>
+
+  {{!-- ============ EFECTOS ============ --}}
+  <section class="tab ve-tab {{tabs.efectos.cssClass}}" data-group="primary" data-tab="efectos">
+    {{> ve-efectos}}
+  </section>
+</div>

@@ -1,0 +1,110 @@
+// Banco de pruebas visual: renderiza las plantillas reales con datos de los compendios
+// y genera una página HTML por ambientación que imita la ventana de Foundry.
+import Handlebars from "handlebars";
+import fs from "node:fs";
+import path from "node:path";
+
+const SYS = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const OUT = path.join(SYS, "tools", "capturas", "html");
+fs.mkdirSync(OUT, { recursive: true });
+globalThis.Handlebars = Handlebars;
+globalThis.foundry = { utils: { escapeHTML: s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])), getProperty: (o, p) => p.split(".").reduce((a, k) => a?.[k], o) } };
+const H = await import(`${SYS}/module/helpers.mjs`);
+H.registrarHelpersHandlebars();
+// helpers nativos de Foundry usados en las plantillas
+Handlebars.registerHelper("localize", s => s);
+
+const tpl = p => Handlebars.compile(fs.readFileSync(path.join(SYS, "templates", p), "utf8"));
+const temas = fs.readdirSync(`${SYS}/templates/actor/cabeceras`).map(f => f.replace(".hbs", ""));
+for (const t of temas) Handlebars.registerPartial(`ve-cab-${t}`, fs.readFileSync(`${SYS}/templates/actor/cabeceras/${t}.hbs`, "utf8"));
+Handlebars.registerPartial("ve-lista-objetos", fs.readFileSync(`${SYS}/templates/actor/parciales/lista-objetos.hbs`, "utf8"));
+Handlebars.registerPartial("ve-efectos", fs.readFileSync(`${SYS}/templates/actor/parciales/efectos.hbs`, "utf8"));
+Handlebars.registerPartial("ve-recursos", fs.readFileSync(`${SYS}/templates/actor/parciales/recursos.hbs`, "utf8"));
+
+const leerPack = n => { const d = `${SYS}/src/packs/${n}`; return fs.existsSync(d) ? fs.readdirSync(d).map(f => JSON.parse(fs.readFileSync(`${d}/${f}`, "utf8"))) : []; };
+const ruta = s => s?.startsWith("systems/vieja-escuela/") ? s.replace("systems/vieja-escuela/", `${SYS}/`) : s;
+const fix = o => JSON.parse(JSON.stringify(o).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+const RETRATO = `file://${SYS}/icons/ui/ojo.svg`;
+
+const cssLinks = JSON.parse(fs.readFileSync(`${SYS}/system.json`, "utf8")).styles.map(s => `<link rel="stylesheet" href="file://${SYS}/${s}">`).join("\n");
+const pagina = (cuerpo, extra = "") => `<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+${cssLinks}
+<style>
+  body{margin:0;padding:20px;background:#26262a;font-family:sans-serif;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;width:1180px}
+  .application{position:relative;display:flex;flex-direction:column;box-shadow:0 0 20px #000;border-radius:6px;overflow:hidden}
+  .window-header{background:#111;color:#ddd;padding:4px 10px;font-size:13px;height:30px;display:flex;align-items:center}
+  .tab:not(.active){display:none}
+  #chat{width:300px;border-radius:6px;display:flex;flex-direction:column;gap:8px;background:#1c1c1c;padding:8px}
+  ${extra}
+</style></head><body>${cuerpo}</body></html>`;
+
+const sheetTpl = { cab: tpl("actor/cabecera.hbs"), nav: tpl("actor/nav.hbs"), cuerpo: tpl("actor/personaje.hbs") };
+const pnjTpl = { cab: tpl("actor/cabecera-pnj.hbs"), cuerpo: tpl("actor/pnj.hbs") };
+const pruebaTpl = tpl("chat/prueba.hbs"), danoTpl = tpl("chat/dano.hbs"), monedaTpl = tpl("chat/moneda.hbs");
+
+const ICON = n => `file://${SYS}/icons/ui/${n}.svg`;
+const firmar = H.firmar;
+
+for (const f of fs.readdirSync(`${SYS}/ambientaciones`)) {
+  const amb = JSON.parse(fs.readFileSync(`${SYS}/ambientaciones/${f}`, "utf8"));
+  const id = amb.id;
+  const clases = fix(leerPack(`${id}-clases`));
+  const talentos = fix(leerPack(`${id}-talentos`)).slice(0, 4);
+  const equipo = fix(leerPack(`${id}-equipo`));
+  const best = fix(leerPack(`${id}-bestiario`)).filter(a => a.type === "pnj");
+  const clase = clases.find(c => c.system.eje === amb.ejes.find(e => e.principal).key) ?? clases[0];
+  const vals = { fue: 13, des: 15, con: 11, int: 9, sab: 14, car: 7 };
+  const mods = Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, H.modificador(v, amb.atributos)]));
+  const atributos = H.ATRIBUTOS.map(k => ({ key: k, label: H.NOMBRES_ATRIBUTO[k], abbr: H.ABREV_ATRIBUTO[k], valor: vals[k], temp: k === "sab" ? 2 : 0, mod: firmar(mods[k]), danado: k === "sab" }));
+  const R = amb.reglas ?? {};
+  const pestanas = [["ficha", "Ficha", "dado"], ["talentos", "Talentos", "chispa"], ["equipo", "Equipo", "mochila"], ...(amb.subsistemas?.implantes ? [["implantes", "Implantes", "chip"]] : []), ["secuelas", "Secuelas", "cicatriz"], ["progresion", "Progresión", "nivel"], ["bio", "Historia", "pluma"], ["efectos", "Efectos", "efecto"]]
+    .map(([pid, label, ic], i) => ({ id: pid, label, iconoUrl: ICON(ic), cssClass: i === 0 ? "active" : "", active: i === 0 }));
+  const tabs = Object.fromEntries(pestanas.map(p => [p.id, p]));
+  const recursos = (amb.recursos ?? []).filter(r => !r.soloSi).map(r => {
+    const max = typeof r.max === "number" ? r.max : (r.key === "alma" ? 4 : 3);
+    const valor = Math.max(0, max - 1);
+    return { ...r, valor, max, pct: Math.round(valor / max * 100), puntos: max <= 12 ? Array.from({ length: max }, (_, i) => i < valor) : null, moneda: r.uso === "moneda", contador: r.uso === "contador" };
+  });
+  const armas = equipo.filter(i => i.type === "arma").slice(0, 3).map(i => ({ ...i, id: i._id, atq: "+2", modos: Object.entries(i.system.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ") }));
+  const ctx = {
+    actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
+    amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${amb.tema}`,
+    system: {
+      nivel: 3, px: 14, pv: { valor: 9, max: 14 }, def: R.defensa?.modo === "valor" ? 15 : 13, mov: 10, prog: { pod: 1, fmag: 2 }, implantesCuenta: 2,
+      bio: { apodo: "la Sombra", concepto: "Superviviente", procedencia: "", notas: "" }, dinero: { valor: 120, nivel: 1 }, estado: {},
+      ejes: Object.fromEntries((amb.ejes ?? []).map(e => [e.key, clases.find(c => c.system.eje === e.key) ? { ...clases.find(c => c.system.eje === e.key) } : null])),
+      estadoMental: id === "mitos" ? { nombre: "Fobia", efecto: "Desventaja ante su objeto" } : null
+    },
+    atributos, habilidades: (amb.habilidades?.lista ?? []).map((h, i) => ({ ...h, valor: i % 3 })), usaHabilidades: !!amb.habilidades,
+    puntosHabilidad: amb.habilidades ? { gastados: 5, max: amb.habilidades.max } : null,
+    combate: { def: 13, atq: "+2", atqCac: "+3", atqDis: "+2", ins: R.ins !== false ? "+1" : null, mov: 10, critico: "20", usaAtq: R.atq !== false, usaIns: R.ins !== false, defLabel: R.defensa?.modo === "valor" ? "DES (a superar)" : "Defensa" },
+    recursos, carga: R.carga ? { bultos: 8, max: 13, pct: 61, sobre: false } : null,
+    ejes: (amb.ejes ?? []).map(e => ({ ...e, item: clases.find(c => c.system.eje === e.key) ? { ...clases.find(c => c.system.eje === e.key), id: "x" } : null })),
+    principal: clase, nivelRomano: "III",
+    objetos: { talentos: talentos.map(t => ({ ...t, id: t._id, desc: t.system.descripcion, tieneUsos: t.system.usos?.max > 0, usosLista: Array.from({ length: t.system.usos?.max ?? 0 }, (_, i) => i < 1), etiquetas: ["Sesión"] })), poderes: [], armas, armaduras: equipo.filter(i => i.type === "armadura").slice(0, 1), equipo: equipo.filter(i => i.type === "equipo").slice(0, 3), implantes: [], rasgos: [], clases: [] },
+    rasgosPorTipo: [], efectos: [], notasEnriquecidas: "<p>Notas de la partida.</p>", estadoMental: id === "mitos" ? { nombre: "Fobia", efecto: "x" } : null,
+    trasfondos: [{ i: 0, t: "Criada entre contrabandistas" }, { i: 1, t: "Deuda con el gremio" }], trasfondosNombrados: (amb.subsistemas?.trasfondosNombrados ?? []).map(n => ({ n, valor: "" })),
+    dinero: amb.dinero ?? { modo: "ninguno" }, procedencia: amb.procedencia ?? null, sub: amb.subsistemas ?? {}, instintosAtributos: H.ATRIBUTOS.map(k => ({ key: k, abbr: H.ABREV_ATRIBUTO[k] })),
+    tablas: clase ? [{ nombre: clase.name, eje: clase.system.eje, id: "x", campos: (amb.progresion?.campos ?? []).filter(c => (clase.system.progresion ?? []).some(fl => fl[c.key] != null && fl[c.key] !== "")), filas: (clase.system.progresion ?? []).map(fl => ({ nivel: fl.nivel, actual: fl.nivel === 3, valores: (amb.progresion?.campos ?? []).filter(c => (clase.system.progresion ?? []).some(x => x[c.key] != null && x[c.key] !== "")).map(c => c.tipo === "dado" ? fl[c.key] : firmar(fl[c.key] ?? 0)), marcas: fl.talento ? "talento" : "" })) }] : [],
+    px: { valor: 14, umbral: 20, pct: 70, puede: false, sinNiveles: !!R.sinNiveles }, notaNiveles: R.notaNiveles ?? "", sinPV: false, mostrarPoderes: true
+  };
+  const ventana = (clases, cab, nav, cuerpo, w = 820, h = 720) => `<div class="application sheet actor ${clases}" style="width:${w}px;height:${h}px"><header class="window-header">${ctx.actor.name}</header><section class="window-content">${cab}${nav}${cuerpo}</section></div>`;
+  const hoja = ventana(`vieja-escuela ve-hoja ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(ctx), sheetTpl.nav(ctx), sheetTpl.cuerpo(ctx));
+
+  // PNJ
+  const p = best[0];
+  let pnjHtml = "";
+  if (p) {
+    const pctx = { ...ctx, actor: { ...p, id: "pnj", img: p.img }, system: { ...p.system, mods: {} }, pestanas: [{ id: "perfil", label: "Perfil", iconoUrl: ICON("espadas"), cssClass: "active" }, { id: "objetos", label: "Objetos", iconoUrl: ICON("mochila"), cssClass: "" }, { id: "notas", label: "Notas", iconoUrl: ICON("pluma"), cssClass: "" }], tabs: { perfil: { cssClass: "active" }, objetos: {}, notas: {} }, usaIns: true, usaCordura: true, ataques: (p.system.ataques ?? []).map((a, i) => ({ ...a, i })), objetos: { armas: [], talentos: [], poderes: [] }, notasEnriquecidas: p.system.notas, efectos: [] };
+    try { pnjHtml = ventana(`vieja-escuela ve-hoja ve-pnj ve-tema-${amb.tema}`, pnjTpl.cab(pctx), sheetTpl.nav(pctx), pnjTpl.cuerpo(pctx), 560, 520); } catch (e) { pnjHtml = `<pre style="color:red">${e.message}</pre>`; }
+  }
+
+  // Chat
+  const prueba = (exito, natural) => pruebaTpl({ tema: amb.tema, titulo: "Prueba de Destreza", subtitulo: ctx.actor.name, img: ctx.actor.img, natural, total: natural + 2, dificultad: amb.dificultad?.base ?? 11, exito, critico: natural === 20, pifia: natural === 1,
+    veredicto: natural === 20 ? "¡Crítico!" : natural === 1 ? "Pifia" : exito ? "Éxito" : "Fallo", grado: exito ? "Superas la dificultad por 3." : "", partes: [{ etiqueta: "d20", valor: natural }, { etiqueta: "DES", valor: "+2" }], notas: ["Ventaja por trasfondo"], botones: (() => { const r = (amb.recursos ?? []).find(x => ["repetir", "ventaja", "moneda"].includes(x.uso)); return [{ accion: "repetir", etiqueta: r ? (r.uso === "moneda" ? `Lanzar ${r.label.replace(/s$/, "")}` : `Repetir gastando ${r.label}`) : "Repetir" }]; })() });
+  let chat = "";
+  try { chat = prueba(true, 17) + prueba(false, 1) + danoTpl({ tema: amb.tema, titulo: "Daño", subtitulo: armas[0]?.name ?? "Espada", total: 7, formula: "1d8+1", partes: [], botones: [{ accion: "aplicar", etiqueta: "Aplicar" }, { accion: "aplicar", etiqueta: "Mitad" }] }); } catch (e) { chat = `<pre style="color:red">${e.message}</pre>`; }
+  fs.writeFileSync(`${OUT}/${id}.html`, pagina(`${hoja}<div id="chat">${chat}</div>${pnjHtml}`).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+  console.log("ok", id, clase?.name, talentos.length, armas.length, best.length);
+}

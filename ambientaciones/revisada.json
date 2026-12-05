@@ -1,0 +1,207 @@
+{
+  "id": "revisada",
+  "nombre": "Vieja Escuela: el juego de rol (Edición revisada)",
+  "corto": "Vieja Escuela",
+  "genero": "Espada y brujería",
+  "tema": "revisada",
+  "licencia": "OGL 1.0a / CC BY-SA 4.0 — Javier “cabohicks” García",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Aventurero",
+    "pjs": "Aventureros",
+    "grupo": "Compañía",
+    "moneda": "mo",
+    "asalto": "asalto",
+    "turno": "turno"
+  },
+  "atributos": {
+    "metodo": "3d6x7",
+    "tabla": [
+      [
+        3,
+        3,
+        -2
+      ],
+      [
+        4,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        17,
+        1
+      ],
+      [
+        18,
+        18,
+        2
+      ]
+    ]
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Notar algo, oír un ruido, buscar o registrar un lugar"
+      },
+      {
+        "key": "comunicacion",
+        "label": "Comunicación",
+        "hint": "Influir, motivar, entenderse con otros seres"
+      },
+      {
+        "key": "manipulacion",
+        "label": "Manipulación",
+        "hint": "Cerraduras, mecanismos, trampas, hurtos"
+      },
+      {
+        "key": "erudicion",
+        "label": "Erudición",
+        "hint": "Lenguas antiguas, leyendas, historia, identificar criaturas"
+      },
+      {
+        "key": "subterfugio",
+        "label": "Subterfugio",
+        "hint": "Deslizarse en silencio, ocultarse en las sombras"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Rastrear, orientarse, forrajear"
+      }
+    ],
+    "puntos": "4",
+    "maxCreacion": 1,
+    "max": 10,
+    "porNivel": 2
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "raza",
+      "label": "Raza"
+    },
+    {
+      "key": "clase",
+      "label": "Clase",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "pod",
+        "label": "Poder",
+        "abbr": "POD"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "dg",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 12,
+    "px": "10",
+    "carga": "@atributos.fue.valor",
+    "iniciativa": "des",
+    "critico": 20,
+    "nivelMax": 14,
+    "descansoPV": "@nivel",
+    "vendas": "1d4",
+    "muerteAsaltos": 10,
+    "salvacionConjuro": "10 + nivel del lanzador"
+  },
+  "recursos": [
+    {
+      "key": "pod",
+      "label": "Poder",
+      "abbr": "POD",
+      "max": "@prog.pod + @mods.int",
+      "reinicio": "dia",
+      "uso": "gasto",
+      "barra": true,
+      "soloSi": "prog.pod"
+    }
+  ],
+  "cordura": {
+    "modo": "sab",
+    "perdida": "1d6",
+    "permanente": 6
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "envenenado",
+    "paralizado",
+    "aturdido",
+    "cegado",
+    "derribado",
+    "hechizado",
+    "petrificado"
+  ],
+  "subsistemas": {
+    "magiaNegociada": true,
+    "pergaminos": true
+  },
+  "dinero": {
+    "modo": "monedas",
+    "formula": "3d6*10",
+    "moneda": "mo",
+    "divisas": "1 mo = 10 mp = 100 mc"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "11"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

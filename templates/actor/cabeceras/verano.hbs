@@ -1,0 +1,12 @@
+<div class="cab cab-verano">
+  <div class="cab-polaroid"><img src="{{actor.img}}" alt="" data-action="cambiarImagen"><span class="cab-celo"></span><input type="text" name="system.bio.apodo" value="{{system.bio.apodo}}" placeholder="apodo"></div>
+  <div class="cab-cuerpo">
+    <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre y apellido">
+    <p class="cab-subrayado">{{#if principal}}{{principal.name}}{{else}}¿Qué tipo de chaval eres?{{/if}}</p>
+    <div class="cab-datos">
+      <label class="cab-pegatina"><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+      <label class="cab-pegatina"><span>MOV</span><b class="cab-valor">{{system.mov}}</b></label>
+      <label class="cab-pegatina"><span>DES</span><b class="cab-valor">{{system.def}}</b></label>
+    </div>
+  </div>
+</div>

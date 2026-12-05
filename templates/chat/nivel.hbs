@@ -1,0 +1,5 @@
+<div class="ve-tarjeta ve-tema-{{tema}} ve-nivel">
+  <header class="ve-tarjeta-cabecera ve-con-img"><img src="{{img}}" alt=""><div><h3>{{nombre}}</h3><p class="ve-sub">¡{{terminoNivel}} {{nivel}}!</p></div></header>
+  {{#if cambios.length}}<ul class="ve-partes">{{#each cambios}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  <ul class="ve-notas">{{#each notas}}<li>{{this}}</li>{{/each}}</ul>
+</div>

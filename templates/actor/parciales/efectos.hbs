@@ -1,0 +1,13 @@
+<section class="ve-bloque ve-efectos">
+  <h3 class="ve-titulo-bloque">Efectos activos {{#if editable}}<span class="ve-acciones-titulo"><a data-action="efectoCrear"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
+  <p class="hint">Los talentos y poderes con bonificaciones fijas aplican aquí sus efectos (rutas <code>system.bonos.atq</code>, <code>def</code>, <code>ins</code>, <code>mov</code>, <code>dano</code>…).</p>
+  <ol class="ve-filas">
+    {{#each efectos}}
+    <li class="ve-fila {{#if disabled}}apagado{{/if}}" data-efecto="{{uuid}}">
+      <img src="{{img}}" alt=""><span class="ve-fila-nombre">{{name}}</span>
+      <span class="ve-celda ve-celda-extra">{{origen}}</span><span class="ve-celda ve-celda-extra">{{cambios}}</span>
+      <span class="ve-controles"><a data-action="efectoToggle"><i class="fa-solid {{#if disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>{{#if propio}}<a data-action="efectoEditar"><i class="fa-solid fa-pen"></i></a><a data-action="efectoBorrar"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+    </li>
+    {{else}}<li class="ve-vacio">Sin efectos.</li>{{/each}}
+  </ol>
+</section>

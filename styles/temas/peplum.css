@@ -1,0 +1,32 @@
+/* PÉPLUM — mármol, capitales romanas, greca y laurel dorado. */
+.ve-tema-peplum, body.ve-ui[data-ve-tema="peplum"] {
+  --ve-papel: #f4f1ea; --ve-papel-2: #e9e3d6; --ve-tinta: #2b2420; --ve-tinta-suave: #6d625a;
+  --ve-acento: #a4492f; --ve-acento-2: #b48a2c;
+  --ve-fuente-titulo: "Cinzel", serif; --ve-fuente-texto: "Cormorant Garamond", serif; --ve-fuente-num: "Cinzel", serif;
+  --ve-tracking-titulo: .1em; --ve-radio: 0;
+  --ve-meandro: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='12'><path d='M0 11H22V1H6V7H14V4H10' fill='none' stroke='%23a4492f' stroke-width='1.6'/></svg>");
+  --ve-textura: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='m'><feTurbulence type='turbulence' baseFrequency='.008 .02' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .42 0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+}
+.ve-tema-peplum.ve-hoja { font-size: 15px; }
+.ve-tema-peplum .ve-titulo-bloque { justify-content: center; border-bottom: none; padding-bottom: 12px; font-weight: 600; position: relative; }
+.ve-tema-peplum .ve-titulo-bloque::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 120px; height: 8px; transform: translateX(-50%); background: var(--ve-meandro) center / 16px 8px repeat-x; }
+.ve-tema-peplum .ve-titulo-bloque::before { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: linear-gradient(90deg, transparent, var(--ve-acento-2) 20%, transparent 40%, transparent 60%, var(--ve-acento-2) 80%, transparent); }
+.ve-tema-peplum .ve-titulo-bloque .ve-acciones-titulo { position: absolute; right: 16px; }
+.ve-tema-peplum .ve-bloque { position: relative; }
+.ve-tema-peplum .ve-nav { background: var(--ve-tinta); border-right: 3px solid var(--ve-acento-2); }
+.ve-tema-peplum .ve-nav-item { color: #c9bca8; letter-spacing: .08em; }
+.ve-tema-peplum .ve-nav-item.active { background: var(--ve-acento); color: #f7e7c4; }
+.ve-tema-peplum .ve-nav-item.active::after { background: var(--ve-acento-2); }
+.ve-tema-peplum .ve-stat { border: none; border-left: 1px solid var(--ve-acento-2); border-right: 1px solid var(--ve-acento-2); }
+.ve-tema-peplum .ve-carta { background: rgba(255,255,255,.5); border: 1px solid var(--ve-acento-2); }
+.ve-tema-peplum .ve-carta h4 { font-weight: 600; }
+.cab-peplum { padding: 14px 18px !important; gap: 18px !important; }
+.cab-peplum .cab-laurel { position: relative; width: 112px; height: 112px; flex: none; display: grid; place-items: center; }
+.cab-peplum .cab-laurel::before { content: ""; position: absolute; inset: -4px; background: var(--ve-acento-2); -webkit-mask: url("../../icons/ui/laurels.svg") center / contain no-repeat; mask: url("../../icons/ui/laurels.svg") center / contain no-repeat; }
+.cab-peplum .cab-retrato { width: 76px !important; height: 76px !important; border-radius: 50%; border: 2px solid var(--ve-acento-2) !important; filter: sepia(.25); position: relative; }
+.cab-peplum .cab-inscripcion { margin: 0; font-family: var(--ve-fuente-titulo); font-size: 12px; letter-spacing: .25em; color: var(--ve-acento); text-transform: uppercase; }
+.cab-peplum .cab-nombre { font-size: 32px; text-transform: uppercase; font-weight: 600; letter-spacing: .12em; }
+.cab-peplum .cab-meandro { height: 12px; background: var(--ve-meandro) left / 24px 12px repeat-x; }
+.ve-tarjeta.ve-tema-peplum { border: 1px solid var(--ve-acento-2); outline: 3px solid var(--ve-papel); box-shadow: 0 0 0 4px var(--ve-acento-2); margin: 4px; }
+.ve-tarjeta.ve-tema-peplum .ve-tarjeta-cabecera { text-align: center; border-bottom: none; padding-bottom: 10px; background: var(--ve-meandro) bottom center / 16px 8px repeat-x; background-size: 16px 8px; }
+.ve-tarjeta.ve-tema-peplum .ve-natural { clip-path: none; border-radius: 50%; border: 2px solid var(--ve-acento-2); }

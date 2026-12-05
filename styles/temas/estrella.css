@@ -1,0 +1,34 @@
+/* VIEJA ESTRELLA — ópera espacial setentera: azul noche, crema y franjas naranja-rojo-mostaza. */
+.ve-tema-estrella, body.ve-ui[data-ve-tema="estrella"] {
+  --ve-papel: #f3e9d2; --ve-papel-2: #e8dbbb; --ve-tinta: #10142e; --ve-tinta-suave: #4b5175;
+  --ve-acento: #e0412a; --ve-acento-2: #f28c28; --ve-mostaza: #f6c445;
+  --ve-fuente-titulo: "Audiowide", sans-serif; --ve-fuente-texto: "Jura", sans-serif; --ve-fuente-num: "Audiowide", sans-serif;
+  --ve-tracking-titulo: .06em; --ve-radio: 10px;
+  --ve-franjas: linear-gradient(var(--ve-mostaza) 0 33%, var(--ve-acento-2) 33% 66%, var(--ve-acento) 66%);
+  --ve-textura: none;
+}
+.ve-tema-estrella.ve-hoja { font-size: 14px; font-weight: 500; }
+.ve-tema-estrella .ve-titulo-bloque { border-bottom: none; padding-bottom: 8px; background: linear-gradient(90deg, var(--ve-mostaza) 0 33%, var(--ve-acento-2) 33% 66%, var(--ve-acento) 66%) left bottom / 120px 4px no-repeat; }
+.ve-tema-estrella .ve-nav { background: var(--ve-tinta); border-right: none; box-shadow: inset -12px 0 0 -6px var(--ve-acento-2), inset -18px 0 0 -12px var(--ve-mostaza); padding-right: 14px; }
+.ve-tema-estrella .ve-nav-item { color: #9aa0c8; border-radius: 0 20px 20px 0; }
+.ve-tema-estrella .ve-nav-item.active { background: var(--ve-mostaza); color: var(--ve-tinta); }
+.ve-tema-estrella .ve-nav-item.active::after { display: none; }
+.ve-tema-estrella.ve-hoja { --ve-nav-ancho: 90px; }
+.ve-tema-estrella .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 14px; }
+.ve-tema-estrella .ve-carta { background: #fff8e6; border: 2px solid var(--ve-tinta); border-radius: 14px 2px 14px 2px; }
+.ve-tema-estrella button { border-radius: 20px; border-width: 2px; }
+.ve-tema-estrella button:hover { background: var(--ve-acento-2); color: var(--ve-tinta); border-color: var(--ve-tinta); }
+.cab-estrella { padding: 14px 18px 14px 40px !important; background: var(--ve-tinta); color: var(--ve-papel); }
+.cab-estrella .cab-franjas { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: linear-gradient(90deg, var(--ve-mostaza) 0 33%, var(--ve-acento-2) 33% 66%, var(--ve-acento) 66%); }
+.cab-estrella::after { content: ""; position: absolute; right: 0; top: 0; width: 200px; height: 100%; background: linear-gradient(160deg, transparent 0 46%, var(--ve-mostaza) 46% 52%, var(--ve-acento-2) 52% 58%, var(--ve-acento) 58% 64%, transparent 64%); opacity: .9; pointer-events: none; }
+.cab-estrella .cab-retrato { border-radius: 50% !important; border: 3px solid var(--ve-mostaza) !important; }
+.cab-estrella .cab-registro { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--ve-mostaza); }
+.cab-estrella .cab-nombre { color: var(--ve-papel); font-size: 30px; }
+.cab-estrella .cab-datos label > span { color: #9aa0c8 !important; }
+.cab-estrella .cab-valor { color: var(--ve-papel) !important; }
+.cab-estrella .cab-datos input { background: #1d2246; color: var(--ve-papel); border-color: #39406e; }
+.ve-tarjeta.ve-tema-estrella { border: 2px solid var(--ve-tinta); border-radius: 12px; overflow: hidden; }
+.ve-tarjeta.ve-tema-estrella .ve-tarjeta-cabecera { background: var(--ve-tinta); margin: -8px -10px 8px; padding: 6px 10px 10px; border-bottom: none; box-shadow: 0 4px 0 var(--ve-mostaza), 0 8px 0 var(--ve-acento-2), 0 12px 0 var(--ve-acento); margin-bottom: 18px; }
+.ve-tarjeta.ve-tema-estrella .ve-tarjeta-cabecera h3 { color: var(--ve-papel); }
+.ve-tarjeta.ve-tema-estrella .ve-tarjeta-cabecera .ve-sub { color: #9aa0c8; }
+.ve-tarjeta.ve-tema-estrella .ve-natural { clip-path: none; border-radius: 50%; background: var(--ve-tinta); color: var(--ve-mostaza); }

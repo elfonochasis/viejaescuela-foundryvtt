@@ -1,0 +1,227 @@
+{
+  "id": "zombies",
+  "nombre": "Vieja Escuela: Zombies — Guía de supervivencia",
+  "corto": "Zombies",
+  "genero": "Apocalipsis zombi",
+  "tema": "zombies",
+  "licencia": "OGL 1.0a",
+  "terminos": {
+    "dj": "DJ",
+    "djLargo": "Director de Juego",
+    "pj": "Superviviente",
+    "pjs": "Supervivientes",
+    "grupo": "Grupo",
+    "moneda": ""
+  },
+  "atributos": {
+    "metodo": "4d6dlx6",
+    "tabla": [
+      [
+        0,
+        3,
+        -3
+      ],
+      [
+        4,
+        6,
+        -2
+      ],
+      [
+        7,
+        8,
+        -1
+      ],
+      [
+        9,
+        12,
+        0
+      ],
+      [
+        13,
+        15,
+        1
+      ],
+      [
+        16,
+        17,
+        2
+      ],
+      [
+        18,
+        19,
+        3
+      ]
+    ],
+    "extraCada2": 19
+  },
+  "habilidades": {
+    "lista": [
+      {
+        "key": "alerta",
+        "label": "Alerta",
+        "hint": "Percibir peligros, oír ruidos, buscar"
+      },
+      {
+        "key": "comunicacion",
+        "label": "Comunicación",
+        "hint": "Influir, motivar, engañar"
+      },
+      {
+        "key": "manipulacion",
+        "label": "Manipulación",
+        "hint": "Cerraduras, mecanismos, conducir, explosivos, maquinaria"
+      },
+      {
+        "key": "erudicion",
+        "label": "Erudición",
+        "hint": "Lenguas, códigos, historia, ciencia, informática"
+      },
+      {
+        "key": "subterfugio",
+        "label": "Subterfugio",
+        "hint": "Moverse en silencio, ocultarse, robar"
+      },
+      {
+        "key": "supervivencia",
+        "label": "Supervivencia",
+        "hint": "Rastros, primeros auxilios, comida y agua, orientarse"
+      }
+    ],
+    "puntos": "4",
+    "maxCreacion": 1,
+    "max": 5,
+    "porNivel": 1
+  },
+  "dificultad": {
+    "base": 11,
+    "escala": [
+      [
+        "Complicada, o con prisas",
+        11
+      ],
+      [
+        "Exigente, o con presión",
+        14
+      ],
+      [
+        "Muy exigente, o con mucha presión",
+        17
+      ],
+      [
+        "Casi imposible, o contrarreloj",
+        20
+      ]
+    ]
+  },
+  "ejes": [
+    {
+      "key": "clase",
+      "label": "Arquetipo",
+      "principal": true
+    }
+  ],
+  "progresion": {
+    "campos": [
+      {
+        "key": "atq",
+        "label": "Ataque",
+        "abbr": "ATQ"
+      },
+      {
+        "key": "def",
+        "label": "Defensa",
+        "abbr": "DEF"
+      },
+      {
+        "key": "ps",
+        "label": "Puntos de Supervivencia",
+        "abbr": "PS"
+      },
+      {
+        "key": "ins",
+        "label": "Instintos",
+        "abbr": "INS"
+      }
+    ]
+  },
+  "reglas": {
+    "pvInicial": "dgMax+con",
+    "pvSubida": "mitad(dg+con)",
+    "defensa": {
+      "modo": "mod",
+      "base": 10
+    },
+    "objetivoAtaque": "def",
+    "atq": true,
+    "ins": true,
+    "mov": 10,
+    "px": "10",
+    "iniciativa": "des+nivel",
+    "iniciativaVariante": "1d20+des+nivel",
+    "critico": 20,
+    "ventajaExtrema": true,
+    "nivelMax": 5,
+    "descansoPV": "max(1,@nivel+@mods.con)",
+    "vendas": "1d4",
+    "muerteAsaltos": 10,
+    "letalidad": true,
+    "armasFuegoDificultad": 14,
+    "coberturaParcial": 4,
+    "carreraDefensa": 2,
+    "localizacion": true,
+    "talentosComunesMax": 1,
+    "notaNiveles": "Nuevo talento a nivel 3. Trasfondo especial a nivel 5."
+  },
+  "recursos": [
+    {
+      "key": "ps",
+      "label": "Puntos de Supervivencia",
+      "abbr": "PS",
+      "max": "@prog.ps",
+      "reinicio": "aventura",
+      "uso": "gasto",
+      "barra": true,
+      "nota": "Solo se recuperan al comenzar una nueva aventura. Permiten repetir la tirada de cordura o de contagio."
+    }
+  ],
+  "cordura": {
+    "modo": "zombi",
+    "perdida": "1d6",
+    "permanente": 5,
+    "repetirCon": "ps"
+  },
+  "estados": [
+    "incapacitado",
+    "guardia-abierta",
+    "sobrecargado",
+    "nerviosismo-ligero",
+    "nerviosismo-fuerte",
+    "panico",
+    "bloqueo",
+    "shock",
+    "infectado",
+    "herida-letal",
+    "aturdido",
+    "envenenado"
+  ],
+  "subsistemas": {
+    "infeccion": true,
+    "localizacion": true,
+    "coberturas": true,
+    "falsoPositivo": true,
+    "matarEngendro": "ataque letal localizado en la cabeza"
+  },
+  "dinero": {
+    "modo": "ninguno"
+  },
+  "pnj": {
+    "generador": {
+      "atq": "@n",
+      "ins": "@n",
+      "pv": "@nd8",
+      "def": "10"
+    }
+  },
+  "version": "1.0.0",
+  "integrada": true
+}

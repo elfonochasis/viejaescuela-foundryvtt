@@ -1,0 +1,17 @@
+<div class="cab cab-arrr">
+  <div class="cab-rosa"></div>
+  <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
+  <div class="cab-cuerpo">
+    <p class="cab-rol">Rol de la tripulación · {{#if principal}}{{principal.name}}{{else}}grumete{{/if}}</p>
+    <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">
+    <div class="cab-datos">
+      <label><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+      <label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
+      <label><span>PE</span><input type="number" name="system.px" value="{{system.px}}"></label>
+      <label><span>Defensa</span><b class="cab-valor">{{system.def}}</b></label>
+    </div>
+  </div>
+  {{#each recursos}}{{#if (ve-eq key "doblones")}}
+  <div class="cab-doblones" data-tooltip="Doblones: tras fallar, lanza uno al aire">{{#each (ve-rango max)}}<i class="{{#if (ve-lt this ../valor)}}on{{/if}}"></i>{{/each}}</div>
+  {{/if}}{{/each}}
+</div>

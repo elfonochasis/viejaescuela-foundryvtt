@@ -1,0 +1,21 @@
+<header class="ve-cabecera ve-cabecera-pnj ve-cabecera-{{tema}}">
+  <div class="cab cab-pnj">
+    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
+    <div class="cab-cuerpo">
+      <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">
+      <div class="cab-datos">
+        {{#unless sinNivel}}<label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>{{/unless}}
+        <label><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+        {{#if defDes}}
+        <label><span>DES</span><input type="number" name="system.des" value="{{system.des}}"></label>
+        {{else}}
+        <label><span>DEF</span><input type="number" name="system.def" value="{{system.def}}"></label>
+        <label><span>ATQ</span><input type="number" name="system.atq" value="{{system.atq}}"></label>
+        {{/if}}
+        {{#if usaIns}}<label><span>INS</span><input type="number" name="system.ins" value="{{system.ins}}"></label>{{/if}}
+        <label><span>MOV</span><input type="number" name="system.mov" value="{{system.mov}}"></label>
+        {{#if iniciativaFija}}<label><span>Inic.</span><input type="number" name="system.iniciativa" value="{{system.iniciativa}}"></label>{{/if}}
+      </div>
+    </div>
+  </div>
+</header>

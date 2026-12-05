@@ -1,0 +1,14 @@
+<header class="ve-cabecera ve-cabecera-grupo ve-cabecera-{{tema}}">
+  <div class="cab cab-pnj">
+    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
+    <div class="cab-cuerpo">
+      <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre del grupo">
+      <input class="cab-grito" type="text" name="system.grito" value="{{system.grito}}" placeholder="¡Grito de guerra!">
+    </div>
+    <div class="cab-reserva">
+      <span>{{system.etiquetaReserva}}</span>
+      <a class="ve-pips grandes" data-action="reserva" data-tooltip="Clic: +1 · Mayús+clic: −1">{{#each pips}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</a>
+      {{#if system.moneda}}<button type="button" data-action="lanzar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'moneda'}}')"></span> Lanzar</button>{{/if}}
+    </div>
+  </div>
+</header>

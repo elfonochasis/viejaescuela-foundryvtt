@@ -1,0 +1,46 @@
+/* CYBERPUNK — terminal de netrunner: negro de fósforo, magenta y cian, líneas de escaneo y glitch. */
+.ve-tema-cyber, body.ve-ui[data-ve-tema="cyber"] {
+  --ve-papel: #0b0d10; --ve-papel-2: #07080a; --ve-tinta: #d7f9ff; --ve-tinta-suave: #6c8a92;
+  --ve-acento: #ff2bd6; --ve-acento-2: #19f0ff; --ve-acido: #c6ff00; --ve-exito: #c6ff00; --ve-fallo: #ff3355;
+  --ve-fuente-titulo: "Chakra Petch", sans-serif; --ve-fuente-texto: "Chakra Petch", sans-serif; --ve-fuente-num: "VT323", monospace;
+  --ve-mayus-titulo: uppercase; --ve-tracking-titulo: .1em; --ve-radio: 0;
+  --ve-textura: repeating-linear-gradient(0deg, rgba(25,240,255,.035) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 80% 0, rgba(255,43,214,.10), transparent 55%);
+  --ve-linea: rgba(25,240,255,.35); --ve-linea-suave: rgba(25,240,255,.12);
+}
+.ve-tema-cyber.ve-hoja { font-size: 13px; }
+.ve-tema-cyber input, .ve-tema-cyber select, .ve-tema-cyber textarea { background: #050607; color: var(--ve-acento-2); border-color: rgba(25,240,255,.3); font-family: var(--ve-fuente-num); font-size: 17px; }
+.ve-tema-cyber .ve-num, .ve-tema-cyber input[type=number] { font-size: 19px; }
+.ve-tema-cyber .ve-titulo-bloque { color: var(--ve-acento-2); border-bottom: 1px solid var(--ve-acento-2); font-size: 15px; }
+.ve-tema-cyber .ve-titulo-bloque::before { content: "//"; color: var(--ve-acento); }
+.ve-tema-cyber .ve-nav { background: #050607; border-right: 1px solid rgba(255,43,214,.5); }
+.ve-tema-cyber .ve-nav-item { color: #557079; }
+.ve-tema-cyber .ve-nav-item.active { background: rgba(255,43,214,.12); color: var(--ve-acento); }
+.ve-tema-cyber .ve-nav-item.active::after { background: var(--ve-acento); box-shadow: 0 0 10px var(--ve-acento); }
+.ve-tema-cyber .ve-stat { border-color: rgba(25,240,255,.35); background: rgba(25,240,255,.05); position: relative; }
+.ve-tema-cyber .ve-stat::after, .ve-tema-cyber .ve-carta::after, .ve-tarjeta.ve-tema-cyber::after { content: ""; position: absolute; top: -1px; right: -1px; width: 10px; height: 10px; background: linear-gradient(225deg, var(--ve-acento) 50%, transparent 50%); }
+.ve-tema-cyber .ve-stat dd { color: var(--ve-acido); font-size: 26px; }
+.ve-tema-cyber .ve-mod { color: var(--ve-acento); font-size: 22px; }
+.ve-tema-cyber .ve-carta { background: rgba(255,255,255,.02); border: 1px solid rgba(25,240,255,.25); position: relative; }
+.ve-tema-cyber button { color: var(--ve-acento-2); border-color: rgba(25,240,255,.45); border-left: 3px solid var(--ve-acento-2); }
+.ve-tema-cyber button:hover { background: var(--ve-acento-2); color: #000; }
+.ve-tema-cyber .ve-pip, .ve-tema-cyber .ve-pips i { border-radius: 0; border-color: var(--ve-acento-2); }
+.ve-tema-cyber .ve-pip.lleno, .ve-tema-cyber .ve-pips i.lleno { background: var(--ve-acido); border-color: var(--ve-acido); box-shadow: 0 0 6px var(--ve-acido); }
+.cab-cyber { padding: 14px 18px !important; background: linear-gradient(90deg, rgba(255,43,214,.10), transparent 60%); border-bottom: 1px solid var(--ve-acento); }
+.cab-cyber .cab-retrato-marco { position: relative; width: 100px; height: 100px; flex: none; clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%); background: var(--ve-acento-2); padding: 2px; }
+.cab-cyber .cab-retrato { width: 96px !important; height: 96px !important; border: none !important; clip-path: inherit; filter: contrast(1.15) saturate(1.3) hue-rotate(-10deg); }
+.cab-cyber .cab-scan { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 0 45%, rgba(25,240,255,.45) 50%, transparent 55%); background-size: 100% 220%; animation: ve-escaneo 3.5s linear infinite; mix-blend-mode: screen; }
+@keyframes ve-escaneo { from { background-position: 0 100%; } to { background-position: 0 -120%; } }
+.cab-cyber .cab-id { margin: 0; font-family: var(--ve-fuente-num); color: var(--ve-acento-2); font-size: 15px; }
+.cab-cyber .cab-nombre { font-size: 32px; font-weight: 700; color: #fff; text-shadow: 2px 0 var(--ve-acento), -2px 0 var(--ve-acento-2); }
+.cab-cyber .cab-nombre:focus { text-shadow: none; }
+.cab-cyber .cab-alma { display: flex; align-items: center; gap: 5px; font-family: var(--ve-fuente-titulo); color: var(--ve-acento); letter-spacing: .2em; font-size: 12px; }
+.cab-cyber .cab-alma i { width: 22px; height: 8px; border: 1px solid var(--ve-acento); transform: skew(-25deg); }
+.cab-cyber .cab-alma i.on { background: var(--ve-acento); box-shadow: 0 0 8px var(--ve-acento); }
+.ve-tarjeta.ve-tema-cyber { border: 1px solid var(--ve-acento-2); position: relative; }
+.ve-tarjeta.ve-tema-cyber .ve-tarjeta-cabecera { border-bottom-color: var(--ve-acento); }
+.ve-tarjeta.ve-tema-cyber .ve-tarjeta-cabecera h3 { color: var(--ve-acento-2); }
+.ve-tarjeta.ve-tema-cyber .ve-natural { clip-path: none; border-color: var(--ve-acento); color: var(--ve-acento); background: transparent; font-size: 28px; }
+.ve-tarjeta.ve-tema-cyber .ve-total { color: var(--ve-acido); font-size: 36px; }
+.ve-tarjeta.ve-tema-cyber.es-pifia .ve-veredicto { animation: ve-glitch .6s steps(2) 3; }
+@keyframes ve-glitch { 0% { transform: translate(2px,-1px); text-shadow: -2px 0 var(--ve-acento-2); } 50% { transform: translate(-2px,1px); text-shadow: 2px 0 var(--ve-acento); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cab-cyber .cab-scan, .ve-tarjeta.ve-tema-cyber.es-pifia .ve-veredicto { animation: none; } }

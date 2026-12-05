@@ -1,0 +1,285 @@
+import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, maxDado, firmar, escapar, normalizar } from "../helpers.mjs";
+import { deActor } from "../config/registry.mjs";
+import { ajuste } from "../config/settings.mjs";
+import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
+
+const renderTemplate = foundry.applications.handlebars.renderTemplate;
+
+export class VEActor extends Actor {
+  /** Las barras del token y el HUD escriben en «value»: lo redirigimos al campo real «valor». */
+  async modifyTokenAttribute(attribute, value, isDelta = false, isBar = true) {
+    const actual = foundry.utils.getProperty(this.system, attribute);
+    if (!actual || typeof actual !== "object" || !("valor" in actual)) return super.modifyTokenAttribute(attribute, value, isDelta, isBar);
+    let nuevo = isDelta ? Number(actual.valor) + Number(value) : Number(value);
+    if (isBar && Number.isFinite(actual.max)) nuevo = Math.clamp(nuevo, attribute === "pv" ? -99 : 0, actual.max);
+    if (attribute === "pv" && this.type === "personaje" && nuevo < actual.valor && isDelta) return this.recibirDano(actual.valor - nuevo, { ignorarReducciones: true });
+    const allowed = Hooks.call("modifyTokenAttribute", { attribute, value, isDelta, isBar }, { [`system.${attribute}.valor`]: nuevo }, this);
+    return allowed !== false ? this.update({ [`system.${attribute}.valor`]: nuevo }) : this;
+  }
+
+  get amb() {
+    return deActor(this);
+  }
+
+  /** Valores por defecto al crear: ambientación activa y token apropiado. */
+  async _preCreate(data, options, user) {
+    if ((await super._preCreate(data, options, user)) === false) return false;
+    const upd = {};
+    const amb = game.settings.get(SYSTEM_ID, "ambientacion");
+    if (!data.system?.ambientacion) upd["system.ambientacion"] = amb;
+    if (this.type === "personaje") {
+      upd["prototypeToken.actorLink"] = true;
+      upd["prototypeToken.disposition"] = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
+      upd["prototypeToken.bar1"] = { attribute: "pv" };
+    }
+    if (this.type === "pnj") upd["prototypeToken.bar1"] = { attribute: "pv" };
+    if (this.type === "vehiculo") upd["prototypeToken.bar1"] = { attribute: "aguante" };
+    this.updateSource(upd);
+  }
+
+  getRollData() {
+    const d = super.getRollData();
+    return foundry.utils.mergeObject(d, this.system.datosFormula ?? {}, { inplace: false });
+  }
+
+  /* ---------------- Tiradas ---------------- */
+
+  async tirarAtributo(clave, event) {
+    const S = this.system;
+    const amb = this.amb;
+    const fisico = ["fue", "des", "con"].includes(clave);
+    return tirarPrueba({
+      actor: this, tipo: "atributo", subtipo: clave, clave, event, icono: "dado",
+      titulo: NOMBRES_ATRIBUTO[clave], subtitulo: "Prueba de atributo",
+      partes: [{ etiqueta: ABREV_ATRIBUTO[clave], valor: S.mods?.[clave] ?? 0, siempre: true }],
+      ambitos: [`atributo:${clave}`, ...(fisico ? ["fisico"] : [])]
+    });
+  }
+
+  async tirarHabilidad(clave, event) {
+    const amb = this.amb;
+    const h = amb.habilidades?.lista?.find(x => x.key === clave);
+    const val = this.system.habilidades?.[clave] ?? 0;
+    const mixta = amb.dificultad?.resolucionMixta || amb.habilidades?.atributoMasHabilidad;
+    return tirarPrueba({
+      actor: this, tipo: "habilidad", subtipo: clave, clave, event,
+      titulo: h?.label ?? clave, subtitulo: h?.hint ?? "Prueba de habilidad",
+      partes: [{ etiqueta: h?.label ?? clave, valor: val, siempre: true }],
+      ambitos: [`habilidad:${clave}`], permitirAtributo: true, atributoExtra: mixta ? "" : ""
+    });
+  }
+
+  async tirarInstintos(atributo = "des", event, extra = {}) {
+    const S = this.system;
+    const amb = this.amb;
+    const sinIns = amb.reglas?.ins === false;
+    const partes = [];
+    if (!sinIns) partes.push({ etiqueta: "INS", valor: this.type === "pnj" ? S.ins : S.ins ?? 0, siempre: true });
+    partes.push({ etiqueta: ABREV_ATRIBUTO[atributo], valor: S.mods?.[atributo] ?? 0, siempre: true });
+    return tirarPrueba({
+      actor: this, tipo: "instintos", subtipo: atributo, clave: atributo, event,
+      titulo: sinIns ? `Prueba de ${NOMBRES_ATRIBUTO[atributo]}` : `Instintos · ${ABREV_ATRIBUTO[atributo]}`,
+      subtitulo: extra.subtitulo ?? "Evitar o resistir un peligro",
+      partes, ambitos: [`instintos:${atributo}`, "instintos:*"], dificultad: extra.dificultad, ...extra
+    });
+  }
+
+  async tirarIniciativaDirecta() {
+    const combate = game.combat;
+    if (combate) {
+      const c = combate.combatants.find(x => x.actor?.id === this.id);
+      if (c) return combate.rollInitiative([c.id]);
+    }
+    const roll = await new Roll(this.system.iniciativaFormula || "1d20").evaluate();
+    return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this }), flavor: "Iniciativa" });
+  }
+
+  /* ---------------- Daño y curación ---------------- */
+
+  /**
+   * Aplica daño con las reducciones de talentos y poderes (Firmeza, Invulnerable, Indómito, Armadura…).
+   * @returns {Promise<{final:number, notas:string[]}>}
+   */
+  async recibirDano(cantidad, { ignorarReducciones = false, silencioso = false } = {}) {
+    const S = this.system;
+    let dano = Math.max(0, Math.floor(Number(cantidad) || 0));
+    const notas = [];
+    if (this.type === "vehiculo") {
+      const nuevo = S.aguante.valor - dano;
+      await this.update({ "system.aguante.valor": nuevo });
+      if (!silencioso) await this._notaDano(dano, notas, nuevo, S.aguante.max, "Aguante");
+      return { final: dano, notas };
+    }
+    if (!ignorarReducciones && this.type === "personaje") {
+      for (const it of this.items) {
+        const s = it.system;
+        if (it.type === "talento" && s.mitadDano && dano > 0) { dano = Math.ceil(dano / 2); notas.push(`${it.name}: daño a la mitad`); }
+        const red = s.reduccionDano;
+        if (red && dano > 0 && ["talento", "poder"].includes(it.type)) {
+          const r = /d\d/.test(red) ? (await new Roll(red).evaluate()).total : evaluar(red, S.datosFormula, 0);
+          const antes = dano;
+          dano = Math.max(normalizar(it.name).includes("indomit") ? 1 : 0, dano - r);
+          notas.push(`${it.name}: −${antes - dano}`);
+        }
+      }
+    }
+    const actual = S.pv.valor;
+    let nuevo = actual - dano;
+    // Talentos salvavidas (Fervor fanático, La tumba puede esperar)
+    if (nuevo <= 0 && actual > 0 && this.type === "personaje" && ajuste("salvavidasAuto")) {
+      const sv = this.items.find(i => i.type === "talento" && i.system.salvavidas && i.system.usos.valor > 0);
+      if (sv) {
+        nuevo = 1;
+        await sv.update({ "system.usos.valor": sv.system.usos.valor - 1 });
+        notas.push(`${sv.name}: se queda con 1 PV.`);
+      }
+    }
+    const upd = { "system.pv.valor": nuevo };
+    const amb = this.amb;
+    if (nuevo <= 0 && actual > 0) {
+      upd["system.estado.agonia"] = amb.reglas?.muerteAsaltos ?? 10;
+      if (this.type === "personaje" && amb.reglas?.muerteAsaltos) notas.push(`Incapacitado: tiene ${amb.reglas.muerteAsaltos} ${amb.terminos?.asaltos ?? "asaltos"} antes de morir.`);
+      else if (amb.reglas?.muerteNota) notas.push(amb.reglas.muerteNota);
+    }
+    if (this.type === "pnj") delete upd["system.estado.agonia"];
+    await this.update(upd);
+    if (nuevo <= 0) await this.toggleStatusEffect?.(amb.estados?.includes("inconsciente") ? "inconsciente" : "incapacitado", { active: true, overlay: true }).catch(() => null);
+    // Cosmophobia: cada herida cuesta 1 Punto de Calma
+    if (this.type === "personaje" && dano > 0) {
+      const calma = (S.recursosCalc ?? []).find(r => r.perderAlDano);
+      if (calma) {
+        const v = Math.max(0, calma.valor - calma.perderAlDano);
+        await this.update({ [`system.recursos.${calma.key}.valor`]: v });
+        notas.push(`Pierde ${calma.perderAlDano} ${calma.abbr}.`);
+        if (v === 0 && calma.panicoACero) notas.push("¡Calma a 0: tirada de Pánico!");
+      }
+    }
+    if (!silencioso) await this._notaDano(dano, notas, nuevo, S.pv.max, "PV");
+    if (notas.some(n => n.startsWith("¡Calma a 0"))) {
+      const { tirarTablaAmb } = await import("../dice/cordura.mjs");
+      await tirarTablaAmb(amb, "Pánico", { actor: this });
+    }
+    return { final: dano, notas };
+  }
+
+  async curar(cantidad, { motivo = "" } = {}) {
+    const S = this.system;
+    if (this.type === "vehiculo") return this.update({ "system.aguante.valor": Math.min(S.aguante.max, S.aguante.valor + cantidad) });
+    const nuevo = Math.min(S.pv.max, S.pv.valor + cantidad);
+    const upd = { "system.pv.valor": nuevo };
+    if (nuevo > 0) upd["system.estado.agonia"] = null;
+    await this.update(upd);
+    if (nuevo > 0) for (const s of ["incapacitado", "inconsciente"]) if (this.statuses.has(s)) await this.toggleStatusEffect(s, { active: false }).catch(() => null);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p><strong>${escapar(this.name)}</strong> recupera <strong>${cantidad}</strong> PV${motivo ? ` (${escapar(motivo)})` : ""}: ${nuevo}/${S.pv.max}.</p></div>`
+    });
+  }
+
+  async _notaDano(dano, notas, nuevo, max, etiqueta) {
+    const amb = this.amb;
+    const content = await renderTemplate(`${RUTA}/templates/chat/dano-aplicado.hbs`, {
+      tema: amb.tema, nombre: this.name, img: this.img, dano, nuevo, max, etiqueta, notas, caido: nuevo <= 0
+    });
+    const susurro = this.type === "pnj" && !this.hasPlayerOwner ? ChatMessage.getWhisperRecipients("GM") : [];
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content, whisper: susurro });
+  }
+
+  async aplicarVendas() {
+    const amb = this.amb;
+    if (this.system.estado?.vendasUsadas) return ui.notifications.warn("Ya se aplicaron vendas en este combate.");
+    const f = amb.reglas?.vendas ?? "1d4";
+    const { total } = await tirarSimple({ actor: this, formula: f, titulo: "Vendas / primeros auxilios", subtitulo: `Recupera ${f} PV` });
+    await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
+    await this.curar(total, { motivo: "vendas" });
+  }
+
+  /* ---------------- Descanso ---------------- */
+
+  /** @param {"dia"|"corto"} tipo */
+  async descansar(tipo = "dia") {
+    if (this.type !== "personaje") return;
+    const S = this.system;
+    const amb = this.amb;
+    const upd = {};
+    const notas = [];
+    if (tipo === "dia") {
+      const formula = this.items.find(i => i.type === "talento" && i.system.descansoPV)?.system.descansoPV ?? amb.reglas?.descansoPV ?? "@nivel";
+      const cura = /d\d/.test(formula) ? (await new Roll(formula, S.datosFormula).evaluate()).total : Math.max(0, Math.floor(evaluar(formula, S.datosFormula, S.nivel)));
+      const androide = Object.values(S.ejes ?? {}).some(e => e.system.androide) && !this.items.some(i => normalizar(i.name).includes("nano-reparadores"));
+      if (!androide) {
+        upd["system.pv.valor"] = Math.min(S.pv.max, S.pv.valor + cura);
+        notas.push(`Recupera ${cura} PV.`);
+      } else notas.push("Androide: los PV deben repararse.");
+      const temp = S.atributos.sab.temp;
+      if (temp > 0) {
+        const tasa = this.items.some(i => normalizar(i.name) === "meditacion") ? 6 : 1;
+        upd["system.atributos.sab.temp"] = Math.max(0, temp - tasa);
+        notas.push(`Recupera ${Math.min(temp, tasa)} SAB temporal.`);
+      }
+      upd["system.estado.agonia"] = null;
+    }
+    for (const r of S.recursosCalc ?? []) {
+      const reinicia = (tipo === "dia" && ["dia", "descanso"].includes(r.reinicio)) || (tipo === "corto" && r.reinicio === "descanso") || (r.key === "powerups" && tipo !== "");
+      if (r.recuperaDia && tipo === "dia") {
+        const n = typeof r.recuperaDia === "number" ? r.recuperaDia : evaluar(r.recuperaDia, S.datosFormula, 1);
+        upd[`system.recursos.${r.key}.valor`] = Math.min(r.max ?? Infinity, (r.valor ?? 0) + n);
+        notas.push(`${r.abbr} +${n}.`);
+      } else if (reinicia && r.max !== null) {
+        upd[`system.recursos.${r.key}.valor`] = r.max;
+        notas.push(`${r.abbr} al máximo.`);
+      }
+    }
+    await this.update(upd);
+    for (const it of this.items) {
+      if (it.type === "talento" && it.system.usos.max > 0 && (it.system.usos.reinicio === "dia" || (tipo === "dia" && it.system.usos.reinicio === "descanso"))) {
+        await it.update({ "system.usos.valor": it.system.usos.max });
+      }
+    }
+    // La mano del muerto / Afortunado: nuevos valores tras cada noche
+    if (tipo === "dia" && this.items.some(i => i.type === "talento" && i.system.manoDelMuerto && normalizar(i.name).includes("mano"))) {
+      const r = await new Roll("2d20").evaluate();
+      const valores = r.dice[0].results.map(x => x.result);
+      await this.update({ "system.estado.manoDelMuerto": valores });
+      notas.push(`La mano del muerto: ${valores.join(" y ")}.`);
+    }
+    const content = `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>${tipo === "dia" ? "Descanso de un día" : "Descanso breve"}</h3></header><ul class="ve-notas">${notas.map(n => `<li>${escapar(n)}</li>`).join("") || "<li>Sin cambios.</li>"}</ul></div>`;
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content });
+  }
+
+  /* ---------------- Recursos ---------------- */
+
+  async gastarRecurso(clave, cantidad = 1) {
+    const r = (this.system.recursosCalc ?? []).find(x => x.key === clave);
+    if (!r) return false;
+    if ((r.valor ?? 0) < cantidad) {
+      ui.notifications.warn(`No te quedan suficientes ${r.label}.`);
+      return false;
+    }
+    await this.update({ [`system.recursos.${clave}.valor`]: r.valor - cantidad });
+    return true;
+  }
+
+  async transferirEsencia() {
+    const S = this.system;
+    const pod = (S.recursosCalc ?? []).find(r => r.key === "pod");
+    if (!pod) return ui.notifications.warn("Este personaje no usa Poder.");
+    if (S.pv.valor <= 3) return ui.notifications.warn("No tienes PV suficientes.");
+    await this.update({ "system.pv.valor": S.pv.valor - 3, "system.recursos.pod.valor": Math.min((pod.max ?? 99), pod.valor + 1) });
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>Transfiere esencia: −3 PV, +1 POD.</p></div>` });
+  }
+
+  /* ---------------- Cordura ---------------- */
+
+  async pruebaCordura({ dificultad = null, perdida = null, origen = "", event = null } = {}) {
+    const { pruebaCordura } = await import("../dice/cordura.mjs");
+    return pruebaCordura(this, { dificultad, perdida, origen, event });
+  }
+
+  /* ---------------- Progresión ---------------- */
+
+  async subirNivel({ forzar = false } = {}) {
+    const { subirNivel } = await import("../apps/progresion.mjs");
+    return subirNivel(this, { forzar });
+  }
+}
