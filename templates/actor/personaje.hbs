@@ -25,6 +25,7 @@
             <span class="ve-mod" data-tooltip="Modificador">{{mod}}</span>
             {{#if (ve-or danado (ve-eq key "sab"))}}
             <label class="ve-temp" data-tooltip="Pérdida temporal"><span>−</span><input type="number" name="system.atributos.{{key}}.temp" value="{{temp}}" min="0"></label>
+            {{else}}<span class="ve-temp-hueco" aria-hidden="true"></span>
             {{/if}}
           </li>
           {{/each}}

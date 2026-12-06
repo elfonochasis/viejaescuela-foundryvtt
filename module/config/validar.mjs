@@ -1,0 +1,73 @@
+/**
+ * Validación de ambientaciones, compartida por la Forja (en Foundry) y por tools/validar-ambientacion.mjs (Node).
+ * No depende de Foundry.
+ */
+import { TEMAS } from "./temas.mjs";
+
+export const ATRIBUTOS = ["fue", "des", "con", "int", "sab", "car"];
+export const METODOS = { "3d6x7": "3d6 × 7, quedarse 6", "3d6x6": "3d6 × 6 en orden", "4d6dlx6": "4d6 (−menor) × 6", "4d6dlx7": "4d6 (−menor) × 7, quedarse 6" };
+export const REINICIOS = { sesion: "Cada sesión", dia: "Cada día", descanso: "Al descansar", aventura: "Cada aventura", nunca: "Nunca" };
+export const USOS = { gasto: "Se gasta", ventaja: "Da ventaja", moneda: "Moneda del destino", contador: "Contador", repetir: "Repetir tirada" };
+export const CORDURA = { sab: "SAB (1d6, con 6 permanente)", zombi: "SAB + estados alterados", calma: "Puntos de Calma y pánico", mitos: "Estados por SAB y marcas", verano: "Instintos SAB, 1d3", ninguno: "Sin salud mental" };
+export const FORMULA_SEGURA = /^[\d@a-zA-Z_.,+\-*/() ]*$/;
+
+/**
+ * @param {object} a  definición de ambientación
+ * @param {{ids?: string[]}} [opciones]  ids ya ocupados (para avisar de duplicados)
+ * @returns {{errores: string[], avisos: string[]}}
+ */
+export function validarAmbientacion(a, { ids = [] } = {}) {
+  const errores = [], avisos = [];
+  const req = (c, msg) => { if (!c) errores.push(msg); };
+  if (!a || typeof a !== "object") return { errores: ["la definición no es un objeto"], avisos };
+  req(typeof a.id === "string" && /^[a-z][a-z0-9-]*$/.test(a.id), "Identificador: solo minúsculas, números y guiones, empezando por letra.");
+  req(String(a.nombre ?? "").trim(), "Falta el nombre.");
+  if (!String(a.corto ?? "").trim()) avisos.push("Sin nombre corto: se usará el nombre completo en las listas.");
+  req(TEMAS[a.tema], `Tema desconocido «${a.tema}».`);
+  for (const [k, v] of Object.entries(a.colores ?? {})) {
+    if (v && typeof v === "string" && /^(papel|tinta|tintaSuave|acento|acento2|linea)$/.test(k)) req(/^#[0-9a-f]{3,8}$/i.test(v), `Color ${k} no válido (${v}).`);
+  }
+  if (a.atributos) {
+    req(METODOS[a.atributos.metodo], "Método de atributos desconocido.");
+    const t = a.atributos.tabla ?? [];
+    req(Array.isArray(t) && t.length && t.every(f => Array.isArray(f) && f.length === 3 && f.every(Number.isFinite)), "Tabla de modificadores: cada fila necesita mínimo, máximo y modificador numéricos.");
+    const sinCubrir = [];
+    for (let v = 3; v <= 18; v++) if (!t.some(([mi, ma]) => v >= mi && v <= ma)) sinCubrir.push(v);
+    if (sinCubrir.length) avisos.push(`La tabla de modificadores no cubre ${sinCubrir.join(", ")} (valdrán +0).`);
+    const solapes = [];
+    for (let v = 3; v <= 18; v++) if (t.filter(([mi, ma]) => v >= mi && v <= ma).length > 1) solapes.push(v);
+    if (solapes.length) avisos.push(`Valores en dos filas de la tabla: ${solapes.join(", ")} (se usa la primera).`);
+  }
+  if (a.habilidades) {
+    const l = a.habilidades.lista ?? [];
+    req(Array.isArray(l) && l.every(h => h.key && h.label), "Cada habilidad necesita clave y nombre.");
+    const dup = l.map(h => h.key).filter((k, i, arr) => arr.indexOf(k) !== i);
+    if (dup.length) errores.push(`Habilidades con la clave repetida: ${[...new Set(dup)].join(", ")}.`);
+    if (!l.length) avisos.push("Habilidades activadas pero sin ninguna en la lista.");
+  }
+  req(Array.isArray(a.ejes) && a.ejes.length, "Hace falta al menos un eje de personaje (clase, origen…).");
+  if (Array.isArray(a.ejes)) {
+    req(a.ejes.filter(x => x.principal).length === 1, "Debe haber exactamente un eje principal.");
+    for (const x of a.ejes) req(x.key && x.label, "Cada eje necesita clave y nombre.");
+  }
+  for (const c of a.progresion?.campos ?? []) req(c.key && c.label, "Cada campo de la tabla de avance necesita clave y nombre.");
+  const claves = new Set();
+  for (const r of a.recursos ?? []) {
+    req(r.key && r.label, "Cada recurso necesita clave y nombre.");
+    if (claves.has(r.key)) errores.push(`Recurso repetido: ${r.key}.`);
+    claves.add(r.key);
+    if (r.reinicio) req(REINICIOS[r.reinicio], `Recurso ${r.key}: reinicio «${r.reinicio}» no válido.`);
+    if (r.uso) req(USOS[r.uso], `Recurso ${r.key}: uso «${r.uso}» no válido.`);
+    if (typeof r.max === "string") req(FORMULA_SEGURA.test(r.max), `Recurso ${r.key}: la fórmula del máximo tiene caracteres no permitidos.`);
+  }
+  if (a.cordura) req(CORDURA[a.cordura.modo], "Modo de salud mental desconocido.");
+  if (a.dificultad) req(Number.isFinite(Number(a.dificultad.base)), "La dificultad base debe ser un número.");
+  const R = a.reglas ?? {};
+  for (const k of ["px", "descansoPV", "vendas", "carga"]) if (typeof R[k] === "string") req(FORMULA_SEGURA.test(R[k]), `Regla ${k}: fórmula con caracteres no permitidos.`);
+  for (const m of JSON.stringify(R).matchAll(/@mods\.([a-z]+)/g)) if (!ATRIBUTOS.includes(m[1])) errores.push(`Reglas: @mods.${m[1]} no es un atributo.`);
+  if (R.critico !== undefined) req(Number(R.critico) >= 2 && Number(R.critico) <= 20, "El crítico debe estar entre 2 y 20.");
+  if (R.nivelMax !== undefined) req(Number(R.nivelMax) >= 1, "El nivel máximo debe ser al menos 1.");
+  if (!a.licencia) avisos.push("Licencia vacía: indica la del material original (OGL, CC BY-SA…) y sus autores.");
+  if (ids.includes(a.id)) avisos.push(`Ya existe otra ambientación con el identificador «${a.id}».`);
+  return { errores, avisos };
+}

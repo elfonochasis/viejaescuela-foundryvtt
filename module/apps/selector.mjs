@@ -9,7 +9,7 @@ export const EMBLEMAS = {
   zombies: "zombies/shambling-zombie", ciudad: "ciudad/vampire-dracula", peplum: "peplum/laurel-crown", verano: "verano/skateboard",
   cyber: "cyber/cyber-eye", arrr: "arrr/sailboat", cosmo: "cosmo/alien-skull", mascara: "mascara/fist", estrella: "estrella/spaceship", mitos: "mitos/tentacle-strike"
 };
-export const emblema = (a) => EMBLEMAS[a.id] || EMBLEMAS[a.base] ? `systems/${SYSTEM_ID}/icons/emblemas/${EMBLEMAS[a.id] ? a.id : a.base}.svg` : `systems/${SYSTEM_ID}/icons/ui/dado.svg`;
+export const emblema = (a) => a.emblema ? a.emblema : EMBLEMAS[a.id] || EMBLEMAS[a.base] ? `systems/${SYSTEM_ID}/icons/emblemas/${EMBLEMAS[a.id] ? a.id : a.base}.svg` : `systems/${SYSTEM_ID}/icons/ui/dado.svg`;
 
 /** Ambientación elegida para este mundo (vacío: todavía no se ha elegido). */
 export function ambientacionElegida() {
@@ -50,7 +50,7 @@ export class SelectorAmbientacion extends HandlebarsApplicationMixin(Application
       seleccion: this.seleccion ? obtener(this.seleccion) : null,
       cambia: !!this.seleccion && this.seleccion !== actual,
       juegos: lista().map(a => ({
-        id: a.id, nombre: a.nombre, corto: a.corto || a.nombre, genero: a.genero, tema: a.tema, emblema: emblema(a),
+        id: a.id, nombre: a.nombre, corto: a.corto || a.nombre, genero: a.genero, tema: a.tema, emblema: emblema(a), descripcion: a.descripcion ?? "", externa: !!a.externa,
         personalizada: a.integrada === false, base: a.base ? obtener(a.base).corto : "",
         sel: a.id === this.seleccion, actual: a.id === actual
       }))

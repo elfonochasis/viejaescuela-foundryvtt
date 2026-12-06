@@ -194,7 +194,7 @@ export async function tirarAtributos(actor) {
     content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>Atributos</h3><p class="ve-sub">${formula} × ${veces}</p></header><p class="ve-valores">${valores.map((v, i) => `<span class="${i >= 6 ? "descartado" : ""}">${v}</span>`).join("")}</p></div>`
   });
   const asignacion = await DialogV2.wait({
-    window: { title: "Asignar atributos", icon: "fa-solid fa-dice" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`], position: { width: 420 },
+    window: { title: "Asignar atributos", icon: "fa-solid fa-dice" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`, `ve-amb-${amb.id}`], position: { width: 420 },
     content: contenido, rejectClose: false,
     buttons: [{ action: "ok", label: "Aplicar", default: true, callback: (e, b) => new foundry.applications.ux.FormDataExtended(b.form).object }, { action: "no", label: "Cancelar" }]
   });

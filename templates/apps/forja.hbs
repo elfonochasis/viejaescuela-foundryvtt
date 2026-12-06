@@ -1,140 +1,348 @@
-<div class="ve-forja-raiz ve-tema-{{sel.tema}}">
+{{#*inline "ve-forja-item"}}
+<li class="{{#if sel}}sel{{/if}} ve-tema-{{tema}} ve-amb-{{id}}" data-action="elegir" data-id="{{id}}" data-busqueda="{{ve-minus (ve-concat nombre ' ' genero ' ' id)}}" {{#if oculto}}hidden{{/if}} tabindex="0">
+  <span class="ve-forja-muestra" style="--ve-svg:url('{{emblema}}')"></span>
+  <div><strong>{{nombre}}</strong><span class="hint">{{#if base}}basada en {{base}}{{else}}{{genero}}{{/if}}</span></div>
+  {{#if activa}}<i class="fa-solid fa-star" data-tooltip="Juego de este mundo"></i>{{/if}}
+</li>
+{{/inline}}
+{{#*inline "ve-forja-restablecer"}}
+{{#if @root.sel.base}}{{#if @root.editable}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="Volver a los valores de {{@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}{{/if}}
+{{/inline}}
+<div class="ve-forja-raiz">
+  {{!-- Lista de ambientaciones --}}
   <aside class="ve-forja-lista">
-    <h3>Ambientaciones</h3>
+    <label class="ve-forja-busqueda"><i class="fa-solid fa-magnifying-glass"></i><input class="ve-forja-buscar" type="search" name="filtro" value="{{filtro}}" placeholder="Buscar…" aria-label="Buscar ambientación"></label>
     <ul>
-      {{#each lista}}
-      <li class="{{#if sel}}sel{{/if}} ve-tema-{{tema}}" data-action="elegir" data-id="{{id}}">
-        <span class="ve-forja-muestra"></span>
-        <div><strong>{{nombre}}</strong><span class="hint">{{genero}}</span></div>
-        {{#if activa}}<i class="fa-solid fa-star" data-tooltip="Activa en este mundo"></i>{{/if}}
-        {{#unless integrada}}<i class="fa-solid fa-feather" data-tooltip="Personalizada"></i>{{/unless}}
-      </li>
-      {{/each}}
+      {{#if personalizadas.length}}<li class="ve-forja-grupo">Tus ambientaciones</li>{{#each personalizadas}}{{> ve-forja-item}}{{/each}}{{/if}}
+      {{#if externas.length}}<li class="ve-forja-grupo">De módulos</li>{{#each externas}}{{> ve-forja-item}}{{/each}}{{/if}}
+      <li class="ve-forja-grupo">Juegos incluidos</li>
+      {{#each integradas}}{{> ve-forja-item}}{{/each}}
     </ul>
-    <div class="ve-botonera vertical">
-      <button type="button" data-action="nueva"><i class="fa-solid fa-plus"></i> Nueva en blanco</button>
-      <button type="button" data-action="importar"><i class="fa-solid fa-file-import"></i> Importar JSON</button>
+    <div class="ve-forja-lista-botones">
+      <button type="button" data-action="nueva"><i class="fa-solid fa-plus"></i> Nueva</button>
+      <button type="button" data-action="importar" data-tooltip="Definición (.json) o paquete con compendios"><i class="fa-solid fa-file-import"></i> Importar</button>
     </div>
   </aside>
 
+  {{!-- Editor --}}
   <section class="ve-forja-editor">
     <header class="ve-forja-cabecera">
-      <div>
-        <h2>{{sel.nombre}}</h2>
-        <p class="hint">{{sel.genero}} · {{#if editable}}personalizada{{else}}integrada (clónala para modificarla){{/if}} · id <code>{{sel.id}}</code></p>
+      <span class="ve-forja-emblema" style="--ve-svg:url('{{emblema}}')"></span>
+      <div class="ve-forja-titulo">
+        <h2>{{d.nombre}}</h2>
+        <p class="hint">{{origen}}{{#if baseNombre}} · basada en {{baseNombre}}{{/if}} · <code>{{d.id}}</code>{{#if d.version}} · v{{d.version}}{{/if}}</p>
       </div>
-      <div class="ve-botonera">
-        <button type="button" data-action="clonar"><i class="fa-solid fa-clone"></i> Clonar</button>
-        <button type="button" data-action="exportar"><i class="fa-solid fa-file-export"></i> Exportar</button>
-        <button type="button" data-action="vista"><i class="fa-solid fa-eye"></i> Ver tema</button>
-        <button type="button" data-action="activar"><i class="fa-solid fa-star"></i> Activar</button>
-        {{#if editable}}<button type="button" data-action="compendios"><i class="fa-solid fa-book"></i> Crear compendios</button>
-        <button type="button" data-action="eliminar"><i class="fa-solid fa-trash"></i></button>{{/if}}
+      <div class="ve-forja-acciones">
+        <button type="button" data-action="clonar" data-tooltip="Crear una variante editable"><i class="fa-solid fa-clone"></i> Clonar</button>
+        <div class="ve-forja-menu">
+          <button type="button" class="ve-forja-menu-boton" data-tooltip="Exportar"><i class="fa-solid fa-file-export"></i> Exportar <i class="fa-solid fa-caret-down"></i></button>
+          <div class="ve-forja-menu-lista">
+            <a data-action="exportarJson"><i class="fa-solid fa-file-code"></i><span><strong>Definición (.json)</strong><small>Reglas, términos y aspecto. Se importa en la Forja de otro mundo.</small></span></a>
+            <a data-action="exportarPaquete"><i class="fa-solid fa-box-archive"></i><span><strong>Paquete con compendios (.json)</strong><small>La definición y todo el contenido de sus compendios de mundo.</small></span></a>
+            <a data-action="exportarModulo"><i class="fa-solid fa-puzzle-piece"></i><span><strong>Módulo de Foundry (.zip)</strong><small>Instalable en cualquier mundo; crea sus compendios al activarlo.</small></span></a>
+          </div>
+        </div>
+        <button type="button" data-action="activar" {{#if esActiva}}disabled{{/if}} data-tooltip="Usar como juego de este mundo"><i class="fa-solid fa-star"></i> Usar</button>
+        {{#if editable}}<button type="button" class="ve-forja-peligro" data-action="eliminar" data-tooltip="Eliminar"><i class="fa-solid fa-trash"></i></button>{{/if}}
       </div>
     </header>
 
-    {{#if editable}}
-    <div class="ve-forja-modo">
-      <label class="ve-radio"><input type="radio" name="modo" value="formulario" {{#if (ve-eq modo "formulario")}}checked{{/if}}> Formulario</label>
-      <label class="ve-radio"><input type="radio" name="modo" value="json" {{#if (ve-eq modo "json")}}checked{{/if}}> JSON completo</label>
-    </div>
-    {{/if}}
+    {{#unless editable}}
+    <p class="ve-forja-aviso"><i class="fa-solid fa-lock"></i> {{#if sel.externa}}Esta ambientación viene de un módulo{{else}}Los juegos incluidos no se editan{{/if}}. Pulsa <strong>Clonar</strong> para crear una variante que puedas modificar.</p>
+    {{/unless}}
 
-    {{#if (ve-and editable (ve-eq modo "json"))}}
-    <textarea name="json" class="ve-forja-json" spellcheck="false">{{json}}</textarea>
-    {{else}}
-    <fieldset {{#unless editable}}disabled{{/unless}}>
-      <div class="ve-fila-campos">
-        <label class="ancho">Nombre <input type="text" name="nombre" value="{{sel.nombre}}"></label>
-        <label>Nombre corto <input type="text" name="corto" value="{{sel.corto}}"></label>
-        <label>Género <input type="text" name="genero" value="{{sel.genero}}"></label>
-        <label class="ancho">Licencia y créditos <input type="text" name="licencia" value="{{sel.licencia}}"></label>
+    <div class="ve-forja-cuerpo">
+      <nav class="ve-forja-secciones" aria-label="Secciones">
+        {{#each secciones}}
+        <a class="{{#if activa}}activa{{/if}}" data-action="seccion" data-seccion="{{id}}"><i class="fa-solid {{icono}}"></i><span>{{label}}</span>{{#if aviso}}<b class="ve-forja-insignia">{{aviso}}</b>{{/if}}</a>
+        {{/each}}
+      </nav>
+
+      <div class="ve-forja-campos">
+        <fieldset {{#unless editable}}disabled{{/unless}}>
+
+        {{#if s_identidad}}
+          <h3>Identidad</h3>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Nombre <input type="text" name="nombre" value="{{d.nombre}}" required></label>
+            <label>Nombre corto <input type="text" name="corto" value="{{d.corto}}" placeholder="{{d.nombre}}"></label>
+            <label>Versión <input type="text" name="version" value="{{d.version}}" placeholder="1.0.0"></label>
+            <label class="col-2">Género <input type="text" name="genero" value="{{d.genero}}" placeholder="Espada y brujería, western, ciencia ficción…"></label>
+            <label class="col-2">Licencia y créditos <input type="text" name="licencia" value="{{d.licencia}}" placeholder="OGL 1.0a · autores del juego original"></label>
+            <label class="col-4">Descripción <span class="hint">se muestra en el selector de juego y en el módulo exportado</span>
+              <textarea name="descripcion" rows="4">{{d.descripcion}}</textarea></label>
+            <label class="col-3">Emblema <span class="hint">imagen o icono SVG; vacío = el del juego base</span>
+              <span class="ve-forja-con-boton"><input type="text" name="emblema" value="{{d.emblema}}" placeholder="{{emblema}}"><button type="button" data-action="elegirEmblema" data-tooltip="Elegir archivo"><i class="fa-solid fa-folder-open"></i></button></span></label>
+          </div>
+        {{/if}}
+
+        {{#if s_aspecto}}
+          <h3>Aspecto {{> ve-forja-restablecer ruta="tema,colores,fuentes,aspecto"}}</h3>
+          <p class="hint">Parte de uno de los catorce temas y ajusta sus colores y fuentes. La vista previa de la derecha se actualiza al momento.</p>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Tema base <select name="tema">{{#each temas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Bordes (px) <input type="number" name="aspecto.radio" value="{{d.aspecto.radio}}" min="0" max="16" placeholder="del tema"></label>
+            <label>Mayúsculas <select name="aspecto.mayusculas">
+              <option value="" {{#unless (ve-or (ve-eq d.aspecto.mayusculas true) (ve-eq d.aspecto.mayusculas false))}}selected{{/unless}}>Como el tema</option>
+              <option value="si" {{#if (ve-eq d.aspecto.mayusculas true)}}selected{{/if}}>Sí</option>
+              <option value="no" {{#if (ve-eq d.aspecto.mayusculas false)}}selected{{/if}}>No</option></select></label>
+            <label class="ve-check col-4"><input type="checkbox" name="aspecto.sinTextura" {{#if d.aspecto.sinTextura}}checked{{/if}}> Fondo liso, sin la textura del tema</label>
+          </div>
+          <h4>Colores <span class="hint">marca los que quieras cambiar; el resto, los del tema</span></h4>
+          <div class="ve-forja-colores">
+            {{#each colores}}
+            <label class="ve-forja-color {{#unless valor}}inactivo{{/unless}}">
+              <input type="checkbox" name="usarColor.{{k}}" {{#if valor}}checked{{/if}}>
+              <input type="color" name="colores.{{k}}" value="{{muestra}}">
+              <span>{{label}}</span>
+            </label>
+            {{/each}}
+          </div>
+          <h4>Fuentes</h4>
+          <div class="ve-forja-rejilla">
+            {{#each fuentes}}
+            <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">Del tema</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        {{#if s_terminos}}
+          <h3>Terminología {{> ve-forja-restablecer ruta="terminos"}}</h3>
+          <p class="hint">Palabras que el sistema usa en hojas, tarjetas y avisos. Vacío = la palabra por defecto (en gris).</p>
+          <div class="ve-forja-rejilla">
+            {{#each terminos}}<label>{{label}} <input type="text" name="terminos.{{k}}" value="{{valor}}" placeholder="{{ph}}"></label>{{/each}}
+          </div>
+        {{/if}}
+
+        {{#if s_atributos}}
+          <h3>Atributos y pruebas {{> ve-forja-restablecer ruta="atributos,dificultad"}}</h3>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Generación de atributos <select name="atributos.metodo">{{#each metodos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Dificultad base <input type="number" name="dificultad.base" value="{{d.dificultad.base}}"></label>
+          </div>
+          <h4>Modificadores por valor
+            <span class="ve-forja-plantillas">Plantillas:
+              <a data-action="plantillaTabla" data-plantilla="clasica">±3</a> · <a data-action="plantillaTabla" data-plantilla="suave">±2</a> · <a data-action="plantillaTabla" data-plantilla="plana">±1</a></span></h4>
+          <ol class="ve-forja-mapa" aria-label="Modificador de cada valor">
+            {{#each mapa}}<li class="{{#if falta}}falta{{/if}} {{#if doble}}doble{{/if}} {{signo}}" data-tooltip="{{#if falta}}Sin fila: vale +0{{else if doble}}En dos filas{{/if}}"><b>{{v}}</b><span>{{mod}}</span></li>{{/each}}
+          </ol>
+          <table class="ve-forja-tabla" data-tabla="atributos.tabla">
+            <thead><tr><th>Desde</th><th>Hasta</th><th>Modificador</th><th></th></tr></thead>
+            <tbody>{{#each tablaMods}}<tr>
+              <td><input type="number" name="filas.atributos.tabla.{{i}}.min" value="{{min}}"></td>
+              <td><input type="number" name="filas.atributos.tabla.{{i}}.max" value="{{max}}"></td>
+              <td><input type="number" name="filas.atributos.tabla.{{i}}.mod" value="{{mod}}"></td>
+              <td class="ve-forja-fila-acciones"><a data-action="quitarFila" data-ruta="atributos.tabla" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+            </tr>{{/each}}</tbody>
+          </table>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="atributos.tabla"><i class="fa-solid fa-plus"></i> Añadir fila</a>
+          <h4>Escala de dificultad</h4>
+          <table class="ve-forja-tabla" data-tabla="dificultad.escala">
+            <thead><tr><th>Descripción</th><th>Dificultad</th><th></th></tr></thead>
+            <tbody>{{#each escala}}<tr>
+              <td><input type="text" name="filas.dificultad.escala.{{i}}.nombre" value="{{nombre}}"></td>
+              <td><input type="number" name="filas.dificultad.escala.{{i}}.valor" value="{{valor}}"></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+            </tr>{{/each}}</tbody>
+          </table>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="dificultad.escala"><i class="fa-solid fa-plus"></i> Añadir grado</a>
+        {{/if}}
+
+        {{#if s_habilidades}}
+          <h3>Habilidades {{> ve-forja-restablecer ruta="habilidades"}}</h3>
+          <label class="ve-interruptor-texto"><span class="ve-interruptor"><input type="checkbox" data-action="alternarHabilidades" {{#if usaHabilidades}}checked{{/if}}><i></i></span> Este juego usa habilidades</label>
+          {{#if usaHabilidades}}
+          <div class="ve-forja-rejilla">
+            <label>Puntos al crear <input type="text" name="habilidades.puntos" value="{{d.habilidades.puntos}}" placeholder="4 · 2+@mods.int"></label>
+            <label>Máximo al crear <input type="number" name="habilidades.maxCreacion" value="{{d.habilidades.maxCreacion}}"></label>
+            <label>Máximo <input type="number" name="habilidades.max" value="{{d.habilidades.max}}"></label>
+            <label>Puntos por nivel <input type="number" name="habilidades.porNivel" value="{{d.habilidades.porNivel}}"></label>
+          </div>
+          <table class="ve-forja-tabla" data-tabla="habilidades.lista">
+            <thead><tr><th>Nombre</th><th>Clave</th><th>Para qué sirve</th><th></th></tr></thead>
+            <tbody>{{#each habilidades}}<tr>
+              <td><input type="text" name="filas.habilidades.lista.{{i}}.label" value="{{label}}"></td>
+              <td class="estrecha"><input type="text" name="filas.habilidades.lista.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td><input type="text" name="filas.habilidades.lista.{{i}}.hint" value="{{hint}}"></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="habilidades.lista" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="habilidades.lista" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+            </tr>{{/each}}</tbody>
+          </table>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="habilidades.lista"><i class="fa-solid fa-plus"></i> Añadir habilidad</a>
+          {{/if}}
+        {{/if}}
+
+        {{#if s_ejes}}
+          <h3>Ejes del personaje {{> ve-forja-restablecer ruta="ejes,progresion"}}</h3>
+          <p class="hint">Lo que define a un personaje: clase, raza, origen, máscara… El principal marca su tabla de avance.</p>
+          <table class="ve-forja-tabla" data-tabla="ejes">
+            <thead><tr><th>Nombre</th><th>Clave</th><th>Principal</th><th></th></tr></thead>
+            <tbody>{{#each ejes}}<tr>
+              <td><input type="text" name="filas.ejes.{{i}}.label" value="{{label}}"></td>
+              <td class="estrecha"><input type="text" name="filas.ejes.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td class="centro"><input type="radio" name="ejePrincipal" value="{{i}}" {{#if principal}}checked{{/if}}></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="ejes" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="ejes" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+            </tr>{{/each}}</tbody>
+          </table>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="ejes"><i class="fa-solid fa-plus"></i> Añadir eje</a>
+          <h4>Columnas de la tabla de avance</h4>
+          <table class="ve-forja-tabla" data-tabla="progresion.campos">
+            <thead><tr><th>Nombre</th><th>Clave</th><th>Abrev.</th><th>Tipo</th><th></th></tr></thead>
+            <tbody>{{#each campos}}<tr>
+              <td><input type="text" name="filas.progresion.campos.{{i}}.label" value="{{label}}"></td>
+              <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.abbr" value="{{abbr}}"></td>
+              <td><select name="filas.progresion.campos.{{i}}.tipo"><option value="">Número</option><option value="dado" {{#if (ve-eq tipo "dado")}}selected{{/if}}>Dado</option></select></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="progresion.campos" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="progresion.campos" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+            </tr>{{/each}}</tbody>
+          </table>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="progresion.campos"><i class="fa-solid fa-plus"></i> Añadir columna</a>
+        {{/if}}
+
+        {{#if s_reglas}}
+          <h3>Reglas {{> ve-forja-restablecer ruta="reglas,dinero,pnj"}}</h3>
+          <h4>Combate</h4>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Defensa <select name="reglas.defensaModo"><option value="mod" {{#if (ve-eq defensaModo "mod")}}selected{{/if}}>Base + DES + protección</option><option value="valor" {{#if (ve-eq defensaModo "valor")}}selected{{/if}}>Valor de DES</option></select></label>
+            <label>Base de defensa <input type="number" name="reglas.defensaBase" value="{{defensaBase}}"></label>
+            <label>Se ataca contra <select name="reglas.objetivoAtaque"><option value="def" {{#if (ve-eq R.objetivoAtaque "def")}}selected{{/if}}>Defensa</option><option value="des" {{#if (ve-eq R.objetivoAtaque "des")}}selected{{/if}}>Destreza</option></select></label>
+            <label class="col-2">Iniciativa <select name="reglas.iniciativa">{{#each opcIniciativa}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Crítico con <input type="number" name="reglas.critico" value="{{R.critico}}" min="2" max="20"></label>
+            <label>Movimiento <input type="text" name="reglas.mov" value="{{R.mov}}"></label>
+            <label class="ve-check"><input type="checkbox" name="reglas.atq" {{#if R.atq}}checked{{/if}}> Bono de ataque (ATQ)</label>
+            <label class="ve-check"><input type="checkbox" name="reglas.ins" {{#if R.ins}}checked{{/if}}> Instintos (INS)</label>
+            <label class="ve-check col-2"><input type="checkbox" name="reglas.ventajaExtrema" {{#if R.ventajaExtrema}}checked{{/if}}> Ventaja y desventaja extremas (±2 dados)</label>
+          </div>
+          <h4>Salud</h4>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">PV iniciales <select name="reglas.pvInicial">{{#each opcPvInicial}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">PV al subir <select name="reglas.pvSubida">{{#each opcPvSubida}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Curación al descansar <input type="text" name="reglas.descansoPV" value="{{R.descansoPV}}" placeholder="@nivel"></label>
+            <label>Vendas <input type="text" name="reglas.vendas" value="{{R.vendas}}" placeholder="1d4"></label>
+            <label>Asaltos de agonía <input type="number" name="reglas.muerteAsaltos" value="{{R.muerteAsaltos}}" placeholder="sin agonía"></label>
+            <label>Capacidad de carga <input type="text" name="reglas.carga" value="{{R.carga}}" placeholder="10+@mods.fue"></label>
+          </div>
+          <h4>Progresión</h4>
+          <div class="ve-forja-rejilla">
+            <label>PX por nivel <input type="text" name="reglas.px" value="{{R.px}}" placeholder="10 · 7+@nivel"></label>
+            <label>Nivel máximo <input type="number" name="reglas.nivelMax" value="{{R.nivelMax}}"></label>
+          </div>
+          <h4>Dinero</h4>
+          <div class="ve-forja-rejilla">
+            <label>Dinero inicial <input type="text" name="dinero.formula" value="{{d.dinero.formula}}" placeholder="3d6*10"></label>
+            <label>Moneda <input type="text" name="dinero.moneda" value="{{d.dinero.moneda}}" placeholder="mo"></label>
+            <label class="col-2">Cambio <input type="text" name="dinero.divisas" value="{{d.dinero.divisas}}" placeholder="1 mo = 10 mp = 100 mc"></label>
+          </div>
+          <h4>Generador de PNJ <span class="hint">@n = nivel</span></h4>
+          <div class="ve-forja-rejilla">
+            <label>ATQ <input type="text" name="pnj.generador.atq" value="{{d.pnj.generador.atq}}"></label>
+            <label>INS <input type="text" name="pnj.generador.ins" value="{{d.pnj.generador.ins}}"></label>
+            <label>PV <input type="text" name="pnj.generador.pv" value="{{d.pnj.generador.pv}}"></label>
+            <label>DEF <input type="text" name="pnj.generador.def" value="{{d.pnj.generador.def}}"></label>
+          </div>
+        {{/if}}
+
+        {{#if s_recursos}}
+          <h3>Recursos {{> ve-forja-restablecer ruta="recursos"}}</h3>
+          <p class="hint">Suerte, puntos de héroe, Calma… Se muestran en la cabecera de la hoja como casillas o barra. El máximo admite fórmulas (<code>@nivel</code>, <code>@mods.car</code>).</p>
+          <ol class="ve-forja-fichas" data-tabla="recursos">
+            {{#each recursos}}
+            <li class="ve-forja-ficha" data-fila>
+              <label class="ancho">Nombre <input type="text" name="filas.recursos.{{i}}.label" value="{{label}}"></label>
+              <label>Abrev. <input type="text" name="filas.recursos.{{i}}.abbr" value="{{abbr}}"></label>
+              <label>Clave <input type="text" name="filas.recursos.{{i}}.key" value="{{key}}" placeholder="auto"></label>
+              <label>Máximo <input type="text" name="filas.recursos.{{i}}.max" value="{{max}}" placeholder="3 · @nivel"></label>
+              <label>Se recupera <select name="filas.recursos.{{i}}.reinicio">{{#each reinicios}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+              <label>Uso <select name="filas.recursos.{{i}}.uso">{{#each usos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+              <label class="ve-check"><input type="checkbox" name="filas.recursos.{{i}}.barra" {{#if barra}}checked{{/if}}> Barra</label>
+              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
+            </li>
+            {{else}}<li class="ve-vacio hint">Sin recursos.</li>{{/each}}
+          </ol>
+          <div class="ve-forja-fila-botones">
+            <a class="ve-forja-anadir" data-action="fila" data-ruta="recursos"><i class="fa-solid fa-plus"></i> Añadir recurso</a>
+            <span class="ve-forja-copiar">o copiar uno de otro juego:
+              <select name="copiarRecursoDe"><option value="">—</option>{{#each recursosDisponibles}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
+              <a data-action="copiarRecurso" data-tooltip="Añadir"><i class="fa-solid fa-plus"></i></a></span>
+          </div>
+        {{/if}}
+
+        {{#if s_estados}}
+          <h3>Salud mental {{> ve-forja-restablecer ruta="cordura,estados"}}</h3>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Sistema <select name="cordura.modo">{{#each opcCordura}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Pérdida por defecto <input type="text" name="cordura.perdida" value="{{d.cordura.perdida}}" placeholder="1d6"></label>
+            <label>Pérdida permanente con <input type="number" name="cordura.permanente" value="{{d.cordura.permanente}}" placeholder="6"></label>
+          </div>
+          <h4>Estados disponibles <span class="hint">aparecen en el HUD de los tokens</span></h4>
+          <div class="ve-forja-estados">
+            {{#each estados}}
+            <label class="ve-forja-estado-op {{#if sel}}sel{{/if}}" {{#if hint}}data-tooltip="{{hint}}"{{/if}}><input type="checkbox" name="estado.{{id}}" {{#if sel}}checked{{/if}}><span class="ve-svg" style="--ve-svg:url('{{img}}')"></span>{{label}}</label>
+            {{/each}}
+          </div>
+        {{/if}}
+        </fieldset>
+
+        {{#if s_compendios}}
+          <h3>Compendios</h3>
+          <p class="hint">Los compendios de mundo de esta ambientación aparecen en las hojas, se exportan en el paquete y en el módulo, y sustituyen a los del juego base del mismo tipo.</p>
+          {{#if packs.length}}
+          <ul class="ve-forja-packs">
+            {{#each packs}}<li><i class="fa-solid {{#if (ve-eq type 'Actor')}}fa-user{{else if (ve-eq type 'RollTable')}}fa-table-list{{else if (ve-eq type 'JournalEntry')}}fa-book-open{{else}}fa-suitcase{{/if}}"></i><span>{{label}}</span><small>{{n}} documentos</small><a data-action="abrirPack" data-pack="{{collection}}" data-tooltip="Abrir"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{{/each}}
+          </ul>
+          {{else}}<p class="ve-vacio">Todavía no tiene compendios propios{{#if sel.base}}: usa los de {{baseNombre}}{{/if}}.</p>{{/if}}
+          {{#if editable}}
+          <div class="ve-forja-fila-botones">
+            <button type="button" data-action="crearCompendios"><i class="fa-solid fa-book-medical"></i> Crear compendios vacíos</button>
+            {{#if puedeCopiarBase}}<button type="button" data-action="copiarBase" data-tooltip="Duplica el material de {{baseNombre}} para editarlo"><i class="fa-solid fa-copy"></i> Copiar el contenido de {{baseNombre}}</button>{{/if}}
+          </div>
+          {{/if}}
+        {{/if}}
+
+        {{#if s_json}}
+          <h3>JSON completo</h3>
+          <p class="hint">Para cambios avanzados (subsistemas, notas de nivel…). «Aplicar» lo pasa al borrador; después guarda.</p>
+          <textarea name="json" class="ve-forja-json" spellcheck="false" {{#unless editable}}readonly{{/unless}}>{{json}}</textarea>
+          {{#if editable}}<div class="ve-forja-fila-botones"><button type="button" data-action="formatearJson"><i class="fa-solid fa-align-left"></i> Formatear</button><button type="button" data-action="aplicarJson"><i class="fa-solid fa-check"></i> Aplicar al borrador</button></div>{{/if}}
+        {{/if}}
       </div>
-      <h4 class="ve-subtitulo">Aspecto</h4>
-      <div class="ve-fila-campos">
-        <label class="ancho">Tema base <select name="tema">{{#each temas}}<option value="{{@key}}" {{#if (ve-eq @key ../sel.tema)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-        <label>Papel <input type="color" name="colores.papel" value="{{ve-default colores.papel '#efe6d2'}}"></label>
-        <label>Tinta <input type="color" name="colores.tinta" value="{{ve-default colores.tinta '#1d1a16'}}"></label>
-        <label>Acento <input type="color" name="colores.acento" value="{{ve-default colores.acento '#a5281b'}}"></label>
-        <label>Acento 2 <input type="color" name="colores.acento2" value="{{ve-default colores.acento2 '#6b5a3a'}}"></label>
-      </div>
-      <h4 class="ve-subtitulo">Terminología</h4>
-      <div class="ve-fila-campos">
-        <label>Director <input type="text" name="terminos.dj" value="{{sel.terminos.dj}}"></label>
-        <label>Director (largo) <input type="text" name="terminos.djLargo" value="{{sel.terminos.djLargo}}"></label>
-        <label>Personaje <input type="text" name="terminos.pj" value="{{sel.terminos.pj}}"></label>
-        <label>Grupo <input type="text" name="terminos.grupo" value="{{sel.terminos.grupo}}"></label>
-        <label>Moneda <input type="text" name="terminos.moneda" value="{{sel.terminos.moneda}}"></label>
-        <label>Asalto <input type="text" name="terminos.asalto" value="{{sel.terminos.asalto}}"></label>
-        <label>Asaltos <input type="text" name="terminos.asaltos" value="{{sel.terminos.asaltos}}"></label>
-        <label>Turno <input type="text" name="terminos.turno" value="{{sel.terminos.turno}}"></label>
-      </div>
-      <h4 class="ve-subtitulo">Atributos y pruebas</h4>
-      <div class="ve-fila-campos">
-        <label>Método <select name="atributos.metodo">
-          <option value="3d6x7" {{#if (ve-eq sel.atributos.metodo "3d6x7")}}selected{{/if}}>3d6 × 7, quedarse 6</option>
-          <option value="3d6x6" {{#if (ve-eq sel.atributos.metodo "3d6x6")}}selected{{/if}}>3d6 × 6</option>
-          <option value="4d6dlx6" {{#if (ve-eq sel.atributos.metodo "4d6dlx6")}}selected{{/if}}>4d6 (−menor) × 6</option>
-          <option value="4d6dlx7" {{#if (ve-eq sel.atributos.metodo "4d6dlx7")}}selected{{/if}}>4d6 (−menor) × 7</option></select></label>
-        <label>Dificultad base <input class="ve-num" type="number" name="dificultad.base" value="{{sel.dificultad.base}}"></label>
-        <label class="ancho">Tabla de modificadores <span class="hint">mín máx mod, una por línea</span><textarea name="tablaTxt" rows="6">{{tablaTxt}}</textarea></label>
-        <label class="ancho">Escala de dificultad <span class="hint">número | descripción</span><textarea name="escalaTxt" rows="5">{{escalaTxt}}</textarea></label>
-      </div>
-      <h4 class="ve-subtitulo">Habilidades <span class="hint">clave | nombre | uso — vacío = sin habilidades</span></h4>
-      <div class="ve-fila-campos">
-        <label class="ancho"><textarea name="habilidadesTxt" rows="6">{{habilidadesTxt}}</textarea></label>
-        <label>Puntos al crear <input type="text" name="habilidades.puntos" value="{{sel.habilidades.puntos}}"></label>
-        <label>Máx. al crear <input class="ve-num" type="number" name="habilidades.maxCreacion" value="{{sel.habilidades.maxCreacion}}"></label>
-        <label>Máximo <input class="ve-num" type="number" name="habilidades.max" value="{{sel.habilidades.max}}"></label>
-        <label>Por nivel <input class="ve-num" type="number" name="habilidades.porNivel" value="{{sel.habilidades.porNivel}}"></label>
-      </div>
-      <h4 class="ve-subtitulo">Ejes de personaje y progresión</h4>
-      <div class="ve-fila-campos">
-        <label class="ancho">Ejes <span class="hint">clave | nombre | principal</span><textarea name="ejesTxt" rows="3">{{ejesTxt}}</textarea></label>
-        <label class="ancho">Campos de la tabla de avance <span class="hint">clave | nombre | abrev. | dado</span><textarea name="progresionTxt" rows="4">{{progresionTxt}}</textarea></label>
-      </div>
-      <h4 class="ve-subtitulo">Reglas</h4>
-      <div class="ve-fila-campos">
-        <label>Defensa <select name="reglas.defensaModo"><option value="mod" {{#if (ve-eq sel.reglas.defensa.modo "mod")}}selected{{/if}}>Base + DES + protección</option><option value="valor" {{#if (ve-eq sel.reglas.defensa.modo "valor")}}selected{{/if}}>Valor de DES</option></select></label>
-        <label>Base defensa <input class="ve-num" type="number" name="reglas.defensaBase" value="{{sel.reglas.defensa.base}}"></label>
-        <label>Se ataca contra <select name="reglas.objetivoAtaque"><option value="def" {{#if (ve-eq sel.reglas.objetivoAtaque "def")}}selected{{/if}}>Defensa</option><option value="des" {{#if (ve-eq sel.reglas.objetivoAtaque "des")}}selected{{/if}}>Destreza</option></select></label>
-        <label class="ve-check"><input type="checkbox" name="reglas.atq" {{#if sel.reglas.atq}}checked{{/if}}> Usa ATQ</label>
-        <label class="ve-check"><input type="checkbox" name="reglas.ins" {{#if sel.reglas.ins}}checked{{/if}}> Usa Instintos</label>
-        <label class="ve-check"><input type="checkbox" name="reglas.ventajaExtrema" {{#if sel.reglas.ventajaExtrema}}checked{{/if}}> Ventaja extrema (±2)</label>
-        <label>Movimiento <input type="text" name="reglas.mov" value="{{sel.reglas.mov}}"></label>
-        <label>PX por nivel <input type="text" name="reglas.px" value="{{sel.reglas.px}}" placeholder="10 · 7+@nivel"></label>
-        <label>Nivel máximo <input class="ve-num" type="number" name="reglas.nivelMax" value="{{sel.reglas.nivelMax}}"></label>
-        <label>Crítico <input class="ve-num" type="number" name="reglas.critico" value="{{sel.reglas.critico}}"></label>
-        <label>Iniciativa <select name="reglas.iniciativa">
-          <option value="des" {{#if (ve-eq sel.reglas.iniciativa "des")}}selected{{/if}}>Orden por DES</option>
-          <option value="1d20+des" {{#if (ve-eq sel.reglas.iniciativa "1d20+des")}}selected{{/if}}>1d20 + mod. DES</option>
-          <option value="des+nivel" {{#if (ve-eq sel.reglas.iniciativa "des+nivel")}}selected{{/if}}>DES + nivel</option>
-          <option value="1d20+des+nivel" {{#if (ve-eq sel.reglas.iniciativa "1d20+des+nivel")}}selected{{/if}}>1d20 + DES + nivel</option></select></label>
-        <label>PV iniciales <select name="reglas.pvInicial">
-          <option value="dgMax+con" {{#if (ve-eq sel.reglas.pvInicial "dgMax+con")}}selected{{/if}}>Máx. del DA + CON</option>
-          <option value="dgMax+4+con" {{#if (ve-eq sel.reglas.pvInicial "dgMax+4+con")}}selected{{/if}}>Máx. del DA + 4 + CON</option>
-          <option value="pvBase+con" {{#if (ve-eq sel.reglas.pvInicial "pvBase+con")}}selected{{/if}}>PV de la clase + CON</option>
-          <option value="1d6+4+con" {{#if (ve-eq sel.reglas.pvInicial "1d6+4+con")}}selected{{/if}}>1d6 + 4 + CON</option></select></label>
-        <label>PV al subir <select name="reglas.pvSubida">
-          <option value="dg" {{#if (ve-eq sel.reglas.pvSubida "dg")}}selected{{/if}}>DA</option>
-          <option value="dg+con" {{#if (ve-eq sel.reglas.pvSubida "dg+con")}}selected{{/if}}>DA + CON</option>
-          <option value="mitad(dg+con)" {{#if (ve-eq sel.reglas.pvSubida "mitad(dg+con)")}}selected{{/if}}>(DA + CON) / 2</option>
-          <option value="eje" {{#if (ve-eq sel.reglas.pvSubida "eje")}}selected{{/if}}>Según la tabla (+PV)</option>
-          <option value="dgReparto" {{#if (ve-eq sel.reglas.pvSubida "dgReparto")}}selected{{/if}}>DA repartido con otro recurso</option>
-          <option value="" {{#unless sel.reglas.pvSubida}}selected{{/unless}}>No suben</option></select></label>
-        <label>Curación por descanso <input type="text" name="reglas.descansoPV" value="{{sel.reglas.descansoPV}}"></label>
-        <label>Salud mental <select name="cordura.modo">
-          <option value="sab" {{#if (ve-eq sel.cordura.modo "sab")}}selected{{/if}}>SAB (1d6, con 6 permanente)</option>
-          <option value="zombi" {{#if (ve-eq sel.cordura.modo "zombi")}}selected{{/if}}>SAB + estados alterados</option>
-          <option value="calma" {{#if (ve-eq sel.cordura.modo "calma")}}selected{{/if}}>Puntos de Calma y pánico</option>
-          <option value="mitos" {{#if (ve-eq sel.cordura.modo "mitos")}}selected{{/if}}>Estados por SAB y marcas</option>
-          <option value="verano" {{#if (ve-eq sel.cordura.modo "verano")}}selected{{/if}}>Instintos SAB, 1d3</option>
-          <option value="ninguno" {{#if (ve-eq sel.cordura.modo "ninguno")}}selected{{/if}}>Sin salud mental</option></select></label>
-      </div>
-      <h4 class="ve-subtitulo">Recursos <span class="hint">clave | nombre | abrev. | máximo (fórmula) | reinicio (sesion, dia, descanso, aventura, nunca) | uso (gasto, ventaja, moneda, contador)</span></h4>
-      <textarea name="recursosTxt" rows="4" class="ve-ancho-total">{{recursosTxt}}</textarea>
-    </fieldset>
+
+      {{!-- Vista previa y validación --}}
+      <aside class="ve-forja-lateral">
+        <h4>Vista previa</h4>
+        <div class="ve-forja-vista ve-tema-{{d.tema}}">
+          <div class="ve-forja-vista-cab">
+            <span class="ve-forja-vista-emblema"></span>
+            <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="genero"></em></div>
+          </div>
+          <dl class="ve-stats">
+            <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>
+            <div class="ve-stat"><dt>PV</dt><dd>9</dd></div>
+            <div class="ve-stat"><dt>MOV</dt><dd>10</dd></div>
+          </dl>
+          <div class="ve-forja-vista-recursos" data-vista="recursos"></div>
+          <div class="ve-tarjeta ve-forja-vista-tarjeta">
+            <header class="ve-tarjeta-cabecera"><h3>Prueba de FUE</h3><p class="ve-sub" data-vista="dif"></p></header>
+            <div class="ve-tirada"><span class="ve-natural">17</span><span class="ve-total">→ 18</span><span class="ve-resultado es-exito">Éxito</span></div>
+            <p class="hint"><span data-vista="asalto"></span> · <span data-vista="critico"></span> · <span data-vista="moneda"></span></p>
+            <footer><button type="button" tabindex="-1">Aplicar daño</button></footer>
+          </div>
+        </div>
+        <h4>Comprobación</h4>
+        <ul class="ve-forja-validacion">
+          {{#each errores}}<li class="error"><i class="fa-solid fa-circle-xmark"></i> {{this}}</li>{{/each}}
+          {{#each avisos}}<li class="aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{this}}</li>{{/each}}
+          {{#unless (ve-or errores.length avisos.length)}}<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>{{/unless}}
+        </ul>
+      </aside>
+    </div>
+
+    {{#if editable}}
+    <footer class="ve-forja-pie">
+      <span class="ve-forja-estado {{#if sucio}}sucio{{/if}}"><i class="fa-solid fa-circle"></i><span class="si">Cambios sin guardar</span><span class="no">Guardado</span></span>
+      <span class="hint">Ctrl+S para guardar</span>
+      <button type="button" data-action="descartar"><i class="fa-solid fa-rotate-left"></i> Descartar</button>
+      <button type="submit" {{#unless sucio}}disabled{{/unless}} {{#unless valido}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </footer>
     {{/if}}
-    {{#if editable}}<footer class="ve-forja-pie"><button type="submit"><i class="fa-solid fa-floppy-disk"></i> Guardar ambientación</button></footer>{{/if}}
   </section>
 </div>

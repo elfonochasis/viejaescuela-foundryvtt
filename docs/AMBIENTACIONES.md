@@ -12,7 +12,11 @@ Las fórmulas son fórmulas de Foundry con estas variables: `@nivel`, `@mods.fue
 | `nombre`, `corto` | `"Vieja Escuela Vikingos"`, `"Vikingos"` | Nombre completo y nombre de menú |
 | `genero` | `"Sagas nórdicas"` | Texto descriptivo para la Forja |
 | `tema` | `"revisada"` | Tema visual (clave de `module/config/temas.mjs`) |
-| `colores` | `{ "papel": "#eee", "tinta": "#111", "acento": "#a00", "acento2": "#555" }` | Paleta encima del tema elegido (solo ambientaciones de la Forja) |
+| `colores` | `{ "papel": "#eee", "tinta": "#111", "tintaSuave": "#666", "acento": "#a00", "acento2": "#555", "linea": "#333" }` | Paleta encima del tema elegido (ambientaciones de la Forja o de módulos) |
+| `fuentes` | `{ "titulo": "Rye", "texto": "EB Garamond", "numeros": "Oswald" }` | Fuentes incluidas en `styles/fonts.css` que sustituyen a las del tema |
+| `aspecto` | `{ "radio": 2, "mayusculas": true, "sinTextura": false }` | Bordes en px, títulos en mayúsculas y fondo liso |
+| `descripcion`, `version`, `emblema` | `"Sagas de hielo…"`, `"1.0.0"`, `"icons/…svg"` | Texto del selector de juego, versión del módulo exportado e icono |
+| `base` | `"revisada"` | Juego del que deriva: comparte sus compendios mientras no tenga copias propias |
 | `licencia` | `"OGL 1.0a — Autora"` | Se muestra en la referencia del compendio |
 
 ## Terminología: `terminos`
@@ -101,6 +105,6 @@ Las tablas aleatorias de cada juego (pánico, trauma, secuelas, encuentros…) s
 
 ## Llevar una ambientación al sistema
 
-1. Pruébala en un mundo importando el JSON en la Forja.
+1. Pruébala en un mundo importando el JSON en la Forja (o expórtala desde la Forja como módulo de Foundry, que no necesita tocar el sistema).
 2. Crea su contenido en compendios de mundo (la Forja puede generarlos vacíos) y extráelos con `npm run unpack`, o escríbelo como módulo Python en `tools/generador/content/<id>.py` siguiendo los existentes. Sus funciones auxiliares (`tal`, `V`, `prog_tabla`, `pnj`, `arma`…) están en `content/common.py`.
 3. Si quieres un aspecto propio: `npm run nueva -- <id> --tema-nuevo` y trabaja `styles/temas/<id>.css` y `templates/actor/cabeceras/<id>.hbs`. Todo lo visual cuelga de las variables `--ve-papel`, `--ve-tinta`, `--ve-acento`, `--ve-acento-2`, `--ve-fuente-titulo`, `--ve-fuente-texto`, `--ve-fuente-num` y `--ve-textura`.

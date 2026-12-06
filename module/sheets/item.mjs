@@ -22,7 +22,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   _initializeApplicationOptions(options) {
     const o = super._initializeApplicationOptions(options);
-    o.classes = [...o.classes, `ve-tema-${deItem(options.document)?.tema ?? "revisada"}`, `ve-tipo-${options.document.type}`];
+    o.classes = [...o.classes, `ve-tema-${deItem(options.document)?.tema ?? "revisada"}`, `ve-amb-${deItem(options.document)?.id ?? "revisada"}`, `ve-tipo-${options.document.type}`];
     if (options.document.type === "clase") o.position = { ...o.position, width: 760, height: 720 };
     return o;
   }

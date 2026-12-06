@@ -75,6 +75,9 @@ Hooks.once("init", async () => {
     ambientacion: activa, obtener, todas, deActor,
     forja: () => new ForjaAmbientaciones().render(true),
     elegirJuego: () => new SelectorAmbientacion().render(true),
+    variablesAspecto: (a) => variablesAspecto(a),
+    aplicarTema: () => { invalidarCache(); aplicarTema(); },
+    importarContenido: async (contenido, opciones) => (await import("./apps/paquete.mjs")).importarContenido(contenido, opciones),
     finDeSesion,
     usarObjeto: async (uuid) => (await fromUuid(uuid))?.usar?.(),
     tirarTabla: async (nombre, actor = null) => (await import("./dice/cordura.mjs")).tirarTablaAmb(actor ? deActor(actor) : activa(), nombre, { actor })
@@ -98,6 +101,16 @@ function ocultarPacksAjenos() {
   for (const pack of [...game.packs]) {
     const amb = ambientacionDePack(pack);
     if (amb && !validas.has(amb)) { game.packs.delete(pack.collection); n++; }
+  }
+  // Si la ambientación tiene su propia copia de un compendio del juego base, el original se oculta
+  const [propia, ...bases] = cadenaActiva();
+  for (const pack of [...game.packs]) {
+    if (pack.metadata.packageType !== "world" || ambientacionDePack(pack) !== propia) continue;
+    const suf = pack.metadata.name.slice(propia.length + 1);
+    for (const b of bases) {
+      const orig = game.packs.get(`${SYSTEM_ID}.${b}-${suf}`);
+      if (orig) { game.packs.delete(orig.collection); n++; }
+    }
   }
   if (n) game.packs.initializeTree?.();
   return n;
@@ -154,14 +167,9 @@ function aplicarTema() {
   // Colores personalizados de ambientaciones creadas con la Forja
   const reglas = [];
   for (const a of Object.values(todas())) {
-    const c = a.colores;
-    if (!c || a.integrada !== false) continue;
-    const v = [];
-    if (c.papel) v.push(`--ve-papel:${c.papel}`);
-    if (c.tinta) v.push(`--ve-tinta:${c.tinta}`);
-    if (c.acento) v.push(`--ve-acento:${c.acento}`);
-    if (c.acento2) v.push(`--ve-acento-2:${c.acento2}`);
-    if (v.length) reglas.push(`.ve-amb-${a.id}, body[data-ve-amb="${a.id}"].ve-ui{${v.join(";")}}`);
+    if (a.integrada !== false && !a.externa) continue;
+    const v = variablesAspecto(a);
+    if (v.length) reglas.push(`.ve-amb-${a.id}, .ve-amb-${a.id} .ve-tarjeta, body[data-ve-amb="${a.id}"].ve-ui, body[data-ve-amb="${a.id}"] .ve-tarjeta{${v.join(";")}}`);
   }
   let st = document.getElementById("ve-colores-personalizados");
   if (!st) { st = document.createElement("style"); st.id = "ve-colores-personalizados"; document.head.append(st); }
@@ -263,3 +271,20 @@ Hooks.on("preUpdateItem", (item, changes) => {
     foundry.utils.setProperty(changes, `flags.${SYSTEM_ID}.-=municionAgotada`, null);
   }
 });
+
+/** Variables CSS con las que una ambientación personalizada ajusta su tema base (colores, fuentes, bordes). */
+export function variablesAspecto(a) {
+  const c = a.colores ?? {}, f = a.fuentes ?? {}, v = [];
+  const col = { papel: "--ve-papel", tinta: "--ve-tinta", tintaSuave: "--ve-tinta-suave", acento: "--ve-acento", acento2: "--ve-acento-2", linea: "--ve-linea" };
+  for (const [k, varName] of Object.entries(col)) if (/^#[0-9a-f]{3,8}$/i.test(c[k] ?? "")) v.push(`${varName}:${c[k]}`);
+  if (/^#[0-9a-f]{3,8}$/i.test(c.tinta ?? "") && !c.linea) v.push(`--ve-linea-suave:color-mix(in srgb, ${c.tinta} 22%, transparent)`);
+  const fam = (x) => `'${String(x).replace(/['";{}<>]/g, "")}', serif`;
+  if (f.titulo) v.push(`--ve-fuente-titulo:${fam(f.titulo)}`);
+  if (f.texto) v.push(`--ve-fuente-texto:${fam(f.texto)}`);
+  if (f.numeros) v.push(`--ve-fuente-num:${fam(f.numeros)}`);
+  if (a.aspecto?.mayusculas === true) v.push("--ve-mayus-titulo:uppercase");
+  if (a.aspecto?.mayusculas === false) v.push("--ve-mayus-titulo:none");
+  if (Number.isFinite(Number(a.aspecto?.radio)) && a.aspecto?.radio !== "" && a.aspecto?.radio !== null) v.push(`--ve-radio:${Number(a.aspecto.radio)}px`);
+  if (a.aspecto?.sinTextura) v.push("--ve-textura:none");
+  return v;
+}

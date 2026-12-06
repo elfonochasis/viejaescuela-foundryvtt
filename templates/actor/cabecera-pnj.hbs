@@ -5,7 +5,7 @@
       <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">
       <div class="cab-datos">
         {{#unless sinNivel}}<label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>{{/unless}}
-        <label><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+        <label class="cab-pv"><span>PV</span><span class="cab-par"><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></span></label>
         {{#if defDes}}
         <label><span>DES</span><input type="number" name="system.des" value="{{system.des}}"></label>
         {{else}}

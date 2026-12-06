@@ -3,6 +3,7 @@
     <section class="ve-bloque ve-bloque-estadisticas">
       <h3 class="ve-titulo-bloque">Ataques {{#if editable}}<span class="ve-acciones-titulo"><a data-action="addAtaque" data-tooltip="Añadir ataque"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
       <ol class="ve-filas ve-ataques-pnj">
+        {{#if ataques.length}}<li class="ve-fila ve-fila-cabecera" aria-hidden="true"><span></span><span class="ve-ataque-nombre">Nombre</span><span class="ve-col-bono">Bono</span><span class="ve-ataque-dano">Daño</span><span class="ve-ataque-notas">Efecto</span><span class="ve-col-x"></span></li>{{/if}}
         {{#each ataques}}
         <li class="ve-fila">
           <a class="ve-tirable" data-action="atacarPnj" data-indice="{{i}}" data-tooltip="Atacar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span></a>
@@ -18,7 +19,7 @@
         {{#if usaIns}}<button type="button" data-action="instintosPnj" data-clave="des"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Instintos</button>{{/if}}
         {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> Provocar {{#if (ve-eq amb.cordura.modo "calma")}}estrés{{else}}prueba de cordura{{/if}}</button>{{/if}}
         {{#unless sinNivel}}<button type="button" data-action="generar" data-tooltip="Calcula ATQ, INS, DEF y PV a partir del nivel"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'forja'}}')"></span> Generar por nivel</button>{{/unless}}
-        <button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Tirar PV</button>
+        <span class="ve-boton-con-campo"><button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Tirar PV</button><input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="{{#if system.nivel}}{{system.nivel}}d8{{else}}2d8{{/if}}" data-tooltip="Fórmula de PV"></span>
       </div>
     </section>
     {{#if usaCordura}}
@@ -26,7 +27,6 @@
       <h3 class="ve-titulo-bloque">Horror</h3>
       <label>Dificultad <input type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}" class="ve-num"></label>
       <label>Pérdida <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}" placeholder="1d6"></label>
-      <label>Fórmula de PV <input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="3d8"></label>
     </section>
     {{/if}}
     <section class="ve-bloque">

@@ -9,7 +9,7 @@
     "nueva": "node nueva-ambientacion.mjs",
     "validar": "node validar-ambientacion.mjs",
     "comprobar": "node comprobar.mjs",
-    "capturas": "node capturas/capturar.mjs"
+    "capturas": "node capturas/capturar.mjs && node capturas/forja.mjs"
   },
   "dependencies": {
     "@foundryvtt/foundryvtt-cli": "^3.0.0"

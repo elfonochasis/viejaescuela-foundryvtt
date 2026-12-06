@@ -12,7 +12,7 @@ export async function finDeSesion() {
   const filas = pjs.map(a => `<tr><td><img src="${a.img}" width="28" height="28"></td><td>${escapar(a.name)}</td><td class="num">${a.system.px}${a.system.pxUmbral ? "/" + a.system.pxUmbral : ""}</td>
     <td><input type="number" name="px.${a.id}" value="${amb.reglas?.px ? 2 : 0}" min="0" max="10" ${amb.reglas?.px ? "" : "disabled"}></td></tr>`).join("");
   const res = await DialogV2.wait({
-    window: { title: "Fin de sesión", icon: "fa-solid fa-moon" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`], position: { width: 480 }, rejectClose: false,
+    window: { title: "Fin de sesión", icon: "fa-solid fa-moon" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`, `ve-amb-${amb.id}`], position: { width: 480 }, rejectClose: false,
     content: `<p class="hint">${amb.reglas?.px ? `Experiencia habitual: 2 PX (rango ${rango}). Valora la dificultad de los retos superados.` : "Esta ambientación no usa experiencia."}</p>
       <table class="ve-tabla"><thead><tr><th></th><th>${escapar(amb.terminos?.pj ?? "Personaje")}</th><th>PX</th><th>+PX</th></tr></thead><tbody>${filas || `<tr><td colspan="4">No hay personajes con jugador.</td></tr>`}</tbody></table>
       <label class="ve-check"><input type="checkbox" name="sesion" checked> Reiniciar recursos y talentos «por sesión»</label>

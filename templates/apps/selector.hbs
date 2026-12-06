@@ -10,7 +10,7 @@
   </header>
   <ol class="ve-selector-rejilla" role="listbox" aria-label="Juegos disponibles">
     {{#each juegos}}
-    <li class="ve-selector-juego ve-tema-{{tema}} {{#if sel}}sel{{/if}}" role="option" aria-selected="{{#if sel}}true{{else}}false{{/if}}" data-action="elegir" data-id="{{id}}" tabindex="0">
+    <li class="ve-selector-juego ve-tema-{{tema}} ve-amb-{{id}} {{#if sel}}sel{{/if}}" {{#if descripcion}}data-tooltip="{{descripcion}}"{{/if}} role="option" aria-selected="{{#if sel}}true{{else}}false{{/if}}" data-action="elegir" data-id="{{id}}" tabindex="0">
       <span class="ve-selector-franja" aria-hidden="true"></span>
       <span class="ve-selector-emblema" aria-hidden="true" style="--ve-svg:url('{{emblema}}')"></span>
       <strong class="ve-selector-nombre">{{corto}}</strong>

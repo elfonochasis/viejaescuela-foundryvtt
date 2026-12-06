@@ -42,6 +42,11 @@ export function todas() {
   if (_cache) return _cache;
   const out = {};
   for (const id of ORDEN_AMBIENTACIONES) out[id] = foundry.utils.mergeObject(foundry.utils.deepClone(AMBIENTACION_BASE), AMBIENTACIONES_INTEGRADAS[id], { inplace: false });
+  // Ambientaciones que aportan módulos (exportadas desde la Forja como módulo de Foundry)
+  for (const [id, def] of Object.entries(globalThis.CONFIG?.viejaEscuela?.ambientaciones ?? {})) {
+    if (!def || typeof def !== "object" || out[id]) continue;
+    out[id] = foundry.utils.mergeObject(foundry.utils.deepClone(AMBIENTACION_BASE), { ...def, id, integrada: true, externa: true }, { inplace: false });
+  }
   for (const [id, def] of Object.entries(personalizadas())) {
     if (!def || typeof def !== "object") continue;
     out[id] = foundry.utils.mergeObject(foundry.utils.deepClone(AMBIENTACION_BASE), { ...def, id, integrada: false }, { inplace: false });

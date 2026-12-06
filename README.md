@@ -199,13 +199,32 @@ Las fichas buscan primero en el compendio básico y después en el expandido: lo
 
 ### Sin programar: la Forja
 
-El botón **Forja** del directorio de actores abre el editor de ambientaciones. Desde ahí puedes:
+El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) abre el editor de ambientaciones.
 
-- clonar cualquier juego como punto de partida (las variantes heredan los compendios del original);
-- cambiar su nombre, términos (cómo se llaman el DJ, los PJ, la moneda o el asalto), paleta de colores, tema visual, reglas y recursos, en un formulario o en el JSON completo;
-- ver al momento cómo queda la interfaz con el tema elegido;
-- exportar e importar la ambientación como JSON para compartirla;
-- crear compendios de mundo vacíos para rellenarlos con tus clases, talentos y criaturas.
+![La Forja de ambientaciones](docs/capturas/forja.png)
+
+- **Punto de partida**: crea una ambientación en blanco, a partir de cualquier juego, o clona el que tengas seleccionado. Los juegos incluidos y los que llegan por módulo no se editan: se clonan.
+- **Editor por secciones**:
+  - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
+  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, texto y números, bordes, mayúsculas y textura.
+  - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno.
+  - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
+  - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
+  - *Reglas*: combate, salud, progresión, dinero y generador de PNJ.
+  - *Recursos*: fichas con máximo por fórmula, recuperación y uso; se pueden copiar recursos de otros juegos.
+  - *Estados y mente*: sistema de salud mental y qué estados aparecen en el HUD.
+  - *Compendios* y *JSON* completo, con formateo y aplicación al borrador.
+- **Vista previa en vivo** de la cabecera, las estadísticas y una tarjeta de chat con el aspecto y los términos que estás editando.
+- **Comprobación continua**: la misma validación que `npm run validar`. No deja guardar con errores y avisa de huecos en la tabla, claves repetidas o fórmulas raras.
+- **Comodidades**:
+  - indicador de cambios sin guardar, Ctrl+S, *Descartar* y aviso al cambiar de ambientación o cerrar con cambios pendientes;
+  - buscador en la lista;
+  - botón para devolver cada sección a los valores del juego base.
+- **Compendios**: crea compendios de mundo vacíos o **copia todo el contenido del juego base** (incluidos los expandidos) para editarlo. Las copias sustituyen a los originales en las hojas y en la barra lateral.
+- **Exportar**:
+  - *Definición (.json)*: reglas, términos y aspecto, para importarla en la Forja de otro mundo.
+  - *Paquete con compendios (.json)*: además, todo el contenido de sus compendios de mundo. Al importarlo se recrean.
+  - *Módulo de Foundry (.zip)*: se descomprime en `Data/modules` y se activa en cualquier mundo. La ambientación aparece en el selector de juego y, la primera vez, el sistema ofrece crear sus compendios.
 
 ### Con herramientas
 

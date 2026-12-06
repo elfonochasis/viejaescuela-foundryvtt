@@ -1,16 +1,52 @@
 import { SYSTEM_ID, RUTA, escapar, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, AMBIENTACION_BASE, idActiva } from "../config/registry.mjs";
-import { SelectorAmbientacion } from "./selector.mjs";
-import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
+import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { TEMAS } from "../config/temas.mjs";
+import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../config/validar.mjs";
+import { SelectorAmbientacion, emblema } from "./selector.mjs";
+import {
+  guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo,
+  packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable
+} from "./paquete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
+/** Fuentes incluidas en el sistema (styles/fonts.css). */
+export const FUENTES = ["Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bodoni Moda", "Bungee", "Chakra Petch", "Cinzel", "Comic Neue",
+  "Cormorant Garamond", "Courier Prime", "Crimson Pro", "EB Garamond", "IBM Plex Mono", "IM Fell DW Pica", "IM Fell English", "Jura", "Libre Franklin",
+  "Old Standard TT", "Oswald", "Pirata One", "Poiret One", "Rye", "Saira Stencil One", "Shippori Mincho", "Special Elite", "VT323"];
 
+/** Secciones del editor, en el orden de la barra lateral. */
+const SECCIONES = [
+  { id: "identidad", label: "Identidad", icono: "fa-id-card" },
+  { id: "aspecto", label: "Aspecto", icono: "fa-palette" },
+  { id: "terminos", label: "Terminología", icono: "fa-language" },
+  { id: "atributos", label: "Atributos", icono: "fa-dice-d20" },
+  { id: "habilidades", label: "Habilidades", icono: "fa-list-check" },
+  { id: "ejes", label: "Ejes y avance", icono: "fa-stairs" },
+  { id: "reglas", label: "Reglas", icono: "fa-scale-balanced" },
+  { id: "recursos", label: "Recursos", icono: "fa-gem" },
+  { id: "estados", label: "Estados y mente", icono: "fa-brain" },
+  { id: "compendios", label: "Compendios", icono: "fa-book" },
+  { id: "json", label: "JSON", icono: "fa-code" }
+];
+
+const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
+  ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"]];
+
+/** Filas que se editan como tablas: ruta en la definición y columnas. */
+const TABLAS = {
+  "atributos.tabla": { columnas: ["min", "max", "mod"], comoArray: true, nueva: [9, 12, 0] },
+  "dificultad.escala": { columnas: ["nombre", "valor"], comoArray: true, nueva: ["Nueva", 15] },
+  "habilidades.lista": { columnas: ["key", "label", "hint"], nueva: { key: "", label: "", hint: "" } },
+  "ejes": { columnas: ["key", "label", "principal"], nueva: { key: "", label: "" } },
+  "progresion.campos": { columnas: ["key", "label", "abbr", "tipo"], nueva: { key: "", label: "", abbr: "" } },
+  "recursos": { columnas: ["key", "label", "abbr", "max", "reinicio", "uso", "barra"], nueva: { key: "", label: "", abbr: "", max: "", reinicio: "sesion", uso: "gasto", barra: true } }
+};
 
 /**
- * La Forja de ambientaciones: clona una ambientación existente, ajusta su terminología, reglas y aspecto,
- * o edita su JSON completo. Las ambientaciones personalizadas se guardan en el mundo y se pueden exportar.
+ * La Forja de ambientaciones: clona un juego, ajusta su aspecto, terminología y reglas,
+ * prueba el resultado en una vista previa en vivo y lo exporta (JSON, paquete o módulo).
  */
 export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -18,127 +54,485 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     classes: ["vieja-escuela", "ve-forja"],
     tag: "form",
     window: { title: "Forja de ambientaciones", icon: "fa-solid fa-hammer", resizable: true },
-    position: { width: 980, height: 720 },
+    position: { width: 1180, height: 780 },
     form: { handler: ForjaAmbientaciones.#guardar, submitOnChange: false, closeOnSubmit: false },
     actions: {
-      elegir: ForjaAmbientaciones.#elegir, clonar: ForjaAmbientaciones.#clonar, nueva: ForjaAmbientaciones.#nueva,
-      exportar: ForjaAmbientaciones.#exportar, importar: ForjaAmbientaciones.#importar, eliminar: ForjaAmbientaciones.#eliminar,
-      activar: ForjaAmbientaciones.#activar, compendios: ForjaAmbientaciones.#compendios, vista: ForjaAmbientaciones.#vista
+      elegir: ForjaAmbientaciones.#elegir, seccion: ForjaAmbientaciones.#seccion,
+      nueva: ForjaAmbientaciones.#nueva, clonar: ForjaAmbientaciones.#clonar, importar: ForjaAmbientaciones.#importar,
+      exportarJson: ForjaAmbientaciones.#exportarJson, exportarPaquete: ForjaAmbientaciones.#exportarPaquete, exportarModulo: ForjaAmbientaciones.#exportarModulo,
+      eliminar: ForjaAmbientaciones.#eliminar, activar: ForjaAmbientaciones.#activar, descartar: ForjaAmbientaciones.#descartar,
+      fila: ForjaAmbientaciones.#fila, quitarFila: ForjaAmbientaciones.#quitarFila, subirFila: ForjaAmbientaciones.#subirFila,
+      copiarRecurso: ForjaAmbientaciones.#copiarRecurso, restablecer: ForjaAmbientaciones.#restablecer,
+      crearCompendios: ForjaAmbientaciones.#crearCompendios, copiarBase: ForjaAmbientaciones.#copiarBase, abrirPack: ForjaAmbientaciones.#abrirPack,
+      formatearJson: ForjaAmbientaciones.#formatearJson, aplicarJson: ForjaAmbientaciones.#aplicarJson,
+      elegirEmblema: ForjaAmbientaciones.#elegirEmblema, alternarHabilidades: ForjaAmbientaciones.#alternarHabilidades,
+      plantillaTabla: ForjaAmbientaciones.#plantillaTabla
     }
   };
 
-  static PARTS = { cuerpo: { template: `${RUTA}/templates/apps/forja.hbs`, scrollable: [".ve-forja-lista", ".ve-forja-editor"] } };
+  static PARTS = { cuerpo: { template: `${RUTA}/templates/apps/forja.hbs`, scrollable: [".ve-forja-lista ul", ".ve-forja-campos"] } };
 
   seleccion = null;
-  modo = "formulario";
+  seccion = "identidad";
+  filtro = "";
+  /** Copia de trabajo de la ambientación seleccionada (personalizada). */
+  borrador = null;
+  sucio = false;
+
+  /* ------------------------------------------------------------------ */
+  /*  Contexto                                                           */
+  /* ------------------------------------------------------------------ */
+
+  get seleccionada() { return obtener(this.seleccion); }
+
+  _cargarBorrador() {
+    const sel = this.seleccionada;
+    this.borrador = definicionExportable(sel);
+    this.sucio = false;
+  }
 
   async _prepareContext() {
     const all = todas();
-    if (!this.seleccion || !all[this.seleccion]) this.seleccion = idActiva();
+    if (!this.seleccion || !all[this.seleccion]) { this.seleccion = idActiva(); this.borrador = null; }
     const sel = all[this.seleccion];
+    if (!this.borrador || this.borrador.id !== sel.id) this._cargarBorrador();
+    const d = this.borrador;
     const editable = sel.integrada === false;
+    const { errores, avisos } = validarAmbientacion(d, { ids: Object.keys(all).filter(x => x !== d.id) });
+    const q = this.filtro.trim().toLowerCase();
+    const item = (a) => ({
+      id: a.id, nombre: a.corto || a.nombre, genero: a.genero, tema: a.tema, emblema: emblema(a), sel: a.id === this.seleccion,
+      activa: a.id === idActiva(), externa: !!a.externa, base: a.base ? obtener(a.base).corto : "",
+      oculto: !!q && !`${a.nombre} ${a.corto} ${a.genero} ${a.id}`.toLowerCase().includes(q)
+    });
+    const valores = Object.values(all);
+    const sel2 = (o, v) => Object.entries(o).map(([value, label]) => ({ value, label, sel: value === v }));
+    const filas = (ruta) => {
+      const t = TABLAS[ruta];
+      const datos = foundry.utils.getProperty(d, ruta) ?? [];
+      return datos.map((r, i) => ({ i, ruta, ...(t.comoArray ? Object.fromEntries(t.columnas.map((c, k) => [c, r[k]])) : r) }));
+    };
+    // Mapa de la tabla de modificadores: qué modificador da cada valor de 3 a 18
+    const tabla = d.atributos?.tabla ?? [];
+    const mapa = Array.from({ length: 16 }, (_, k) => {
+      const v = k + 3;
+      const f = tabla.filter(([mi, ma]) => v >= mi && v <= ma);
+      const mod = f[0]?.[2];
+      return { v, mod: mod === undefined ? "·" : (mod > 0 ? `+${mod}` : String(mod)), falta: !f.length, doble: f.length > 1, signo: mod > 0 ? "pos" : mod < 0 ? "neg" : "" };
+    });
+    const R = d.reglas ?? {};
+    const packs = packsDeMundo(sel.id).map(p => ({ collection: p.collection, label: p.metadata.label, type: p.metadata.type, n: p.index.size }));
+    const recursosDisponibles = [];
+    for (const id of ORDEN_AMBIENTACIONES) for (const r of AMBIENTACIONES_INTEGRADAS[id].recursos ?? []) recursosDisponibles.push({ value: `${id}:${r.key}`, label: `${r.label} (${AMBIENTACIONES_INTEGRADAS[id].corto})` });
     return {
-      lista: Object.values(all).map(a => ({ id: a.id, nombre: a.corto || a.nombre, genero: a.genero, tema: a.tema, integrada: a.integrada !== false, activa: a.id === idActiva(), sel: a.id === this.seleccion })),
-      sel, editable, modo: this.modo, temas: TEMAS,
-      json: JSON.stringify(Object.fromEntries(Object.entries(sel).filter(([k]) => k !== "integrada")), null, 2),
-      habilidadesTxt: (sel.habilidades?.lista ?? []).map(h => `${h.key} | ${h.label} | ${h.hint ?? ""}`).join("\n"),
-      tablaTxt: (sel.atributos?.tabla ?? []).map(r => r.join(" ")).join("\n"),
-      escalaTxt: (sel.dificultad?.escala ?? []).map(r => `${r[1]} | ${r[0]}`).join("\n"),
-      recursosTxt: (sel.recursos ?? []).map(r => `${r.key} | ${r.label} | ${r.abbr} | ${r.max ?? ""} | ${r.reinicio ?? ""} | ${r.uso ?? "gasto"}`).join("\n"),
-      progresionTxt: (sel.progresion?.campos ?? []).map(c => `${c.key} | ${c.label} | ${c.abbr}${c.tipo ? " | " + c.tipo : ""}`).join("\n"),
-      ejesTxt: (sel.ejes ?? []).map(e => `${e.key} | ${e.label}${e.principal ? " | principal" : ""}`).join("\n"),
-      colores: sel.colores ?? {}
+      secciones: SECCIONES.map(s => ({ ...s, activa: s.id === this.seccion, aviso: s.id === "json" ? errores.length : 0 })),
+      seccion: this.seccion, [`s_${this.seccion}`]: true,
+      integradas: valores.filter(a => a.integrada !== false && !a.externa).map(item),
+      externas: valores.filter(a => a.externa).map(item),
+      personalizadas: valores.filter(a => a.integrada === false).map(item),
+      filtro: this.filtro,
+      sel, d, editable, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
+      origen: sel.externa ? "de un módulo" : editable ? "personalizada" : "integrada",
+      baseNombre: sel.base ? obtener(sel.base).nombre : "",
+      emblema: emblema(d),
+      temas: sel2(TEMAS, d.tema),
+      fuentes: ["titulo", "texto", "numeros"].map(k => ({ k, label: { titulo: "Títulos", texto: "Texto", numeros: "Números" }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
+      colores: [["papel", "Papel", "#efe6d2"], ["tinta", "Tinta", "#1d1a16"], ["tintaSuave", "Tinta suave", "#6b5f50"], ["acento", "Acento", "#a5281b"], ["acento2", "Acento 2", "#6b5a3a"], ["linea", "Líneas", "#3a3329"]]
+        .map(([k, label, def]) => ({ k, label, valor: d.colores?.[k] || "", muestra: d.colores?.[k] || def })),
+      terminos: TERMINOS.map(([k, label, ph]) => ({ k, label, ph, valor: d.terminos?.[k] ?? "" })),
+      metodos: sel2(METODOS, d.atributos?.metodo),
+      tablaMods: filas("atributos.tabla"), mapa, escala: filas("dificultad.escala"),
+      usaHabilidades: !!d.habilidades, habilidades: d.habilidades ? filas("habilidades.lista") : [],
+      ejes: filas("ejes"), campos: filas("progresion.campos"),
+      recursos: filas("recursos").map(r => ({ ...r, reinicios: sel2(REINICIOS, r.reinicio || "sesion"), usos: sel2(USOS, r.uso || "gasto") })),
+      recursosDisponibles,
+      R, defensaModo: R.defensa?.modo ?? "mod", defensaBase: R.defensa?.base ?? 10,
+      opcIniciativa: sel2({ des: "Orden por DES", "1d20+des": "1d20 + mod. DES", "des+nivel": "DES + nivel", "1d20+des+nivel": "1d20 + DES + nivel" }, R.iniciativa ?? "des"),
+      opcPvInicial: sel2({ "dgMax+con": "Máx. del DA + CON", "dgMax+4+con": "Máx. del DA + 4 + CON", "pvBase+con": "PV de la clase + CON", "1d6+4+con": "1d6 + 4 + CON" }, R.pvInicial ?? "dgMax+con"),
+      opcPvSubida: sel2({ dg: "DA", "dg+con": "DA + CON", "mitad(dg+con)": "(DA + CON) / 2", eje: "Según la tabla (+PV)", dgReparto: "DA repartido con otro recurso", "": "No suben" }, R.pvSubida ?? ""),
+      opcCordura: sel2(CORDURA, d.cordura?.modo ?? "sab"),
+      estados: Object.entries(ESTADOS).map(([id, e]) => ({ id, label: e.label ?? id, img: `systems/${SYSTEM_ID}/icons/estados/${id}.svg`, sel: (d.estados ?? []).includes(id), hint: e.efecto ?? "" }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+      packs, puedeCopiarBase: editable && !!sel.base,
+      json: JSON.stringify(d, null, 2)
     };
   }
 
-  _onRender() {
-    // La Forja se viste con el tema de la ambientación seleccionada
-    for (const c of [...this.element.classList]) if (c.startsWith("ve-tema-")) this.element.classList.remove(c);
-    this.element.classList.add(`ve-tema-${obtener(this.seleccion)?.tema ?? "revisada"}`);
-    this.element.querySelector("[name=modo]")?.addEventListener("change", (ev) => { this.modo = ev.target.value; this.render(); });
+  /* ------------------------------------------------------------------ */
+  /*  Renderizado y eventos                                              */
+  /* ------------------------------------------------------------------ */
+
+  _onRender(context, options) {
+    super._onRender?.(context, options);
+    const el = this.element;
+    this._pintarVista();
+    if (this._escuchando) return;
+    this._escuchando = true;
+    // Edición en vivo: cada cambio actualiza el borrador, la vista previa y la validación
+    el.addEventListener("input", (ev) => {
+      if (ev.target.matches(".ve-forja-buscar")) return this._filtrar(ev.target.value);
+      if (ev.target.closest(".ve-forja-campos") && !ev.target.matches("[name=json]")) this._sincronizar({ vista: true });
+    });
+    el.addEventListener("change", (ev) => {
+      if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]")) return;
+      if (ev.target.closest(".ve-forja-campos")) this._sincronizar({ vista: true, validar: true });
+    });
+    el.addEventListener("keydown", (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); ev.stopPropagation(); this.submit(); }
+    });
   }
 
+  _onClose(options) {
+    super._onClose?.(options);
+    this._escuchando = false;
+  }
+
+  _filtrar(valor) {
+    this.filtro = valor;
+    const q = valor.trim().toLowerCase();
+    for (const li of this.element.querySelectorAll(".ve-forja-lista li[data-id]")) {
+      li.hidden = !!q && !li.dataset.busqueda.includes(q);
+    }
+  }
+
+  /** Lee el formulario de la sección visible y lo vuelca en el borrador. */
+  _sincronizar({ vista = false, validar = false } = {}) {
+    if (!this.borrador || this.seleccionada.integrada !== false) return;
+    const form = this.element;
+    const FDE = foundry.applications?.ux?.FormDataExtended ?? globalThis.FormDataExtended;
+    const datos = foundry.utils.expandObject(new FDE(form).object);
+    delete datos.json; delete datos.filtro;
+    const d = this.borrador;
+    const s = this.seccion;
+    const fijar = (ruta, v) => foundry.utils.setProperty(d, ruta, v);
+    // Las claves se respetan tal cual (las usan los actores); solo se generan si están vacías
+    const clave = (k, label) => String(k ?? "").trim().replace(/[^\w]/g, "") || camel(label || "campo");
+    const num = (v, def = null) => (v === "" || v === null || v === undefined || Number.isNaN(Number(v))) ? def : Number(v);
+    const tabla = (ruta) => {
+      const t = TABLAS[ruta];
+      const filas = Object.entries(foundry.utils.getProperty(datos.filas ?? {}, ruta) ?? {}).sort((a, b) => Number(a[0]) - Number(b[0])).map(([, f]) => f);
+      return filas.map(f => t.comoArray ? t.columnas.map(c => (c === "nombre" ? String(f[c] ?? "") : num(f[c], 0))) : f);
+    };
+    if (s === "identidad") {
+      for (const k of ["nombre", "corto", "genero", "licencia", "descripcion", "version", "emblema"]) if (k in datos) fijar(k, String(datos[k] ?? "").trim());
+    }
+    if (s === "aspecto") {
+      fijar("tema", datos.tema);
+      const col = {};
+      for (const [k, v] of Object.entries(datos.colores ?? {})) if (datos.usarColor?.[k] && v) col[k] = v;
+      d.colores = Object.keys(col).length ? col : null;
+      const fu = {};
+      for (const [k, v] of Object.entries(datos.fuentes ?? {})) if (v) fu[k] = v;
+      d.fuentes = Object.keys(fu).length ? fu : null;
+      d.aspecto = { radio: num(datos.aspecto?.radio), sinTextura: !!datos.aspecto?.sinTextura, mayusculas: datos.aspecto?.mayusculas === "si" ? true : datos.aspecto?.mayusculas === "no" ? false : null };
+    }
+    if (s === "terminos") d.terminos = { ...(d.terminos ?? {}), ...datos.terminos };
+    if (s === "atributos") {
+      fijar("atributos.metodo", datos.atributos?.metodo);
+      fijar("atributos.tabla", tabla("atributos.tabla"));
+      fijar("dificultad.base", num(datos.dificultad?.base, 11));
+      fijar("dificultad.escala", tabla("dificultad.escala").map(([n, v]) => [String(n), v]));
+    }
+    if (s === "habilidades" && d.habilidades) {
+      Object.assign(d.habilidades, { puntos: String(datos.habilidades?.puntos ?? ""), maxCreacion: num(datos.habilidades?.maxCreacion, 1), max: num(datos.habilidades?.max, 10), porNivel: num(datos.habilidades?.porNivel, 2) });
+      d.habilidades.lista = tabla("habilidades.lista").map(h => ({ key: clave(h.key, h.label), label: String(h.label ?? ""), hint: String(h.hint ?? "") }));
+    }
+    if (s === "ejes") {
+      const principal = String(datos.ejePrincipal ?? "0");
+      const prevE = d.ejes ?? [], prevC = d.progresion?.campos ?? [];
+      d.ejes = tabla("ejes").map((e, i) => {
+        const o = { ...(prevE[i] ?? {}), key: clave(e.key, e.label), label: String(e.label ?? "") };
+        delete o.principal;
+        return String(i) === principal ? { ...o, principal: true } : o;
+      });
+      d.progresion = { ...(d.progresion ?? {}), campos: tabla("progresion.campos").map((c, i) => {
+        const o = { ...(prevC[i] ?? {}), key: clave(c.key, c.label), label: String(c.label ?? ""), abbr: String(c.abbr ?? "") };
+        if (c.tipo) o.tipo = c.tipo; else delete o.tipo;
+        return o;
+      }) };
+    }
+    if (s === "reglas") {
+      const r = datos.reglas ?? {};
+      d.reglas = foundry.utils.mergeObject(d.reglas ?? {}, {
+        defensa: { ...(d.reglas?.defensa ?? {}), modo: r.defensaModo, base: num(r.defensaBase, 10) },
+        objetivoAtaque: r.objetivoAtaque, atq: !!r.atq, ins: !!r.ins, ventajaExtrema: !!r.ventajaExtrema,
+        mov: num(r.mov, r.mov || 10), px: r.px || null, iniciativa: r.iniciativa, critico: num(r.critico, 20), nivelMax: num(r.nivelMax, 10),
+        pvInicial: r.pvInicial, pvSubida: r.pvSubida || null, descansoPV: r.descansoPV || "", vendas: r.vendas || null,
+        muerteAsaltos: num(r.muerteAsaltos, null), carga: r.carga || null
+      }, { inplace: false });
+      d.dinero = { ...(d.dinero ?? {}), ...(datos.dinero ?? {}) };
+      d.pnj = { ...(d.pnj ?? {}), generador: { ...(d.pnj?.generador ?? {}), ...(datos.pnj?.generador ?? {}) } };
+    }
+    if (s === "recursos") {
+      const prev = d.recursos ?? [];
+      d.recursos = tabla("recursos").map((r, i) => ({
+        ...(prev[i] ?? {}), key: clave(r.key, r.label), label: String(r.label ?? ""), abbr: String(r.abbr ?? ""), max: num(r.max, r.max ?? ""),
+        reinicio: r.reinicio || "sesion", uso: r.uso || "gasto", barra: !!r.barra
+      }));
+    }
+    if (s === "estados") {
+      d.cordura = { ...(d.cordura ?? {}), modo: datos.cordura?.modo, perdida: datos.cordura?.perdida || "1d6", permanente: num(datos.cordura?.permanente, 6) };
+      d.estados = Object.entries(datos.estado ?? {}).filter(([, v]) => v).map(([k]) => k);
+    }
+    this._marcarSucio();
+    if (vista) this._pintarVista();
+    if (validar) this._pintarValidacion();
+  }
+
+  _marcarSucio() {
+    this.sucio = true;
+    this.element.querySelector(".ve-forja-estado")?.classList.add("sucio");
+    const btn = this.element.querySelector(".ve-forja-pie [type=submit]");
+    if (btn) btn.disabled = false;
+  }
+
+  /** Aplica colores, fuentes y términos del borrador a la vista previa. */
+  _pintarVista() {
+    const vista = this.element.querySelector(".ve-forja-vista");
+    if (!vista || !this.borrador) return;
+    const d = this.borrador;
+    for (const c of [...vista.classList]) if (c.startsWith("ve-tema-")) vista.classList.remove(c);
+    vista.classList.add(`ve-tema-${d.tema}`);
+    vista.style.cssText = "";
+    for (const decl of game.viejaEscuela?.variablesAspecto?.(d) ?? []) {
+      const i = decl.indexOf(":");
+      vista.style.setProperty(decl.slice(0, i), decl.slice(i + 1));
+    }
+    const t = (k, def) => d.terminos?.[k] || def;
+    const set = (sel, txt) => { const n = vista.querySelector(sel); if (n) n.textContent = txt; };
+    set("[data-vista=nombre]", d.corto || d.nombre || "Sin nombre");
+    set("[data-vista=genero]", d.genero || "—");
+    set("[data-vista=pj]", `${t("pj", "Personaje")} de ${t("nivel", "nivel")} 3`);
+    set("[data-vista=dif]", `contra ${d.dificultad?.base ?? 11}`);
+    set("[data-vista=dj]", t("dj", "DJ"));
+    set("[data-vista=moneda]", `120 ${t("moneda", d.dinero?.moneda || "mo")}`);
+    set("[data-vista=asalto]", `${t("asalto", "asalto")} 2`);
+    set("[data-vista=critico]", `Crítico con ${d.reglas?.critico ?? 20}`);
+    const recursos = vista.querySelector("[data-vista=recursos]");
+    if (recursos) recursos.innerHTML = (d.recursos ?? []).slice(0, 4).map(r => `<span class="ve-etiqueta">${escapar(r.abbr || r.label || r.key)}</span>`).join("") || `<span class="hint">Sin recursos</span>`;
+    const em = vista.querySelector(".ve-forja-vista-emblema");
+    if (em) em.style.setProperty("--ve-svg", `url('${emblema(d)}')`);
+    // Muestras de color en la lista de colores
+    for (const inp of this.element.querySelectorAll("input[type=color][name^='colores.']")) {
+      const fila = inp.closest(".ve-forja-color");
+      fila?.classList.toggle("inactivo", !fila.querySelector("input[type=checkbox]")?.checked);
+    }
+  }
+
+  _pintarValidacion() {
+    const caja = this.element.querySelector(".ve-forja-validacion");
+    if (!caja) return;
+    const { errores, avisos } = validarAmbientacion(this.borrador, { ids: Object.keys(todas()).filter(x => x !== this.borrador.id) });
+    caja.innerHTML = errores.length || avisos.length
+      ? `${errores.map(e => `<li class="error"><i class="fa-solid fa-circle-xmark"></i> ${escapar(e)}</li>`).join("")}${avisos.map(a => `<li class="aviso"><i class="fa-solid fa-triangle-exclamation"></i> ${escapar(a)}</li>`).join("")}`
+      : `<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>`;
+    const btn = this.element.querySelector(".ve-forja-pie [type=submit]");
+    if (btn) btn.disabled = !!errores.length || !this.sucio;
+  }
+
+  /** Antes de cambiar de ambientación con cambios sin guardar, pregunta. */
+  async _confirmarSalida() {
+    if (!this.sucio) return true;
+    const r = await DialogV2.wait({
+      window: { title: "Cambios sin guardar" },
+      content: `<p>«${escapar(this.borrador?.corto || this.borrador?.nombre)}» tiene cambios sin guardar.</p>`,
+      buttons: [
+        { action: "guardar", label: "Guardar", icon: "fa-solid fa-floppy-disk", default: true },
+        { action: "descartar", label: "Descartar", icon: "fa-solid fa-trash-can" },
+        { action: "cancelar", label: "Cancelar" }
+      ],
+      rejectClose: false
+    });
+    if (r === "guardar") { await this._guardarBorrador(); return !this.sucio; }
+    if (r === "descartar") { this.sucio = false; return true; }
+    return false;
+  }
+
+  async close(options = {}) {
+    if (!options.forzar && this.sucio && !(await this._confirmarSalida())) return this;
+    return super.close(options);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Acciones                                                           */
+  /* ------------------------------------------------------------------ */
+
   static async #elegir(event, target) {
+    if (target.dataset.id === this.seleccion) return;
+    this._sincronizar();
+    if (!(await this._confirmarSalida())) return;
     this.seleccion = target.dataset.id;
+    this.borrador = null;
+    this.render();
+  }
+
+  static #seccion(event, target) {
+    this._sincronizar();
+    this.seccion = target.dataset.seccion;
     this.render();
   }
 
   static async #nueva() {
-    const id = await pedirId("nueva-ambientacion");
-    if (!id) return;
-    await guardarPersonalizada(id, { ...foundry.utils.deepClone(AMBIENTACION_BASE), id, nombre: "Nueva ambientación", corto: "Nueva" });
-    this.seleccion = id; this.render();
-  }
-
-  static async #clonar() {
-    const base = obtener(this.seleccion);
-    const id = await pedirId(`${base.id}-variante`);
-    if (!id) return;
-    const copia = foundry.utils.deepClone(base);
-    delete copia.integrada;
-    copia.id = id; copia.nombre = `${base.nombre} (variante)`; copia.corto = `${base.corto} (var.)`; copia.base = base.id;
-    await guardarPersonalizada(id, copia);
-    this.seleccion = id; this.render();
-    ui.notifications.info(`Ambientación «${copia.corto}» creada a partir de «${base.corto}».`);
-  }
-
-  static async #guardar(event, form, formData) {
-    const sel = obtener(this.seleccion);
-    if (sel.integrada !== false) return ui.notifications.warn("Las ambientaciones integradas no se editan: clónala primero.");
-    const d = foundry.utils.expandObject(formData.object);
+    if (!(await this._confirmarSalida())) return;
+    const datos = await pedirDatos({ titulo: "Nueva ambientación", nombre: "Nueva ambientación", desde: true });
+    if (!datos) return;
     let def;
-    if (this.modo === "json") {
-      try { def = JSON.parse(d.json); } catch (err) { return ui.notifications.error(`JSON no válido: ${err.message}`); }
-    } else {
-      def = foundry.utils.deepClone(sel);
-      delete def.integrada;
-      foundry.utils.mergeObject(def, { nombre: d.nombre, corto: d.corto, genero: d.genero, tema: d.tema, licencia: d.licencia, terminos: d.terminos, colores: d.colores });
-      def.reglas = foundry.utils.mergeObject(def.reglas ?? {}, {
-        defensa: { modo: d.reglas.defensaModo, base: Number(d.reglas.defensaBase) || 10, atributo: "des" }, objetivoAtaque: d.reglas.objetivoAtaque,
-        atq: !!d.reglas.atq, ins: !!d.reglas.ins, mov: isNaN(Number(d.reglas.mov)) ? d.reglas.mov : Number(d.reglas.mov), px: d.reglas.px || null,
-        iniciativa: d.reglas.iniciativa, critico: Number(d.reglas.critico) || 20, nivelMax: Number(d.reglas.nivelMax) || 10,
-        pvInicial: d.reglas.pvInicial, pvSubida: d.reglas.pvSubida || null, descansoPV: d.reglas.descansoPV, ventajaExtrema: !!d.reglas.ventajaExtrema
-      });
-      def.atributos = { ...(def.atributos ?? {}), metodo: d.atributos.metodo, tabla: parsearFilas(d.tablaTxt, 3).map(r => r.map(Number)) };
-      def.dificultad = { ...(def.dificultad ?? {}), base: Number(d.dificultad.base) || 11, escala: parsearFilas(d.escalaTxt, 2, "|").map(([n, t]) => [t, Number(n)]) };
-      const habs = parsearFilas(d.habilidadesTxt, 2, "|");
-      def.habilidades = habs.length ? { ...(def.habilidades ?? { puntos: "4", maxCreacion: 1, max: 10, porNivel: 2 }), lista: habs.map(([key, label, hint]) => ({ key: slug(key), label, hint: hint ?? "" })) } : null;
-      if (def.habilidades) Object.assign(def.habilidades, { puntos: String(d.habilidades?.puntos ?? def.habilidades.puntos), maxCreacion: Number(d.habilidades?.maxCreacion ?? 1), max: Number(d.habilidades?.max ?? 10), porNivel: Number(d.habilidades?.porNivel ?? 2) });
-      def.recursos = parsearFilas(d.recursosTxt, 3, "|").map(([key, label, abbr, max, reinicio, uso]) => {
-        const prev = (sel.recursos ?? []).find(r => r.key === slug(key)) ?? {};
-        return { ...prev, key: slug(key), label, abbr, max: max ?? "", reinicio: reinicio || "sesion", uso: uso || "gasto", barra: prev.barra ?? true };
-      });
-      def.progresion = { campos: parsearFilas(d.progresionTxt, 3, "|").map(([key, label, abbr, tipo]) => ({ key: slug(key), label, abbr, ...(tipo ? { tipo } : {}) })) };
-      def.ejes = parsearFilas(d.ejesTxt, 2, "|").map(([key, label, p]) => ({ key: slug(key), label, ...(p === "principal" ? { principal: true } : {}) }));
-      if (!def.ejes.some(e => e.principal) && def.ejes[0]) def.ejes[0].principal = true;
-      def.cordura = { ...(def.cordura ?? {}), modo: d.cordura.modo };
-    }
-    def.id = sel.id;
-    await guardarPersonalizada(sel.id, def);
-    ui.notifications.info(`«${def.corto ?? def.nombre}» guardada.`);
+    if (datos.desde) {
+      const base = obtener(datos.desde);
+      def = { ...definicionExportable(base), base: base.id };
+    } else def = foundry.utils.deepClone(AMBIENTACION_BASE);
+    Object.assign(def, { id: datos.id, nombre: datos.nombre, corto: datos.corto || datos.nombre, version: "1.0.0" });
+    await guardarPersonalizada(datos.id, def);
+    this.seleccion = datos.id; this.borrador = null; this.seccion = "identidad";
     this.render();
   }
 
-  static async #exportar() {
-    const sel = obtener(this.seleccion);
-    const data = Object.fromEntries(Object.entries(sel).filter(([k]) => k !== "integrada"));
-    foundry.utils.saveDataToFile(JSON.stringify(data, null, 2), "application/json", `ambientacion-${sel.id}.json`);
+  static async #clonar() {
+    this._sincronizar();
+    if (!(await this._confirmarSalida())) return;
+    const base = this.seleccionada;
+    const datos = await pedirDatos({ titulo: `Clonar «${base.corto}»`, nombre: `${base.nombre} (variante)`, corto: `${base.corto} (var.)`, id: idLibre(`${base.id}-variante`) });
+    if (!datos) return;
+    const copia = { ...definicionExportable(base), id: datos.id, nombre: datos.nombre, corto: datos.corto, version: "1.0.0" };
+    // Una variante de una personalizada hereda su base; de una integrada, apunta a ella
+    copia.base = base.integrada === false ? (base.base ?? null) : base.id;
+    await guardarPersonalizada(datos.id, copia);
+    this.seleccion = datos.id; this.borrador = null;
+    this.render();
+    ui.notifications.info(`«${copia.corto}» creada a partir de «${base.corto}».`);
+  }
+
+  static async #guardar() {
+    await this._guardarBorrador();
+  }
+
+  async _guardarBorrador() {
+    this._sincronizar();
+    const sel = this.seleccionada;
+    if (sel.integrada !== false) return ui.notifications.warn("Las ambientaciones integradas no se editan: clónala primero.");
+    const { errores } = validarAmbientacion(this.borrador);
+    if (errores.length) {
+      this.seccion = this.seccion === "json" ? "json" : this.seccion;
+      this._pintarValidacion();
+      return ui.notifications.error(`No se puede guardar: ${errores[0]}`);
+    }
+    await guardarPersonalizada(sel.id, this.borrador);
+    this.sucio = false;
+    if (sel.id === idActiva()) game.viejaEscuela?.aplicarTema?.();
+    ui.notifications.info(`«${this.borrador.corto || this.borrador.nombre}» guardada.${sel.id === idActiva() ? " Recarga para aplicar las reglas a todas las hojas." : ""}`);
+    this.render();
+  }
+
+  static async #descartar() {
+    if (!this.sucio) return;
+    const ok = await DialogV2.confirm({ window: { title: "Descartar cambios" }, content: "<p>¿Volver a la última versión guardada?</p>", rejectClose: false });
+    if (!ok) return;
+    this.borrador = null; this.sucio = false;
+    this.render();
+  }
+
+  static async #restablecer(event, target) {
+    const sel = this.seleccionada;
+    if (!sel.base) return;
+    const base = obtener(sel.base);
+    const ruta = target.dataset.ruta;
+    this._sincronizar();
+    for (const r of ruta.split(",")) foundry.utils.setProperty(this.borrador, r, foundry.utils.deepClone(foundry.utils.getProperty(base, r) ?? null));
+    this.sucio = true;
+    this.render();
+    ui.notifications.info(`Sección restablecida a los valores de ${base.corto}.`);
+  }
+
+  static #fila(event, target) {
+    this._sincronizar();
+    const ruta = target.dataset.ruta;
+    const lista = foundry.utils.getProperty(this.borrador, ruta) ?? [];
+    lista.push(foundry.utils.deepClone(TABLAS[ruta].nueva));
+    foundry.utils.setProperty(this.borrador, ruta, lista);
+    this.sucio = true;
+    this.render().then(() => {
+      const filas = this.element.querySelectorAll(`[data-tabla="${ruta}"] tbody tr, [data-tabla="${ruta}"] [data-fila]`);
+      filas[filas.length - 1]?.querySelector("input")?.focus();
+    });
+  }
+
+  static #quitarFila(event, target) {
+    this._sincronizar();
+    const { ruta, i } = target.dataset;
+    const lista = foundry.utils.getProperty(this.borrador, ruta) ?? [];
+    lista.splice(Number(i), 1);
+    if (ruta === "ejes" && lista.length && !lista.some(e => e.principal)) lista[0].principal = true;
+    this.sucio = true;
+    this.render();
+  }
+
+  static #subirFila(event, target) {
+    this._sincronizar();
+    const { ruta, i } = target.dataset;
+    const n = Number(i);
+    const lista = foundry.utils.getProperty(this.borrador, ruta) ?? [];
+    if (n <= 0 || n >= lista.length) return;
+    [lista[n - 1], lista[n]] = [lista[n], lista[n - 1]];
+    this.sucio = true;
+    this.render();
+  }
+
+  static #plantillaTabla(event, target) {
+    this._sincronizar();
+    const plantillas = {
+      clasica: [[3, 3, -3], [4, 5, -2], [6, 8, -1], [9, 12, 0], [13, 15, 1], [16, 17, 2], [18, 18, 3]],
+      suave: [[3, 3, -2], [4, 8, -1], [9, 12, 0], [13, 17, 1], [18, 18, 2]],
+      plana: [[3, 6, -1], [7, 14, 0], [15, 18, 1]]
+    };
+    foundry.utils.setProperty(this.borrador, "atributos.tabla", foundry.utils.deepClone(plantillas[target.dataset.plantilla]));
+    this.sucio = true;
+    this.render();
+  }
+
+  static #alternarHabilidades() {
+    this._sincronizar();
+    const d = this.borrador;
+    d.habilidades = d.habilidades ? null : { puntos: "4", maxCreacion: 1, max: 10, porNivel: 2, lista: [{ key: "alerta", label: "Alerta", hint: "" }] };
+    this.sucio = true;
+    this.render();
+  }
+
+  static #copiarRecurso(event, target) {
+    const sel = this.element.querySelector("[name=copiarRecursoDe]")?.value;
+    if (!sel) return;
+    this._sincronizar();
+    const [amb, key] = sel.split(":");
+    const r = (AMBIENTACIONES_INTEGRADAS[amb]?.recursos ?? []).find(x => x.key === key);
+    if (!r) return;
+    this.borrador.recursos ??= [];
+    if (this.borrador.recursos.some(x => x.key === r.key)) return ui.notifications.warn(`Ya hay un recurso «${r.key}».`);
+    this.borrador.recursos.push(foundry.utils.deepClone(r));
+    this.sucio = true;
+    this.render();
+  }
+
+  static async #elegirEmblema() {
+    const FP = foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    const fp = new FP({
+      type: "image", current: this.borrador.emblema || `systems/${SYSTEM_ID}/icons/emblemas/`,
+      callback: (ruta) => {
+        const inp = this.element.querySelector("[name=emblema]");
+        if (inp) { inp.value = ruta; this._sincronizar({ vista: true }); }
+      }
+    });
+    fp.render(true);
   }
 
   static async #importar() {
-    const input = document.createElement("input");
-    input.type = "file"; input.accept = ".json,application/json";
+    if (!(await this._confirmarSalida())) return;
+    const input = Object.assign(document.createElement("input"), { type: "file", accept: ".json,application/json" });
     input.addEventListener("change", async () => {
       const file = input.files?.[0];
       if (!file) return;
       try {
-        const def = JSON.parse(await file.text());
-        let id = slug(def.id || def.corto || def.nombre || "importada");
-        if (ORDEN_AMBIENTACIONES.includes(id)) id = `${id}-importada`;
-        def.id = id;
-        await guardarPersonalizada(id, def);
-        this.seleccion = id; this.render();
-        ui.notifications.info(`Ambientación «${def.corto ?? def.nombre}» importada.`);
+        const id = await importarArchivo(await file.text());
+        this.seleccion = id; this.borrador = null;
+        this.render();
       } catch (err) {
         ui.notifications.error(`No se pudo importar: ${err.message}`);
       }
@@ -146,66 +540,135 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     input.click();
   }
 
+  async _antesDeExportar() {
+    if (!this.sucio) return true;
+    const ok = await DialogV2.confirm({ window: { title: "Exportar" }, content: "<p>Hay cambios sin guardar. ¿Guardarlos antes de exportar?</p>", rejectClose: false });
+    if (ok) await this._guardarBorrador();
+    return true;
+  }
+
+  static async #exportarJson() { await this._antesDeExportar(); await exportarDefinicion(this.seleccion); }
+  static async #exportarPaquete() { await this._antesDeExportar(); await exportarPaquete(this.seleccion); }
+  static async #exportarModulo() {
+    await this._antesDeExportar();
+    const { errores } = validarAmbientacion(this.seleccionada);
+    if (errores.length) return ui.notifications.error(`Corrige antes los errores: ${errores[0]}`);
+    await exportarModulo(this.seleccion);
+  }
+
   static async #eliminar() {
-    const sel = obtener(this.seleccion);
+    const sel = this.seleccionada;
     if (sel.integrada !== false) return ui.notifications.warn("Las ambientaciones integradas no se pueden eliminar.");
-    const ok = await DialogV2.confirm({ window: { title: "Eliminar ambientación" }, content: `<p>¿Eliminar «${escapar(sel.corto)}»? Los actores que la usen pasarán a la ambientación activa.</p>` });
+    if (sel.id === idActiva()) return ui.notifications.warn("Es el juego de este mundo: elige otro antes de eliminarla.");
+    const packs = packsDeMundo(sel.id);
+    const ok = await DialogV2.confirm({
+      window: { title: "Eliminar ambientación" },
+      content: `<p>¿Eliminar «${escapar(sel.corto)}»? No se puede deshacer; exporta antes si quieres conservarla.</p>${packs.length ? `<label class="ve-check"><input type="checkbox" name="packs"> Borrar también sus ${packs.length} compendios de mundo</label>` : ""}`,
+      ok: { callback: (e, b) => ({ packs: !!b.form?.elements?.packs?.checked }) },
+      rejectClose: false
+    });
     if (!ok) return;
+    if (ok.packs) for (const p of packs) await p.deleteCompendium();
     const todasP = foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "ambientacionesPersonalizadas"));
     delete todasP[sel.id];
     await game.settings.set(SYSTEM_ID, "ambientacionesPersonalizadas", todasP);
     invalidarCache();
-    this.seleccion = null; this.render();
+    this.seleccion = null; this.borrador = null; this.sucio = false;
+    this.render();
   }
 
   /** Usar la ambientación seleccionada en este mundo: pasa por el selector, que avisa si ya hay datos. */
   static async #activar() {
+    if (!(await this._confirmarSalida())) return;
     const sel = new SelectorAmbientacion();
     sel.seleccion = this.seleccion;
     sel.render(true);
   }
 
-  static async #vista() {
-    document.body.dataset.veTema = obtener(this.seleccion).tema;
-    ui.notifications.info("Vista previa del tema aplicada a la interfaz (no se guarda).");
+  static async #crearCompendios() {
+    const sel = this.seleccionada;
+    const tipos = [["clases", "Item", "Clases y orígenes"], ["talentos", "Item", "Talentos"], ["poderes", "Item", "Poderes"], ["equipo", "Item", "Equipo"],
+      ["rasgos", "Item", "Rasgos y secuelas"], ["bestiario", "Actor", "Bestiario"], ["tablas", "RollTable", "Tablas"], ["reglas", "JournalEntry", "Reglas"]];
+    const { packsN } = await crearCompendios(sel.id, tipos.map(([sufijo, type, label]) => ({ sufijo, type, label, documentos: [] })));
+    ui.notifications.info(packsN ? `${packsN} compendios creados para «${sel.corto}». Arrastra a ellos tu material.` : "Los compendios ya existían.");
+    this.render();
   }
 
-  /** Crea compendios de mundo vacíos para la nueva ambientación (clases, talentos, equipo, bestiario). */
-  static async #compendios() {
-    const sel = obtener(this.seleccion);
-    const tipos = [["clases", "Item", "Clases y orígenes"], ["talentos", "Item", "Talentos"], ["poderes", "Item", "Poderes"], ["equipo", "Item", "Equipo"], ["bestiario", "Actor", "Bestiario"]];
-    const CC = foundry.documents.collections.CompendiumCollection;
-    let n = 0;
-    for (const [k, type, label] of tipos) {
-      const name = `${sel.id}-${k}`;
-      if (game.packs.get(`world.${name}`)) continue;
-      await CC.createCompendium({ name, label: `${sel.corto} · ${label}`, type, flags: { [SYSTEM_ID]: { ambientacion: sel.id } } });
-      n++;
+  static async #copiarBase() {
+    const sel = this.seleccionada;
+    const base = obtener(sel.base);
+    const ok = await DialogV2.confirm({
+      window: { title: "Copiar el contenido del juego base" },
+      content: `<p>Se copiarán las clases, talentos, equipo, bestiario, tablas y reglas de <strong>${escapar(base.corto)}</strong> (incluidos los expandidos) a compendios de mundo de «${escapar(sel.corto)}», donde podrás editarlos. Los compendios originales dejarán de mostrarse en este mundo.</p><p>Puede tardar un poco.</p>`,
+      rejectClose: false
+    });
+    if (!ok) return;
+    try {
+      // Barra de progreso de las notificaciones de v13 (en versiones sin ella, un aviso simple)
+      const aviso = ui.notifications.info("Copiando compendios…", { progress: true });
+      const { packsN, docsN } = await copiarContenidoBase(sel.id, {
+        progreso: (i, n, label) => { try { aviso?.update?.({ pct: i / n, message: `Copiando ${i}/${n}: ${label}…` }); } catch (e) { /* sin barra */ } }
+      });
+      try { aviso?.update?.({ pct: 1 }); } catch (e) { /* sin barra */ }
+      ui.notifications.info(`${packsN} compendios nuevos con ${docsN} documentos. Recarga para ocultar los originales.`);
+    } catch (err) {
+      ui.notifications.error(`No se pudo copiar: ${err.message}`);
     }
-    ui.notifications.info(n ? `${n} compendios creados para «${sel.corto}». Arrastra a ellos tus clases, talentos y criaturas.` : "Los compendios ya existían.");
+    this.render();
+  }
+
+  static #abrirPack(event, target) {
+    game.packs.get(target.dataset.pack)?.render(true);
+  }
+
+  static #formatearJson() {
+    const ta = this.element.querySelector("[name=json]");
+    try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); } catch (err) { ui.notifications.error(`JSON no válido: ${err.message}`); }
+  }
+
+  static #aplicarJson() {
+    const ta = this.element.querySelector("[name=json]");
+    let def;
+    try { def = JSON.parse(ta.value); } catch (err) { return ui.notifications.error(`JSON no válido: ${err.message}`); }
+    def.id = this.borrador.id;
+    this.borrador = def;
+    this.sucio = true;
+    this.render();
+    ui.notifications.info("JSON aplicado al borrador. Revisa la validación y guarda.");
   }
 }
 
-function parsearFilas(txt, min = 1, sep = null) {
-  return String(txt ?? "").split(/\r?\n/).map(l => l.trim()).filter(Boolean)
-    .map(l => (sep ? l.split(sep) : l.split(/[\s,;|]+/)).map(s => s.trim()))
-    .filter(r => r.length >= min);
+/** «Suerte negra» → «suerteNegra»: claves seguras para fórmulas (@recursos.suerteNegra). */
+export function camel(texto) {
+  const p = String(texto).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const r = p.map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join("");
+  return /^[a-z]/.test(r) ? r : `c${r}`;
 }
 
-async function pedirId(sugerido) {
-  const id = await DialogV2.prompt({
-    window: { title: "Identificador" },
-    content: `<p>Identificador corto (minúsculas, sin espacios). Se usará para los compendios y archivos.</p><input type="text" name="id" value="${sugerido}">`,
-    ok: { label: "Crear", callback: (e, b) => slug(b.form.elements.id.value) }
+/** Diálogo de nombre e identificador para nuevas ambientaciones y clones. */
+async function pedirDatos({ titulo, nombre = "", corto = "", id = "", desde = false }) {
+  const opcionesDesde = desde
+    ? `<label>Partir de <select name="desde"><option value="">Plantilla en blanco</option>${Object.values(todas()).map(a => `<option value="${a.id}">${escapar(a.corto || a.nombre)}</option>`).join("")}</select></label>`
+    : "";
+  const r = await DialogV2.prompt({
+    window: { title: titulo },
+    content: `<div class="ve-dialogo-forja">
+      <label>Nombre <input type="text" name="nombre" value="${escapar(nombre)}" required autofocus></label>
+      <label>Nombre corto <input type="text" name="corto" value="${escapar(corto)}" placeholder="para listas y compendios"></label>
+      <label>Identificador <input type="text" name="id" value="${escapar(id)}" placeholder="se genera a partir del nombre" pattern="[a-z][a-z0-9\\-]*"></label>
+      ${opcionesDesde}
+      <p class="hint">El identificador se usa en los compendios y en los archivos exportados; no se puede cambiar después.</p></div>`,
+    ok: {
+      label: "Crear",
+      callback: (e, b) => {
+        const f = b.form.elements;
+        return { nombre: f.nombre.value.trim(), corto: f.corto.value.trim(), id: f.id.value.trim(), desde: f.desde?.value || "" };
+      }
+    },
+    rejectClose: false
   }).catch(() => null);
-  if (!id) return null;
-  if (todas()[id]) { ui.notifications.error("Ya existe una ambientación con ese identificador."); return null; }
-  return id;
-}
-
-async function guardarPersonalizada(id, def) {
-  const todasP = foundry.utils.deepClone(game.settings.get(SYSTEM_ID, "ambientacionesPersonalizadas") ?? {});
-  todasP[id] = def;
-  await game.settings.set(SYSTEM_ID, "ambientacionesPersonalizadas", todasP);
-  invalidarCache();
+  if (!r?.nombre) return null;
+  const idFinal = r.id ? slug(r.id) : idLibre(r.corto || r.nombre);
+  if (todas()[idFinal]) { ui.notifications.error(`Ya existe una ambientación «${idFinal}».`); return null; }
+  return { ...r, id: idFinal, corto: r.corto || r.nombre };
 }
