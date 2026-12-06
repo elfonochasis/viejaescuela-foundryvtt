@@ -1,5 +1,5 @@
 import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, icono, aRomano, normalizar } from "../helpers.mjs";
-import { deActor, lista as listaAmbientaciones, compendio } from "../config/registry.mjs";
+import { deActor, compendio } from "../config/registry.mjs";
 import { leerEvento } from "../dice/motor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -60,7 +60,6 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     Object.assign(ctx, {
       actor, system: actor.system, amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas: Object.values(tabs),
       editable: this.isEditable, owner: actor.isOwner, gm: game.user.isGM,
-      ambientaciones: listaAmbientaciones().map(a => ({ id: a.id, nombre: a.corto || a.nombre, sel: a.id === amb.id })),
       parcialCabecera: `ve-cab-${amb.tema}`,
       extPacks: Object.fromEntries(["talentos", "poderes", "armas", "armaduras", "objetos", "implantes", "clases", "rasgos"]
         .map(t => [t, compendio(amb, `ext-${t}`) ? `ext-${t}` : null]))

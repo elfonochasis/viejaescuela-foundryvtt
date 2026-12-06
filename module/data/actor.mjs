@@ -16,7 +16,7 @@ function espejarValores(sys) {
 /** Datos comunes a todos los actores. */
 class ActorBase extends foundry.abstract.TypeDataModel {
   get amb() {
-    return obtener(this.ambientacion || idActiva());
+    return obtener(idActiva());  // un mundo, un juego
   }
 }
 

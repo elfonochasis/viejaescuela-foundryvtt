@@ -72,15 +72,33 @@ export function activa() {
   return obtener(idActiva());
 }
 
+/**
+ * Un mundo usa una sola ambientación: actores y objetos siguen siempre la del mundo.
+ * (El campo system.ambientacion y la marca de los objetos solo registran su procedencia.)
+ */
 export function deActor(actor) {
-  const id = actor?.system?.ambientacion || actor?.getFlag?.(SYSTEM_ID, "ambientacion") || idActiva();
-  return obtener(id);
+  return activa();
 }
 
 export function deItem(item) {
-  if (item?.parent) return deActor(item.parent);
-  const id = item?.getFlag?.(SYSTEM_ID, "ambientacion");
-  return obtener(id);
+  return activa();
+}
+
+/** Ids de la ambientación activa y de aquellas de las que deriva (variantes de la Forja). */
+export function cadenaActiva() {
+  const ids = [];
+  let a = activa();
+  while (a && !ids.includes(a.id)) { ids.push(a.id); a = a.base ? todas()[a.base] : null; }
+  return ids;
+}
+
+/** Ambientación a la que pertenece un compendio (por su nombre o su marca), o null si es común. */
+export function ambientacionDePack(pack) {
+  const marca = pack?.metadata?.flags?.[SYSTEM_ID]?.ambientacion;
+  if (marca) return marca;
+  if (pack?.metadata?.packageType !== "system" || pack.metadata.packageName !== SYSTEM_ID) return null;
+  const pref = String(pack.metadata.name ?? "").split("-")[0];
+  return todas()[pref] ? pref : null;
 }
 
 /** Etiquetas útiles para plantillas. */

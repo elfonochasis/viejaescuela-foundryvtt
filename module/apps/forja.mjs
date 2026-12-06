@@ -1,5 +1,6 @@
 import { SYSTEM_ID, RUTA, escapar, slug } from "../helpers.mjs";
-import { todas, obtener, invalidarCache, AMBIENTACION_BASE } from "../config/registry.mjs";
+import { todas, obtener, invalidarCache, AMBIENTACION_BASE, idActiva } from "../config/registry.mjs";
+import { SelectorAmbientacion } from "./selector.mjs";
 import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { TEMAS } from "../config/temas.mjs";
 
@@ -33,11 +34,11 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   async _prepareContext() {
     const all = todas();
-    if (!this.seleccion || !all[this.seleccion]) this.seleccion = game.settings.get(SYSTEM_ID, "ambientacion");
+    if (!this.seleccion || !all[this.seleccion]) this.seleccion = idActiva();
     const sel = all[this.seleccion];
     const editable = sel.integrada === false;
     return {
-      lista: Object.values(all).map(a => ({ id: a.id, nombre: a.corto || a.nombre, genero: a.genero, tema: a.tema, integrada: a.integrada !== false, activa: a.id === game.settings.get(SYSTEM_ID, "ambientacion"), sel: a.id === this.seleccion })),
+      lista: Object.values(all).map(a => ({ id: a.id, nombre: a.corto || a.nombre, genero: a.genero, tema: a.tema, integrada: a.integrada !== false, activa: a.id === idActiva(), sel: a.id === this.seleccion })),
       sel, editable, modo: this.modo, temas: TEMAS,
       json: JSON.stringify(Object.fromEntries(Object.entries(sel).filter(([k]) => k !== "integrada")), null, 2),
       habilidadesTxt: (sel.habilidades?.lista ?? []).map(h => `${h.key} | ${h.label} | ${h.hint ?? ""}`).join("\n"),
@@ -157,9 +158,11 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this.seleccion = null; this.render();
   }
 
+  /** Usar la ambientación seleccionada en este mundo: pasa por el selector, que avisa si ya hay datos. */
   static async #activar() {
-    await game.settings.set(SYSTEM_ID, "ambientacion", this.seleccion);
-    foundry.utils.debouncedReload?.() ?? window.location.reload();
+    const sel = new SelectorAmbientacion();
+    sel.seleccion = this.seleccion;
+    sel.render(true);
   }
 
   static async #vista() {

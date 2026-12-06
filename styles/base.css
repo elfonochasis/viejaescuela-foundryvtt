@@ -479,3 +479,31 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-botones-mini button { font-size: 11px; padding: 1px 8px; min-height: 0; line-height: 1.6; }
 .ve-dano-aplicado.deshecho { opacity: .55; }
 .ve-objeto-chat .ve-botones { margin-top: 6px; }
+
+/* ---------- Selector de juego del mundo ---------- */
+#ve-selector-ambientacion .window-content { padding: 0; background: #1b1a18; color: #ece6d8; }
+.ve-selector-cuerpo { display: flex; flex-direction: column; height: 100%; }
+.ve-selector-intro { padding: 18px 24px 10px; }
+.ve-selector-intro h2 { margin: 0 0 6px; border: none; font-size: 24px; color: #fff; }
+.ve-selector-intro p { margin: 0; max-width: 70ch; color: #cfc7b6; line-height: 1.45; }
+.ve-selector-rejilla { list-style: none; margin: 0; padding: 12px 24px 18px; flex: 1; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; align-content: start; }
+.ve-selector-juego { position: relative; min-height: 112px; padding: 16px 14px 12px; cursor: pointer; overflow: hidden;
+  background: var(--ve-papel); color: var(--ve-tinta); background-image: var(--ve-textura, none);
+  border: 2px solid transparent; border-radius: var(--ve-radio, 3px); display: flex; flex-direction: column; gap: 4px;
+  transition: transform .12s, border-color .12s, box-shadow .12s; }
+.ve-selector-juego:hover, .ve-selector-juego:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.45); outline: none; }
+.ve-selector-juego.sel { border-color: var(--ve-acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ve-acento) 45%, transparent), 0 6px 16px rgba(0,0,0,.45); }
+.ve-selector-franja { position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--ve-acento) 0 60%, var(--ve-acento-2) 60%); }
+.ve-selector-nombre { font-family: var(--ve-fuente-titulo); font-size: 21px; line-height: 1.1; text-transform: var(--ve-mayus-titulo, none); letter-spacing: var(--ve-tracking-titulo, 0); margin-top: 4px; }
+.ve-selector-genero { font-size: 13px; color: var(--ve-tinta-suave); }
+.ve-selector-marca { margin-top: auto; align-self: flex-start; font-size: 11px; padding: 1px 7px; background: var(--ve-acento); color: var(--ve-papel); border-radius: 2px; }
+.ve-selector-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid #3a3731; }
+.ve-selector-pie .hint { color: #cfc7b6; }
+#ve-selector-ambientacion .ve-selector-boton { width: auto; min-width: 180px; height: 36px; font-size: 15px; background: #ece6d8; color: #1b1a18; border: none; }
+#ve-selector-ambientacion .ve-selector-boton:disabled { opacity: .4; }
+.ve-selector-emblema { position: absolute; right: -10px; bottom: -14px; width: 92px; height: 92px; background: var(--ve-acento); opacity: .22;
+  -webkit-mask: var(--ve-svg) center / contain no-repeat; mask: var(--ve-svg) center / contain no-repeat; transition: opacity .15s, transform .15s; pointer-events: none; }
+.ve-selector-juego:hover .ve-selector-emblema, .ve-selector-juego.sel .ve-selector-emblema { opacity: .45; transform: rotate(-6deg); }
+.ve-selector-juego > *:not(.ve-selector-emblema):not(.ve-selector-franja) { position: relative; }
+#ve-selector-ambientacion .ve-selector-boton:hover { background: #fff; color: #1b1a18; }

@@ -1,5 +1,5 @@
 import { SYSTEM_ID, RUTA, escapar, evaluar, degradarDado, firmar, normalizar, ABREV_ATRIBUTO } from "../helpers.mjs";
-import { deItem } from "../config/registry.mjs";
+import { deItem, idActiva } from "../config/registry.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
 
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
@@ -12,7 +12,7 @@ export class VEItem extends Item {
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
     if (!this.getFlag(SYSTEM_ID, "ambientacion") && !this.parent) {
-      this.updateSource({ [`flags.${SYSTEM_ID}.ambientacion`]: game.settings.get(SYSTEM_ID, "ambientacion") });
+      this.updateSource({ [`flags.${SYSTEM_ID}.ambientacion`]: idActiva() });
     }
   }
 

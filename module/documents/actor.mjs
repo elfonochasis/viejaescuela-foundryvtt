@@ -1,5 +1,5 @@
 import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, maxDado, firmar, escapar, normalizar } from "../helpers.mjs";
-import { deActor } from "../config/registry.mjs";
+import { deActor, idActiva } from "../config/registry.mjs";
 import { ajuste } from "../config/settings.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
 
@@ -27,7 +27,7 @@ export class VEActor extends Actor {
   async _preCreate(data, options, user) {
     if ((await super._preCreate(data, options, user)) === false) return false;
     const upd = {};
-    const amb = game.settings.get(SYSTEM_ID, "ambientacion");
+    const amb = idActiva();
     if (!data.system?.ambientacion) upd["system.ambientacion"] = amb;
     if (this.type === "personaje") {
       upd["prototypeToken.actorLink"] = true;

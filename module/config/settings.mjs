@@ -1,5 +1,6 @@
 import { SYSTEM_ID } from "../helpers.mjs";
-import { opcionesSelect, invalidarCache } from "./registry.mjs";
+import { invalidarCache } from "./registry.mjs";
+import { MenuAmbientacion } from "../apps/selector.mjs";
 
 export function registrarAjustes() {
   const S = game.settings;
@@ -7,10 +8,17 @@ export function registrarAjustes() {
     scope: "world", config: false, type: Object, default: {},
     onChange: () => invalidarCache()
   });
+  // Un mundo, un juego: se elige al crear el mundo (vacío = sin elegir) y se cambia desde el menú
   S.register(SYSTEM_ID, "ambientacion", {
-    name: "Ambientación activa",
-    hint: "Juego de la familia Vieja Escuela que usa este mundo. Define reglas, terminología, hojas, tarjetas de chat y aspecto de la interfaz. Cada actor puede usar otra ambientación desde su hoja.",
-    scope: "world", config: true, type: String, default: "revisada", choices: opcionesSelect(), requiresReload: true
+    name: "Juego del mundo",
+    scope: "world", config: false, type: String, default: "",
+    onChange: () => foundry.utils.debouncedReload?.() ?? window.location.reload()
+  });
+  S.registerMenu(SYSTEM_ID, "elegirAmbientacion", {
+    name: "Juego del mundo",
+    label: "Elegir juego",
+    hint: "Juego de la familia Vieja Escuela que usa este mundo: reglas, terminología, hojas, compendios y aspecto. Todos los actores y objetos lo comparten; los compendios de los demás juegos quedan ocultos.",
+    icon: "fa-solid fa-dice-d20", type: MenuAmbientacion, restricted: true
   });
   S.register(SYSTEM_ID, "temaInterfaz", {
     name: "Vestir la interfaz con el tema de la ambientación",

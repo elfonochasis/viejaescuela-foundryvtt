@@ -4,7 +4,8 @@
  */
 import { SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.mjs";
 import { registrarAjustes, ajuste } from "./config/settings.mjs";
-import { activa, obtener, todas, deActor, invalidarCache } from "./config/registry.mjs";
+import { activa, obtener, todas, deActor, invalidarCache, cadenaActiva, ambientacionDePack } from "./config/registry.mjs";
+import { SelectorAmbientacion, ambientacionElegida } from "./apps/selector.mjs";
 import { ESTADOS, ORDEN_AMBIENTACIONES } from "./config/ambientaciones.mjs";
 import { PersonajeData, PnjData, VehiculoData, GrupoData } from "./data/actor.mjs";
 import { ClaseData, TalentoData, PoderData, ArmaData, ArmaduraData, EquipoData, ImplanteData, RasgoData } from "./data/item.mjs";
@@ -73,6 +74,7 @@ Hooks.once("init", async () => {
   game.viejaEscuela = {
     ambientacion: activa, obtener, todas, deActor,
     forja: () => new ForjaAmbientaciones().render(true),
+    elegirJuego: () => new SelectorAmbientacion().render(true),
     finDeSesion,
     usarObjeto: async (uuid) => (await fromUuid(uuid))?.usar?.(),
     tirarTabla: async (nombre, actor = null) => (await import("./dice/cordura.mjs")).tirarTablaAmb(actor ? deActor(actor) : activa(), nombre, { actor })
@@ -82,17 +84,60 @@ Hooks.once("init", async () => {
 Hooks.once("setup", () => {
   invalidarCache();
   aplicarTema();
+  ocultarPacksAjenos();
+});
+
+/**
+ * Un mundo, un juego: los compendios de las demás ambientaciones se retiran de la sesión,
+ * de modo que no aparecen en la barra lateral, en los buscadores ni en las hojas.
+ */
+function ocultarPacksAjenos() {
+  if (!game.packs?.size) return 0;
+  const validas = new Set(cadenaActiva());
+  let n = 0;
+  for (const pack of [...game.packs]) {
+    const amb = ambientacionDePack(pack);
+    if (amb && !validas.has(amb)) { game.packs.delete(pack.collection); n++; }
+  }
+  if (n) game.packs.initializeTree?.();
+  return n;
+}
+
+/** Nombres de las carpetas de compendios que declara el sistema. */
+function carpetasDelSistema() {
+  const out = new Set();
+  const rec = (fs) => { for (const f of fs ?? []) { out.add(f.name); rec(f.folders); } };
+  rec(game.system.packFolders ?? game.system.toObject?.().packFolders);
+  return out;
+}
+
+// En la barra de compendios, las carpetas que quedan vacías tampoco se muestran
+Hooks.on("renderCompendiumDirectory", (app, html) => {
+  const raiz = html instanceof HTMLElement ? html : html?.[0];
+  if (!raiz) return;
+  const delSistema = carpetasDelSistema();
+  for (const f of raiz.querySelectorAll(".directory-item.folder, li.folder")) {
+    const nombre = f.querySelector(":scope > header .folder-name, :scope > header h3, :scope > .folder-header h3")?.textContent?.trim();
+    if (nombre && delSistema.has(nombre) && !f.querySelector(".directory-item.compendium, li.compendium, [data-pack]")) f.remove();
+  }
 });
 
 Hooks.once("ready", async () => {
   registrarSocket();
+  if (ocultarPacksAjenos()) ui.compendium?.render();
+  // Mundo nuevo: el DJ elige el juego antes de nada
+  if (!ambientacionElegida()) {
+    if (game.user.isGM) new SelectorAmbientacion({ primeraVez: true }).render(true);
+    else ui.notifications.info("El DJ todavía no ha elegido el juego de este mundo; de momento se usa Vieja Escuela.", { permanent: true });
+    return;
+  }
   // Bienvenida para el DJ con accesos directos
   if (game.user.isGM && ajuste("versionBienvenida") !== game.system.version) {
     const amb = activa();
     await ChatMessage.create({
       whisper: [game.user.id], speaker: { alias: "Vieja Escuela" },
       content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>Vieja Escuela ${game.system.version}</h3><p class="ve-sub">Ambientación activa: ${escapar(amb.nombre)}</p></header>
-        <ul class="ve-notas"><li>Cambia de juego en <em>Configurar ajustes → Vieja Escuela</em>.</li><li>Cada juego tiene sus compendios en la carpeta «Vieja Escuela».</li>
+        <ul class="ve-notas"><li>Este mundo usa un único juego; los compendios de los demás quedan ocultos. Para jugar a otro, crea un mundo nuevo (o cámbialo en <em>Configurar ajustes → Vieja Escuela → Elegir juego</em>).</li>
         <li>Desde el directorio de actores: <strong>Forja</strong> (crear o adaptar ambientaciones) y <strong>Fin de sesión</strong> (PX y recursos).</li>
         <li>Clic en un atributo, habilidad o arma para tirar · Mayús: sin diálogo · Ctrl: ventaja · Alt: desventaja.</li></ul></div>`
     });
@@ -151,12 +196,21 @@ Hooks.on("hotbarDrop", (bar, data, slot) => {
   return false;
 });
 
-// Al cambiar la ambientación de un actor concreto, su hoja se reabre con el nuevo tema
-Hooks.on("updateActor", (actor, changes) => {
-  if (foundry.utils.hasProperty(changes, "system.ambientacion") && actor.sheet?.rendered) {
-    actor.sheet.close().then(() => actor.sheet.render(true));
-  }
-});
+// Nada de mezclar juegos: los objetos y actores marcados como de otra ambientación no entran en el mundo
+function deOtroJuego(doc, data) {
+  const marca = foundry.utils.getProperty(data ?? {}, `flags.${SYSTEM_ID}.ambientacion`) ?? doc.getFlag?.(SYSTEM_ID, "ambientacion")
+    ?? (doc.documentName === "Actor" ? (data?.system?.ambientacion || doc.system?.ambientacion || null) : null);
+  return marca && todas()[marca] && !cadenaActiva().includes(marca) ? obtener(marca) : null;
+}
+for (const tipo of ["Item", "Actor"]) {
+  Hooks.on(`preCreate${tipo}`, (doc, data, options, userId) => {
+    if (userId !== game.user.id || options.veForzar) return;
+    const otro = deOtroJuego(doc, data);
+    if (!otro) return;
+    ui.notifications.warn(`«${doc.name}» pertenece a ${otro.corto}, y este mundo juega a ${activa().corto}. No se mezclan elementos de distintos juegos.`);
+    return false;
+  });
+}
 
 // Fichas de PNJ con PV por dados: cada ficha sin vincular tira los suyos al colocarse (ajuste «pvAlColocar»)
 Hooks.on("createToken", async (token, options, userId) => {

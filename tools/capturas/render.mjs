@@ -139,3 +139,12 @@ for (const f of fs.readdirSync(`${SYS}/ambientaciones`)) {
   fs.writeFileSync(`${OUT}/${id}.html`, pagina(`${hoja}<div id="chat">${chat}</div>${pnjHtml}`).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
   console.log("ok", id, clase?.name, talentos.length, armas.length, best.length);
 }
+
+// Selector de juego que ve el DJ al crear un mundo
+{
+  const orden = ["revisada", "japon", "pulp", "oeste", "zombies", "ciudad", "peplum", "verano", "cyber", "arrr", "cosmo", "mascara", "estrella", "mitos"];
+  const ambs = orden.map(id => JSON.parse(fs.readFileSync(`${SYS}/ambientaciones/${id}.json`, "utf8")));
+  const ctx = { primeraVez: true, seleccion: ambs[8], juegos: ambs.map(a => ({ emblema: `file://${SYS}/icons/emblemas/${a.id}.svg`, id: a.id, nombre: a.nombre, corto: a.corto, genero: a.genero, tema: a.tema, sel: a.id === "cyber" })) };
+  const html = `<div id="ve-selector-ambientacion" class="application vieja-escuela ve-selector" style="width:920px;height:680px"><header class="window-header">Elige el juego de este mundo</header><section class="window-content" style="height:650px">${tpl("apps/selector.hbs")(ctx)}</section></div>`;
+  fs.writeFileSync(`${OUT}/selector.html`, pagina(html).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+}

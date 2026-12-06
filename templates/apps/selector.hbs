@@ -1,0 +1,29 @@
+<div class="ve-selector-cuerpo">
+  <header class="ve-selector-intro">
+    {{#if primeraVez}}
+      <h2>¿A qué vais a jugar?</h2>
+      <p>Cada mundo usa un único juego de la familia Vieja Escuela: sus reglas, hojas, compendios, tarjetas de chat y aspecto. Los compendios de los demás juegos quedan ocultos para que no se mezclen.</p>
+    {{else}}
+      <h2>Juego de este mundo</h2>
+      <p>Ahora mismo: <strong>{{actual.nombre}}</strong>.{{#if aviso}} Este mundo ya tiene actores u objetos: para jugar a otra cosa, lo recomendable es crear un mundo nuevo.{{/if}}</p>
+    {{/if}}
+  </header>
+  <ol class="ve-selector-rejilla" role="listbox" aria-label="Juegos disponibles">
+    {{#each juegos}}
+    <li class="ve-selector-juego ve-tema-{{tema}} {{#if sel}}sel{{/if}}" role="option" aria-selected="{{#if sel}}true{{else}}false{{/if}}" data-action="elegir" data-id="{{id}}" tabindex="0">
+      <span class="ve-selector-franja" aria-hidden="true"></span>
+      <span class="ve-selector-emblema" aria-hidden="true" style="--ve-svg:url('{{emblema}}')"></span>
+      <strong class="ve-selector-nombre">{{corto}}</strong>
+      <span class="ve-selector-genero">{{genero}}</span>
+      {{#if personalizada}}<span class="ve-selector-marca">Personalizada{{#if base}} · basada en {{base}}{{/if}}</span>{{/if}}
+      {{#if actual}}<span class="ve-selector-marca">En uso</span>{{/if}}
+    </li>
+    {{/each}}
+  </ol>
+  <footer class="ve-selector-pie">
+    <span class="hint">{{#if seleccion}}{{seleccion.nombre}}{{else}}Elige un juego.{{/if}}</span>
+    <button type="button" data-action="confirmar" {{#unless seleccion}}disabled{{/unless}} class="ve-selector-boton">
+      <i class="fa-solid fa-check"></i> {{#if primeraVez}}Empezar{{else if cambia}}Cambiar de juego{{else}}Cerrar{{/if}}
+    </button>
+  </footer>
+</div>

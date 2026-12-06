@@ -38,11 +38,15 @@ Foundry avisará de las actualizaciones, que se publican automáticamente con ca
 cd tools && npm install && npm run packs
 ```
 
-Después crea un mundo con el sistema **Vieja Escuela** y elige el juego en *Configurar ajustes → Vieja Escuela → Ambientación activa*.
+Después crea un mundo con el sistema **Vieja Escuela**. La primera vez que el DJ entra, el sistema le pide elegir el juego:
+
+![Selector de juego al crear un mundo](docs/capturas/selector.png)
 
 ## Las catorce ambientaciones
 
-Cada actor guarda su propia ambientación, así que en un mismo mundo pueden convivir un samurái y un pistolero, cada uno con su hoja. La ambientación activa del mundo decide la de los actores nuevos y el aspecto de la interfaz.
+**Un mundo, un juego.** Todos los actores y objetos del mundo usan las reglas, hojas y aspecto del juego elegido. Los compendios de los demás juegos se ocultan (de la barra lateral, de los buscadores y de las hojas), y el sistema rechaza actores u objetos marcados como de otro juego, por ejemplo al importarlos o al arrastrarlos desde otro mundo. Las ambientaciones creadas con la Forja comparten los compendios del juego del que se clonaron.
+
+Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existente en *Configurar ajustes → Vieja Escuela → Elegir juego*, pero el sistema avisa de que los actores ya creados conservarán los datos del juego anterior.
 
 | Juego | Aspecto | Reglas propias que automatiza el sistema |
 |---|---|---|
@@ -150,14 +154,15 @@ game.viejaEscuela.tirarTabla("Pánico", actor);   // tabla del juego del actor
 game.viejaEscuela.finDeSesion();
 game.viejaEscuela.forja();
 game.viejaEscuela.usarObjeto("Actor.xxx.Item.yyy");
-game.viejaEscuela.ambientacion();                 // ambientación activa
+game.viejaEscuela.ambientacion();                 // juego del mundo
+game.viejaEscuela.elegirJuego();                  // abre el selector de juego (DJ)
 ```
 
 ## Ajustes
 
 | Ajuste | Ámbito | Qué hace |
 |---|---|---|
-| Ambientación activa | Mundo | Juego por defecto: reglas, terminología, compendios sugeridos y aspecto |
+| Juego del mundo (*Elegir juego*) | Mundo | Juego que usa el mundo: reglas, terminología, hojas, compendios visibles y aspecto. Se elige al crear el mundo |
 | Vestir la interfaz con el tema | Cliente | Aplica la tipografía y la paleta del juego al chat, la barra lateral y los diálogos |
 | Abrir diálogo antes de tirar | Cliente | Cambia el comportamiento de Mayús |
 | Guardia abierta automática | Mundo | Aplica el estado al pifiar un ataque |
