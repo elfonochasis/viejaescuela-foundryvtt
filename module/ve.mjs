@@ -19,6 +19,9 @@ import { registrarChat, registrarSocket } from "./chat.mjs";
 import { ForjaAmbientaciones } from "./apps/forja.mjs";
 import { finDeSesion } from "./apps/sesion.mjs";
 import { TEMAS as TEMAS_DISPONIBLES } from "./config/temas.mjs";
+import { registrarSoporte } from "./soporte.mjs";
+
+registrarSoporte({ id: "vieja-escuela", tipo: "system", titulo: "Vieja Escuela", repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
 
 const TEMAS = Object.keys(TEMAS_DISPONIBLES);
 

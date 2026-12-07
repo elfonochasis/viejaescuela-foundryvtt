@@ -15,6 +15,7 @@ Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edic
 - [Ajustes](#ajustes)
 - [Compendios](#compendios)
 - [Crear nuevas versiones del juego](#crear-nuevas-versiones-del-juego)
+- [Soporte y otros sistemas](#soporte-y-otros-sistemas)
 - [Desarrollo](#desarrollo)
 - [Publicación automática](#publicación-automática)
 - [Estructura del repositorio](#estructura-del-repositorio)
@@ -241,6 +242,14 @@ npm run capturas     # regenera docs/capturas (usa Chrome; ruta con CHROME=…)
 ```
 
 `nueva` crea el JSON de reglas, las carpetas de compendio y, con `--tema-nuevo`, un esqueleto de CSS con todas las variables y una cabecera de hoja, y registra ambos en el sistema. El esquema completo está en [docs/AMBIENTACIONES.md](docs/AMBIENTACIONES.md).
+
+## Soporte y otros sistemas
+
+¿Has encontrado un problema o tienes una sugerencia? Dentro de Foundry, en **Configurar ajustes → Vieja Escuela → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, puedes:
+
+- **Abrir una incidencia** en [GitHub](https://github.com/elfonochasis/viejaescuela-foundryvtt/issues) con las versiones ya rellenadas.
+- **Escribir un correo** a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) si no tienes cuenta de GitHub.
+- **Descubrir el resto de sistemas y módulos** del autor en el [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt).
 
 ## Desarrollo
 
