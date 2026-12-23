@@ -47,6 +47,16 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
         "dano:*", "dano:cac", "dano:dis", "cordura", "moral", "iniciativa", "conducir", "poder", "panico", "favor"]
     });
     if (item.type === "clase") {
+      // Campos propios de algunos juegos: se muestran si el juego los usa o si ya tienen valor; el resto, plegados
+      const usa = (v) => v !== null && v !== undefined && v !== "" && v !== 0 && v !== false;
+      const t = amb.tema;
+      const reglas = {
+        pvBase: amb.reglas?.pvInicial === "pvBase+con", pvNivel: amb.reglas?.pvSubida === "eje", rama: t === "peplum",
+        honor: (amb.recursos ?? []).some(r => r.key === "honor"), armasFuego: !!(amb.subsistemas?.competenciaArmasFuego || amb.reglas?.armasFuegoDificultad),
+        sintetico: ["cyber", "cosmo"].includes(t), androide: t === "estrella", debilidad: t === "ciudad", dinero: true, mov: true
+      };
+      ctx.ver = Object.fromEntries(Object.entries(reglas).map(([k, v]) => [k, v || usa(S[k])]));
+      ctx.hayOcultos = Object.values(ctx.ver).some(v => !v);
       const campos = amb.progresion?.campos ?? [];
       ctx.campos = campos;
       ctx.filas = (S.progresion ?? []).map((f, i) => ({ i, nivel: f.nivel, valores: campos.map(c => ({ key: c.key, valor: f[c.key] ?? "", dado: c.tipo === "dado" })),
@@ -76,7 +86,13 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       foundry.utils.setProperty(data, "system.progresion", prog);
     }
     if (this.document.type === "arma" && data.modosTxt) {
-      foundry.utils.setProperty(data, "system.modos", Object.fromEntries(Object.entries(data.modosTxt).filter(([, v]) => v)));
+      // Los modos vaciados se borran de verdad (una actualización normal solo fusiona claves)
+      const modos = {};
+      for (const [k, v] of Object.entries(data.modosTxt)) {
+        if (String(v ?? "").trim()) modos[k] = String(v).trim();
+        else if (this.document.system.modos?.[k] !== undefined) modos[`-=${k}`] = null;
+      }
+      foundry.utils.setProperty(data, "system.modos", modos);
       delete data.modosTxt;
     }
     return data;
@@ -103,13 +119,24 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       ok: { label: "Importar", callback: (e, b) => b.form.elements.t.value }
     }).catch(() => null);
     if (!txt) return;
+    if ((this.document.system.progresion ?? []).length) {
+      const ok = await DialogV2.confirm({ window: { title: "Reemplazar tabla" }, content: `<p>La clase ya tiene ${this.document.system.progresion.length} niveles. ¿Reemplazarlos por los pegados?</p>`, rejectClose: false });
+      if (!ok) return;
+    }
+    // Admite el signo menos tipográfico y guiones sueltos («—» = vacío) de los PDF
+    const valor = (v, dado) => {
+      const t = String(v).replace(/[−–]/g, "-").replace(/^\+/, "");
+      if (/^[-—]$/.test(t)) return "";
+      if (dado) return t;
+      return Number.isNaN(Number(t)) ? t : Number(t);
+    };
     const filas = [];
     for (const l of txt.split(/\r?\n/)) {
       const p = l.trim().split(/[\s,;|]+/).filter(Boolean);
       if (!p.length) continue;
       const marca = p[0];
       const fila = { nivel: parseInt(marca), talento: /\*/.test(marca) && !/\*\*/.test(marca), trasfondo: /\*\*/.test(marca), atributo: false, poder: false };
-      campos.forEach((c, i) => { const v = p[i + 1]; if (v !== undefined) fila[c.key] = c.tipo === "dado" ? v : Number(String(v).replace("+", "")); });
+      campos.forEach((c, i) => { const v = p[i + 1]; if (v !== undefined) fila[c.key] = valor(v, c.tipo === "dado"); });
       if (!isNaN(fila.nivel)) filas.push(fila);
     }
     await this.document.update({ "system.progresion": filas });

@@ -150,6 +150,13 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 - Cantidades con botones − y + (Mayús: de 5 en 5), interruptores para equipar protecciones o marcar implantes averiados.
 - Arrastra cualquier objeto de la hoja a la barra de macros para usarlo desde ahí.
 - Clic derecho sobre un objeto de la hoja: abre su ficha.
+- **Protecciones**: al ponerte una armadura se quita sola la que llevabas (escudos y cascos aparte).
+- **Cambiar de clase**: al sustituir una clase u origen, el sistema ofrece quitar también los talentos iniciales de la anterior.
+- **Objetos desde el chat**: arrastra la cabecera de cualquier objeto enviado al chat para añadirlo a una hoja.
+- **Retratos**: Mayús+clic en el retrato lo muestra en grande; si lo hace el DJ, lo comparte con todos.
+- **Grupo**: barra de PV de cada miembro, PV totales del grupo y botones de descanso (de un día o breve) para todos los miembros que controlas.
+- **Fichas nuevas**: los PNJ nacen hostiles y con la barra de PV visible al pasar el ratón; los personajes, vinculados y con su barra siempre visible para su jugador.
+- **Hoja de clase**: solo muestra los campos que usa el juego (honor, armas de fuego, sintético…); el resto queda plegado en «Campos de otros juegos».
 - Usos de talentos marcados con rombos clicables; recursos pequeños como casillas.
 - La hoja de objeto incluye un editor de la tabla de progresión (con opción de pegar una tabla copiada), de las ventajas que sugiere cada talento en las tiradas y de los modos de fuego.
 - Opción por cliente para vestir toda la interfaz (chat, barra lateral, pausa) con la tipografía y la paleta del juego activo.

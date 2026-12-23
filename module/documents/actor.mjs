@@ -34,7 +34,13 @@ export class VEActor extends Actor {
       upd["prototypeToken.disposition"] = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
       upd["prototypeToken.bar1"] = { attribute: "pv" };
     }
-    if (this.type === "pnj") upd["prototypeToken.bar1"] = { attribute: "pv" };
+    if (this.type === "pnj") {
+      upd["prototypeToken.bar1"] = { attribute: "pv" };
+      // PNJ nuevos: hostiles y con la barra de PV visible al pasar el ratón (si no traen su propia configuración)
+      if (!foundry.utils.hasProperty(data, "prototypeToken.disposition")) upd["prototypeToken.disposition"] = CONST.TOKEN_DISPOSITIONS.HOSTILE;
+      if (!foundry.utils.hasProperty(data, "prototypeToken.displayBars")) upd["prototypeToken.displayBars"] = CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER;
+    }
+    if (this.type === "personaje" && !foundry.utils.hasProperty(data, "prototypeToken.displayBars")) upd["prototypeToken.displayBars"] = CONST.TOKEN_DISPLAY_MODES.OWNER;
     if (this.type === "vehiculo") upd["prototypeToken.bar1"] = { attribute: "aguante" };
     this.updateSource(upd);
   }
@@ -275,7 +281,7 @@ export class VEActor extends Actor {
     }
     await this.update(upd);
     for (const it of this.items) {
-      if (it.type === "talento" && it.system.usos.max > 0 && (it.system.usos.reinicio === "dia" || (tipo === "dia" && it.system.usos.reinicio === "descanso"))) {
+      if (it.type === "talento" && it.system.usos.max > 0 && ((tipo === "dia" && ["dia", "descanso"].includes(it.system.usos.reinicio)) || (tipo === "corto" && it.system.usos.reinicio === "descanso"))) {
         await it.update({ "system.usos.valor": it.system.usos.max });
       }
     }

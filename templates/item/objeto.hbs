@@ -13,27 +13,42 @@
     <section class="ve-bloque ve-fila-campos">
       <label>Eje <select name="system.eje">{{#each ejes}}<option value="{{key}}" {{#if (ve-eq key ../system.eje)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>
-      <label>PV por hito <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>
+      {{#if ver.pvBase}}<label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/if}}
+      {{#if ver.pvNivel}}<label>PV por hito <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/if}}
+      {{#if ver.rama}}<label>Rama <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/if}}
+      {{#if ver.honor}}<label>Honor inicial <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/if}}
+      {{#if ver.armasFuego}}<label>Armas de fuego <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>Ninguna</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>Pistolas</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>Rifles</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>Todas</option></select></label>{{/if}}
+      {{#if ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> Sintético</label>{{/if}}
+      {{#if ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> Androide</label>{{/if}}
       <label>Movimiento <input class="ve-num" type="number" name="system.mov" value="{{system.mov}}"></label>
-      <label>Rama <input type="text" name="system.rama" value="{{system.rama}}"></label>
-      <label>Honor inicial <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>
       <label>Dinero inicial <input type="text" name="system.dinero" value="{{system.dinero}}" placeholder="3d6*10"></label>
-      <label>Talentos a elegir <input class="ve-num" type="number" name="system.eleccion" value="{{system.eleccion}}"></label>
-      <label>Armas de fuego <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>Ninguna</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>Pistolas</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>Rifles</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>Todas</option></select></label>
-      <label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> Sintético</label>
-      <label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> Androide</label>
+      <label>Cuántos se eligen <input class="ve-num" type="number" name="system.eleccion" value="{{system.eleccion}}"></label>
       <label class="ancho">Armas y protecciones <input type="text" name="system.armas" value="{{system.armas}}"></label>
-      <label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>
+      {{#if ver.debilidad}}<label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/if}}
       <label class="ancho">Equipo inicial <input type="text" name="system.equipoInicial" value="{{system.equipoInicial}}"></label>
     </section>
+    {{#if hayOcultos}}
+    <details class="ve-bloque ve-campos-otros">
+      <summary>Campos de otros juegos <span class="hint">honor, armas de fuego, sintético…: no los usa {{amb.corto}}</span></summary>
+      <div class="ve-fila-campos">
+        {{#unless ver.pvBase}}<label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/unless}}
+        {{#unless ver.pvNivel}}<label>PV por hito <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/unless}}
+        {{#unless ver.rama}}<label>Rama <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/unless}}
+        {{#unless ver.honor}}<label>Honor inicial <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/unless}}
+        {{#unless ver.armasFuego}}<label>Armas de fuego <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>Ninguna</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>Pistolas</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>Rifles</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>Todas</option></select></label>{{/unless}}
+        {{#unless ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> Sintético</label>{{/unless}}
+        {{#unless ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> Androide</label>{{/unless}}
+        {{#unless ver.debilidad}}<label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/unless}}
+      </div>
+    </details>
+    {{/if}}
     <section class="ve-bloque ve-listas-talentos">
       <div>
         <h4 class="ve-subtitulo">Talentos iniciales <a class="ve-mas" data-action="listaMas" data-campo="talentosIniciales">+</a></h4>
         {{#each listaIniciales}}<div class="ve-fila-lista"><input type="text" name="system.talentosIniciales.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosIniciales" data-indice="{{i}}">×</a></div>{{/each}}
       </div>
       <div>
-        <h4 class="ve-subtitulo">Talentos a elegir <a class="ve-mas" data-action="listaMas" data-campo="talentosLista">+</a></h4>
+        <h4 class="ve-subtitulo">Talentos para elegir <a class="ve-mas" data-action="listaMas" data-campo="talentosLista">+</a></h4>
         {{#each listaOpciones}}<div class="ve-fila-lista"><input type="text" name="system.talentosLista.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosLista" data-indice="{{i}}">×</a></div>{{/each}}
       </div>
     </section>
@@ -65,7 +80,7 @@
       <label class="ancho">Requisito / origen <input type="text" name="system.restriccion" value="{{system.restriccion}}"></label>
       <label>Coste <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
-      <label>Usos <input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}"> / <input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}"></label>
+      <label>Usos (quedan / máximo) <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
       <label>Se recupera <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
       <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
       <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>

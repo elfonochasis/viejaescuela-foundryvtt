@@ -165,6 +165,17 @@ export function registrarChat() {
         }
       });
     }
+    // Los objetos enviados al chat se pueden arrastrar a una hoja, a otro compendio o a la barra de macros
+    const objeto = raiz.querySelector(".ve-objeto-chat[data-ve-item-uuid]");
+    if (objeto?.dataset.veItemUuid) {
+      const cab = objeto.querySelector(".ve-tarjeta-cabecera");
+      cab.draggable = true;
+      cab.classList.add("ve-arrastrable");
+      cab.dataset.tooltip = "Arrástralo a una hoja para añadirlo";
+      cab.addEventListener("dragstart", (ev) => {
+        ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "Item", uuid: objeto.dataset.veItemUuid }));
+      });
+    }
     // Resaltar al pasar sobre un objetivo
     for (const el of raiz.querySelectorAll("[data-ve-objetivo]")) {
       el.addEventListener("mouseenter", async () => {

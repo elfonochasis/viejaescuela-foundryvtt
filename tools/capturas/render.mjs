@@ -129,7 +129,7 @@ for (const f of fs.readdirSync(`${SYS}/ambientaciones`)) {
     }
     const gctx = { ...ctx, ...pest([["miembros", "Miembros", "grupo"], ["base", "Base", "barco"], ["notas", "Notas", "pluma"]]), actor: { name: "La Banda", img: RETRATO, id: "grp" },
       system: { grito: "¡Juntos hasta el final!", reserva: { valor: 2, max: 4 }, etiquetaReserva: "Reserva", moneda: true, objetivo: "Encontrar el tesoro", trasfondo: "", vinculos: "", base: {}, notas: "" },
-      pips: [true, true, false, false], miembros: [{ uuid: "a", name: ctx.actor.name, img: ctx.actor.img, pv: { valor: 9, max: 14 }, nivel: 3, apodo: "la Sombra", clase: clase?.name ?? "" }], sub: {} };
+      pips: [true, true, false, false], miembros: [{ uuid: "a", name: ctx.actor.name, img: ctx.actor.img, pv: { valor: 9, max: 14 }, pct: 64, nivel: 3, apodo: "la Sombra", clase: clase?.name ?? "" }, { uuid: "b", name: "Brann", img: RETRATO, pv: { valor: 0, max: 11 }, pct: 0, caido: true, nivel: 2, clase: "Guerrero" }], pvGrupo: { valor: 9, max: 25 }, sub: {} };
     otros += ventana(`vieja-escuela ve-hoja ve-grupo ve-tema-${amb.tema}`, grupoTpl.cab(gctx), sheetTpl.nav(gctx), grupoTpl.cuerpo(gctx), 560, 520);
     const it = equipo.find(i => i.type === "arma");
     if (it) otros += `<div id="chat">${objetoTpl({ tema: amb.tema, item: it, descripcion: it.system.descripcion || "<p>Descripción del arma.</p>", etiquetas: ["Cuerpo a cuerpo", `Daño ${it.system.dano}`], botones: [{ accion: "usarObjeto", etiqueta: "Atacar", datos: {}, icono: "espadas" }] })}${aplicadoTpl({ tema: amb.tema, nombre: "Bandido", img: RETRATO, dano: 5, nuevo: 0, max: 5, etiqueta: "PV", notas: ["Firmeza: −1"], caido: true, deshacer: { uuid: "x", previo: {} } })}</div>`;

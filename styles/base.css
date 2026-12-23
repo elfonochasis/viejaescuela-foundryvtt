@@ -687,3 +687,18 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 #ve-forja input[type=number] { text-align: left; }
 .ve-forja-rejilla > label { justify-content: flex-end; }
 .ve-forja-rejilla > label.ve-check { padding-top: 0; min-height: 30px; align-self: end; }
+.ve-campos-otros > summary { cursor: pointer; font-family: var(--ve-fuente-titulo); color: var(--ve-tinta-suave); padding: 4px 0; }
+.ve-campos-otros > summary .hint { font-family: var(--ve-fuente-texto); font-size: 11.5px; margin-left: 6px; }
+.ve-campos-otros[open] > summary { margin-bottom: 6px; }
+.ve-fila-lista input { min-width: 0; width: auto; }
+.ve-fila-lista .ve-menos { flex: none; width: 16px; text-align: center; cursor: pointer; }
+.ve-par { display: flex; align-items: center; gap: 4px; }
+.ve-par input { flex: 1 1 0; min-width: 0; }
+.ve-par b { font-weight: normal; color: var(--ve-tinta-suave); }
+.ve-arrastrable { cursor: grab; } .ve-arrastrable:active { cursor: grabbing; }
+.ve-barra-mini { display: block; height: 14px; margin-top: 3px; min-width: 0; max-width: 220px; }
+.ve-barra-mini b { position: relative; display: block; text-align: center; font-family: var(--ve-fuente-num); font-size: 10.5px; line-height: 12px; font-weight: normal; }
+.ve-barra-mini.caido i { background: var(--ve-fallo); }
+.ve-botonera-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ve-botonera-grupo button { width: auto; }
+.ve-botonera-grupo .hint { margin-left: auto; }
