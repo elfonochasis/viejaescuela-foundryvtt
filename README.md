@@ -1,5 +1,7 @@
 # Vieja Escuela para Foundry VTT
 
+[![Versión](https://img.shields.io/github/v/release/elfonochasis/viejaescuela-foundryvtt?label=versi%C3%B3n&color=2b6cb0)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest) [![Foundry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Felfonochasis%2Fviejaescuela-foundryvtt%2Fmain%2Fsystem.json&query=%24.compatibility.verified&label=Foundry&prefix=v&color=ff6400)](https://github.com/elfonochasis/viejaescuela-foundryvtt) [![Descargas](https://img.shields.io/github/downloads/elfonochasis/viejaescuela-foundryvtt/total?label=descargas&color=4c9a2a)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases) [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B83H7BQ)
+
 Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edición revisada) y a sus trece juegos hermanos en un mismo mundo. Todas las ambientaciones comparten un motor de reglas (d20 contra 11, ventaja y desventaja, trasfondos, talentos, instintos y agonía). Lo que cambia de un juego a otro se describe como datos: terminología, atributos, progresión, recursos, estados y subsistemas. Además, cada juego tiene una identidad visual propia en su hoja de personaje, sus PNJ, sus tarjetas de chat, sus diálogos y la interfaz.
 
 ![Salvaje Oeste: hoja de personaje, tarjetas de chat y PNJ](docs/capturas/oeste.png)
@@ -245,11 +247,11 @@ npm run capturas     # regenera docs/capturas (usa Chrome; ruta con CHROME=…)
 
 ## Soporte y otros sistemas
 
-¿Has encontrado un problema o tienes una sugerencia? Dentro de Foundry, en **Configurar ajustes → Vieja Escuela → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, puedes:
+Dentro de Foundry, en **Configurar ajustes → Vieja Escuela → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, tienes:
 
-- **Abrir una incidencia** en [GitHub](https://github.com/elfonochasis/viejaescuela-foundryvtt/issues) con las versiones ya rellenadas.
-- **Escribir un correo** a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) si no tienes cuenta de GitHub.
-- **Descubrir el resto de sistemas y módulos** del autor en el [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt).
+- **Informar de un error:** abre una [incidencia en GitHub](https://github.com/elfonochasis/viejaescuela-foundryvtt/issues) o un correo a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) con el diagnóstico ya rellenado (versiones, módulos activos y últimos errores de la consola). También puedes copiarlo para pegarlo donde quieras.
+- **Más sistemas y módulos:** el catálogo del [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt), con lo que ya usas marcado, aviso cuando hay una versión nueva y el manifiesto de cada uno listo para copiar.
+- **Apoyar el proyecto** en [Ko-fi](https://ko-fi.com/elfonochasis): todo esto se hace en ratos libres y es gratis.
 
 ## Desarrollo
 
