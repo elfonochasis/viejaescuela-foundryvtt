@@ -2,9 +2,15 @@
   <section class="tab ve-tab {{tabs.miembros.cssClass}}" data-group="primary" data-tab="miembros">
     <section class="ve-bloque">
       <h3 class="ve-titulo-bloque">Miembros <span class="hint">arrastra personajes aquí</span></h3>
+      {{#if miembros.length}}<div class="ve-botonera ve-botonera-grupo">
+        <button type="button" data-action="descansoGrupo" data-tipo="dia" data-tooltip="Descanso de un día para todos los miembros que controlas"><i class="fa-solid fa-bed"></i> Descanso de todos</button>
+        <button type="button" data-action="descansoGrupo" data-tipo="corto" data-tooltip="Descanso breve para todos los miembros que controlas"><i class="fa-solid fa-mug-hot"></i> Descanso breve</button>
+        <span class="hint">PV del grupo: {{pvGrupo.valor}}/{{pvGrupo.max}}</span>
+      </div>{{/if}}
       <ul class="ve-miembros">
         {{#each miembros}}
-        <li><img src="{{img}}" alt="" data-action="abrirMiembro" data-uuid="{{uuid}}"><div><strong>{{name}}</strong>{{#if apodo}} «{{apodo}}»{{/if}}<span class="hint">{{clase}} · PV {{pv.valor}}/{{pv.max}}</span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}">×</a></li>
+        <li><img src="{{img}}" alt="" data-action="abrirMiembro" data-uuid="{{uuid}}"><div><strong>{{name}}</strong>{{#if apodo}} «{{apodo}}»{{/if}}<span class="hint">{{clase}}{{#if nivel}} · {{nivel}}{{/if}}</span>
+          <span class="ve-barra ve-barra-mini {{#if caido}}caido{{/if}}" data-tooltip="PV {{pv.valor}}/{{pv.max}}"><i style="width:{{pct}}%"></i><b>{{pv.valor}}/{{pv.max}}</b></span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}" data-tooltip="Quitar del grupo">×</a></li>
         {{else}}<li class="ve-vacio">Arrastra fichas de personaje desde el directorio.</li>{{/each}}
       </ul>
       <div class="ve-fila-campos">

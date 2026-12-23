@@ -12,7 +12,7 @@ export async function subirNivel(actor, { forzar = false } = {}) {
   const R = amb.reglas ?? {};
   if (R.sinNiveles) return ui.notifications.info("Esta ambientación no usa niveles: el Director concede talentos, habilidades o trasfondos entre episodios.");
   if (!forzar && !S.puedeSubir) {
-    const ok = await DialogV2.confirm({ window: { title: "Subir de nivel" }, content: `<p>${escapar(actor.name)} tiene ${S.px}/${S.pxUmbral ?? "—"} PX. ¿Subir de nivel igualmente?</p>` });
+    const ok = await DialogV2.confirm({ window: { title: "Subir de nivel" }, content: `<p>${escapar(actor.name)} tiene ${S.px}/${S.pxUmbral ?? "—"} PX. ¿Subir de nivel igualmente?</p>`, rejectClose: false });
     if (!ok) return;
   }
   if (S.nivel >= (R.nivelMax ?? 99)) return ui.notifications.warn(`Nivel máximo (${R.nivelMax}) alcanzado.`);
@@ -98,8 +98,16 @@ export async function alSoltarEje(actor, itemData) {
   const eje = itemData.system?.eje || "clase";
   const previo = actor.items.find(i => i.type === "clase" && (i.system.eje || "clase") === eje);
   if (previo) {
-    const ok = await DialogV2.confirm({ window: { title: "Cambiar " + eje }, content: `<p>¿Sustituir <strong>${escapar(previo.name)}</strong> por <strong>${escapar(itemData.name)}</strong>?</p>` });
+    const iniciales = (previo.system.talentosIniciales ?? []).map(n => normalizar(n));
+    const suyos = actor.items.filter(i => i.type === "talento" && iniciales.includes(normalizar(i.name)));
+    const ok = await DialogV2.confirm({
+      window: { title: "Cambiar " + eje },
+      content: `<p>¿Sustituir <strong>${escapar(previo.name)}</strong> por <strong>${escapar(itemData.name)}</strong>?</p>${suyos.length ? `<label class="ve-check"><input type="checkbox" name="talentos" checked> Quitar también sus talentos iniciales (${suyos.map(t => escapar(t.name)).join(", ")})</label>` : ""}`,
+      ok: { callback: (e, b) => ({ talentos: !!b.form?.elements?.talentos?.checked }) },
+      rejectClose: false
+    });
     if (!ok) return false;
+    if (ok.talentos && suyos.length) await actor.deleteEmbeddedDocuments("Item", suyos.map(t => t.id));
     await previo.delete();
   }
   return true;

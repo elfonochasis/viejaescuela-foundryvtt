@@ -1,7 +1,7 @@
 <div class="cab cab-mascara">
   <div class="cab-portada">
     <span class="cab-numero">#{{system.nivel}}</span>
-    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen">
+    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
     <div class="cab-cuerpo">
       <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="¡NOMBRE HEROICO!">
       <p class="cab-bocadillo">{{#if principal}}Héroe de clase {{principal.name}}{{else}}¿Cuál es tu poder?{{/if}}{{#if system.trasfondosNombrados.Lema}} — «{{system.trasfondosNombrados.Lema}}»{{/if}}</p>

@@ -156,7 +156,18 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #toggleItem(event, target) {
     const item = this._itemDe(target);
     const campo = target.dataset.campo;
-    if (item && campo) await item.update({ [campo]: !foundry.utils.getProperty(item, campo) });
+    if (!item || !campo) return;
+    const nuevo = !foundry.utils.getProperty(item, campo);
+    await item.update({ [campo]: nuevo });
+    // Solo una armadura de cuerpo a la vez: al ponerse una, se quita la anterior (escudos y cascos aparte)
+    const cuerpo = (t) => !["escudo", "casco"].includes(t);
+    if (campo === "system.equipada" && nuevo && item.type === "armadura" && cuerpo(item.system.tipo)) {
+      const otras = this.document.items.filter(i => i.type === "armadura" && i.id !== item.id && i.system.equipada && cuerpo(i.system.tipo));
+      if (otras.length) {
+        await this.document.updateEmbeddedDocuments("Item", otras.map(i => ({ _id: i.id, "system.equipada": false })));
+        ui.notifications.info(`Te quitas ${otras.map(i => i.name).join(", ")} para ponerte ${item.name}.`);
+      }
+    }
   }
   static async #usoItem(event, target) {
     const item = this._itemDe(target);
@@ -187,6 +198,14 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     else ui.notifications.warn("No hay compendio de esa categoría para esta ambientación.");
   }
   static async #cambiarImagen(event, target) {
+    // Mayús+clic (o sin permiso de edición): mostrar el retrato; el DJ puede enseñárselo a todos
+    if (event.shiftKey || !this.isEditable) {
+      const IP = foundry.applications.apps?.ImagePopout ?? globalThis.ImagePopout;
+      const pop = new IP({ src: this.document.img, uuid: this.document.uuid, window: { title: this.document.name } });
+      await pop.render(true);
+      if (game.user.isGM && event.shiftKey) pop.shareImage?.();
+      return;
+    }
     const fp = new foundry.applications.apps.FilePicker.implementation({
       type: "image", current: this.document.img, callback: (path) => this.document.update({ img: path })
     });

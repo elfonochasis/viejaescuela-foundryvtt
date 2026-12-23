@@ -64,10 +64,14 @@ export async function pruebaCordura(actor, { dificultad = null, perdida = null, 
     if (C.modo === "calma") {
       const recurso = (S.recursosCalc ?? []).find(x => x.key === (C.recurso ?? "calma"));
       const tir = await new Roll(perd || "1d6").evaluate();
-      const v = Math.max(0, (recurso?.valor ?? 0) - tir.total);
-      await actor.update({ [`system.recursos.${recurso?.key ?? "calma"}.valor`]: v });
-      notas.push(`Pierde ${tir.total} Puntos de Calma (${perd}). Quedan ${v}.`);
-      if (v === 0 || r.pifia) botones.push({ accion: "tabla", etiqueta: "Tirada de Pánico", datos: { tabla: "Pánico" }, icono: "cerebro" });
+      if (recurso) {
+        const v = Math.max(0, (recurso.valor ?? 0) - tir.total);
+        await actor.update({ [`system.recursos.${recurso.key}.valor`]: v });
+        notas.push(`Pierde ${tir.total} ${recurso.label} (${perd || "1d6"}). Quedan ${v}.`);
+        if (v === 0 || r.pifia) botones.push({ accion: "tabla", etiqueta: "Tirada de Pánico", datos: { tabla: "Pánico" }, icono: "cerebro" });
+      } else {
+        notas.push(`Perdería ${tir.total} Puntos de Calma, pero la ambientación no define ese recurso.`);
+      }
     } else if (C.modo === "mitos") {
       const res = await aplicarPerdidaMitos(actor, perd || "1d4");
       notas.push(...res.notas);
@@ -124,7 +128,7 @@ export async function aplicarPerdidaMitos(actor, texto) {
   if (/^\d+\s*permanente/.test(t)) temp = 0;
   const sab = actor.system.atributos.sab;
   await actor.update({ "system.atributos.sab.temp": sab.temp + temp, "system.atributos.sab.valor": sab.valor - perm });
-  const notas = [`Pierde ${temp ? temp + " SAB temporal" : ""}${temp && perm ? " y " : ""}${perm ? perm + " SAB permanente" : ""}.`];
+  const notas = [temp || perm ? `Pierde ${temp ? temp + " SAB temporal" : ""}${temp && perm ? " y " : ""}${perm ? perm + " SAB permanente" : ""}.` : "No pierde Sabiduría."];
   return { total: temp + perm, notas };
 }
 

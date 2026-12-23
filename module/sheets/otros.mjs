@@ -150,7 +150,8 @@ export class HojaVehiculo extends HojaActorVE {
   static async #batalla() {
     const S = this.document.system;
     const orden = ["Pequeño", "Mediano", "Grande"];
-    const dif = orden.indexOf(S.tamano) - orden.indexOf(S.batalla.enemigoTamano);
+    const pos = (t) => { const i = orden.indexOf(t); return i < 0 ? 1 : i; };  // tamaño sin indicar = mediano
+    const dif = pos(S.tamano) - pos(S.batalla.enemigoTamano);
     const exitos = { 2: 2, 1: 3, 0: 4, [-1]: 5, [-2]: 6 }[Math.max(-2, Math.min(2, dif))];
     await this.document.update({ "system.batalla.activa": true, "system.batalla.exitos": 0, "system.batalla.fallos": 0, "system.batalla.objetivoExitos": exitos, "system.batalla.objetivoFallos": 3 });
   }
@@ -180,7 +181,7 @@ export class HojaGrupo extends HojaActorVE {
   static DEFAULT_OPTIONS = {
     classes: ["ve-grupo"],
     position: { width: 640, height: 620 },
-    actions: { abrirMiembro: HojaGrupo.#abrir, quitarMiembro: HojaGrupo.#quitar, reserva: HojaGrupo.#reserva, lanzar: HojaGrupo.#lanzar, base: HojaGrupo.#base }
+    actions: { abrirMiembro: HojaGrupo.#abrir, quitarMiembro: HojaGrupo.#quitar, reserva: HojaGrupo.#reserva, lanzar: HojaGrupo.#lanzar, base: HojaGrupo.#base, descansoGrupo: HojaGrupo.#descanso }
   };
   static PARTS = {
     cabecera: { template: `${RUTA}/templates/actor/cabecera-grupo.hbs` },
@@ -194,8 +195,10 @@ export class HojaGrupo extends HojaActorVE {
     const ctx = await super._prepareContext(options);
     const S = this.document.system;
     ctx.miembros = (await Promise.all(S.miembros.map(u => fromUuid(u)))).filter(Boolean).map(a => ({
-      uuid: a.uuid, name: a.name, img: a.img, pv: a.system.pv, nivel: a.system.nivel, apodo: a.system.bio?.apodo, clase: a.system.principal?.name ?? ""
+      uuid: a.uuid, name: a.name, img: a.img, pv: a.system.pv, nivel: a.system.nivel, apodo: a.system.bio?.apodo, clase: a.system.principal?.name ?? "",
+      pct: a.system.pv?.max ? Math.max(0, Math.min(100, Math.round(100 * a.system.pv.valor / a.system.pv.max))) : 0, caido: (a.system.pv?.valor ?? 1) <= 0
     }));
+    ctx.pvGrupo = ctx.miembros.reduce((t, m) => ({ valor: t.valor + Math.max(0, m.pv?.valor ?? 0), max: t.max + (m.pv?.max ?? 0) }), { valor: 0, max: 0 });
     ctx.pips = Array.from({ length: Math.max(S.reserva.max, S.reserva.valor) }, (_, i) => i < S.reserva.valor);
     ctx.notasEnriquecidas = await this._enriquecer(S.notas);
     ctx.sub = ctx.amb.subsistemas?.grupo ?? {};
@@ -220,15 +223,34 @@ export class HojaGrupo extends HojaActorVE {
     const actor = canvas.tokens?.controlled?.[0]?.actor ?? game.user.character ?? null;
     return lanzarMoneda({ actor: actor ?? this.document, grupoUuid: this.document.uuid });
   }
+  /** Descanso o nueva sesión para todos los miembros que controla el usuario. */
+  static async #descanso(event, target) {
+    const tipo = target.dataset.tipo;
+    const hechos = [], sinPermiso = [];
+    for (const u of this.document.system.miembros) {
+      const a = await fromUuid(u);
+      if (!a || a.type !== "personaje") continue;
+      if (!a.isOwner) { sinPermiso.push(a.name); continue; }
+      await a.descansar(tipo);
+      hechos.push(a.name);
+    }
+    if (hechos.length) ui.notifications.info(`${tipo === "corto" ? "Descanso breve" : "Descanso"}: ${hechos.join(", ")}.`);
+    if (sinPermiso.length) ui.notifications.warn(`No controlas a ${sinPermiso.join(", ")}.`);
+  }
+
   /** Reunión en la base: cada miembro recupera 1 PV por hora (Nuestro Último Verano). */
   static async #base() {
     const { DialogV2 } = foundry.applications.api;
     const horas = await DialogV2.prompt({ window: { title: "Reunión en la base" }, content: `<p>¿Cuántas horas pasáis juntos en la base secreta?</p><input type="number" name="h" value="1" min="1">`,
       ok: { callback: (e, b) => Number(b.form.elements.h.value) || 1 } }).catch(() => null);
     if (!horas) return;
+    const sinPermiso = [];
     for (const u of this.document.system.miembros) {
       const a = await fromUuid(u);
-      if (a?.system?.pv && a.system.pv.valor < a.system.pv.max) await a.curar(Math.min(horas, a.system.pv.max - a.system.pv.valor), { motivo: "la base secreta" });
+      if (!a?.system?.pv || a.system.pv.valor >= a.system.pv.max) continue;
+      if (!a.isOwner) { sinPermiso.push(a.name); continue; }
+      await a.curar(Math.min(horas, a.system.pv.max - a.system.pv.valor), { motivo: "la base secreta" });
     }
+    if (sinPermiso.length) ui.notifications.warn(`No controlas a ${sinPermiso.join(", ")}: que lo haga el DJ o su jugador.`);
   }
 }
