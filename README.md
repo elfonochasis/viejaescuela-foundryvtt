@@ -228,10 +228,19 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
   - *Recursos*: fichas con máximo por fórmula, recuperación y uso; se pueden copiar recursos de otros juegos.
   - *Estados y mente*: sistema de salud mental y qué estados aparecen en el HUD.
   - *Compendios* y *JSON* completo, con formateo y aplicación al borrador.
-- **Vista previa en vivo** de la cabecera, las estadísticas y una tarjeta de chat con el aspecto y los términos que estás editando.
-- **Comprobación continua**: la misma validación que `npm run validar`. No deja guardar con errores y avisa de huecos en la tabla, claves repetidas o fórmulas raras.
+- **Vista previa en vivo** en tres pestañas:
+  - *Hoja*: atributos de muestra con los modificadores de tu tabla, estadísticas, recursos como casillas o barra, ejes y habilidades.
+  - *Chat*: una tarjeta de tirada con tus términos.
+  - *Selector*: la tarjeta que verá el DJ al crear un mundo.
+- **Legibilidad**: contraste real (WCAG) entre texto, texto suave, acento y papel, con aviso si baja del mínimo recomendado. Además, ocho paletas listas para aplicar con un clic y una muestra de cada fuente elegida.
+- **Cambios respecto al juego base**: la barra de secciones marca las que difieren. La sección *Cambios* lista cada valor modificado (antes → ahora, con muestras de color) y permite devolverlo al original uno a uno.
+- **Copiar de otro juego**: cada sección puede sustituirse por la de cualquier otra ambientación (por ejemplo, las habilidades de Cyberpunk en una variante del Oeste).
+- **Comprobación continua**: la misma validación que `npm run validar`. No deja guardar con errores y avisa de huecos en la tabla, claves repetidas o fórmulas raras. Cada aviso indica su sección, con un enlace para ir a ella, y la barra lateral muestra cuántos errores y avisos tiene cada sección.
 - **Comodidades**:
-  - indicador de cambios sin guardar, Ctrl+S, *Descartar* y aviso al cambiar de ambientación o cerrar con cambios pendientes;
+  - **deshacer y rehacer** (Ctrl+Z, Ctrl+Mayús+Z) durante toda la edición;
+  - indicador de cambios sin guardar (también en la lista), fecha del último guardado, Ctrl+S, *Descartar* y aviso al cambiar de ambientación o cerrar con cambios pendientes;
+  - filas de las tablas que se suben, bajan, duplican y quitan;
+  - copiar la definición al portapapeles e importarla desde él;
   - buscador en la lista;
   - botón para devolver cada sección a los valores del juego base.
 - **Compendios**: crea compendios de mundo vacíos o **copia todo el contenido del juego base** (incluidos los expandidos) para editarlo. Las copias sustituyen a los originales en las hojas y en la barra lateral.

@@ -4,6 +4,8 @@ import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../con
 import { TEMAS } from "../config/temas.mjs";
 import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../config/validar.mjs";
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
+import { pintarVistaPrevia } from "./forja-vista.mjs";
+export { contraste } from "./forja-vista.mjs";
 import {
   guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo,
   packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable
@@ -28,6 +30,7 @@ const SECCIONES = [
   { id: "recursos", label: "Recursos", icono: "fa-gem" },
   { id: "estados", label: "Estados y mente", icono: "fa-brain" },
   { id: "compendios", label: "Compendios", icono: "fa-book" },
+  { id: "cambios", label: "Cambios", icono: "fa-code-compare" },
   { id: "json", label: "JSON", icono: "fa-code" }
 ];
 
@@ -42,6 +45,62 @@ const TABLAS = {
   "ejes": { columnas: ["key", "label", "principal"], nueva: { key: "", label: "" } },
   "progresion.campos": { columnas: ["key", "label", "abbr", "tipo"], nueva: { key: "", label: "", abbr: "" } },
   "recursos": { columnas: ["key", "label", "abbr", "max", "reinicio", "uso", "barra"], nueva: { key: "", label: "", abbr: "", max: "", reinicio: "sesion", uso: "gasto", barra: true } }
+};
+
+/** Qué partes de la definición edita cada sección (para marcar cambios y copiar de otro juego). */
+export const RUTAS_SECCION = {
+  identidad: ["nombre", "corto", "genero", "licencia", "descripcion", "version", "emblema"],
+  aspecto: ["tema", "colores", "fuentes", "aspecto"], terminos: ["terminos"], atributos: ["atributos", "dificultad"],
+  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"]
+};
+
+/** Paletas listas para usar (papel, tinta, tinta suave, acento, acento 2, líneas). */
+export const PALETAS = [
+  { nombre: "Pergamino", c: ["#efe3c8", "#2a1d12", "#6f5a40", "#9b2c1d", "#4d5b3a", "#3d2e20"] },
+  { nombre: "Tinta y sangre", c: ["#f3efe6", "#151313", "#5e5752", "#a3121b", "#3b3633", "#1f1c1a"] },
+  { nombre: "Bosque", c: ["#e8ecdf", "#1c2419", "#55624c", "#2f6b3a", "#8a6d2f", "#2b3527"] },
+  { nombre: "Mar del norte", c: ["#e6edf0", "#14212b", "#4e6170", "#1f5f8b", "#9c6b2e", "#22323f"] },
+  { nombre: "Desierto", c: ["#f1dfbf", "#33200f", "#7d5c3a", "#b5541c", "#5c6b3d", "#4a3320"] },
+  { nombre: "Neón", c: ["#0e0f1a", "#e8e6ff", "#8b88b5", "#ff2e88", "#27e1c1", "#3b3d63"] },
+  { nombre: "Ámbar", c: ["#141008", "#ffcf7a", "#a5844a", "#ff9d00", "#6fd3a0", "#4a3a1c"] },
+  { nombre: "Papel de periódico", c: ["#eeebe3", "#1b1b1b", "#62605b", "#2c2c2c", "#9a1c1c", "#3a3a3a"] }
+];
+
+/** Diferencias entre dos definiciones en las rutas de una sección: [{ruta, antes, ahora}]. */
+export function diferencias(d, base, rutas) {
+  const out = [];
+  const igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const visitar = (ruta, a, b) => {
+    const objeto = (v) => v && typeof v === "object" && !Array.isArray(v);
+    if (objeto(a) || objeto(b)) {
+      const claves = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})]);
+      for (const k of claves) visitar(`${ruta}.${k}`, a?.[k], b?.[k]);
+      return;
+    }
+    if (!igual(a, b) && !(a == null && (b === "" || b === null)) && !(b == null && (a === "" || a === null))) out.push({ ruta, antes: a, ahora: b });
+  };
+  for (const r of rutas) visitar(r, foundry.utils.getProperty(base, r), foundry.utils.getProperty(d, r));
+  return out;
+}
+
+/** Nombre legible de una ruta de la definición («colores.papel» → «Color · papel»). */
+const NOMBRES_RUTA = {
+  nombre: "Nombre", corto: "Nombre corto", genero: "Género", licencia: "Licencia", descripcion: "Descripción", version: "Versión", emblema: "Emblema", tema: "Tema base",
+  colores: "Color", fuentes: "Fuente", aspecto: "Aspecto", terminos: "Término", atributos: "Atributos", dificultad: "Dificultad", habilidades: "Habilidades",
+  ejes: "Ejes", progresion: "Tabla de avance", reglas: "Regla", dinero: "Dinero", pnj: "PNJ", recursos: "Recursos", cordura: "Salud mental", estados: "Estados"
+};
+export function etiquetaRuta(ruta) {
+  const [raiz, ...resto] = ruta.split(".");
+  return [NOMBRES_RUTA[raiz] ?? raiz, ...resto].join(" · ");
+}
+const esColor = (v) => typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v);
+
+const resumir = (v) => {
+  if (v === undefined || v === null || v === "") return "—";
+  if (Array.isArray(v)) return v.length > 3 ? `${v.length} elementos` : v.map(x => (typeof x === "object" ? (x.label ?? x.key ?? JSON.stringify(x)) : x)).join(", ");
+  if (typeof v === "object") return JSON.stringify(v).slice(0, 60);
+  if (typeof v === "boolean") return v ? "sí" : "no";
+  return String(v).slice(0, 80);
 };
 
 /**
@@ -66,7 +125,11 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       crearCompendios: ForjaAmbientaciones.#crearCompendios, copiarBase: ForjaAmbientaciones.#copiarBase, abrirPack: ForjaAmbientaciones.#abrirPack,
       formatearJson: ForjaAmbientaciones.#formatearJson, aplicarJson: ForjaAmbientaciones.#aplicarJson,
       elegirEmblema: ForjaAmbientaciones.#elegirEmblema, alternarHabilidades: ForjaAmbientaciones.#alternarHabilidades,
-      plantillaTabla: ForjaAmbientaciones.#plantillaTabla
+      plantillaTabla: ForjaAmbientaciones.#plantillaTabla,
+      deshacer: ForjaAmbientaciones.#deshacer, rehacer: ForjaAmbientaciones.#rehacer, bajarFila: ForjaAmbientaciones.#bajarFila, duplicarFila: ForjaAmbientaciones.#duplicarFila,
+      revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
+      copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
+      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion
     }
   };
 
@@ -78,6 +141,12 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   /** Copia de trabajo de la ambientación seleccionada (personalizada). */
   borrador = null;
   sucio = false;
+  /** Historial para deshacer y rehacer (instantáneas JSON del borrador). */
+  _historial = [];
+  _futuro = [];
+  _ultimo = null;
+  /** Pestaña de la vista previa: hoja, chat o selector. */
+  vista = "hoja";
 
   /* ------------------------------------------------------------------ */
   /*  Contexto                                                           */
@@ -89,6 +158,34 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const sel = this.seleccionada;
     this.borrador = definicionExportable(sel);
     this.sucio = false;
+    this._historial = []; this._futuro = [];
+    this._ultimo = JSON.stringify(this.borrador);
+  }
+
+  /** Guarda en el historial el estado anterior si el borrador ha cambiado. */
+  _registrar() {
+    const ahora = JSON.stringify(this.borrador);
+    if (ahora === this._ultimo) return;
+    if (this._ultimo) this._historial.push(this._ultimo);
+    if (this._historial.length > 100) this._historial.shift();
+    this._ultimo = ahora;
+    this._futuro = [];
+    this._pintarHistorial();
+  }
+
+  _pintarHistorial() {
+    const el = this.element;
+    if (!el) return;
+    el.querySelector("[data-action=deshacer]")?.toggleAttribute("disabled", !this._historial.length);
+    el.querySelector("[data-action=rehacer]")?.toggleAttribute("disabled", !this._futuro.length);
+  }
+
+  /** Definición con la que comparar: el juego base, o la plantilla en blanco. */
+  get referencia() {
+    const sel = this.seleccionada;
+    if (sel.base && todas()[sel.base]) return obtener(sel.base);
+    if (sel.integrada === false) return AMBIENTACION_BASE;
+    return sel;
   }
 
   async _prepareContext() {
@@ -98,11 +195,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     if (!this.borrador || this.borrador.id !== sel.id) this._cargarBorrador();
     const d = this.borrador;
     const editable = sel.integrada === false;
-    const { errores, avisos } = validarAmbientacion(d, { ids: Object.keys(all).filter(x => x !== d.id) });
+    const { errores, avisos, detalles } = validarAmbientacion(d, { ids: Object.keys(all).filter(x => x !== d.id) });
+    const ref = this.referencia;
+    const cambiosPorSeccion = Object.fromEntries(Object.entries(RUTAS_SECCION).map(([s, rutas]) => [s, editable ? diferencias(d, ref, rutas) : []]));
+    const nCambios = Object.values(cambiosPorSeccion).reduce((n, l) => n + l.length, 0);
     const q = this.filtro.trim().toLowerCase();
     const item = (a) => ({
       id: a.id, nombre: a.corto || a.nombre, genero: a.genero, tema: a.tema, emblema: emblema(a), sel: a.id === this.seleccion,
-      activa: a.id === idActiva(), externa: !!a.externa, base: a.base ? obtener(a.base).corto : "",
+      activa: a.id === idActiva(), externa: !!a.externa, base: a.base ? obtener(a.base).corto : "", sucia: a.id === this.seleccion && this.sucio,
       oculto: !!q && !`${a.nombre} ${a.corto} ${a.genero} ${a.id}`.toLowerCase().includes(q)
     });
     const valores = Object.values(all);
@@ -125,7 +225,22 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const recursosDisponibles = [];
     for (const id of ORDEN_AMBIENTACIONES) for (const r of AMBIENTACIONES_INTEGRADAS[id].recursos ?? []) recursosDisponibles.push({ value: `${id}:${r.key}`, label: `${r.label} (${AMBIENTACIONES_INTEGRADAS[id].corto})` });
     return {
-      secciones: SECCIONES.map(s => ({ ...s, activa: s.id === this.seccion, aviso: s.id === "json" ? errores.length : 0 })),
+      secciones: SECCIONES.map(s => ({
+        ...s, activa: s.id === this.seccion,
+        errores: detalles.filter(x => x.seccion === s.id && x.tipo === "error").length,
+        avisos: detalles.filter(x => x.seccion === s.id && x.tipo === "aviso").length,
+        cambiada: (cambiosPorSeccion[s.id]?.length ?? 0) > 0, n: s.id === "cambios" ? nCambios : 0
+      })),
+      detalles: detalles.map(x => ({ ...x, etiqueta: SECCIONES.find(s => s.id === x.seccion)?.label ?? x.seccion })),
+      refNombre: ref === AMBIENTACION_BASE ? "la plantilla en blanco" : (ref.corto || ref.nombre),
+      cambios: Object.entries(cambiosPorSeccion).filter(([, l]) => l.length).map(([s, l]) => ({
+        seccion: s, label: SECCIONES.find(x => x.id === s)?.label, lista: l.map(c => ({ ruta: c.ruta, etiqueta: etiquetaRuta(c.ruta), antes: resumir(c.antes), ahora: resumir(c.ahora), colorAntes: esColor(c.antes) ? c.antes : "", colorAhora: esColor(c.ahora) ? c.ahora : "" }))
+      })),
+      nCambios, puedeDeshacer: this._historial.length > 0, puedeRehacer: this._futuro.length > 0,
+      paletas: PALETAS.map((p, i) => ({ i, nombre: p.nombre, c: p.c })),
+      otrosJuegos: Object.values(all).filter(a => a.id !== sel.id).map(a => ({ id: a.id, nombre: a.corto || a.nombre })),
+      vista: this.vista, [`vista_${this.vista}`]: true,
+      modificada: sel.modificada ? new Date(sel.modificada).toLocaleDateString() : "",
       seccion: this.seccion, [`s_${this.seccion}`]: true,
       integradas: valores.filter(a => a.integrada !== false && !a.externa).map(item),
       externas: valores.filter(a => a.externa).map(item),
@@ -171,14 +286,22 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     // Edición en vivo: cada cambio actualiza el borrador, la vista previa y la validación
     el.addEventListener("input", (ev) => {
       if (ev.target.matches(".ve-forja-buscar")) return this._filtrar(ev.target.value);
+      // Mover un selector de color activa ese color
+      if (ev.target.matches("input[type=color]")) { const chk = ev.target.closest(".ve-forja-color")?.querySelector("input[type=checkbox]"); if (chk) chk.checked = true; }
       if (ev.target.closest(".ve-forja-campos") && !ev.target.matches("[name=json]")) this._sincronizar({ vista: true });
     });
     el.addEventListener("change", (ev) => {
-      if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]")) return;
-      if (ev.target.closest(".ve-forja-campos")) this._sincronizar({ vista: true, validar: true });
+      if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]") || ev.target.matches("[name=copiarRecursoDe], [name=copiarDe]")) return;
+      if (ev.target.closest(".ve-forja-campos")) { this._sincronizar({ vista: true, validar: true }); this._registrar(); }
     });
     el.addEventListener("keydown", (ev) => {
-      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); ev.stopPropagation(); this.submit(); }
+      if (!(ev.ctrlKey || ev.metaKey)) return;
+      const k = ev.key.toLowerCase();
+      if (k === "s") { ev.preventDefault(); ev.stopPropagation(); this.submit(); }
+      // Deshacer/rehacer de la Forja salvo dentro del editor JSON (que tiene el suyo)
+      if (ev.target.matches("[name=json]")) return;
+      if (k === "z" && !ev.shiftKey) { ev.preventDefault(); ForjaAmbientaciones.#deshacer.call(this); }
+      if ((k === "z" && ev.shiftKey) || k === "y") { ev.preventDefault(); ForjaAmbientaciones.#rehacer.call(this); }
     });
   }
 
@@ -287,36 +410,10 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   }
 
   /** Aplica colores, fuentes y términos del borrador a la vista previa. */
+  /** Aplica colores, fuentes y términos del borrador a la vista previa (lógica en forja-vista.mjs). */
   _pintarVista() {
-    const vista = this.element.querySelector(".ve-forja-vista");
-    if (!vista || !this.borrador) return;
-    const d = this.borrador;
-    for (const c of [...vista.classList]) if (c.startsWith("ve-tema-")) vista.classList.remove(c);
-    vista.classList.add(`ve-tema-${d.tema}`);
-    vista.style.cssText = "";
-    for (const decl of game.viejaEscuela?.variablesAspecto?.(d) ?? []) {
-      const i = decl.indexOf(":");
-      vista.style.setProperty(decl.slice(0, i), decl.slice(i + 1));
-    }
-    const t = (k, def) => d.terminos?.[k] || def;
-    const set = (sel, txt) => { const n = vista.querySelector(sel); if (n) n.textContent = txt; };
-    set("[data-vista=nombre]", d.corto || d.nombre || "Sin nombre");
-    set("[data-vista=genero]", d.genero || "—");
-    set("[data-vista=pj]", `${t("pj", "Personaje")} de ${t("nivel", "nivel")} 3`);
-    set("[data-vista=dif]", `contra ${d.dificultad?.base ?? 11}`);
-    set("[data-vista=dj]", t("dj", "DJ"));
-    set("[data-vista=moneda]", `120 ${t("moneda", d.dinero?.moneda || "mo")}`);
-    set("[data-vista=asalto]", `${t("asalto", "asalto")} 2`);
-    set("[data-vista=critico]", `Crítico con ${d.reglas?.critico ?? 20}`);
-    const recursos = vista.querySelector("[data-vista=recursos]");
-    if (recursos) recursos.innerHTML = (d.recursos ?? []).slice(0, 4).map(r => `<span class="ve-etiqueta">${escapar(r.abbr || r.label || r.key)}</span>`).join("") || `<span class="hint">Sin recursos</span>`;
-    const em = vista.querySelector(".ve-forja-vista-emblema");
-    if (em) em.style.setProperty("--ve-svg", `url('${emblema(d)}')`);
-    // Muestras de color en la lista de colores
-    for (const inp of this.element.querySelectorAll("input[type=color][name^='colores.']")) {
-      const fila = inp.closest(".ve-forja-color");
-      fila?.classList.toggle("inactivo", !fila.querySelector("input[type=checkbox]")?.checked);
-    }
+    if (!this.element || !this.borrador) return;
+    pintarVistaPrevia(this.element, this.borrador, { emblema: emblema(this.borrador) });
   }
 
   _pintarValidacion() {
@@ -416,8 +513,10 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       this._pintarValidacion();
       return ui.notifications.error(`No se puede guardar: ${errores[0]}`);
     }
+    this.borrador.modificada = Date.now();
     await guardarPersonalizada(sel.id, this.borrador);
     this.sucio = false;
+    this._historial = []; this._futuro = []; this._ultimo = JSON.stringify(this.borrador);
     if (sel.id === idActiva()) game.viejaEscuela?.aplicarTema?.();
     ui.notifications.info(`«${this.borrador.corto || this.borrador.nombre}» guardada.${sel.id === idActiva() ? " Recarga para aplicar las reglas a todas las hojas." : ""}`);
     this.render();
@@ -439,8 +538,130 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this._sincronizar();
     for (const r of ruta.split(",")) foundry.utils.setProperty(this.borrador, r, foundry.utils.deepClone(foundry.utils.getProperty(base, r) ?? null));
     this.sucio = true;
+    this._registrar();
     this.render();
     ui.notifications.info(`Sección restablecida a los valores de ${base.corto}.`);
+  }
+
+  static #deshacer() {
+    if (!this._historial.length || this.seleccionada.integrada !== false) return;
+    this._sincronizar();
+    this._futuro.push(JSON.stringify(this.borrador));
+    const previo = this._historial.pop();
+    this.borrador = JSON.parse(previo);
+    this._ultimo = previo;
+    this.sucio = true;
+    this.render();
+  }
+
+  static #rehacer() {
+    if (!this._futuro.length || this.seleccionada.integrada !== false) return;
+    this._historial.push(JSON.stringify(this.borrador));
+    const sig = this._futuro.pop();
+    this.borrador = JSON.parse(sig);
+    this._ultimo = sig;
+    this.sucio = true;
+    this.render();
+  }
+
+  static #bajarFila(event, target) {
+    this._sincronizar();
+    const { ruta, i } = target.dataset;
+    const n = Number(i);
+    const lista = foundry.utils.getProperty(this.borrador, ruta) ?? [];
+    if (n < 0 || n >= lista.length - 1) return;
+    [lista[n + 1], lista[n]] = [lista[n], lista[n + 1]];
+    this.sucio = true;
+    this._registrar();
+    this.render();
+  }
+
+  static #duplicarFila(event, target) {
+    this._sincronizar();
+    const { ruta, i } = target.dataset;
+    const lista = foundry.utils.getProperty(this.borrador, ruta) ?? [];
+    const copia = foundry.utils.deepClone(lista[Number(i)]);
+    if (copia && typeof copia === "object" && !Array.isArray(copia) && "key" in copia) { copia.key = ""; delete copia.principal; }
+    lista.splice(Number(i) + 1, 0, copia);
+    this.sucio = true;
+    this._registrar();
+    this.render();
+  }
+
+  /** Devuelve una ruta concreta al valor de la referencia (sección «Cambios»). */
+  static #revertirRuta(event, target) {
+    this._sincronizar();
+    const ruta = target.dataset.ruta;
+    const valor = foundry.utils.getProperty(this.referencia, ruta);
+    if (valor === undefined) {
+      const partes = ruta.split(".");
+      const ultima = partes.pop();
+      const padre = partes.length ? foundry.utils.getProperty(this.borrador, partes.join(".")) : this.borrador;
+      if (padre && typeof padre === "object") delete padre[ultima];
+    } else foundry.utils.setProperty(this.borrador, ruta, foundry.utils.deepClone(valor));
+    this.sucio = true;
+    this._registrar();
+    this.render();
+  }
+
+  /** Sustituye la sección visible por la de otro juego. */
+  static #copiarSeccion() {
+    const origen = this.element.querySelector("[name=copiarDe]")?.value;
+    if (!origen) return ui.notifications.warn("Elige primero de qué juego copiar.");
+    this._sincronizar();
+    const fuente = obtener(origen);
+    for (const r of RUTAS_SECCION[this.seccion] ?? []) {
+      if (this.seccion === "identidad" && ["nombre", "corto", "version"].includes(r)) continue;
+      foundry.utils.setProperty(this.borrador, r, foundry.utils.deepClone(foundry.utils.getProperty(fuente, r) ?? null));
+    }
+    this.sucio = true;
+    this._registrar();
+    this.render();
+    ui.notifications.info(`Sección copiada de ${fuente.corto || fuente.nombre}. Puedes deshacerlo con Ctrl+Z.`);
+  }
+
+  static #paleta(event, target) {
+    this._sincronizar();
+    const p = PALETAS[Number(target.dataset.i)];
+    if (!p) return;
+    const [papel, tinta, tintaSuave, acento, acento2, linea] = p.c;
+    this.borrador.colores = { papel, tinta, tintaSuave, acento, acento2, linea };
+    this.sucio = true;
+    this._registrar();
+    this.render();
+  }
+
+  static async #copiarPortapapeles() {
+    this._sincronizar();
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(definicionExportable(this.borrador), null, 2));
+      ui.notifications.info("Definición copiada al portapapeles.");
+    } catch (e) { ui.notifications.warn("El navegador no deja escribir en el portapapeles; usa Exportar."); }
+  }
+
+  static async #pegarPortapapeles() {
+    let texto;
+    try { texto = await navigator.clipboard.readText(); } catch (e) { return ui.notifications.warn("El navegador no deja leer el portapapeles; usa Importar."); }
+    if (!texto?.trim()) return ui.notifications.warn("El portapapeles está vacío.");
+    if (!(await this._confirmarSalida())) return;
+    try {
+      const id = await importarArchivo(texto);
+      this.seleccion = id; this.borrador = null;
+      this.render();
+    } catch (err) { ui.notifications.error(`No se pudo importar: ${err.message}`); }
+  }
+
+  static #vistaTab(event, target) {
+    this.vista = target.dataset.vista;
+    for (const b of this.element.querySelectorAll("[data-action=vistaTab]")) b.classList.toggle("activa", b.dataset.vista === this.vista);
+    for (const p of this.element.querySelectorAll("[data-panel-vista]")) p.hidden = p.dataset.panelVista !== this.vista;
+    this._pintarVista();
+  }
+
+  static #irSeccion(event, target) {
+    this._sincronizar();
+    this.seccion = target.dataset.seccion;
+    this.render();
   }
 
   static #fila(event, target) {
@@ -450,6 +671,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     lista.push(foundry.utils.deepClone(TABLAS[ruta].nueva));
     foundry.utils.setProperty(this.borrador, ruta, lista);
     this.sucio = true;
+    this._registrar();
     this.render().then(() => {
       const filas = this.element.querySelectorAll(`[data-tabla="${ruta}"] tbody tr, [data-tabla="${ruta}"] [data-fila]`);
       filas[filas.length - 1]?.querySelector("input")?.focus();
@@ -463,6 +685,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     lista.splice(Number(i), 1);
     if (ruta === "ejes" && lista.length && !lista.some(e => e.principal)) lista[0].principal = true;
     this.sucio = true;
+    this._registrar();
     this.render();
   }
 
@@ -474,6 +697,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     if (n <= 0 || n >= lista.length) return;
     [lista[n - 1], lista[n]] = [lista[n], lista[n - 1]];
     this.sucio = true;
+    this._registrar();
     this.render();
   }
 
@@ -486,6 +710,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     };
     foundry.utils.setProperty(this.borrador, "atributos.tabla", foundry.utils.deepClone(plantillas[target.dataset.plantilla]));
     this.sucio = true;
+    this._registrar();
     this.render();
   }
 
@@ -494,6 +719,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const d = this.borrador;
     d.habilidades = d.habilidades ? null : { puntos: "4", maxCreacion: 1, max: 10, porNivel: 2, lista: [{ key: "alerta", label: "Alerta", hint: "" }] };
     this.sucio = true;
+    this._registrar();
     this.render();
   }
 
@@ -508,6 +734,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     if (this.borrador.recursos.some(x => x.key === r.key)) return ui.notifications.warn(`Ya hay un recurso «${r.key}».`);
     this.borrador.recursos.push(foundry.utils.deepClone(r));
     this.sucio = true;
+    this._registrar();
     this.render();
   }
 
@@ -633,6 +860,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     def.id = this.borrador.id;
     this.borrador = def;
     this.sucio = true;
+    this._registrar();
     this.render();
     ui.notifications.info("JSON aplicado al borrador. Revisa la validación y guarda.");
   }

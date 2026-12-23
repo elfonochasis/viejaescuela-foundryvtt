@@ -18,7 +18,8 @@ function mergeObject(a, b, { inplace = true } = {}) {
   return t;
 }
 const variante = JSON.parse(fs.readFileSync(path.join(SYS, "ambientaciones", "oeste.json"), "utf8"));
-Object.assign(variante, { id: "frontera", nombre: "Frontera Salvaje", corto: "Frontera", base: "oeste", genero: "Weird west", version: "1.2.0",
+Object.assign(variante, { id: "frontera", nombre: "Frontera Salvaje", corto: "Frontera", base: "oeste", genero: "Weird west", version: "1.2.0", modificada: Date.parse("2026-12-20T18:30:00"),
+  descripcion: "El Oeste de siempre, pero con algo que acecha más allá de la última estación: maldiciones, predicadores y pólvora bendita.", terminos: { ...variante.terminos, dj: "Narrador" },
   colores: { papel: "#efe1c6", acento: "#8f2d1c", acento2: "#3d5a6c" }, fuentes: { titulo: "Rye" }, aspecto: { radio: 2 } });
 const ajustes = { ambientacion: "revisada", ambientacionesPersonalizadas: { frontera: variante } };
 globalThis.Handlebars = Handlebars;
@@ -30,42 +31,25 @@ globalThis.foundry = {
 globalThis.game = { settings: { get: (s, k) => ajustes[k] }, packs: [], system: { version: "1.0.7" }, user: { name: "DJ" } };
 const H = await import(pathToFileURL(path.join(SYS, "module", "helpers.mjs")));
 H.registrarHelpersHandlebars();
-const { variablesAspecto } = { variablesAspecto: (await import(pathToFileURL(path.join(SYS, "module", "apps", "selector.mjs")))) && null } ;
 const { ForjaAmbientaciones } = await import(pathToFileURL(path.join(SYS, "module", "apps", "forja.mjs")));
 const tpl = Handlebars.compile(fs.readFileSync(path.join(SYS, "templates", "apps", "forja.hbs"), "utf8"));
 const css = JSON.parse(fs.readFileSync(path.join(SYS, "system.json"), "utf8")).styles.map(s => `<link rel="stylesheet" href="file://${SYS}/${s}">`).join("\n");
 const FA = ["/opt/npm-tools/node_modules/@fortawesome/fontawesome-free/css/all.min.css"].find(p => fs.existsSync(p));
-// Variables de aspecto (misma lógica que ve.mjs, que no se puede importar sin Foundry)
-const vars = (a) => {
-  const c = a.colores ?? {}, f = a.fuentes ?? {}, v = [];
-  const m = { papel: "--ve-papel", tinta: "--ve-tinta", tintaSuave: "--ve-tinta-suave", acento: "--ve-acento", acento2: "--ve-acento-2", linea: "--ve-linea" };
-  for (const [k, n] of Object.entries(m)) if (c[k]) v.push(`${n}:${c[k]}`);
-  if (f.titulo) v.push(`--ve-fuente-titulo:'${f.titulo}'`);
-  if (a.aspecto?.radio !== undefined) v.push(`--ve-radio:${a.aspecto.radio}px`);
-  return v.join(";");
-};
 const capturas = [];
-for (const [sel, seccion, nombre] of [["frontera", "aspecto", "forja"], ["frontera", "atributos", "forja-atributos"], ["frontera", "recursos", "forja-recursos"], ["revisada", "reglas", "forja-integrada"]]) {
+for (const [sel, seccion, nombre, vista] of [["frontera", "aspecto", "forja", "hoja"], ["frontera", "cambios", "forja-cambios", "selector"], ["frontera", "recursos", "forja-recursos", "chat"], ["revisada", "reglas", "forja-integrada", "hoja"]]) {
   const f = new ForjaAmbientaciones();
-  f.seleccion = sel; f.seccion = seccion;
+  f.seleccion = sel; f.seccion = seccion; f.vista = vista;
   if (sel === "frontera" && seccion === "aspecto") f.sucio = true;
   const ctx = await f._prepareContext();
   let html = tpl(ctx);
-  // La vista previa la pinta _pintarVista en Foundry: aquí se rellena a mano
-  const d = ctx.d, t = (k, x) => d.terminos?.[k] || x;
-  html = html.replace(`class="ve-forja-vista ve-tema-${d.tema}"`, `class="ve-forja-vista ve-tema-${d.tema}" style="${vars(d)}"`)
-    .replace('<small data-vista="pj"></small>', `<small>${t("pj", "Personaje")} de ${t("nivel", "nivel")} 3</small>`)
-    .replace('<strong data-vista="nombre"></strong>', `<strong>${d.corto}</strong>`).replace('<em data-vista="genero"></em>', `<em>${d.genero}</em>`)
-    .replace('<p class="ve-sub" data-vista="dif"></p>', `<p class="ve-sub">contra ${d.dificultad?.base}</p>`)
-    .replace('<span data-vista="asalto"></span>', `${t("asalto", "asalto")} 2`).replace('<span data-vista="critico"></span>', `Crítico con ${d.reglas?.critico ?? 20}`)
-    .replace('<span data-vista="moneda"></span>', `120 ${t("moneda", "mo")}`)
-    .replace('<div class="ve-forja-vista-recursos" data-vista="recursos"></div>', `<div class="ve-forja-vista-recursos">${(d.recursos ?? []).map(r => `<span class="ve-etiqueta">${r.abbr || r.label}</span>`).join("")}</div>`)
-    .replace('<span class="ve-forja-vista-emblema"></span>', `<span class="ve-forja-vista-emblema" style="--ve-svg:url('${ctx.emblema}')"></span>`)
-    .replaceAll("systems/vieja-escuela/", `file://${SYS}/`);
+  // La vista previa la pinta el mismo código que en Foundry (forja-vista.mjs), ya en el navegador
+  const d = ctx.d;
+  html = html.replaceAll("systems/vieja-escuela/", `file://${SYS}/`);
   const pagina = `<!doctype html><html><head><meta charset="utf-8">${FA ? `<link rel="stylesheet" href="file://${FA}">` : ""}${css}
   <style>body{margin:0;padding:20px;background:#26262a;width:1180px} .application{position:relative;display:flex;flex-direction:column;box-shadow:0 0 20px #000;border-radius:6px;overflow:hidden;width:1180px;height:780px}
   .window-header{background:#111;color:#ddd;padding:4px 10px;font-size:13px;height:30px;display:flex;align-items:center} .window-content{flex:1;min-height:0}</style></head>
-  <body><div id="ve-forja" class="application vieja-escuela ve-forja"><header class="window-header">Forja de ambientaciones</header><form class="window-content">${html}</form></div></body></html>`;
+  <body><div id="ve-forja" class="application vieja-escuela ve-forja"><header class="window-header">Forja de ambientaciones</header><form class="window-content">${html}</form></div>
+  <script type="module">import { pintarVistaPrevia } from "file://${SYS}/module/apps/forja-vista.mjs"; pintarVistaPrevia(document, ${JSON.stringify(d)}, { emblema: ${JSON.stringify(String(ctx.emblema).replaceAll("systems/vieja-escuela/", `file://${SYS}/`))} });</script></body></html>`;
   const archivo = path.join(OUT, `${nombre}.html`);
   fs.writeFileSync(archivo, pagina);
   capturas.push([archivo, nombre]);
