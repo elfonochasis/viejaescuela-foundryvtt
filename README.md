@@ -1,6 +1,10 @@
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B83H7BQ)
+
 # Vieja Escuela para Foundry VTT
 
-[![Versión](https://img.shields.io/github/v/release/elfonochasis/viejaescuela-foundryvtt?label=versi%C3%B3n&color=2b6cb0)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest) [![Foundry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Felfonochasis%2Fviejaescuela-foundryvtt%2Fmain%2Fsystem.json&query=%24.compatibility.verified&label=Foundry&prefix=v&color=ff6400)](https://github.com/elfonochasis/viejaescuela-foundryvtt) [![Descargas](https://img.shields.io/github/downloads/elfonochasis/viejaescuela-foundryvtt/total?label=descargas&color=4c9a2a)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases) [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B83H7BQ)
+[![Última versión](https://img.shields.io/github/v/release/elfonochasis/viejaescuela-foundryvtt?label=versi%C3%B3n)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest)
+![Foundry v13–v14](https://img.shields.io/badge/Foundry-v13%20%E2%80%93%20v14-orange)
+[![Descargas](https://img.shields.io/github/downloads/elfonochasis/viejaescuela-foundryvtt/total?label=descargas)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases)
 
 Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edición revisada) y a sus trece juegos hermanos en un mismo mundo. Todas las ambientaciones comparten un motor de reglas (d20 contra 11, ventaja y desventaja, trasfondos, talentos, instintos y agonía). Lo que cambia de un juego a otro se describe como datos: terminología, atributos, progresión, recursos, estados y subsistemas. Además, cada juego tiene una identidad visual propia en su hoja de personaje, sus PNJ, sus tarjetas de chat, sus diálogos y la interfaz.
 
