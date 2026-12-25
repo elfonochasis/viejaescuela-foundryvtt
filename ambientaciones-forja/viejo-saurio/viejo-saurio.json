@@ -178,7 +178,7 @@
    "iniciativa": "des",
    "critico": 20,
    "nivelMax": 10,
-   "descansoPV": "@nivel",
+   "descansoPV": "max(1,@nivel+@mods.con)",
    "vendas": "1d4",
    "muerteAsaltos": 6,
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
@@ -199,7 +199,8 @@
     "tipo": "clan",
     "recurso": "Fuego del clan",
     "abbr": "FUE",
-    "baseNombre": "Cueva"
+    "baseNombre": "Cueva",
+    "relleno": "sesion"
    },
    "trasfondosNombrados": [
     "Tótem",
@@ -8363,7 +8364,7 @@
        "sort": 800000,
        "text": {
         "format": 1,
-        "content": "<p>El combate se cuenta en asaltos de unos segundos. <strong>Iniciativa:</strong> actúa primero quien tenga más DES. En su turno, cada cual puede moverse hasta <strong>12</strong> metros y hacer una acción.</p>\n<p><strong>Atacar:</strong> 1d20 + ATQ de la tabla de progresión + mod. de FUE (cuerpo a cuerpo) o DES (a distancia) contra una Defensa de 10 + mod. DES + protección. Si impacta, se tira el daño del arma; un crítico hace el daño máximo.</p>\n<p><strong>Instintos (INS):</strong> la tabla de progresión también da un bono para reaccionar ante peligros, emboscadas y efectos que se esquivan o se resisten.</p>\n<h2>Heridas</h2>\n<p>A 0 PV se cae. Quien cae agoniza: si no lo atienden en 6 asaltos, muere. Unas vendas curan 1d4 PV. Un buen descanso devuelve 1 PV por nivel. Se pueden llevar FUE bultos sin ir sobrecargado.</p>"
+        "content": "<p>El combate se cuenta en asaltos de unos segundos. <strong>Iniciativa:</strong> actúa primero quien tenga más DES. En su turno, cada cual puede moverse hasta <strong>12</strong> metros y hacer una acción.</p>\n<p><strong>Atacar:</strong> 1d20 + ATQ de la tabla de progresión + mod. de FUE (cuerpo a cuerpo) o DES (a distancia) contra una Defensa de 10 + mod. DES + protección. Si impacta, se tira el daño del arma; un crítico hace el daño máximo.</p>\n<p><strong>Instintos (INS):</strong> la tabla de progresión también da un bono para reaccionar ante peligros, emboscadas y efectos que se esquivan o se resisten.</p>\n<h2>Heridas</h2>\n<p>A 0 PV se cae. Quien cae agoniza: si no lo atienden en 6 asaltos, muere. Unas vendas curan 1d4 PV. Un buen descanso devuelve el mayor entre 1 y nivel + mod. CON PV. Se pueden llevar FUE bultos sin ir sobrecargado.</p>"
        }
       },
       {
@@ -8510,7 +8511,7 @@
        },
        "text": {
         "format": 1,
-        "content": "<p>El grupo comparte el <strong>Fuego del clan</strong> (hoja de grupo): empieza con un punto por miembro. Se gasta 1 para que cualquiera repita una tirada en la que todo el clan se juega algo, o para que un miembro caído se levante con 1 PV. Se recupera un punto al volver a la cueva con comida o tras una gran caza.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+        "content": "<p>El grupo comparte el <strong>Fuego del clan</strong> (hoja de grupo): empieza con un punto por miembro. Se gasta 1 para que cualquiera repita una tirada en la que todo el clan se juega algo, o para que un miembro caído se levante con 1 PV. Al cerrar cada sesión, el fuego se aviva de nuevo: vuelve a un punto por miembro.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
        "sort": 0,
        "ownership": {

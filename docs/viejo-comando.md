@@ -54,23 +54,25 @@ Se ajustaron PV, defensa y daño. Resultado (`python3 tools/comando/simular.py -
 
 | Enemigo | Nivel | 4 enemigos | 2 enemigos | 1 enemigo | Prueba: equipo | Victoria | Asaltos | PV perdidos | Caídos |
 |---|---|---|---|---|---|---|---|---|---|
-| Esbirro armado | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 100% | 2.0 | 10% | 0.1 |
-| Guardia de seguridad | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 100% | 2.3 | 12% | 0.1 |
-| Pistolero del cártel | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 99% | 2.5 | 21% | 0.5 |
-| Perro de ataque | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 100% | 3.0 | 16% | 0.0 |
-| Miliciano | 2 | 3 | 2 | 1 | nivel 2 contra 4 | 49% | 3.5 | 81% | 2.7 |
-| Guardaespaldas | 3 | 2 | 1 | 1 | nivel 3 contra 4 | 100% | 3.4 | 20% | 0.1 |
-| Sicario en moto | 3 | 3 | 1 | 1 | nivel 3 contra 4 | 97% | 3.7 | 34% | 0.6 |
-| Francotirador enemigo | 4 | 3 | 2 | 1 | nivel 4 contra 4 | 99% | 4.4 | 28% | 0.2 |
-| Mercenario rival | 4 | 5 | 2 | 1 | nivel 4 contra 4 | 84% | 5.1 | 62% | 1.3 |
-| Asesina de las sombras | 5 | 6 | 3 | 2 | nivel 5 contra 4 | 80% | 8.1 | 58% | 1.2 |
-| Todoterreno artillado | 5 | 5 | 3 | 1 | nivel 5 contra 4 | 88% | 5.4 | 50% | 1.0 |
-| Gigantón | 6 | — | 5 | 3 | nivel 6 contra 2 | 98% | 5.8 | 35% | 0.4 |
-| Comando de élite enemigo | 6 | 10 | 5 | 2 | nivel 6 contra 2 | 98% | 3.8 | 34% | 0.4 |
-| Lancha patrullera | 6 | — | 6 | 3 | nivel 6 contra 2 | 95% | 5.2 | 39% | 0.7 |
-| Exagente traidor (jefe) | 5 | — | 8 | 4 | nivel 5 contra 1 | 99% | 5.1 | 33% | 0.2 |
-| Jefe del cártel (jefe) | 7 | — | — | 7 | nivel 7 contra 1 | 93% | 6.5 | 51% | 0.8 |
-| General renegado (jefe) | 9 | — | — | 9 | nivel 9 contra 1 | 89% | 6.2 | 57% | 1.1 |
+| Esbirro armado | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 100% | 1.9 | 9% | 0.0 |
+| Guardia de seguridad | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 100% | 2.2 | 11% | 0.1 |
+| Pistolero del cártel | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 99% | 2.4 | 18% | 0.3 |
+| Perro de ataque | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 100% | 2.9 | 15% | 0.0 |
+| Miliciano | 2 | 3 | 1 | 1 | nivel 2 contra 4 | 66% | 3.9 | 75% | 2.2 |
+| Guardaespaldas | 3 | 2 | 1 | 1 | nivel 3 contra 4 | 100% | 3.2 | 18% | 0.0 |
+| Sicario en moto | 3 | 2 | 1 | 1 | nivel 3 contra 4 | 99% | 3.4 | 28% | 0.3 |
+| Francotirador enemigo | 4 | 3 | 1 | 1 | nivel 4 contra 4 | 100% | 4.1 | 25% | 0.1 |
+| Mercenario rival | 4 | 4 | 2 | 1 | nivel 4 contra 4 | 95% | 4.8 | 52% | 0.7 |
+| Asesina de las sombras | 5 | 5 | 3 | 1 | nivel 5 contra 4 | 93% | 8.0 | 48% | 0.6 |
+| Todoterreno artillado | 5 | 4 | 2 | 1 | nivel 5 contra 4 | 97% | 5.2 | 40% | 0.5 |
+| Gigantón | 6 | 9 | 4 | 2 | nivel 6 contra 2 | 100% | 5.4 | 29% | 0.1 |
+| Comando de élite enemigo | 6 | 9 | 4 | 2 | nivel 6 contra 2 | 100% | 3.6 | 29% | 0.2 |
+| Lancha patrullera | 6 | 10 | 5 | 2 | nivel 6 contra 2 | 99% | 4.9 | 32% | 0.3 |
+| Exagente traidor (jefe) | 5 | — | 8 | 4 | nivel 5 contra 1 | 100% | 6.3 | 34% | 0.2 |
+| Jefe del cártel (jefe) | 7 | — | — | 6 | nivel 7 contra 1 | 98% | 6.1 | 42% | 0.3 |
+| General renegado (jefe) | 9 | — | — | 8 | nivel 9 contra 1 | 97% | 5.8 | 47% | 0.5 |
+
+Desde la segunda versión, los operadores son héroes de acción como en Pulp: **4d6 quitando el menor** y **PV con CON al subir**; la simulación lo incluye y el exagente traidor subió a 115 PV para seguir siendo un jefe.
 
 «4 / 2 / 1 enemigos» es el nivel de equipo que gana al menos el 85 % de los combates. El helicóptero y los aliados no se miden.
 

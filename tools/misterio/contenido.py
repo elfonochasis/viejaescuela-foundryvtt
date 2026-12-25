@@ -35,10 +35,10 @@ AMB = {
                               {"key": "vol", "label": "Voluntad", "abbr": "VOL"}]},
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
-               "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6, "coberturaParcial": 4,
+               "ventajaExtrema": True, "descansoPV": "@nivel", "pxSesion": "1-3", "vendas": "1d4", "muerteAsaltos": 6, "coberturaParcial": 4,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
     "destacado": "vision",
-    "subsistemas": {"debilidades": True, "grupo": {"tipo": "sociedad", "recurso": "Prestigio de la Linterna", "abbr": "PRE", "baseNombre": "Sede"}, "trasfondosNombrados": ["Lo que vi", "Mi secreto", "Por qué sigo"]},
+    "subsistemas": {"debilidades": True, "grupo": {"tipo": "sociedad", "recurso": "Prestigio de la Linterna", "abbr": "PRE", "baseNombre": "Sede", "relleno": "manual"}, "trasfondosNombrados": ["Lo que vi", "Mi secreto", "Por qué sigo"]},
     "recursos": [
         {"key": "vision", "label": "Visión", "abbr": "VIS", "max": "1+floor(@nivel/3)", "reinicio": "sesion", "uso": "gasto", "barra": False,
          "nota": "Gasta 1 para que el Archivero te diga algo cierto sobre lo sobrenatural que tienes delante (qué es, qué quiere o qué lo daña) "

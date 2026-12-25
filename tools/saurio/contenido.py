@@ -36,10 +36,10 @@ AMB = {
                               {"key": "ali", "label": "Aliento", "abbr": "ALI"}]},
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 12, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "des", "critico": 20, "nivelMax": 10,
-               "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
+               "descansoPV": "max(1,@nivel+@mods.con)", "vendas": "1d4", "muerteAsaltos": 6,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
     "destacado": "furia",
-    "subsistemas": {"entorno": ["Hambre", "Sed", "Frío", "Calor", "Noche sin fuego"], "dadoUso": True, "bestiaCompanera": True, "criaturasEnormes": True, "grupo": {"tipo": "clan", "recurso": "Fuego del clan", "abbr": "FUE", "baseNombre": "Cueva"}, "trasfondosNombrados": ["Tótem", "Cicatriz", "Lo que temo"]},
+    "subsistemas": {"entorno": ["Hambre", "Sed", "Frío", "Calor", "Noche sin fuego"], "dadoUso": True, "bestiaCompanera": True, "criaturasEnormes": True, "grupo": {"tipo": "clan", "recurso": "Fuego del clan", "abbr": "FUE", "baseNombre": "Cueva", "relleno": "sesion"}, "trasfondosNombrados": ["Tótem", "Cicatriz", "Lo que temo"]},
     "recursos": [
         {"key": "furia", "label": "Furia", "abbr": "FUR", "max": "1+floor(@nivel/3)", "reinicio": "descanso", "uso": "ventaja", "barra": False,
          "nota": "Gasta 1 para tener ventaja en una tirada de ataque, de FUE o contra el miedo. Se recupera al descansar."},
@@ -309,7 +309,7 @@ TABLAS = [
 
 REGLAS = [
     ('El fuego del clan', FUENTE,
-     '<p>El grupo comparte el <strong>Fuego del clan</strong> (hoja de grupo): empieza con un punto por miembro. Se gasta 1 para que cualquiera repita una tirada en la que todo el clan se juega algo, o para que un miembro caído se levante con 1 PV. Se recupera un punto al volver a la cueva con comida o tras una gran caza.</p>'),
+     '<p>El grupo comparte el <strong>Fuego del clan</strong> (hoja de grupo): empieza con un punto por miembro. Se gasta 1 para que cualquiera repita una tirada en la que todo el clan se juega algo, o para que un miembro caído se levante con 1 PV. Al cerrar cada sesión, el fuego se aviva de nuevo: vuelve a un punto por miembro.</p>'),
     ("Fuego y sílex", FUENTE, "<p>El fuego es la mayor riqueza de la partida. Una brasa viva en un cuerno permite encender una hoguera en un turno; con pedernal y yesca hace falta un turno de exploración y no funciona bajo la lluvia.</p>"
      "<p>Las bestias que no sean grandes respetan el fuego: desventaja en su primer ataque contra quien empuñe una antorcha. Las criaturas grandes solo se enfurecen.</p>"),
     ("Hambre, sed y frío", FUENTE, "<p>La comida, el agua, las antorchas y la grasa usan <strong>dados de uso</strong>: tira el dado cuando se consuma (cada día o cada hora); con 1 o 2, baja un paso (d8 → d6 → d4). Con 1 o 2 en un d4, se acaba.</p>"

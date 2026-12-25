@@ -8,7 +8,7 @@ Modelo (el que aplica el sistema en Foundry):
 - Dado de munición: con 1-2 baja (d10 → d8 → d6 → d4 → vacío). Recargar es una acción; dos cargadores de repuesto.
 - Equipo: Asaltante (fusil de asalto en RF, Punta de lanza +1, chaleco antibalas), Pesado (ametralladora ligera en FA,
   Muro de carne +1 PV/nivel), Tirador (fusil de francotirador, apunta: ventaja, crítico 19-20) y Sanitario (subfusil en RF;
-  cura 1d6 + nivel con el botiquín, dado de uso d8). Sin Adrenalina: es margen a favor del equipo.
+  cura 1d6 + nivel con el botiquín, dado de uso d8). Atributos 4d6 quitando el menor (DES 16, CON 13-15) y PV con CON en cada nivel. Sin Adrenalina: es margen a favor del equipo.
 - Enemigos: usan su primer ataque; la granada (una vez por combate) en el primer asalto, sobre dos objetivos.
   Las explosiones permiten DES contra 13 para la mitad.
 - Jefes («Jefe:» en las notas): atacan dos veces por turno; uno solo de nivel N debe pedir un equipo de nivel N ± 1.
@@ -45,14 +45,14 @@ PROG = {c["nombre"]: c.get("prog") for c in C.CLASES}
 def pj(esp, L):
     f = PROG[esp][L - 1]
     if esp == "Asaltante":     # DES 15, chaleco antibalas (+2): DEF 13; fusil de asalto 1d10 / RF 2d10; Punta de lanza +1; dos granadas
-        return dict(nombre=esp, atq=f["atq"] + 1 + 1, def_=13, pv=10 + (L - 1) * 5.5, arma=dict(TT="1d10", RF="2d10", FA="3d10"), modo="RF", municion="d10", granadas=2)
+        return dict(nombre=esp, atq=f["atq"] + 2 + 1, def_=14, pv=11 + (L - 1) * 6.5, arma=dict(TT="1d10", RF="2d10", FA="3d10"), modo="RF", municion="d10", granadas=2)
     if esp == "Pesado":        # DES 12, CON 15, chaleco antibalas: DEF 13; ametralladora ligera FA 4d10; Muro de carne
-        return dict(nombre=esp, atq=f["atq"] + 1, def_=13, pv=11 + (L - 1) * 7.5, arma=dict(TT="1d10", RF="2d10", FA="4d10"), modo="FA", municion="d10",
+        return dict(nombre=esp, atq=f["atq"] + 1, def_=13, pv=12 + (L - 1) * 8.5, arma=dict(TT="1d10", RF="2d10", FA="4d10"), modo="FA", municion="d10",
                     controlado=L >= 3)
     if esp == "Tirador":       # DES 16, chaleco ligero: DEF 13; fusil de francotirador 1d12 (+1), Ojo de halcón +1, apunta (ventaja), crítico 19-20
-        return dict(nombre=esp, atq=f["atq"] + 2 + 1 + 1, def_=13, pv=8 + (L - 1) * 4.5, arma=dict(TT="1d12"), modo="TT", municion="d6", ventaja=1, critico=19)
+        return dict(nombre=esp, atq=f["atq"] + 2 + 1 + 1, def_=14, pv=9 + (L - 1) * 5.5, arma=dict(TT="1d12"), modo="TT", municion="d6", ventaja=1, critico=19)
     if esp == "Sanitario":     # DES 14, chaleco antibalas: DEF 14; subfusil 1d8 / RF 2d8; botiquín d8
-        return dict(nombre=esp, atq=f["atq"] + 1, def_=14, pv=8 + (L - 1) * 4.5, arma=dict(TT="1d8", RF="2d8", FA="3d8"), modo="RF", municion="d10", botiquin="d8", cura=L)
+        return dict(nombre=esp, atq=f["atq"] + 1, def_=14, pv=9 + (L - 1) * 5.5, arma=dict(TT="1d8", RF="2d8", FA="3d8"), modo="RF", municion="d10", botiquin="d8", cura=L)
     raise KeyError(esp)
 
 def peloton(L): return [pj(e, L) for e in ("Asaltante", "Pesado", "Tirador", "Sanitario")]

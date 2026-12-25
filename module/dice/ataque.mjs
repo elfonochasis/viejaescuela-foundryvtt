@@ -17,6 +17,7 @@ export function defensaDe(objetivo, { arma = null, amb = null } = {}) {
   if (arma?.system?.dificultadFija && arma.system.tipo === "dis") def = arma.system.dificultadFija;
   for (const st of objetivo.statuses ?? []) {
     if (st === "cobertura-parcial") def += amb?.reglas?.coberturaParcial ?? 4;
+    if (st === "en-carrera") def += amb?.reglas?.carreraDefensa ?? 2;
   }
   return def;
 }

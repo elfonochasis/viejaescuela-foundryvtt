@@ -7,7 +7,7 @@
 const CABECERAS_CON_RECURSO = new Set(["japon", "pulp", "cyber", "cosmo", "arrr", "zombies", "mascara"]);
 // Subsistemas que no son una mecánica propia en sí mismos
 const NO_FIRMA = new Set(["grupo", "trasfondosNombrados"]);
-const REGLAS_FIRMA = ["selectorFuego", "dadoMunicion", "localizacion", "letalidad", "sinNiveles", "conducir", "esquivar", "declaracionInversa", "efectosCriticoPifia", "insSumaSab"];
+const REGLAS_FIRMA = ["criticoDano", "carreraDefensa", "encasquillar", "pxSesion", "armasFuegoDificultad", "danoMinimo", "selectorFuego", "dadoMunicion", "localizacion", "letalidad", "sinNiveles", "conducir", "esquivar", "declaracionInversa", "efectosCriticoPifia", "insSumaSab"];
 
 /**
  * @param {object} a definición de la ambientación

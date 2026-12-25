@@ -845,3 +845,10 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-firma li.ok { background: color-mix(in srgb, #2f7d46 7%, transparent); }
 .ve-forja-firma li a { font-weight: 600; cursor: pointer; }
 .ve-forja-firma li .hint { display: block; margin-top: 2px; }
+
+/* Forja · perfil de género */
+.ve-forja-perfil { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: end; margin: 6px 0 14px; padding: 10px 12px; border: 1px dashed var(--ve-linea); border-radius: 6px; }
+.ve-forja-perfil label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.ve-forja-perfil .hint { grid-column: 1 / -1; margin: 0; }
+.ve-forja-perfil-efecto { grid-column: 1 / -1; margin: 0; min-height: 1.3em; font-weight: 600; }
+.ve-forja-perfil-efecto:empty { display: none; }

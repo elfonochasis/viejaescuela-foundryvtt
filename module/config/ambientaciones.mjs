@@ -1065,7 +1065,7 @@ export const AMBIENTACIONES_INTEGRADAS = {
    "herida-letal",
    "aturdido",
    "envenenado"
-  ],
+  , "en-carrera"],
   "subsistemas": {
    "infeccion": true,
    "localizacion": true,
@@ -3301,6 +3301,12 @@ export const ESTADOS = {
  "transformado": {
   "label": "Transformado",
   "mecanica": {}
+ },
+ "en-carrera": {
+  "label": "En carrera",
+  "mecanica": {
+   "def": 2
+  }
  },
  "cobertura-parcial": {
   "label": "Cobertura parcial",

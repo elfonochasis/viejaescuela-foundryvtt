@@ -17,7 +17,9 @@ export async function finDeSesion() {
       <table class="ve-tabla"><thead><tr><th></th><th>${escapar(amb.terminos?.pj ?? "Personaje")}</th><th>PX</th><th>+PX</th></tr></thead><tbody>${filas || `<tr><td colspan="4">No hay personajes con jugador.</td></tr>`}</tbody></table>
       <label class="ve-check"><input type="checkbox" name="sesion" checked> Reiniciar recursos y talentos «por sesión»</label>
       <label class="ve-check"><input type="checkbox" name="aventura"> La aventura ha terminado (reinicia recursos «por aventura»)</label>
-      <label class="ve-check"><input type="checkbox" name="grupos" checked> Rellenar reservas de grupo (Continues, Puntos de Alianza…)</label>`,
+      ${amb.subsistemas?.grupo?.relleno === "manual"
+        ? `<p class="hint">${escapar(amb.subsistemas.grupo.recurso ?? "La reserva del grupo")} se gana y se pierde jugando: no se rellena al cerrar la sesión.</p>`
+        : `<label class="ve-check"><input type="checkbox" name="grupos" checked> Rellenar reservas de grupo (Continues, Puntos de Alianza…)</label>`}`,
     buttons: [{ action: "ok", label: "Cerrar la sesión", default: true, callback: (e, b) => new foundry.applications.ux.FormDataExtended(b.form).object }, { action: "no", label: "Cancelar" }]
   });
   if (!res || res === "no") return;
@@ -39,7 +41,8 @@ export async function finDeSesion() {
     resumen.push(`<li><strong>${escapar(a.name)}</strong>: +${px + extraHeridas} PX${listo ? " — <em>¡puede subir de nivel!</em>" : ""}</li>`);
   }
   if (res.grupos) {
-    for (const g of game.actors.filter(x => x.type === "grupo")) {
+    // Las reservas que se ganan en la ficción (Prestigio, Moral, Favores…) no se rellenan solas
+    for (const g of amb.subsistemas?.grupo?.relleno === "manual" ? [] : game.actors.filter(x => x.type === "grupo")) {
       const max = g.system.reserva.max || g.system.miembros.length;
       await g.update({ "system.reserva.valor": max, "system.reserva.max": max });
       resumen.push(`<li>${escapar(g.name)}: ${escapar(g.system.etiquetaReserva)} a ${max}.</li>`);

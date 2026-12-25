@@ -34,10 +34,10 @@ AMB = {
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
                "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
-               "selectorFuego": True, "dadoMunicion": True, "encasquillar": 1, "coberturaParcial": 4, "carreraDefensa": 2,
+               "selectorFuego": True, "dadoMunicion": True, "encasquillar": 1, "coberturaParcial": 4, "carreraDefensa": 2, "criticoDano": "maxx2",
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
     "destacado": "agallas",
-    "subsistemas": {"grupo": {"tipo": "peloton", "recurso": "Moral del pelotón", "abbr": "MOR", "baseNombre": "Puesto de mando"}, "trasfondosNombrados": ["Unidad", "Carta de casa", "Lo que me llevo de la guerra"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},
+    "subsistemas": {"grupo": {"tipo": "peloton", "recurso": "Moral del pelotón", "abbr": "MOR", "baseNombre": "Puesto de mando", "relleno": "manual"}, "trasfondosNombrados": ["Unidad", "Carta de casa", "Lo que me llevo de la guerra"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},
     "recursos": [
         {"key": "agallas", "label": "Agallas", "abbr": "AGA", "max": "1+floor(@nivel/3)", "reinicio": "sesion", "uso": "repetir", "barra": False,
          "nota": "Gasta 1 para repetir una tirada tuya. Se recupera al empezar cada sesión."},
@@ -45,7 +45,7 @@ AMB = {
          "nota": "Lo que cuesta dar una orden que el pelotón cumple sin rechistar. Se recupera al descansar."}],
     # Estrés de combate: SAB contra la dificultad y estados de nerviosismo, pánico, bloqueo o shock
     "cordura": {"modo": "zombi", "perdida": "1d6", "permanente": 5},
-    "estados": ["incapacitado", "herido", "aturdido", "derribado", "sorprendido", "cobertura-parcial", "apuntando", "encasquillado", "sangrando",
+    "estados": ["en-carrera", "incapacitado", "herido", "aturdido", "derribado", "sorprendido", "cobertura-parcial", "apuntando", "encasquillado", "sangrando",
                 "nerviosismo-ligero", "nerviosismo-fuerte", "panico", "bloqueo", "shock", "sobrecargado"],
     "dinero": {"modo": "monedas", "formula": "2d6*5", "moneda": "cigarrillos",
                "divisas": "En el frente el dinero vale poco: se paga con tabaco, chocolate, medias de nailon, latas de carne y favores"},
@@ -261,7 +261,7 @@ BESTIARIO = [
         notas="Dos tripulantes: el piloto y el ametrallador. Si cae el piloto, la moto vuelca (2d6 a ambos)."),
     pnj("Oficial enemigo", 5, 24, 5, 14, [A("Subfusil (ráfaga)", "2d8"), A("Pistola", "1d8")], mov=10,
         notas="Sus soldados a la vista tienen +1 al ataque. Si cae, haz una prueba de moral (2d6: 7 o menos, se retiran)."),
-    pnj("Dotación de mortero", 5, 20, 5, 12, [A("Mortero", "3d6", notas="Área de 5 m, fuego indirecto a 50-500 m"), A("Fusil", "1d10")], mov=8,
+    pnj("Dotación de mortero", 5, 20, 5, 12, [A("Mortero", "2d6+1", notas="Área de 5 m, fuego indirecto a 50-500 m"), A("Fusil", "1d10")], mov=8,
         notas="Tres servidores. No puede disparar a menos de 50 m. Con un observador que os vea, su primer disparo tiene ventaja."),
     pnj("Soldado con lanzallamas", 5, 18, 5, 12, [A("Lanzallamas", "3d6", notas="Cono de 10 m; arde 1d6 por asalto")], mov=8,
         notas="Un crítico contra él hace estallar el depósito: 3d6 a todo lo que esté a 5 m.", cordura={"dificultad": 12, "perdida": "1d3"}),
@@ -330,7 +330,7 @@ REGLAS = [
     ("Cobertura y fuego", FUENTE,
      "<p><strong>Cobertura parcial</strong> (un muro bajo, un tronco, una esquina): +4 a la DEF contra ataques a distancia. <strong>Cobertura total</strong>: no se puede atacar a quien la tiene "
      "salvo con explosivos o fuego indirecto. <strong>En carrera</strong>: +2 a la DEF ese asalto. <strong>Apuntar</strong> (renunciar al movimiento) da ventaja.</p>"
-     "<p>El diálogo de ataque del sistema ya incluye cobertura, carrera y apuntar.</p>"),
+     "<p>En Foundry, los estados <em>Cobertura parcial</em> y <em>En carrera</em> suman su DEF solos (la carrera dura hasta tu siguiente turno), y un crítico ofrece el daño <strong>máximo ×2</strong>: las balas matan.</p>"),
     ("Selector de fuego y munición", FUENTE,
      "<p><strong>TT</strong>: un disparo. <strong>RF</strong>: ráfaga corta, −2 al ataque, más daño y se tira dos veces el dado de munición. <strong>FA</strong>: fuego automático, desventaja "
      "(salvo talento o bípode), mucho daño y el dado de munición baja un escalón directamente.</p>"

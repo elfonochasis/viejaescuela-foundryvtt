@@ -187,6 +187,7 @@
    "encasquillar": 1,
    "coberturaParcial": 4,
    "carreraDefensa": 2,
+   "criticoDano": "maxx2",
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
   },
   "destacado": "agallas",
@@ -195,7 +196,8 @@
     "tipo": "peloton",
     "recurso": "Moral del pelotón",
     "abbr": "MOR",
-    "baseNombre": "Puesto de mando"
+    "baseNombre": "Puesto de mando",
+    "relleno": "manual"
    },
    "trasfondosNombrados": [
     "Unidad",
@@ -235,6 +237,7 @@
    "permanente": 5
   },
   "estados": [
+   "en-carrera",
    "incapacitado",
    "herido",
    "aturdido",
@@ -6519,7 +6522,7 @@
       "ataques": [
        {
         "nombre": "Mortero",
-        "dano": "3d6",
+        "dano": "2d6+1",
         "bono": null,
         "notas": "Área de 5 m, fuego indirecto a 50-500 m"
        },
@@ -8800,7 +8803,7 @@
        "sort": 1000000,
        "text": {
         "format": 1,
-        "content": "<p><strong>Salud mental:</strong> SAB + estados alterados; cada golpe resta 1d6.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: Incapacitado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Encasquillado, Sangrando, Ligero nerviosismo, Fuerte nerviosismo, Pánico, Bloqueo, Shock total, Sobrecargado.</p>"
+        "content": "<p><strong>Salud mental:</strong> SAB + estados alterados; cada golpe resta 1d6.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: En carrera, Incapacitado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Encasquillado, Sangrando, Ligero nerviosismo, Fuerte nerviosismo, Pánico, Bloqueo, Shock total, Sobrecargado.</p>"
        }
       },
       {
@@ -8956,7 +8959,7 @@
        },
        "text": {
         "format": 1,
-        "content": "<p><strong>Cobertura parcial</strong> (un muro bajo, un tronco, una esquina): +4 a la DEF contra ataques a distancia. <strong>Cobertura total</strong>: no se puede atacar a quien la tiene salvo con explosivos o fuego indirecto. <strong>En carrera</strong>: +2 a la DEF ese asalto. <strong>Apuntar</strong> (renunciar al movimiento) da ventaja.</p><p>El diálogo de ataque del sistema ya incluye cobertura, carrera y apuntar.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+        "content": "<p><strong>Cobertura parcial</strong> (un muro bajo, un tronco, una esquina): +4 a la DEF contra ataques a distancia. <strong>Cobertura total</strong>: no se puede atacar a quien la tiene salvo con explosivos o fuego indirecto. <strong>En carrera</strong>: +2 a la DEF ese asalto. <strong>Apuntar</strong> (renunciar al movimiento) da ventaja.</p><p>En Foundry, los estados <em>Cobertura parcial</em> y <em>En carrera</em> suman su DEF solos (la carrera dura hasta tu siguiente turno), y un crítico ofrece el daño <strong>máximo ×2</strong>: las balas matan.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
        "sort": 100,
        "ownership": {

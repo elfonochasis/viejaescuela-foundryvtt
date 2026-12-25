@@ -237,6 +237,14 @@
 
         {{#if s_reglas}}
           <h3>Reglas {{> ve-forja-restablecer ruta="reglas,dinero,pnj"}}</h3>
+          {{#if editable}}
+          <div class="ve-forja-perfil">
+            <label>Perfil de género <select name="perfilGenero" data-calc="perfil"><option value="">— elige un punto de partida —</option>{{#each perfiles}}<option value="{{value}}" data-efecto="{{efecto}}">{{label}}</option>{{/each}}</select></label>
+            <button type="button" data-action="aplicarPerfil"><i class="fa-solid fa-wand-magic-sparkles"></i> Aplicar</button>
+            <p class="ve-forja-perfil-efecto" aria-live="polite"></p>
+            <p class="hint">Ajusta de golpe las reglas que más cambian la sensación de un género, igual que hacen los juegos incluidos. Solo toca palancas que el sistema aplica; se deshace con Ctrl+Z.</p>
+          </div>
+          {{/if}}
           <h4>Combate</h4>
           <div class="ve-forja-rejilla">
             <label class="col-2">Defensa <select name="reglas.defensaModo"><option value="mod" {{#if (ve-eq defensaModo "mod")}}selected{{/if}}>Base + DES + protección</option><option value="valor" {{#if (ve-eq defensaModo "valor")}}selected{{/if}}>Valor de DES</option></select></label>
@@ -248,6 +256,13 @@
             <label class="ve-check"><input type="checkbox" name="reglas.atq" {{#if R.atq}}checked{{/if}}> Bono de ataque (ATQ)</label>
             <label class="ve-check"><input type="checkbox" name="reglas.ins" {{#if R.ins}}checked{{/if}}> Instintos (INS)</label>
             <label class="ve-check col-2"><input type="checkbox" name="reglas.ventajaExtrema" {{#if R.ventajaExtrema}}checked{{/if}}> Ventaja y desventaja extremas (±2 dados)</label>
+            <label class="col-2">Crítico en el daño <select name="reglas.criticoDano">{{#each opcCriticoDano}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Cobertura parcial <input type="number" name="reglas.coberturaParcial" value="{{R.coberturaParcial}}" placeholder="+4" data-tooltip="DEF extra del estado Cobertura parcial"></label>
+            <label>Carrera <input type="number" name="reglas.carreraDefensa" value="{{R.carreraDefensa}}" placeholder="+2" data-tooltip="DEF extra del estado En carrera, hasta el siguiente turno"></label>
+            <label>Disparar sin saber <input type="number" name="reglas.armasFuegoDificultad" value="{{R.armasFuegoDificultad}}" placeholder="sin regla" data-tooltip="Dificultad para usar armas de fuego sin el talento o la competencia"></label>
+            <label>Daño mínimo <input type="number" name="reglas.danoMinimo" value="{{R.danoMinimo}}" placeholder="—"></label>
+            <label class="ve-check"><input type="checkbox" name="reglas.dadoMunicion" {{#if R.dadoMunicion}}checked{{/if}}> Dado de munición</label>
+            <label class="ve-check"><input type="checkbox" name="reglas.encasquillar" {{#if R.encasquillar}}checked{{/if}}> Encasquillar con un 1</label>
           </div>
           <h4>Salud</h4>
           <div class="ve-forja-rejilla">
@@ -262,9 +277,12 @@
           <div class="ve-forja-rejilla">
             <label>PX por nivel <input type="text" name="reglas.px" value="{{R.px}}" placeholder="10 · 7+@nivel"></label>
             <label>Nivel máximo <input type="number" name="reglas.nivelMax" value="{{R.nivelMax}}"></label>
+            <label>PX por sesión <input type="text" name="reglas.pxSesion" value="{{R.pxSesion}}" placeholder="0-3" data-tooltip="Rango que propone el cierre de sesión"></label>
+            <label class="ve-check"><input type="checkbox" name="reglas.sinNiveles" {{#if R.sinNiveles}}checked{{/if}}> Sin niveles</label>
           </div>
           <h4>Dinero</h4>
           <div class="ve-forja-rejilla">
+            <label class="col-2">Modelo <select name="dinero.modo">{{#each opcDinero}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
             <label>Dinero inicial <input type="text" name="dinero.formula" value="{{d.dinero.formula}}" placeholder="3d6*10"></label>
             <label>Moneda <input type="text" name="dinero.moneda" value="{{d.dinero.moneda}}" placeholder="mo"></label>
             <label class="col-2">Cambio <input type="text" name="dinero.divisas" value="{{d.dinero.divisas}}" placeholder="1 mo = 10 mp = 100 mc"></label>
@@ -319,6 +337,7 @@
           <div class="ve-forja-rejilla">
             <label class="col-2">Nombre de la reserva <input type="text" name="grupoF.recurso" value="{{grupoF.recurso}}" placeholder="Prestigio, Favores, Moral…" {{#unless editable}}disabled{{/unless}}></label>
             <label>Abreviatura <input type="text" name="grupoF.abbr" value="{{grupoF.abbr}}" maxlength="5" {{#unless editable}}disabled{{/unless}}></label>
+            <label class="col-2">Se recupera <select name="grupoF.relleno" {{#unless editable}}disabled{{/unless}}><option value="sesion" {{#unless grupoF.manual}}selected{{/unless}}>Entera al cerrar cada sesión (como los Continues)</option><option value="manual" {{#if grupoF.manual}}selected{{/if}}>Solo jugando: se gana y se pierde (reputación, moral)</option></select></label>
             <label>Nombre de la base <input type="text" name="grupoF.baseNombre" value="{{grupoF.baseNombre}}" placeholder="Sede, Cueva, Piso franco…" {{#unless editable}}disabled{{/unless}}></label>
           </div>
           <h4>Preguntas de la biografía <span class="hint">separadas por comas; aparecen en Trasfondos</span></h4>

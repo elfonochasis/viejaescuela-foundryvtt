@@ -44,7 +44,7 @@
    "rotuloPx": "Misiones"
   },
   "atributos": {
-   "metodo": "3d6x7",
+   "metodo": "4d6dlx6",
    "tabla": [
     [
      3,
@@ -164,7 +164,7 @@
   },
   "reglas": {
    "pvInicial": "dgMax+con",
-   "pvSubida": "dg",
+   "pvSubida": "dg+con",
    "defensa": {
     "modo": "mod",
     "base": 10
@@ -194,7 +194,8 @@
     "tipo": "equipo",
     "recurso": "Favores",
     "abbr": "FAV",
-    "baseNombre": "Piso franco"
+    "baseNombre": "Piso franco",
+    "relleno": "manual"
    },
    "trasfondosNombrados": [
     "Indicativo",
@@ -233,6 +234,7 @@
    "modo": "ninguno"
   },
   "estados": [
+   "en-carrera",
    "incapacitado",
    "estabilizado",
    "herido",
@@ -6823,8 +6825,8 @@
      "system": {
       "nivel": 5,
       "pv": {
-       "valor": 90,
-       "max": 90,
+       "valor": 115,
+       "max": 115,
        "formula": ""
       },
       "def": 16,
@@ -8937,7 +8939,7 @@
        "sort": 600000,
        "text": {
         "format": 1,
-        "content": "<h2>Atributos</h2>\n<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>3d6 × 7, quedarse 6</strong>. Cada valor da un modificador:</p>\n<table><thead><tr><th>Valor</th><th>Modificador</th></tr></thead><tbody><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></tbody></table>\n<h2>Quién es</h2><p>Cada Operador se define por: <strong>Origen</strong>, <strong>Especialidad</strong> (principal: marca el dado de golpe y la tabla de progresión).</p>\n<p>Su tabla de progresión marca, nivel a nivel: Ataque (ATQ), Instintos (INS), Red (RED).</p>\n<h2>Puntos de vida</h2>\n<p>Al empezar, un Operador tiene el máximo de su dado de golpe más su modificador de CON. Al subir de nivel, tira su dado de golpe.</p>\n<p>El nivel máximo es <strong>10</strong>; para subir hacen falta 10 PX por nivel.</p>"
+        "content": "<h2>Atributos</h2>\n<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>4d6 (−menor) × 6</strong>. Cada valor da un modificador:</p>\n<table><thead><tr><th>Valor</th><th>Modificador</th></tr></thead><tbody><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></tbody></table>\n<h2>Quién es</h2><p>Cada Operador se define por: <strong>Origen</strong>, <strong>Especialidad</strong> (principal: marca el dado de golpe y la tabla de progresión).</p>\n<p>Su tabla de progresión marca, nivel a nivel: Ataque (ATQ), Instintos (INS), Red (RED).</p>\n<h2>Puntos de vida</h2>\n<p>Al empezar, un Operador tiene el máximo de su dado de golpe más su modificador de CON. Al subir de nivel, tira su dado de golpe y suma su modificador de CON.</p>\n<p>El nivel máximo es <strong>10</strong>; para subir hacen falta 10 PX por nivel.</p>"
        }
       },
       {
@@ -8973,7 +8975,7 @@
        "sort": 1000000,
        "text": {
         "format": 1,
-        "content": "<p><strong>Salud mental:</strong> Sin salud mental.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: Incapacitado, Estabilizado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Sangrando, Cegado, Envenenado, Sobrecargado.</p>"
+        "content": "<p><strong>Salud mental:</strong> Sin salud mental.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: En carrera, Incapacitado, Estabilizado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Sangrando, Cegado, Envenenado, Sobrecargado.</p>"
        }
       },
       {
@@ -9008,7 +9010,7 @@
         "level": 1
        },
        "text": {
-        "content": "<h2>Viejo Comando</h2><p><em>Acción de los 80 y 90</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Radar</strong>: Oler una emboscada, ver el reflejo de una mira, contar guardias, leer una sala de un vistazo, notar que te siguen</li><li><strong>Labia</strong>: Negociar el precio, intimidar, interrogar, mentir con cara de póquer, conseguir un contacto o un favor, regatear con traficantes</li><li><strong>Cacharreo</strong>: Forzar cerraduras y alarmas, reparar motores y armas, puentear un coche, montar o desactivar explosivos, electrónica</li><li><strong>Inteligencia</strong>: Planos y mapas, idiomas, informes y expedientes, química, saber de armas y vehículos, primeros auxilios, investigar al objetivo</li><li><strong>Encubierto</strong>: Entrar sin que te vean, camuflarse, seguir a alguien, disfrazarse, falsificar papeles, pasar una frontera</li><li><strong>Terreno</strong>: Selva, desierto, nieve y alcantarillas, orientarse, rastrear, saltar en paracaídas, bucear, aguantar sin dormir ni comer</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Pan comido</td><td>11+</td></tr><tr><td>Con el reloj en contra</td><td>14+</td></tr><tr><td>Solo en las películas</td><td>17+</td></tr><tr><td>Ni en las películas</td><td>20+</td></tr></table>",
+        "content": "<h2>Viejo Comando</h2><p><em>Acción de los 80 y 90</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) seis veces.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Radar</strong>: Oler una emboscada, ver el reflejo de una mira, contar guardias, leer una sala de un vistazo, notar que te siguen</li><li><strong>Labia</strong>: Negociar el precio, intimidar, interrogar, mentir con cara de póquer, conseguir un contacto o un favor, regatear con traficantes</li><li><strong>Cacharreo</strong>: Forzar cerraduras y alarmas, reparar motores y armas, puentear un coche, montar o desactivar explosivos, electrónica</li><li><strong>Inteligencia</strong>: Planos y mapas, idiomas, informes y expedientes, química, saber de armas y vehículos, primeros auxilios, investigar al objetivo</li><li><strong>Encubierto</strong>: Entrar sin que te vean, camuflarse, seguir a alguien, disfrazarse, falsificar papeles, pasar una frontera</li><li><strong>Terreno</strong>: Selva, desierto, nieve y alcantarillas, orientarse, rastrear, saltar en paracaídas, bucear, aguantar sin dormir ni comer</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Pan comido</td><td>11+</td></tr><tr><td>Con el reloj en contra</td><td>14+</td></tr><tr><td>Solo en las películas</td><td>17+</td></tr><tr><td>Ni en las películas</td><td>20+</td></tr></table>",
         "format": 1
        },
        "sort": 0,
@@ -9237,7 +9239,7 @@
        },
        "text": {
         "format": 1,
-        "content": "<p>Cobertura parcial: +4 a la DEF. Correr da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. Una cobertura sólida (hormigón, un motor) protege de las explosiones; una de madera o de chapa, no.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
+        "content": "<p>Cobertura parcial: +4 a la DEF. Correr (estado <em>En carrera</em>) da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. Una cobertura sólida (hormigón, un motor) protege de las explosiones; una de madera o de chapa, no.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
        "sort": 500,
        "ownership": {
