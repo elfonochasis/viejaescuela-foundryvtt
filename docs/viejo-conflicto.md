@@ -13,6 +13,8 @@ Ambientación de **la Segunda Guerra Mundial** para Vieja Escuela, hecha con la 
 
 El tema visual y los iconos viajan con el sistema.
 
+El libro completo en PDF (`ambientaciones-forja/viejo-conflicto/viejo-conflicto.pdf`) se genera con **Forja → Exportar → Libro en PDF** o con `node tools/pdf_ambientacion.mjs ambientaciones-forja/viejo-conflicto/viejo-conflicto.json`.
+
 ## Qué trae
 
 - **Tema propio, «Cartel de los años 40»**: papel crema con trama de imprenta y pliegue, rojo y azul marino; retrato en un sol de rayos, banderín con la especialidad, **placa de identificación** de acero estampado con vida, defensa, nivel y servicio, y **galones** que cuentan el nivel. Estadísticas como cartillas, recursos como cartuchos de latón, barra lateral azul con banderín rojo y tarjetas de chat como partes impresos. Letras Bebas Neue, Barlow Condensed y Libre Franklin.

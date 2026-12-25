@@ -78,6 +78,11 @@ def main():
         "const a = JSON.parse(fs.readFileSync(0, 'utf8')); const id = ('diario' + a.id.replace(/[^a-zA-Z0-9]/g, '') + '0000000000000000').slice(0, 16);"
         "process.stdout.write(JSON.stringify(documentoDiario(a, { id })));"], input=json.dumps(definicion), capture_output=True, text=True, cwd=gen.SYS, check=True).stdout)
     ref = next(c for c in compendios if c["sufijo"] == "referencia")
+    # Páginas de reglas propias (REGLAS): build_setting solo mete la referencia automática en las ambientaciones no extendidas
+    if getattr(C, "REGLAS", None):
+        reglas = limpiar(gen.reglas_journal(C))
+        reglas["name"] = f"{definicion['corto']} · Reglas de la ambientación"
+        ref["documentos"] = [d for d in ref["documentos"] if d.get("_id") != reglas["_id"]] + [reglas]
     ref["documentos"] = [doc] + [d for d in ref["documentos"] if d.get("_id") != doc["_id"]]
     paquete = {"formato": "vieja-escuela-ambientacion", "version": 2, "sistema": json.load(open(f"{gen.SYS}/system.json"))["version"],
                "exportado": "2026-12-25T00:00:00.000Z", "ambientacion": definicion, "compendios": compendios}

@@ -101,6 +101,20 @@ const manifiesto = JSON.parse(await readFile(path.join(tmp, MOD, "module.json"),
 assert.equal(manifiesto.id, MOD);
 console.log(`✔ exportarModulo: ${MOD}.zip (${(zip.length / 1024).toFixed(0)} KB)`);
 
+// ---------- 2b. Libro en PDF desde la Forja ----------
+globalThis.getComputedStyle = () => ({ getPropertyValue: (k) => ({ "--ve-acento": "#a3261b", "--ve-acento-2": "#263f63", "--ve-tinta": "#1b2130", "--ve-papel": "#ece3cc" })[k] ?? "" });
+globalThis.fetch = async (url) => ({ ok: true, text: async () => readFile(path.join(RAIZ, String(url).replace(/^\/?systems\/vieja-escuela\//, "")), "utf8") });
+ultimoBlob = null;
+await P.exportarPdf(ID);
+const pdf = Buffer.from(await ultimoBlob.arrayBuffer());
+assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+const pdfTmp = path.join(await mkdtemp(path.join(tmpdir(), "pdf-")), "libro.pdf");
+await writeFile(pdfTmp, pdf);
+const paginas = Number(/Pages:\s+(\d+)/.exec(execFileSync("pdfinfo", [pdfTmp]).toString())?.[1]);
+const texto = execFileSync("pdftotext", [pdfTmp, "-"]).toString();
+for (const doc of paquete.compendios.filter(c => c.type === "Actor").flatMap(c => c.documentos)) assert.ok(texto.includes(doc.name), `falta ${doc.name} en el PDF`);
+console.log(`✔ exportarPdf: ${paginas} páginas, ${(pdf.length / 1024).toFixed(0)} KB, con todo el bestiario`);
+
 // ---------- 3. Mundo limpio con el módulo activo ----------
 mundoNuevo();
 const ganchos = {};

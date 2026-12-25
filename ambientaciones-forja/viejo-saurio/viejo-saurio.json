@@ -8410,6 +8410,234 @@
        "ambientacion": "saurio"
       }
      }
+    },
+    {
+     "_id": "Y51Ae5Jxg6Jr8427",
+     "_key": "!journal!Y51Ae5Jxg6Jr8427",
+     "name": "Viejo Saurio · Reglas de la ambientación",
+     "pages": [
+      {
+       "_id": "sO659V3wulRCbD06",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.sO659V3wulRCbD06",
+       "name": "Fuego y sílex",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>El fuego es la mayor riqueza de la partida. Una brasa viva en un cuerno permite encender una hoguera en un turno; con pedernal y yesca hace falta un turno de exploración y no funciona bajo la lluvia.</p><p>Las bestias que no sean grandes respetan el fuego: desventaja en su primer ataque contra quien empuñe una antorcha. Las criaturas grandes solo se enfurecen.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "Zn3yn8b7uDR9D2FG",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.Zn3yn8b7uDR9D2FG",
+       "name": "Hambre, sed y frío",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>La comida, el agua, las antorchas y la grasa usan <strong>dados de uso</strong>: tira el dado cuando se consuma (cada día o cada hora); con 1 o 2, baja un paso (d8 → d6 → d4). Con 1 o 2 en un d4, se acaba.</p><p>Un día sin comer o sin agua: prueba de CON contra 12 o desventaja en todo hasta comer y descansar. Dos días seguidos: 1d4 de daño por día.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 100,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "FvGu4ZX9BMhK4kc3",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.FvGu4ZX9BMhK4kc3",
+       "name": "Trueque",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>No hay monedas. Los precios están en <strong>colmillos</strong>, una medida de valor para comparar: una comida vale 1, una buena piel 5, un huevo de saurio 10 y un colmillo de tirano 20. Cada tribu valora las cosas a su manera.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 200,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "aUy8yotMhIihgSCn",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.aUy8yotMhIihgSCn",
+       "name": "La bestia compañera",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>El talento <em>Vínculo salvaje</em> da al Amigo de bestias una compañera del Bestiario (sección Compañeras). Usa el nivel de su Amigo de bestias y sube con él según su nota.</p><p>Actúa en el turno de su Amigo de bestias, entiende órdenes simples (ataca, quieto, ven, busca) y nunca abandona a su Amigo salvo que este caiga. Si llega a 0 PV queda fuera de combate, no muerta, salvo que alguien la remate.</p><p>Otros Salvajes pueden ganarse a una bestia con tiempo, comida y una prueba de Clan contra 14 + su nivel, pero sin las ventajas del talento.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 300,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "m1Isz4dIynVxR5jX",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.m1Isz4dIynVxR5jX",
+       "name": "Pavor ante lo gigante",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Las criaturas con <em>Pavor</em> en su nota piden una prueba de SAB la primera vez que se las ve de cerca. Si se falla, se pierde la SAB indicada (temporal) y se sufre Miedo un asalto. Con un 6 en el dado de pérdida, 1 punto es permanente.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 400,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "YEinZsoMvyTwUuWo",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.YEinZsoMvyTwUuWo",
+       "name": "Criaturas enormes",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Los ataques marcados como «todos los adyacentes» golpean a cada criatura junto a la bestia con una sola tirada. Contra una criatura enorme, trepar por su lomo (DES contra 14) permite atacar con ventaja a su cuello o sus ojos.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 500,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "YrX6mpSlZR1U2sxc",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.YrX6mpSlZR1U2sxc",
+       "name": "Cazar y despiezar",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Una caza con éxito da comida y materiales: tira en la tabla <em>Botín de la presa</em>. Las criaturas grandes dan el doble; las enormes, para toda una tribu.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 600,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "kQoCVtadU3qm4kgM",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.kQoCVtadU3qm4kgM",
+       "name": "Balance del bestiario",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Un encuentro <strong>estándar</strong> para cuatro Salvajes de nivel N son unas cuatro criaturas de nivel N, o dos de nivel N+2. Una criatura sola de nivel N+2 a N+5 es un encuentro <strong>de jefe</strong>: la partida suele ganar, pero alguien puede caer.</p><p>Las cifras se han ajustado con simulaciones de miles de combates; el informe completo está en el repositorio del sistema.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 700,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      }
+     ],
+     "flags": {
+      "vieja-escuela": {
+       "ambientacion": "saurio"
+      }
+     }
     }
    ]
   }

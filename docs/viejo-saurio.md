@@ -17,6 +17,8 @@ Hay dos formas, las dos en `ambientaciones-forja/viejo-saurio/`:
 
 Los iconos (`icons/saurio/`) y el emblema viajan con el sistema, así que hace falta una versión del sistema que los incluya.
 
+El libro completo en PDF (`ambientaciones-forja/viejo-saurio/viejo-saurio.pdf`) se genera con **Forja → Exportar → Libro en PDF** o con `node tools/pdf_ambientacion.mjs ambientaciones-forja/viejo-saurio/viejo-saurio.json`.
+
 ## Qué trae
 
 - **Aspecto**: tema propio, **Pintura rupestre**: pared de arenisca, ocre rojo y carbón; cabecera con el nombre del juego, mano en negativo tras el retrato, muescas de nivel y estadísticas en cantos rodados; barra lateral de basalto con iconos propios en cada pestaña y tarjetas de chat como lajas de piedra. La experiencia se llama *Hazañas*.

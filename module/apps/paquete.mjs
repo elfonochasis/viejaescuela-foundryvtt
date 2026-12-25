@@ -11,6 +11,7 @@ import { todas, obtener, invalidarCache, ambientacionDePack } from "../config/re
 import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
 import { documentoDiario } from "../config/diario.mjs";
+import { pdfAmbientacion } from "../config/pdf.mjs";
 
 export const FORMATO = "vieja-escuela-ambientacion";
 const CC = () => foundry.documents.collections.CompendiumCollection;
@@ -66,6 +67,33 @@ export function incluirDiario(paquete, a) {
   if (!ref) paquete.compendios.push(ref = { sufijo: "referencia", label: `${a.corto || a.nombre} · Referencia`, type: "JournalEntry", documentos: [] });
   ref.documentos = [doc, ...ref.documentos.filter(d => d._id !== doc._id && !d.flags?.[SYSTEM_ID]?.diario)];
   return paquete;
+}
+
+/**
+ * Libro en PDF con todos los detalles de la ambientación. Usa sus compendios de mundo; si no tiene (juegos incluidos
+ * o clones que aún comparten los del juego base), los del sistema de su juego base.
+ */
+export async function exportarPdf(id) {
+  const a = obtener(id);
+  ui.notifications.info(`Preparando el libro de «${a.corto || a.nombre}»…`);
+  const paquete = await crearPaquete(id);
+  if (!paquete.compendios.some(c => c.type !== "JournalEntry")) {
+    const origen = a.integrada !== false && !a.externa ? id : a.base;
+    for (const pack of game.packs.filter(p => p.metadata.packageType === "system" && origen && ambientacionDePack(p) === origen)) {
+      paquete.compendios.push({ sufijo: sufijo(pack, origen), label: pack.metadata.label, type: pack.metadata.type, documentos: await documentosDe(pack) });
+    }
+  }
+  // Colores reales del tema, con los retoques de la Forja ya aplicados
+  const muestra = Object.assign(document.createElement("div"), { className: `vieja-escuela ve-hoja ve-tema-${a.tema} ve-amb-${a.id}`, hidden: true });
+  document.body.append(muestra);
+  const cs = getComputedStyle(muestra), v = (k) => cs.getPropertyValue(k).trim();
+  const colores = { acento: v("--ve-acento"), acento2: v("--ve-acento-2"), tinta: v("--ve-tinta"), papel: v("--ve-papel") };
+  muestra.remove();
+  let emblemaSvg = "";
+  const ruta = a.emblema || `systems/${SYSTEM_ID}/icons/emblemas/${a.integrada !== false && !a.externa ? a.id : a.base}.svg`;  // si no existe, portada sin emblema
+  if (/\.svg$/i.test(ruta)) emblemaSvg = await fetch(ruta.startsWith("/") || /^https?:/.test(ruta) ? ruta : `/${ruta}`).then(r => (r.ok ? r.text() : "")).catch(() => "");
+  const bytes = await pdfAmbientacion(paquete, { colores, emblemaSvg, fecha: new Date().toLocaleDateString() });
+  descargar(bytes, `${slug(a.corto || a.nombre) || id}.pdf`, "application/pdf");
 }
 
 export async function exportarDefinicion(id) {

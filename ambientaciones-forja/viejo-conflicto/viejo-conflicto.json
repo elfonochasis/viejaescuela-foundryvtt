@@ -8857,6 +8857,261 @@
        "ambientacion": "conflicto"
       }
      }
+    },
+    {
+     "_id": "19bngj7VlKIjnLkS",
+     "_key": "!journal!19bngj7VlKIjnLkS",
+     "name": "Viejo Conflicto · Reglas de la ambientación",
+     "pages": [
+      {
+       "_id": "9dMJYtwDOsY4hbDu",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.9dMJYtwDOsY4hbDu",
+       "name": "Cobertura y fuego",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p><strong>Cobertura parcial</strong> (un muro bajo, un tronco, una esquina): +4 a la DEF contra ataques a distancia. <strong>Cobertura total</strong>: no se puede atacar a quien la tiene salvo con explosivos o fuego indirecto. <strong>En carrera</strong>: +2 a la DEF ese asalto. <strong>Apuntar</strong> (renunciar al movimiento) da ventaja.</p><p>El diálogo de ataque del sistema ya incluye cobertura, carrera y apuntar.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "aZjDwqpidxJsUjKM",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.aZjDwqpidxJsUjKM",
+       "name": "Selector de fuego y munición",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p><strong>TT</strong>: un disparo. <strong>RF</strong>: ráfaga corta, −2 al ataque, más daño y se tira dos veces el dado de munición. <strong>FA</strong>: fuego automático, desventaja (salvo talento o bípode), mucho daño y el dado de munición baja un escalón directamente.</p><p>Tras cada disparo se tira el <strong>dado de munición</strong>: con 1-2 baja un escalón (d10 → d8 → d6 → d4 → vacío). Recargar un cargador lleno es una acción. Con un 1 natural en el ataque, el arma se encasquilla.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 100,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "YdUBMZ7PcPpOL5Kj",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.YdUBMZ7PcPpOL5Kj",
+       "name": "Supresión",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Cualquier arma automática puede hacer <strong>fuego de supresión</strong> en lugar de atacar: baja el dado de munición y cada enemigo en una zona de 10 m hace una prueba de INS contra 10 + nivel del tirador o no puede atacar ni moverse salvo para cubrirse hasta el siguiente turno del tirador. El Ametrallador lo hace mejor (talento).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 200,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "0Tu3HeXzfZCxuCf1",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.0Tu3HeXzfZCxuCf1",
+       "name": "Granadas y explosivos",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Las explosiones afectan a un área (normalmente 5 m). Cada criatura en ella prueba DES contra 13: si la supera, sufre la mitad. <strong>Cuerpo a tierra</strong> (reacción) reduce el daño a la mitad a cambio de quedar derribado.</p><p>Las cargas de demolición hacen 4d6 a estructuras y vehículos; un puente pequeño aguanta unos 20 puntos; uno de piedra, el doble.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 300,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "JFBRrLjnwiSQQvDS",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.JFBRrLjnwiSQQvDS",
+       "name": "Blindados",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Semiorugas y tanques solo sufren daño por armas antitanque, explosivos y críticos. Las armas ligeras no los dañan, pero sí pueden obligar a la tripulación a cerrar escotillas (desventaja en sus ataques). Atacar por la espalda o desde arriba, o un crítico con un lanzacohetes, inmoviliza las orugas.</p><p>Un tanque no es un enemigo más: es un obstáculo. Minas, artillería, un puente volado o simplemente esconderse son soluciones tan buenas como pelear.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 400,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "Bo4umVAxVYsoSRKE",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.Bo4umVAxVYsoSRKE",
+       "name": "Estrés de combate",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Bombardeos, compañeros caídos, un tanque que surge de la niebla: el Mando pide una <strong>prueba de estrés</strong> (SAB contra la dificultad indicada). Si se falla, se sufre la pérdida indicada y, según cuánto, se pasa a <strong>Nerviosismo ligero</strong>, <strong>Nerviosismo fuerte</strong>, <strong>Pánico</strong>, <strong>Bloqueo</strong> o <strong>Shock</strong> (estados de la ficha). Un cigarrillo, una orden del Oficial o una Arenga ayudan a recuperarse.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 500,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "b0nkRw5ZHw16SX5i",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.b0nkRw5ZHw16SX5i",
+       "name": "Heridas y evacuación",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>A 0 PV se cae agonizando: sin atención, se muere al cabo de 6 asaltos. Un Sanitario estabiliza sin tirar; cualquiera puede intentarlo con Instrucción contra 14. Quien cae y se recupera queda <strong>Herido</strong> hasta un descanso largo. Las heridas graves se arrastran: el Mando puede pedir una secuela (pestaña Secuelas).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 600,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "90KPJdF7cvi9TfKx",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.90KPJdF7cvi9TfKx",
+       "name": "Misiones y servicio",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Cada misión tiene un <strong>objetivo</strong>, un <strong>plazo</strong> y una <strong>complicación</strong> (tablas). Los PX se llaman <em>Servicio</em>: se ganan por cumplir objetivos, por sacar a todos con vida y por las buenas ideas, no por cada enemigo abatido.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 700,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
+       "_id": "sXpwfPXVY5DH4zTZ",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.sXpwfPXVY5DH4zTZ",
+       "name": "Balance del bestiario",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>Un encuentro <strong>justo</strong> para cuatro soldados de nivel N son unos cuatro enemigos de nivel N, o dos de nivel N+2. Un enemigo solo de nivel N+2 a N+5 es un encuentro duro. Los blindados y el caza no se miden así: son obstáculos que exigen armas antitanque o un plan. Las cifras se comprobaron con simulaciones (tools/conflicto/simular.py).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 800,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      }
+     ],
+     "flags": {
+      "vieja-escuela": {
+       "ambientacion": "conflicto"
+      }
+     }
     }
    ]
   }

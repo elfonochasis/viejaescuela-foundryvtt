@@ -9,7 +9,7 @@ import { paginasReglas, documentoDiario } from "../config/diario.mjs";
 import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 export { contraste } from "./forja-vista.mjs";
 import {
-  guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo,
+  guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, exportarPdf, importarArchivo,
   packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable
 } from "./paquete.mjs";
 
@@ -124,7 +124,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     actions: {
       elegir: ForjaAmbientaciones.#elegir, seccion: ForjaAmbientaciones.#seccion,
       nueva: ForjaAmbientaciones.#nueva, clonar: ForjaAmbientaciones.#clonar, importar: ForjaAmbientaciones.#importar,
-      exportarJson: ForjaAmbientaciones.#exportarJson, exportarPaquete: ForjaAmbientaciones.#exportarPaquete, exportarModulo: ForjaAmbientaciones.#exportarModulo,
+      exportarJson: ForjaAmbientaciones.#exportarJson, exportarPaquete: ForjaAmbientaciones.#exportarPaquete, exportarModulo: ForjaAmbientaciones.#exportarModulo, exportarPdf: ForjaAmbientaciones.#exportarPdf,
       eliminar: ForjaAmbientaciones.#eliminar, activar: ForjaAmbientaciones.#activar, descartar: ForjaAmbientaciones.#descartar,
       fila: ForjaAmbientaciones.#fila, quitarFila: ForjaAmbientaciones.#quitarFila, subirFila: ForjaAmbientaciones.#subirFila,
       copiarRecurso: ForjaAmbientaciones.#copiarRecurso, restablecer: ForjaAmbientaciones.#restablecer,
@@ -857,6 +857,10 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   static async #exportarJson() { await this._antesDeExportar(); await exportarDefinicion(this.seleccion); }
   static async #exportarPaquete() { await this._antesDeExportar(); await exportarPaquete(this.seleccion); }
+  static async #exportarPdf() {
+    await this._antesDeExportar();
+    try { await exportarPdf(this.seleccion); } catch (err) { console.error(err); ui.notifications.error(`No se pudo crear el PDF: ${err.message}`); }
+  }
   static async #exportarModulo() {
     await this._antesDeExportar();
     const { errores } = validarAmbientacion(this.seleccionada);

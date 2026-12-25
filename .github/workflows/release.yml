@@ -109,7 +109,7 @@ jobs:
         run: |
           gh release create "v${{ steps.version.outputs.version }}" \
             vieja-escuela.zip system.json \
-            ambientaciones-forja/*/*.json ambientaciones-forja/*/*.zip \
+            ambientaciones-forja/*/*.json ambientaciones-forja/*/*.zip ambientaciones-forja/*/*.pdf \
             --title "Vieja Escuela v${{ steps.version.outputs.version }}" \
             --notes-file NOTAS.md \
             --target "${GITHUB_SHA}"
