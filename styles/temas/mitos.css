@@ -16,8 +16,7 @@
 .ve-tema-mitos .ve-nav-item.active::after { display: none; }
 .ve-tema-mitos .ve-stat { border: 1px solid var(--ve-tinta); background: rgba(255,255,255,.25); }
 .ve-tema-mitos .ve-stat dt { font-family: var(--ve-fuente-texto); }
-.ve-tema-mitos .ve-carta { background: #f2ecdd; border: none; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
-.ve-tema-mitos .ve-carta h4 { font-weight: 700; }
+.ve-tema-mitos .ve-item-cuerpo { background: #f2ecdd; border: none; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .ve-tema-mitos .ve-estado-mental { font-family: var(--ve-fuente-texto); color: var(--ve-acento); border-color: var(--ve-acento); }
 .cab-mitos { padding: 16px 18px 12px !important; display: block !important; }
 .cab-mitos .cab-expediente { display: flex; gap: 14px; align-items: center; position: relative; background: #efe7d2; padding: 12px 14px; box-shadow: 0 2px 5px rgba(0,0,0,.25); }

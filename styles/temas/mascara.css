@@ -13,7 +13,7 @@
 .ve-tema-mascara .ve-nav-item.active { background: var(--ve-amarillo); color: var(--ve-tinta); border-top: 3px solid var(--ve-tinta); border-bottom: 3px solid var(--ve-tinta); }
 .ve-tema-mascara .ve-nav-item.active::after { display: none; }
 .ve-tema-mascara .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 50%/40%; background: #fff; }
-.ve-tema-mascara .ve-carta { background: #fff; border: 2px solid var(--ve-tinta); border-radius: 16px; position: relative; }
+.ve-tema-mascara .ve-item-cuerpo { background: #fff; border: 2px solid var(--ve-tinta); border-radius: 16px; position: relative; }
 .ve-tema-mascara button { border-width: 2px; box-shadow: 2px 2px 0 var(--ve-tinta); }
 .ve-tema-mascara button:hover { background: var(--ve-acento); color: #fff; border-color: var(--ve-tinta); }
 .cab-mascara { padding: 0 !important; display: block !important; }

@@ -17,10 +17,10 @@
 .ve-tema-cyber .ve-nav-item.active { background: rgba(255,43,214,.12); color: var(--ve-acento); }
 .ve-tema-cyber .ve-nav-item.active::after { background: var(--ve-acento); box-shadow: 0 0 10px var(--ve-acento); }
 .ve-tema-cyber .ve-stat { border-color: rgba(25,240,255,.35); background: rgba(25,240,255,.05); position: relative; }
-.ve-tema-cyber .ve-stat::after, .ve-tema-cyber .ve-carta::after, .ve-tarjeta.ve-tema-cyber::after { content: ""; position: absolute; top: -1px; right: -1px; width: 10px; height: 10px; background: linear-gradient(225deg, var(--ve-acento) 50%, transparent 50%); }
+.ve-tema-cyber .ve-stat::after, .ve-tema-cyber .ve-item-cuerpo::after, .ve-tarjeta.ve-tema-cyber::after { content: ""; position: absolute; top: -1px; right: -1px; width: 10px; height: 10px; background: linear-gradient(225deg, var(--ve-acento) 50%, transparent 50%); }
 .ve-tema-cyber .ve-stat dd { color: var(--ve-acido); font-size: 26px; }
 .ve-tema-cyber .ve-mod { color: var(--ve-acento); font-size: 22px; }
-.ve-tema-cyber .ve-carta { background: rgba(255,255,255,.02); border: 1px solid rgba(25,240,255,.25); position: relative; }
+.ve-tema-cyber .ve-item-cuerpo { background: rgba(255,255,255,.02); border: 1px solid rgba(25,240,255,.25); position: relative; }
 .ve-tema-cyber button { color: var(--ve-acento-2); border-color: rgba(25,240,255,.45); border-left: 3px solid var(--ve-acento-2); }
 .ve-tema-cyber button:hover { background: var(--ve-acento-2); color: #000; }
 .ve-tema-cyber .ve-pip, .ve-tema-cyber .ve-pips i { border-radius: 0; border-color: var(--ve-acento-2); }

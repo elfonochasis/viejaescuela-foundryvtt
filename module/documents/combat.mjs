@@ -1,4 +1,4 @@
-import { SYSTEM_ID, escapar } from "../helpers.mjs";
+import { escapar } from "../helpers.mjs";
 import { ajuste } from "../config/settings.mjs";
 
 export class VECombatant extends Combatant {

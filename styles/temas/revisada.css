@@ -13,8 +13,7 @@
 .ve-tema-revisada .ve-nav-item.active { background: transparent; }
 .ve-tema-revisada .ve-nav-item.active::after { width: 0; height: 0; top: 50%; right: -1px; background: none; border: 7px solid transparent; border-right-color: var(--ve-tinta); transform: translateY(-50%); }
 .ve-tema-revisada .ve-stat { border-radius: 0; border-color: var(--ve-tinta); }
-.ve-tema-revisada .ve-carta { background: transparent; border: none; border-top: 1px solid var(--ve-tinta); border-radius: 0; padding: 6px 2px; }
-.ve-tema-revisada .ve-carta h4 { font-variant: small-caps; }
+.ve-tema-revisada .ve-item-cuerpo { background: transparent; border: none; border-top: 1px solid var(--ve-tinta); border-radius: 0; padding: 6px 2px; }
 /* Cabecera: retrato enmarcado como grabado y capitular */
 .cab-revisada { padding: 14px 18px 12px !important; }
 .cab-revisada .cab-retrato { margin: 0; width: 104px; display: flex; flex-direction: column; gap: 4px; border: none !important; background: none !important; height: auto !important; }

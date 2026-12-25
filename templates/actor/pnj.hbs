@@ -11,7 +11,7 @@
           <label data-tooltip="Bono de ataque (vacío: el del PNJ)"><input type="number" name="system.ataques.{{i}}.bono" value="{{bono}}" placeholder="{{../system.atq}}" class="ve-num"></label>
           <input type="text" name="system.ataques.{{i}}.dano" value="{{dano}}" class="ve-ataque-dano" data-tooltip="Daño">
           <input type="text" name="system.ataques.{{i}}.notas" value="{{notas}}" class="ve-ataque-notas" placeholder="efecto especial">
-          <a class="ve-menos" data-action="delAtaque" data-indice="{{i}}">×</a>
+          <a class="ve-menos" data-action="delAtaque" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
         </li>
         {{else}}<li class="ve-vacio">Sin ataques.</li>{{/each}}
       </ol>

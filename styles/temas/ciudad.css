@@ -14,10 +14,10 @@
 .ve-tema-ciudad .ve-nav-item.active::after { background: var(--ve-acento); box-shadow: 0 0 8px var(--ve-acento); }
 .ve-tema-ciudad .ve-stat { border-color: #3a3b45; background: #0f1015; }
 .ve-tema-ciudad .ve-stat-def { border-color: var(--ve-acento); }
-.ve-tema-ciudad .ve-carta { background: #1e1f27; border-color: #33343e; }
+.ve-tema-ciudad .ve-item-cuerpo { background: #1e1f27; border-color: #33343e; }
 .ve-tema-ciudad button { border-color: var(--ve-acento); color: var(--ve-acento); }
 .ve-tema-ciudad button:hover { background: var(--ve-acento); color: #111; }
-.ve-tema-ciudad .ve-carta header img, .ve-tema-ciudad .ve-fila img { filter: none; }
+.ve-tema-ciudad .ve-fila img, .ve-tema-ciudad .ve-item-img img { filter: none; }
 .cab-ciudad { padding: 16px 18px !important; background: linear-gradient(90deg, #0b0c10 0 30%, transparent 70%); }
 .cab-ciudad .cab-retrato { width: 96px !important; height: 120px !important; border: none !important; filter: grayscale(1) contrast(1.25); clip-path: polygon(0 0, 100% 0, 100% 86%, 82% 100%, 0 100%); }
 .cab-ciudad .cab-nombre { font-size: 34px; font-style: italic; font-weight: 500; color: var(--ve-tinta); }

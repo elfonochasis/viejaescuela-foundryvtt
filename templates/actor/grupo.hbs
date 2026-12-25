@@ -10,7 +10,7 @@
       <ul class="ve-miembros">
         {{#each miembros}}
         <li><img src="{{img}}" alt="" data-action="abrirMiembro" data-uuid="{{uuid}}"><div><strong>{{name}}</strong>{{#if apodo}} «{{apodo}}»{{/if}}<span class="hint">{{clase}}{{#if nivel}} · {{nivel}}{{/if}}</span>
-          <span class="ve-barra ve-barra-mini {{#if caido}}caido{{/if}}" data-tooltip="PV {{pv.valor}}/{{pv.max}}"><i style="width:{{pct}}%"></i><b>{{pv.valor}}/{{pv.max}}</b></span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}" data-tooltip="Quitar del grupo">×</a></li>
+          <span class="ve-barra ve-barra-mini {{#if caido}}caido{{/if}}" data-tooltip="PV {{pv.valor}}/{{pv.max}}"><i style="width:{{pct}}%"></i><b>{{pv.valor}}/{{pv.max}}</b></span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}" data-tooltip="Quitar del grupo" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
         {{else}}<li class="ve-vacio">Arrastra fichas de personaje desde el directorio.</li>{{/each}}
       </ul>
       <div class="ve-fila-campos">

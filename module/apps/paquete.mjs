@@ -6,7 +6,7 @@
  *    y ofrece importar sus compendios la primera vez.
  * También copia el contenido del juego base a compendios de mundo editables.
  */
-import { SYSTEM_ID, slug, escapar } from "../helpers.mjs";
+import { SYSTEM_ID, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, ambientacionDePack } from "../config/registry.mjs";
 import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
@@ -243,7 +243,3 @@ export async function copiarContenidoBase(id, { tipos = null, progreso = null } 
   return crearCompendios(id, compendios);
 }
 
-/** Texto HTML corto con el resumen de compendios de una ambientación. */
-export function resumenCompendios(id) {
-  return packsDeMundo(id).map(p => `${escapar(p.metadata.label)} (${p.index.size})`).join(", ");
-}

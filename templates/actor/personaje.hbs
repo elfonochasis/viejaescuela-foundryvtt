@@ -92,7 +92,7 @@
       {{/if}}
 
       <section class="ve-bloque ve-trasfondos">
-        <h3 class="ve-titulo-bloque">Trasfondos {{#if editable}}<a class="ve-mas" data-action="trasfondoMas" data-tooltip="Añadir trasfondo">+</a>{{/if}}</h3>
+        <h3 class="ve-titulo-bloque">Trasfondos {{#if editable}}<a class="ve-mas" data-action="trasfondoMas" data-tooltip="Añadir trasfondo" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a>{{/if}}</h3>
         {{#if trasfondosNombrados.length}}
         <dl class="ve-trasfondos-nombrados">
           {{#each trasfondosNombrados}}<dt>{{n}}</dt><dd><input type="text" name="system.trasfondosNombrados.{{n}}" value="{{valor}}"></dd>{{/each}}
@@ -100,7 +100,7 @@
         {{/if}}
         <ul class="ve-lista-trasfondos">
           {{#each trasfondos}}
-          <li><input type="text" name="system.trasfondos.{{i}}" value="{{t}}" placeholder="A qué se dedicaba antes de la aventura…"><a class="ve-menos" data-action="trasfondoMenos" data-indice="{{i}}">×</a></li>
+          <li><input type="text" name="system.trasfondos.{{i}}" value="{{t}}" placeholder="A qué se dedicaba antes de la aventura…"><a class="ve-menos" data-action="trasfondoMenos" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
           {{else}}
           <li class="hint">Un trasfondo relacionado da +2 a la tirada; muy relacionado, ventaja.</li>
           {{/each}}
@@ -178,7 +178,7 @@
           {{#if item}}
           <div class="ve-eje-item" data-item-id="{{item.id}}"><img src="{{item.img}}" alt=""><a data-action="editarItem">{{item.name}}</a>
             {{#if item.system.dg}}<span class="ve-etiqueta">DA {{item.system.dg}}</span>{{/if}}{{#if item.system.rama}}<span class="ve-etiqueta">{{item.system.rama}}</span>{{/if}}
-            <a class="ve-menos" data-action="borrarItem">×</a></div>
+            <a class="ve-menos" data-action="borrarItem" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>
           {{else}}
           <a class="ve-eje-vacio" data-action="abrirCompendio" data-pack="clases">Arrastra aquí una {{label}}</a>
           {{/if}}

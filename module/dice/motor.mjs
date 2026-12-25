@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, firmar, escapar, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, normalizar, aplicarModoMensaje } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, firmar, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, normalizar, aplicarModoMensaje } from "../helpers.mjs";
 import { deActor } from "../config/registry.mjs";
 import { ESTADOS } from "../config/ambientaciones.mjs";
 import { ajuste } from "../config/settings.mjs";

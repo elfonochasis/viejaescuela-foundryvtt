@@ -1,7 +1,7 @@
-import { SYSTEM_ID, RUTA, firmar, escapar, maxDado, degradarDado, normalizar } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, escapar, degradarDado } from "../helpers.mjs";
 import { deActor } from "../config/registry.mjs";
 import { ajuste } from "../config/settings.mjs";
-import { tirarPrueba, efectosEstados } from "./motor.mjs";
+import { tirarPrueba } from "./motor.mjs";
 
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
 

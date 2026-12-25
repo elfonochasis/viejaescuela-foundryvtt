@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, escapar, evaluar, degradarDado, firmar, normalizar, ABREV_ATRIBUTO } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, escapar, degradarDado, ABREV_ATRIBUTO } from "../helpers.mjs";
 import { deItem, idActiva } from "../config/registry.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
 
