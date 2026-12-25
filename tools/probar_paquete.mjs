@@ -112,7 +112,10 @@ const pdfTmp = path.join(await mkdtemp(path.join(tmpdir(), "pdf-")), "libro.pdf"
 await writeFile(pdfTmp, pdf);
 const paginas = Number(/Pages:\s+(\d+)/.exec(execFileSync("pdfinfo", [pdfTmp]).toString())?.[1]);
 const texto = execFileSync("pdftotext", [pdfTmp, "-"]).toString();
-for (const doc of paquete.compendios.filter(c => c.type === "Actor").flatMap(c => c.documentos)) assert.ok(texto.includes(doc.name), `falta ${doc.name} en el PDF`);
+// Aliados y compañeros salen sin el prefijo, bajo su propio apartado
+const visible = (nom) => nom.replace(/^(aliad[oa]|compañer[oa]):\s*/i, "").replace(/^./, (c) => c.toUpperCase());
+const plano = texto.replace(/\s+/g, " ");
+for (const doc of paquete.compendios.filter(c => c.type === "Actor").flatMap(c => c.documentos)) assert.ok(plano.includes(visible(doc.name)), `falta ${doc.name} en el PDF`);
 console.log(`✔ exportarPdf: ${paginas} páginas, ${(pdf.length / 1024).toFixed(0)} KB, con todo el bestiario`);
 
 // ---------- 3. Mundo limpio con el módulo activo ----------
