@@ -41,6 +41,7 @@ export class HojaPnj extends HojaActorVE {
     ctx.usaIns = amb.reglas?.ins !== false;
     ctx.iniciativaFija = !!amb.pnj?.iniciativaFija;
     ctx.usaCordura = !["ninguno"].includes(amb.cordura?.modo);
+    ctx.estresCordura = ["calma", "zombi"].includes(amb.cordura?.modo);
     ctx.atributosPnj = ATRIBUTOS.map(k => ({ key: k, abbr: ABREV_ATRIBUTO[k], valor: S.atributos?.[k] ?? null }));
     ctx.rangos = amb.pnj?.rangos ?? null;
     return ctx;

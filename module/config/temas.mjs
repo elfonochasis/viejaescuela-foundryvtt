@@ -19,5 +19,9 @@ export const TEMAS = {
   mascara: "Cómic de superhéroes",
   estrella: "Ópera espacial setentera",
   mitos: "Expediente de investigación",
+  rupestre: "Pintura rupestre (prehistoria)",
+  conflicto: "Cartel de los años 40 (II Guerra Mundial)",
+  misterio: "Cuaderno de casos victoriano (siglo XIX)",
+  comando: "Carátula de VHS de acción",
   // ↑ temas nuevos encima de esta línea
 };

@@ -1,6 +1,6 @@
 /**
  * Comprueba que una ambientación JSON es coherente antes de importarla en la Forja.
- *   npm run validar -- <id|ruta.json>     (sin argumentos valida todas)
+ *   npm run validar -- <id|ruta.json>     (sin argumentos valida todas; acepta paquetes de la Forja)
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -16,7 +16,8 @@ const archivos = arg ? [arg.endsWith(".json") ? path.resolve(arg) : path.join(DI
   : (await readdir(DIR)).filter(f => f.endsWith(".json")).map(f => path.join(DIR, f));
 let fallos = 0;
 for (const f of archivos) {
-  const a = JSON.parse(await readFile(f, "utf8"));
+  const datos = JSON.parse(await readFile(f, "utf8"));
+  const a = datos?.formato === "vieja-escuela-ambientacion" ? datos.ambientacion : datos;  // paquete de la Forja o definición sola
   const { e, w } = validar(a);
   console.log(`${e.length ? "✘" : "✔"} ${path.basename(f)}${w.length ? `  (${w.length} avisos)` : ""}`);
   e.forEach(x => console.log(`   error: ${x}`)); w.forEach(x => console.log(`   aviso: ${x}`));

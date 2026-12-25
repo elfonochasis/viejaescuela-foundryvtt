@@ -1,0 +1,105 @@
+/* VIEJO MISTERIO — cuaderno de casos victoriano: papel marfil con manchas de óxido, tinta berenjena, rojo sangre de buey
+   y filetes dorados; rótulos góticos, camafeo oval para el retrato y tarjeta de visita con orla de luto. */
+.ve-tema-misterio, body.ve-ui[data-ve-tema="misterio"] {
+  --ve-papel: #ece2cb; --ve-papel-2: #ddcfb0; --ve-tinta: #24171f; --ve-tinta-suave: #5f4c55;
+  --ve-acento: #7b1d2b; --ve-acento-2: #2f3f38; --ve-ms-oro: #a8823a; --ve-ms-noche: #1f1620;
+  --ve-linea: color-mix(in srgb, #24171f 30%, transparent);
+  --ve-fuente-titulo: "Grenze Gotisch", "UnifrakturMaguntia", serif; --ve-fuente-texto: "Libre Caslon Text", "EB Garamond", serif;
+  --ve-fuente-num: "Grenze Gotisch", serif; --ve-fuente-rotulo: "Cormorant SC", "Cormorant Garamond", serif;
+  --ve-tracking-titulo: .01em; --ve-mayus-titulo: none; --ve-radio: 3px;
+  /* manchas de óxido (foxing) + viñeta en las esquinas + grano */
+  --ve-textura:
+    radial-gradient(circle at 12% 18%, rgba(140,92,40,.10) 0 18px, transparent 19px),
+    radial-gradient(circle at 78% 64%, rgba(140,92,40,.08) 0 11px, transparent 12px),
+    radial-gradient(circle at 55% 9%, rgba(140,92,40,.07) 0 7px, transparent 8px),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(70,40,20,.12) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Títulos de bloque: gótica con un rombo dorado y filete doble (grueso y fino) */
+.ve-tema-misterio .ve-titulo-bloque { border-bottom: none; padding-bottom: 6px; font-size: 23px; line-height: 1.05; color: var(--ve-acento);
+  background: linear-gradient(var(--ve-tinta), var(--ve-tinta)) left bottom / 100% 1.5px no-repeat,
+              linear-gradient(var(--ve-ms-oro), var(--ve-ms-oro)) left calc(100% - 4px) / 100% 1px no-repeat; }
+.ve-tema-misterio .ve-titulo-bloque::before { content: ""; width: 9px; height: 9px; flex: none; align-self: center; margin-right: 2px;
+  background: var(--ve-ms-oro); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--ve-papel), 0 0 0 3px var(--ve-acento); }
+.ve-tema-misterio .ve-titulo-bloque .hint { font-family: var(--ve-fuente-texto); font-size: 12px; font-style: italic; }
+.ve-tema-misterio .ve-subtitulo { font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .06em; color: var(--ve-acento-2); }
+
+/* Barra lateral: lomo de piel berenjena con hierros dorados; la pestaña activa lleva cinta de punto de libro */
+.ve-tema-misterio .ve-nav { background: var(--ve-ms-noche)
+    linear-gradient(90deg, transparent calc(100% - 9px), var(--ve-ms-oro) calc(100% - 9px) calc(100% - 8px), transparent calc(100% - 8px) calc(100% - 5px),
+                    var(--ve-ms-oro) calc(100% - 5px) calc(100% - 4px), transparent calc(100% - 4px));
+  border-right: none; }
+.ve-tema-misterio .ve-nav-item { color: #d8c9b4; font-family: var(--ve-fuente-rotulo); font-weight: 700; font-size: 14px; letter-spacing: .05em; }
+.ve-tema-misterio .ve-nav-item:hover { color: #f3e6cc; }
+.ve-tema-misterio .ve-nav-item.active { position: relative; background: var(--ve-papel); color: var(--ve-tinta); border-radius: 0; margin-right: 10px; }
+.ve-tema-misterio .ve-nav-item.active::after { display: none; }
+.ve-tema-misterio .ve-nav-item.active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--ve-acento); }
+
+/* Estadísticas: cartelas grabadas con marco doble dorado */
+.ve-tema-misterio .ve-stat { border: 1px solid var(--ve-ms-oro); outline: 1px solid var(--ve-ms-oro); outline-offset: 2px; border-radius: 1px; margin: 3px;
+  background: color-mix(in srgb, var(--ve-papel) 75%, white 25%); }
+.ve-tema-misterio .ve-stat dt { font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .1em; color: var(--ve-acento-2); }
+.ve-tema-misterio .ve-stat-def { border-color: var(--ve-acento); outline-color: var(--ve-acento); }
+.ve-tema-misterio .ve-stat dd { font-size: 27px; color: var(--ve-tinta); }
+.ve-tema-misterio .ve-atributo-nombre abbr { font-size: 24px; color: var(--ve-acento); }
+
+/* Puntos de recurso: sellos de lacre */
+.ve-tema-misterio .ve-pip, .ve-tema-misterio .ve-pips i { width: 13px; height: 13px; border: 1.5px solid var(--ve-tinta-suave); border-radius: 50%; background: transparent; }
+.ve-tema-misterio .ve-pip.lleno, .ve-tema-misterio .ve-pips i.lleno { border-color: #4d0f19;
+  background: radial-gradient(circle at 50% 50%, transparent 0 2.5px, rgba(0,0,0,.25) 2.5px 3.5px, transparent 3.5px), radial-gradient(circle at 35% 30%, #a83246, var(--ve-acento) 55%, #4d0f19); }
+.ve-tema-misterio .ve-pips.grandes i { width: 17px; height: 17px; }
+
+/* Botones y campos */
+.ve-tema-misterio button { font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .05em; border: 1px solid var(--ve-tinta); color: var(--ve-tinta); }
+.ve-tema-misterio button:hover { background: var(--ve-ms-noche); border-color: var(--ve-ms-noche); color: var(--ve-papel); }
+.ve-tema-misterio input, .ve-tema-misterio select, .ve-tema-misterio textarea { background: color-mix(in srgb, var(--ve-papel) 60%, white 40%); }
+.ve-tema-misterio .ve-item-cuerpo { border-left: 2px solid var(--ve-ms-oro); }
+.ve-tema-misterio th, .ve-tema-misterio .ve-etiqueta, .ve-tema-misterio label > span:not(.hint), .ve-tema-misterio summary { font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .04em; }
+
+/* ---------- Cabecera: camafeo oval, nombre en gótica y tarjeta de visita con orla de luto ---------- */
+.ve-cabecera:has(> .cab-misterio) { container-type: inline-size; border-bottom: none; }
+.cab-misterio { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px !important; padding: 14px 20px 18px !important; align-items: center !important; }
+.cab-misterio::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 6px; height: 5px;
+  background: linear-gradient(var(--ve-tinta), var(--ve-tinta)) 0 0 / 100% 1.5px no-repeat, linear-gradient(var(--ve-ms-oro), var(--ve-ms-oro)) 0 4px / 100% 1px no-repeat; }
+/* camafeo: óvalo con marco dorado doble sobre terciopelo */
+.cab-misterio .cab-ms-camafeo { margin: 0; padding: 6px; border-radius: 50%; background: var(--ve-ms-noche);
+  box-shadow: 0 0 0 2px var(--ve-ms-oro), 0 0 0 4px var(--ve-papel), 0 0 0 5px var(--ve-ms-oro), 0 3px 8px rgba(30,15,20,.35); }
+.cab-misterio .cab-retrato { display: block; width: 92px !important; height: 116px !important; border-radius: 50%; border: none !important;
+  object-fit: cover; background: var(--ve-papel-2); filter: sepia(.55) contrast(1.05) brightness(.97); }
+.cab-misterio .cab-ms-juego { margin: 0 0 2px; display: flex; align-items: center; gap: 7px; font-family: var(--ve-fuente-rotulo); font-weight: 700; font-size: 13px;
+  letter-spacing: .12em; color: var(--ve-acento-2); }
+.cab-misterio .cab-ms-juego .ve-svg { width: 18px; height: 18px; color: var(--ve-ms-oro); }
+.cab-misterio .cab-nombre { font-family: var(--ve-fuente-titulo); font-size: clamp(30px, 6cqi, 44px); line-height: 1; color: var(--ve-acento); }
+.cab-misterio .cab-ms-oficio { margin: 4px 0 0; font-family: var(--ve-fuente-texto); font-style: italic; font-size: 15px; color: var(--ve-tinta-suave); }
+.cab-misterio .cab-ms-oficio b { font-style: normal; font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .05em; color: var(--ve-tinta); }
+/* tarjeta de visita con orla negra (papelería de luto) */
+.cab-misterio .cab-ms-tarjeta { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 14px; padding: 10px 14px 8px; background: #f6efdf;
+  border: 3px solid var(--ve-ms-noche); outline: 1px solid var(--ve-ms-noche); outline-offset: -6px; box-shadow: 2px 3px 0 rgba(36,23,31,.18); }
+.cab-misterio .cab-ms-dato { display: flex; align-items: baseline; gap: 5px; padding: 0 4px; }
+.cab-misterio .cab-ms-dato > span { min-width: 44px; font-family: var(--ve-fuente-rotulo); font-weight: 700; font-size: 13px; letter-spacing: .06em; color: var(--ve-tinta-suave); }
+.cab-misterio .cab-ms-dato input, .cab-misterio .cab-ms-dato b { width: 34px; height: 24px; padding: 0; border: none; border-bottom: 1px dotted var(--ve-tinta-suave); border-radius: 0;
+  background: transparent; text-align: center; font-family: var(--ve-fuente-num); font-weight: 600; font-size: 20px; line-height: 24px; color: var(--ve-tinta); }
+.cab-misterio .cab-ms-dato b { border-bottom-color: transparent; }
+.cab-misterio .cab-ms-dato input:focus { outline: 1px solid var(--ve-acento); }
+.cab-misterio .cab-ms-dato i { font-style: normal; color: var(--ve-tinta-suave); }
+/* lunas: una por nivel */
+.cab-misterio .cab-ms-lunas { grid-column: 1 / -1; justify-self: center; height: 11px; width: calc(min(var(--n, 1), 10) * 13px); margin: 2px 0 1px; background: var(--ve-ms-oro);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='11'><path d='M7 1a4.6 4.6 0 1 0 4 7.2A3.8 3.8 0 1 1 7 1z'/></svg>") left / 13px 11px repeat-x;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='11'><path d='M7 1a4.6 4.6 0 1 0 4 7.2A3.8 3.8 0 1 1 7 1z'/></svg>") left / 13px 11px repeat-x; }
+@container (max-width: 660px) {
+  .cab-misterio { grid-template-columns: auto minmax(0, 1fr); row-gap: 12px !important; }
+  .cab-misterio .cab-ms-tarjeta { grid-column: 1 / -1; justify-self: stretch; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .cab-misterio .cab-retrato { width: 76px !important; height: 96px !important; }
+}
+
+/* ---------- Tarjetas de chat: nota con orla de luto y cabecera berenjena ---------- */
+.ve-tarjeta.ve-tema-misterio { border: 2px solid var(--ve-ms-noche); outline: 1px solid var(--ve-ms-noche); outline-offset: -5px; border-radius: 1px; padding-top: 0; }
+.ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera { margin: 0 -10px 8px; padding: 6px 12px 6px; background: var(--ve-ms-noche); border-bottom: 2px solid var(--ve-ms-oro); }
+.ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera h3 { color: #f1e4c8; font-size: 22px; }
+.ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera .ve-sub { color: color-mix(in srgb, #f1e4c8 75%, transparent); font-family: var(--ve-fuente-rotulo); letter-spacing: .05em; }
+.ve-tarjeta.ve-tema-misterio .ve-natural { clip-path: none; border-radius: 50%; border: 1.5px solid var(--ve-ms-oro); }
+.ve-tarjeta.ve-tema-misterio button { font-family: var(--ve-fuente-rotulo); font-weight: 700; }
+
+/* La gótica no se lee a 15 px: los nombres de objetos y talentos van en la letra de imprenta */
+.ve-tema-misterio .ve-item-nombre > span { font-family: var(--ve-fuente-texto); font-weight: 700; font-size: 14px; }

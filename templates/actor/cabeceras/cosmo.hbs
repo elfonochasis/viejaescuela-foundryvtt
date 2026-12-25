@@ -1,5 +1,5 @@
 <div class="cab cab-cosmo">
-  <p class="cab-banda-sup"><span>EXPEDIENTE DE PERSONAL</span><span>REF {{actor.id}}</span></p>
+  <p class="cab-banda-sup"><span>{{#if t.rotulo}}{{t.rotulo}}{{else}}EXPEDIENTE DE PERSONAL{{/if}}</span><span>REF {{actor.id}}</span></p>
   <div class="cab-fila">
     <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
     <div class="cab-cuerpo">

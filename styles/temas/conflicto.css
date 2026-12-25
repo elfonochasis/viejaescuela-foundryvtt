@@ -1,0 +1,101 @@
+/* VIEJO CONFLICTO — cartel de los años 40 e impreso de servicio: papel crema con trama de puntos,
+   rojo de imprenta y azul marino, letra de cartel condensada, placa de identificación y galones de nivel. */
+.ve-tema-conflicto, body.ve-ui[data-ve-tema="conflicto"] {
+  --ve-papel: #ece3cc; --ve-papel-2: #ddd1b3; --ve-tinta: #1b2130; --ve-tinta-suave: #4d5466;
+  --ve-acento: #a3261b; --ve-acento-2: #263f63; --ve-cf-oro: #c38d2c; --ve-cf-marino: #1f2f4a;
+  --ve-linea: color-mix(in srgb, #1b2130 36%, transparent);
+  --ve-fuente-titulo: "Bebas Neue", "Oswald", sans-serif; --ve-fuente-texto: "Libre Franklin", sans-serif; --ve-fuente-num: "Bebas Neue", "Oswald", sans-serif;
+  --ve-fuente-rotulo: "Barlow Condensed", "Libre Franklin", sans-serif;
+  --ve-tracking-titulo: .05em; --ve-mayus-titulo: uppercase; --ve-radio: 2px;
+  /* trama de imprenta + pliegue central + grano */
+  --ve-textura:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(60,40,10,.08) 50%, transparent calc(50% + 1px)),
+    radial-gradient(rgba(38,63,99,.07) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Títulos de bloque: letra de cartel con galón rojo delante y doble filete rojo y marino */
+.ve-tema-conflicto .ve-titulo-bloque { border-bottom: none; padding-bottom: 7px; font-size: 21px; line-height: 1; letter-spacing: .06em; color: var(--ve-acento-2);
+  background: linear-gradient(var(--ve-acento), var(--ve-acento)) left bottom / 100% 3px no-repeat,
+              linear-gradient(var(--ve-acento-2), var(--ve-acento-2)) left calc(100% - 5px) / 100% 1px no-repeat; }
+.ve-tema-conflicto .ve-titulo-bloque::before { content: ""; width: 12px; height: 12px; flex: none; align-self: center; background: var(--ve-acento);
+  clip-path: polygon(0 0, 55% 50%, 0 100%, 30% 100%, 85% 50%, 30% 0); }
+.ve-tema-conflicto .ve-titulo-bloque .hint { font-family: var(--ve-fuente-texto); font-size: 12px; letter-spacing: 0; }
+.ve-tema-conflicto .ve-subtitulo { font-family: var(--ve-fuente-rotulo); font-weight: 600; letter-spacing: .08em; color: var(--ve-acento); }
+
+/* Barra lateral azul marino con rayas finas; la pestaña activa es un banderín rojo */
+.ve-tema-conflicto .ve-nav { background: var(--ve-cf-marino) repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px); border-right: 3px solid var(--ve-acento); }
+.ve-tema-conflicto .ve-nav-item { color: #d9d2bf; font-weight: 600; font-size: 12px; letter-spacing: .08em; }
+.ve-tema-conflicto .ve-nav-item:hover { color: #fff; }
+.ve-tema-conflicto .ve-nav-item.active { background: var(--ve-acento); color: var(--ve-papel); clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%); }
+.ve-tema-conflicto .ve-nav-item.active::after { display: none; }
+
+/* Estadísticas como cartillas: franja azul con el rótulo y la cifra en grande */
+.ve-tema-conflicto .ve-stat { border: 2px solid var(--ve-acento-2); border-radius: 2px; padding: 0 2px 3px; overflow: hidden; background: color-mix(in srgb, var(--ve-papel) 80%, white 20%); }
+.ve-tema-conflicto .ve-stat dt { margin: 0 -2px 2px; padding: 2px 0 1px; background: var(--ve-acento-2); color: var(--ve-papel); font-weight: 600; letter-spacing: .12em; }
+.ve-tema-conflicto .ve-stat-def { border-color: var(--ve-acento); }
+.ve-tema-conflicto .ve-stat-def dt { background: var(--ve-acento); }
+.ve-tema-conflicto .ve-stat dd { font-size: 25px; }
+.ve-tema-conflicto .ve-atributo-nombre abbr { font-size: 22px; color: var(--ve-acento-2); }
+
+/* Puntos de recurso como cartuchos de latón */
+.ve-tema-conflicto .ve-pip, .ve-tema-conflicto .ve-pips i { width: 8px; height: 17px; border: 1.5px solid var(--ve-tinta-suave); border-radius: 5px 5px 1px 1px; background: transparent; }
+.ve-tema-conflicto .ve-pip.lleno, .ve-tema-conflicto .ve-pips i.lleno { border-color: #7a5512; background: linear-gradient(90deg, #8a6418, #e0b354 45%, #9c7220); }
+.ve-tema-conflicto .ve-pips.grandes i { width: 10px; height: 22px; }
+
+/* Botones y campos */
+.ve-tema-conflicto button { font-weight: 600; letter-spacing: .07em; border: 2px solid var(--ve-acento-2); color: var(--ve-acento-2); }
+.ve-tema-conflicto button:hover { background: var(--ve-acento-2); color: var(--ve-papel); }
+.ve-tema-conflicto input, .ve-tema-conflicto select, .ve-tema-conflicto textarea { background: color-mix(in srgb, var(--ve-papel) 55%, white 45%); }
+.ve-tema-conflicto .ve-item-cuerpo { border-left: 3px solid var(--ve-acento-2); }
+.ve-tema-conflicto th, .ve-tema-conflicto .ve-etiqueta, .ve-tema-conflicto label > span:not(.hint), .ve-tema-conflicto summary { font-family: var(--ve-fuente-rotulo); font-weight: 600; letter-spacing: .05em; }
+
+/* ---------- Cabecera: cartel con retrato en un sol de rayos, banderín y placa de identificación ---------- */
+.ve-cabecera:has(> .cab-conflicto) { container-type: inline-size; border-bottom: none; }
+.cab-conflicto { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px !important; padding: 14px 20px 18px !important; align-items: center !important; }
+.cab-conflicto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: linear-gradient(var(--ve-acento-2), var(--ve-acento-2)) 0 0 / 100% 3px no-repeat, linear-gradient(var(--ve-acento), var(--ve-acento)) 0 5px / 100% 2px no-repeat; }
+.cab-conflicto .cab-cf-sol { position: relative; width: 128px; height: 128px; margin: 0; border-radius: 50%; display: grid; place-items: center;
+  background: repeating-conic-gradient(from 0deg, var(--ve-cf-oro) 0 7.5deg, color-mix(in srgb, var(--ve-papel) 70%, var(--ve-cf-oro)) 7.5deg 15deg);
+  box-shadow: 0 0 0 3px var(--ve-acento-2); }
+.cab-conflicto .cab-retrato { width: 96px !important; height: 96px !important; border-radius: 50%; border: 4px solid var(--ve-papel) !important; box-shadow: 0 0 0 2px var(--ve-acento-2);
+  object-fit: cover; background: var(--ve-papel-2); filter: grayscale(1) sepia(.3) contrast(1.15); }
+.cab-conflicto .cab-cf-juego { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--ve-fuente-rotulo); font-weight: 600; font-size: 12px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ve-acento); }
+.cab-conflicto .cab-cf-juego .ve-svg { width: 18px; height: 18px; color: var(--ve-acento-2); }
+.cab-conflicto .cab-cf-juego::after { content: ""; flex: 1; height: 2px; background: var(--ve-acento); opacity: .6; }
+.cab-conflicto .cab-nombre { font-family: var(--ve-fuente-titulo); font-size: clamp(30px, 6cqi, 46px); line-height: .95; letter-spacing: .03em; color: var(--ve-acento-2); text-transform: uppercase; }
+.cab-conflicto .cab-cf-banderin { justify-self: start; margin: 4px 0 0; padding: 3px 22px 2px 14px; background: var(--ve-acento); color: var(--ve-papel);
+  font-family: var(--ve-fuente-rotulo); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 8px 50%); }
+/* placa de identificación de acero estampado */
+.cab-conflicto .cab-cf-placa { position: relative; display: grid; grid-template-columns: repeat(2, auto); gap: 2px 12px; padding: 12px 16px 10px 30px; border-radius: 16px;
+  background: linear-gradient(160deg, #e3e5e8 0%, #b6bac1 45%, #8f949c 100%); border: 1px solid #6e737b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 3px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.25); color: #2a2e35; }
+.cab-conflicto .cab-cf-placa::before { content: ""; position: absolute; left: 10px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: var(--ve-papel); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+.cab-conflicto .cab-cf-dato { display: flex; align-items: baseline; gap: 4px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: .06em;
+  text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 -1px 0 rgba(0,0,0,.25); }
+.cab-conflicto .cab-cf-dato > span { min-width: 34px; text-transform: uppercase; }
+.cab-conflicto .cab-cf-dato input, .cab-conflicto .cab-cf-dato b { width: 32px; height: 22px; padding: 0; border: none; background: rgba(0,0,0,.06); border-radius: 3px; text-align: center;
+  font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 15px; color: #1d2026; text-shadow: inherit; line-height: 22px; }
+.cab-conflicto .cab-cf-dato input:focus { outline: 2px solid var(--ve-acento); }
+.cab-conflicto .cab-cf-dato i { font-style: normal; }
+/* galones: uno por nivel, en dos filas de cinco */
+.cab-conflicto .cab-cf-galones { grid-column: 1 / -1; height: 11px; width: calc(min(var(--n, 1), 10) * 13px); margin: 4px 0 0;
+  background: var(--ve-acento); -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='11'><path d='M1 10 L6.5 3 L12 10 L9.5 10 L6.5 6.2 L3.5 10 Z'/></svg>") left / 13px 11px repeat-x;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='11'><path d='M1 10 L6.5 3 L12 10 L9.5 10 L6.5 6.2 L3.5 10 Z'/></svg>") left / 13px 11px repeat-x; }
+@container (max-width: 660px) {
+  .cab-conflicto { grid-template-columns: auto minmax(0, 1fr); row-gap: 10px !important; }
+  .cab-conflicto .cab-cf-placa { grid-column: 1 / -1; justify-self: stretch; grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .cab-conflicto .cab-cf-sol { width: 104px; height: 104px; }
+  .cab-conflicto .cab-retrato { width: 80px !important; height: 80px !important; }
+}
+
+/* ---------- Tarjetas de chat: parte impreso con franja azul ---------- */
+.ve-tarjeta.ve-tema-conflicto { border: 2px solid var(--ve-acento-2); border-radius: 2px; padding-top: 0; }
+.ve-tarjeta.ve-tema-conflicto .ve-tarjeta-cabecera { margin: 0 -10px 8px; padding: 6px 10px 5px; background: var(--ve-acento-2); border-bottom: 3px solid var(--ve-acento); }
+.ve-tarjeta.ve-tema-conflicto .ve-tarjeta-cabecera h3 { color: var(--ve-papel); font-size: 21px; letter-spacing: .06em; }
+.ve-tarjeta.ve-tema-conflicto .ve-tarjeta-cabecera .ve-sub { color: color-mix(in srgb, var(--ve-papel) 80%, transparent); }
+.ve-tarjeta.ve-tema-conflicto .ve-natural { clip-path: none; border-radius: 50%; border: 2px solid var(--ve-acento-2); }
+.ve-tarjeta.ve-tema-conflicto button { font-family: var(--ve-fuente-rotulo); font-weight: 600; }

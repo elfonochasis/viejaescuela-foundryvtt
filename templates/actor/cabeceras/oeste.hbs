@@ -1,5 +1,5 @@
 <div class="cab cab-oeste">
-  <p class="cab-se-busca">Se busca</p>
+  <p class="cab-se-busca">{{#if t.rotulo}}{{t.rotulo}}{{else}}Se busca{{/if}}</p>
   <div class="cab-cartel">
     <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
     <div class="cab-cuerpo">
@@ -12,5 +12,5 @@
       </div>
     </div>
   </div>
-  <p class="cab-recompensa">Recompensa <input type="number" name="system.px" value="{{system.px}}"> PX</p>
+  <p class="cab-recompensa">{{#if t.rotuloPx}}{{t.rotuloPx}}{{else}}Recompensa{{/if}} <input type="number" name="system.px" value="{{system.px}}"> PX</p>
 </div>

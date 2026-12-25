@@ -244,7 +244,7 @@ def build_setting(mod):
                       "manos": e.get("manos", 1), "categoria": e.get("categoria", ""), "defensaBono": e.get("defensaBono", 0), "fuego": e.get("fuego", ""),
                       "dificultadFija": e.get("dificultadFija"), "cargador": {"valor": e.get("cargador", 0), "max": e.get("cargador", 0)},
                       "dadoMunicion": e.get("dadoMunicion", ""), "rafaga": bool(e.get("rafaga")), "revolver": bool(e.get("revolver")), "rifle": bool(e.get("rifle")),
-                      "precio": e.get("precio", ""), "bultos": 1, "equipada": True, "bonoAtq": 0, "bonoDano": "", "critico": None, "descripcion": html(e.get("notas", ""))}
+                      "precio": e.get("precio", ""), "bultos": e.get("bultos", 1), "equipada": True, "bonoAtq": e.get("bonoAtq", 0), "bonoDano": e.get("bonoDano", ""), "critico": e.get("critico"), "descripcion": html(e.get("notas", ""))}
             docs.append(item_doc(amb, "equipo", "arma", n, system, ic, sort=i * 100))
         elif "def" in e:
             system = {"def": e["def"], "tipo": e.get("tipo", "ligera"), "precio": e.get("precio", ""), "movMax": e.get("movMax"), "sobrecarga": bool(e.get("sobrecarga")),

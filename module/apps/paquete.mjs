@@ -10,6 +10,8 @@ import { SYSTEM_ID, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, ambientacionDePack } from "../config/registry.mjs";
 import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
+import { documentoDiario } from "../config/diario.mjs";
+import { pdfAmbientacion } from "../config/pdf.mjs";
 
 export const FORMATO = "vieja-escuela-ambientacion";
 const CC = () => foundry.documents.collections.CompendiumCollection;
@@ -50,8 +52,50 @@ export async function crearPaquete(id, { conCompendios = true } = {}) {
     for (const pack of packsDeMundo(id)) {
       paquete.compendios.push({ sufijo: sufijo(pack, id), label: pack.metadata.label, type: pack.metadata.type, documentos: await documentosDe(pack) });
     }
+    if (a.diario) incluirDiario(paquete, a);
   }
   return paquete;
+}
+
+/** Id fijo del diario de una ambientación, para que reimportar lo sustituya en lugar de duplicarlo. */
+export const idDiario = (id) => `diario${String(id).replace(/[^a-zA-Z0-9]/g, "")}0000000000000000`.slice(0, 16);
+
+/** Mete (o sustituye) el diario explicativo en el compendio de referencia del paquete. */
+export function incluirDiario(paquete, a) {
+  const doc = documentoDiario(a, { id: idDiario(a.id) });
+  let ref = paquete.compendios.find(c => c.type === "JournalEntry" && c.sufijo === "referencia") ?? paquete.compendios.find(c => c.type === "JournalEntry");
+  if (!ref) paquete.compendios.push(ref = { sufijo: "referencia", label: `${a.corto || a.nombre} · Referencia`, type: "JournalEntry", documentos: [] });
+  ref.documentos = [doc, ...ref.documentos.filter(d => d._id !== doc._id && !d.flags?.[SYSTEM_ID]?.diario)];
+  return paquete;
+}
+
+/**
+ * Libro en PDF de una ambientación hecha con la Forja (propia o llegada en un módulo exportado de la Forja).
+ * Los juegos incluidos vienen de libros publicados: no se exportan. Por lo mismo, los documentos copiados del juego base
+ * (mismo id que en los compendios del sistema) se quedan fuera: el libro solo recoge el contenido propio.
+ */
+export async function exportarPdf(id) {
+  const a = obtener(id);
+  if (a.integrada !== false && !a.externa) throw new Error("los juegos incluidos provienen de libros publicados; el PDF solo se genera para ambientaciones de la Forja");
+  ui.notifications.info(`Preparando el libro de «${a.corto || a.nombre}»…`);
+  const paquete = await crearPaquete(id);
+  if (a.base) {
+    const delLibro = new Set();
+    for (const pack of game.packs.filter(p => p.metadata.packageType === "system" && ambientacionDePack(p) === a.base)) for (const e of await pack.getIndex()) delLibro.add(e._id);
+    for (const c of paquete.compendios) c.documentos = c.documentos.filter(d => !delLibro.has(d._id));
+    paquete.compendios = paquete.compendios.filter(c => c.documentos.length);
+  }
+  // Colores reales del tema, con los retoques de la Forja ya aplicados
+  const muestra = Object.assign(document.createElement("div"), { className: `vieja-escuela ve-hoja ve-tema-${a.tema} ve-amb-${a.id}`, hidden: true });
+  document.body.append(muestra);
+  const cs = getComputedStyle(muestra), v = (k) => cs.getPropertyValue(k).trim();
+  const colores = { acento: v("--ve-acento"), acento2: v("--ve-acento-2"), tinta: v("--ve-tinta"), papel: v("--ve-papel") };
+  muestra.remove();
+  let emblemaSvg = "";
+  const ruta = a.emblema || `systems/${SYSTEM_ID}/icons/emblemas/${a.integrada !== false && !a.externa ? a.id : a.base}.svg`;  // si no existe, portada sin emblema
+  if (/\.svg$/i.test(ruta)) emblemaSvg = await fetch(ruta.startsWith("/") || /^https?:/.test(ruta) ? ruta : `/${ruta}`).then(r => (r.ok ? r.text() : "")).catch(() => "");
+  const bytes = await pdfAmbientacion(paquete, { colores, emblemaSvg, fecha: new Date().toLocaleDateString() });
+  descargar(bytes, `${slug(a.corto || a.nombre) || id}.pdf`, "application/pdf");
 }
 
 export async function exportarDefinicion(id) {

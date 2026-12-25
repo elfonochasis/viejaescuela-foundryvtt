@@ -1,5 +1,7 @@
 import { firmar, icono, aRomano, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
+import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
+import { emblema } from "../apps/selector.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -55,11 +57,11 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     const amb = this.amb;
     const pest = this._pestanas();
     if (!this.tabGroups.primary || !pest.some(p => p.id === this.tabGroups.primary)) this.tabGroups.primary = pest[0]?.id;
-    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: icono(p.icono) }]));
+    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: iconoPestana(amb, p.id, icono(p.icono)) }]));
     Object.assign(ctx, {
       actor, system: actor.system, amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas: Object.values(tabs),
       editable: this.isEditable, owner: actor.isOwner, gm: game.user.isGM,
-      parcialCabecera: `ve-cab-${amb.tema}`,
+      parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: emblema(amb),
       extPacks: Object.fromEntries(["talentos", "poderes", "armas", "armaduras", "objetos", "implantes", "clases", "rasgos"]
         .map(t => [t, compendio(amb, `ext-${t}`) ? `ext-${t}` : null]))
     });
@@ -75,8 +77,24 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     return id ? this.document.items.get(id) : null;
   }
 
+  _ajustarNombre() {
+    const el = this.element?.querySelector(".ve-cabecera .cab-nombre");
+    if (!el?.isConnected || !el.clientWidth) return;
+    el.style.fontSize = "";
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    let t = base;
+    while (el.scrollWidth > el.clientWidth + 1 && t > base * .55) el.style.fontSize = `${--t}px`;
+  }
+
   _onRender(context, options) {
     super._onRender?.(context, options);
+    // Un nombre largo encoge hasta caber en la cabecera (como mucho al 55 %) en lugar de cortarse
+    this._ajustarNombre();
+    if (!this._nombreObservado) {
+      this._nombreObservado = true;
+      this.element.addEventListener("input", ev => { if (ev.target.matches(".cab-nombre")) this._ajustarNombre(); });
+      if (typeof ResizeObserver === "function") new ResizeObserver(() => this._ajustarNombre()).observe(this.element);
+    }
     // Arrastrar objetos de la hoja a la barra de macros
     for (const li of this.element.querySelectorAll("[data-item-id][draggable]")) {
       li.addEventListener("dragstart", (ev) => {

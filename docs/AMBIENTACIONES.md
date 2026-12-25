@@ -13,8 +13,8 @@ Las fórmulas son fórmulas de Foundry con estas variables: `@nivel`, `@mods.fue
 | `genero` | `"Sagas nórdicas"` | Texto descriptivo para la Forja |
 | `tema` | `"revisada"` | Tema visual (clave de `module/config/temas.mjs`) |
 | `colores` | `{ "papel": "#eee", "tinta": "#111", "tintaSuave": "#666", "acento": "#a00", "acento2": "#555", "linea": "#333" }` | Paleta encima del tema elegido (ambientaciones de la Forja o de módulos) |
-| `fuentes` | `{ "titulo": "Rye", "texto": "EB Garamond", "numeros": "Oswald" }` | Fuentes incluidas en `styles/fonts.css` que sustituyen a las del tema |
-| `aspecto` | `{ "radio": 2, "mayusculas": true, "sinTextura": false }` | Bordes en px, títulos en mayúsculas y fondo liso |
+| `fuentes` | `{ "titulo": "Rye", "rotulos": "Oswald", "texto": "EB Garamond", "numeros": "Oswald" }` | Fuentes incluidas en `styles/fonts.css` que sustituyen a las del tema (`rotulos`: etiquetas pequeñas, pestañas y botones) |
+| `aspecto` | `{ "radio": 2, "mayusculas": true, "cabecera": "rupestre", "textura": "piedra", "marco": "doble", "nav": "oscura", "titulos": "centro", "ornamento": "✦", "filtro": "sepia", "iconos": { "ficha": "icons/…svg" } }` | Bordes en px y mayúsculas; diseño de cabecera (clave de tema), fondo, marco, barra lateral, alineación y ornamento de los títulos, filtro de retratos e iconos e icono de cada pestaña. Valores en `module/config/aspecto.mjs`; vacío = lo del tema. `sinTextura: true` sigue valiendo como `textura: "ninguna"` |
 | `descripcion`, `version`, `emblema` | `"Sagas de hielo…"`, `"1.0.0"`, `"icons/…svg"` | Texto del selector de juego, versión del módulo exportado e icono |
 | `base` | `"revisada"` | Juego del que deriva: comparte sus compendios mientras no tenga copias propias |
 | `licencia` | `"OGL 1.0a — Autora"` | Se muestra en la referencia del compendio |
