@@ -1,4 +1,5 @@
-/** Sin dependencias de Foundry: lo usan el sistema y el banco de capturas (tools/capturas/render.mjs). */
+/** Sin dependencias de Foundry: lo usan ve.mjs, la Forja y el banco de capturas. */
+
 /** Variables CSS con las que una ambientación personalizada ajusta su tema base (colores, fuentes, bordes). */
 export function variablesAspecto(a) {
   const c = a.colores ?? {}, f = a.fuentes ?? {}, v = [];

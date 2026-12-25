@@ -2,11 +2,16 @@
 <li class="{{#if sel}}sel{{/if}} ve-tema-{{tema}} ve-amb-{{id}}" data-action="elegir" data-id="{{id}}" data-busqueda="{{ve-minus (ve-concat nombre ' ' genero ' ' id)}}" {{#if oculto}}hidden{{/if}} tabindex="0">
   <span class="ve-forja-muestra" style="--ve-svg:url('{{emblema}}')"></span>
   <div><strong>{{nombre}}</strong><span class="hint">{{#if base}}basada en {{base}}{{else}}{{genero}}{{/if}}</span></div>
+  {{#if sucia}}<i class="fa-solid fa-circle ve-forja-punto" data-tooltip="Cambios sin guardar"></i>{{/if}}
   {{#if activa}}<i class="fa-solid fa-star" data-tooltip="Juego de este mundo"></i>{{/if}}
 </li>
 {{/inline}}
 {{#*inline "ve-forja-restablecer"}}
-{{#if @root.sel.base}}{{#if @root.editable}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="Volver a los valores de {{@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}{{/if}}
+{{#if @root.editable}}<span class="ve-forja-herramientas">
+  <select name="copiarDe" aria-label="Copiar esta sección de otro juego"><option value="">Copiar de…</option>{{#each @root.otrosJuegos}}<option value="{{id}}">{{nombre}}</option>{{/each}}</select>
+  <a data-action="copiarSeccion" data-tooltip="Sustituir esta sección por la del juego elegido"><i class="fa-solid fa-file-import"></i></a>
+  {{#if @root.sel.base}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="Volver a los valores de {{@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
+</span>{{/if}}
 {{/inline}}
 <div class="ve-forja-raiz">
   {{!-- Lista de ambientaciones --}}
@@ -21,6 +26,7 @@
     <div class="ve-forja-lista-botones">
       <button type="button" data-action="nueva"><i class="fa-solid fa-plus"></i> Nueva</button>
       <button type="button" data-action="importar" data-tooltip="Definición (.json) o paquete con compendios"><i class="fa-solid fa-file-import"></i> Importar</button>
+      <button type="button" class="ve-forja-icono" data-action="pegarPortapapeles" data-tooltip="Importar desde el portapapeles"><i class="fa-solid fa-paste"></i></button>
     </div>
   </aside>
 
@@ -30,13 +36,14 @@
       <span class="ve-forja-emblema" style="--ve-svg:url('{{emblema}}')"></span>
       <div class="ve-forja-titulo">
         <h2>{{d.nombre}}</h2>
-        <p class="hint">{{origen}}{{#if baseNombre}} · basada en {{baseNombre}}{{/if}} · <code>{{d.id}}</code>{{#if d.version}} · v{{d.version}}{{/if}}</p>
+        <p class="hint">{{origen}}{{#if baseNombre}} · basada en {{baseNombre}}{{/if}} · <code>{{d.id}}</code>{{#if d.version}} · v{{d.version}}{{/if}}{{#if modificada}} · guardada {{modificada}}{{/if}}</p>
       </div>
       <div class="ve-forja-acciones">
         <button type="button" data-action="clonar" data-tooltip="Crear una variante editable"><i class="fa-solid fa-clone"></i> Clonar</button>
         <div class="ve-forja-menu">
           <button type="button" class="ve-forja-menu-boton" data-tooltip="Exportar"><i class="fa-solid fa-file-export"></i> Exportar <i class="fa-solid fa-caret-down"></i></button>
           <div class="ve-forja-menu-lista">
+            <a data-action="copiarPortapapeles"><i class="fa-solid fa-copy"></i><span><strong>Copiar al portapapeles</strong><small>La definición en JSON, para pegarla en otro mundo o compartirla.</small></span></a>
             <a data-action="exportarJson"><i class="fa-solid fa-file-code"></i><span><strong>Definición (.json)</strong><small>Reglas, términos y aspecto. Se importa en la Forja de otro mundo.</small></span></a>
             <a data-action="exportarPaquete"><i class="fa-solid fa-box-archive"></i><span><strong>Paquete con compendios (.json)</strong><small>La definición y todo el contenido de sus compendios de mundo.</small></span></a>
             <a data-action="exportarModulo"><i class="fa-solid fa-puzzle-piece"></i><span><strong>Módulo de Foundry (.zip)</strong><small>Instalable en cualquier mundo; crea sus compendios al activarlo.</small></span></a>
@@ -54,7 +61,8 @@
     <div class="ve-forja-cuerpo">
       <nav class="ve-forja-secciones" aria-label="Secciones">
         {{#each secciones}}
-        <a class="{{#if activa}}activa{{/if}}" data-action="seccion" data-seccion="{{id}}"><i class="fa-solid {{icono}}"></i><span>{{label}}</span>{{#if aviso}}<b class="ve-forja-insignia">{{aviso}}</b>{{/if}}</a>
+        <a class="{{#if activa}}activa{{/if}} {{#if cambiada}}cambiada{{/if}}" data-action="seccion" data-seccion="{{id}}"><i class="fa-solid {{icono}}"></i><span>{{label}}</span>
+          {{#if errores}}<b class="ve-forja-insignia" data-tooltip="{{errores}} error(es)">{{errores}}</b>{{else if avisos}}<b class="ve-forja-insignia aviso" data-tooltip="{{avisos}} aviso(s)">{{avisos}}</b>{{else if n}}<b class="ve-forja-insignia neutra">{{n}}</b>{{else if cambiada}}<i class="ve-forja-cambio" data-tooltip="Distinta de {{@root.refNombre}}"></i>{{/if}}</a>
         {{/each}}
       </nav>
 
@@ -62,7 +70,7 @@
         <fieldset {{#unless editable}}disabled{{/unless}}>
 
         {{#if s_identidad}}
-          <h3>Identidad</h3>
+          <h3>Identidad {{> ve-forja-restablecer ruta="genero,licencia,descripcion,emblema"}}</h3>
           <div class="ve-forja-rejilla">
             <label class="col-2">Nombre <input type="text" name="nombre" value="{{d.nombre}}" required></label>
             <label>Nombre corto <input type="text" name="corto" value="{{d.corto}}" placeholder="{{d.nombre}}"></label>
@@ -88,6 +96,10 @@
               <option value="no" {{#if (ve-eq d.aspecto.mayusculas false)}}selected{{/if}}>No</option></select></label>
             <label class="ve-check col-4"><input type="checkbox" name="aspecto.sinTextura" {{#if d.aspecto.sinTextura}}checked{{/if}}> Fondo liso, sin la textura del tema</label>
           </div>
+          <h4>Paletas</h4>
+          <div class="ve-forja-paletas">
+            {{#each paletas}}<button type="button" class="ve-forja-paleta" data-action="paleta" data-i="{{i}}" data-tooltip="{{nombre}}">{{#each c}}<i style="background:{{this}}"></i>{{/each}}</button>{{/each}}
+          </div>
           <h4>Colores <span class="hint">marca los que quieras cambiar; el resto, los del tema</span></h4>
           <div class="ve-forja-colores">
             {{#each colores}}
@@ -98,10 +110,13 @@
             </label>
             {{/each}}
           </div>
+          <h4>Legibilidad</h4>
+          <ul class="ve-forja-contraste" aria-live="polite"></ul>
           <h4>Fuentes</h4>
           <div class="ve-forja-rejilla">
             {{#each fuentes}}
-            <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">Del tema</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+            <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">Del tema</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select>
+              <span class="ve-forja-muestra-fuente ve-forja-mf-{{k}}">{{#if (ve-eq k "numeros")}}0123456789 +2 −1{{else if (ve-eq k "titulo")}}La espada y la Bruja{{else}}El veterano tiró los dados.{{/if}}</span></label>
             {{/each}}
           </div>
         {{/if}}
@@ -142,7 +157,7 @@
             <tbody>{{#each escala}}<tr>
               <td><input type="text" name="filas.dificultad.escala.{{i}}.nombre" value="{{nombre}}"></td>
               <td><input type="number" name="filas.dificultad.escala.{{i}}.valor" value="{{valor}}"></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
           <a class="ve-forja-anadir" data-action="fila" data-ruta="dificultad.escala"><i class="fa-solid fa-plus"></i> Añadir grado</a>
@@ -164,7 +179,7 @@
               <td><input type="text" name="filas.habilidades.lista.{{i}}.label" value="{{label}}"></td>
               <td class="estrecha"><input type="text" name="filas.habilidades.lista.{{i}}.key" value="{{key}}" placeholder="auto"></td>
               <td><input type="text" name="filas.habilidades.lista.{{i}}.hint" value="{{hint}}"></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="habilidades.lista" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="habilidades.lista" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
           <a class="ve-forja-anadir" data-action="fila" data-ruta="habilidades.lista"><i class="fa-solid fa-plus"></i> Añadir habilidad</a>
@@ -180,7 +195,7 @@
               <td><input type="text" name="filas.ejes.{{i}}.label" value="{{label}}"></td>
               <td class="estrecha"><input type="text" name="filas.ejes.{{i}}.key" value="{{key}}" placeholder="auto"></td>
               <td class="centro"><input type="radio" name="ejePrincipal" value="{{i}}" {{#if principal}}checked{{/if}}></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="ejes" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="ejes" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
           <a class="ve-forja-anadir" data-action="fila" data-ruta="ejes"><i class="fa-solid fa-plus"></i> Añadir eje</a>
@@ -192,7 +207,7 @@
               <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.key" value="{{key}}" placeholder="auto"></td>
               <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.abbr" value="{{abbr}}"></td>
               <td><select name="filas.progresion.campos.{{i}}.tipo"><option value="">Número</option><option value="dado" {{#if (ve-eq tipo "dado")}}selected{{/if}}>Dado</option></select></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="progresion.campos" data-i="{{i}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="progresion.campos" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
           <a class="ve-forja-anadir" data-action="fila" data-ruta="progresion.campos"><i class="fa-solid fa-plus"></i> Añadir columna</a>
@@ -254,7 +269,7 @@
               <label>Se recupera <select name="filas.recursos.{{i}}.reinicio">{{#each reinicios}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
               <label>Uso <select name="filas.recursos.{{i}}.uso">{{#each usos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
               <label class="ve-check"><input type="checkbox" name="filas.recursos.{{i}}.barra" {{#if barra}}checked{{/if}}> Barra</label>
-              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="quitarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
+              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
             </li>
             {{else}}<li class="ve-vacio hint">Sin recursos.</li>{{/each}}
           </ol>
@@ -298,6 +313,22 @@
           {{/if}}
         {{/if}}
 
+        {{#if s_cambios}}
+          <h3>Cambios respecto a {{refNombre}}</h3>
+          {{#if editable}}
+          {{#if cambios.length}}
+            <p class="hint">{{nCambios}} valores distintos. Pulsa <i class="fa-solid fa-rotate-left"></i> para devolver uno al original.</p>
+            {{#each cambios}}
+            <h4><a data-action="irSeccion" data-seccion="{{seccion}}">{{label}}</a> <span class="hint">{{lista.length}}</span></h4>
+            <table class="ve-forja-tabla ve-forja-diff"><tbody>
+              {{#each lista}}<tr><td class="ruta" data-tooltip="{{ruta}}">{{etiqueta}}</td><td class="antes">{{#if colorAntes}}<i class="ve-forja-chip" style="background:{{colorAntes}}"></i>{{/if}}{{antes}}</td><td class="flecha">→</td><td class="ahora">{{#if colorAhora}}<i class="ve-forja-chip" style="background:{{colorAhora}}"></i>{{/if}}{{ahora}}</td>
+                <td class="ve-forja-fila-acciones"><a data-action="revertirRuta" data-ruta="{{ruta}}" data-tooltip="Volver al original"><i class="fa-solid fa-rotate-left"></i></a></td></tr>{{/each}}
+            </tbody></table>
+            {{/each}}
+          {{else}}<p class="ve-vacio">Sin cambios: es idéntica a {{refNombre}}.</p>{{/if}}
+          {{else}}<p class="ve-vacio">Clona la ambientación para ver y editar sus cambios.</p>{{/if}}
+        {{/if}}
+
         {{#if s_json}}
           <h3>JSON completo</h3>
           <p class="hint">Para cambios avanzados (subsistemas, notas de nivel…). «Aplicar» lo pasa al borrador; después guarda.</p>
@@ -308,30 +339,49 @@
 
       {{!-- Vista previa y validación --}}
       <aside class="ve-forja-lateral">
-        <h4>Vista previa</h4>
+        <div class="ve-forja-vista-tabs" role="tablist">
+          <a class="{{#if vista_hoja}}activa{{/if}}" data-action="vistaTab" data-vista="hoja">Hoja</a>
+          <a class="{{#if vista_chat}}activa{{/if}}" data-action="vistaTab" data-vista="chat">Chat</a>
+          <a class="{{#if vista_selector}}activa{{/if}}" data-action="vistaTab" data-vista="selector">Selector</a>
+        </div>
         <div class="ve-forja-vista ve-tema-{{d.tema}}">
-          <div class="ve-forja-vista-cab">
-            <span class="ve-forja-vista-emblema"></span>
-            <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="genero"></em></div>
+          <div data-panel-vista="hoja" {{#unless vista_hoja}}hidden{{/unless}}>
+            <div class="ve-forja-vista-cab">
+              <span class="ve-forja-vista-emblema"></span>
+              <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="ejes"></em></div>
+            </div>
+            <ol class="ve-forja-vista-atributos" data-vista="atributos"></ol>
+            <dl class="ve-stats">
+              <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>
+              <div class="ve-stat"><dt>PV</dt><dd>9</dd></div>
+              <div class="ve-stat"><dt>MOV</dt><dd>10</dd></div>
+            </dl>
+            <div class="ve-forja-vista-recursos" data-vista="recursos-hoja"></div>
+            <p class="hint ve-forja-vista-pie" data-vista="habilidades"></p>
           </div>
-          <dl class="ve-stats">
-            <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>
-            <div class="ve-stat"><dt>PV</dt><dd>9</dd></div>
-            <div class="ve-stat"><dt>MOV</dt><dd>10</dd></div>
-          </dl>
-          <div class="ve-forja-vista-recursos" data-vista="recursos"></div>
-          <div class="ve-tarjeta ve-forja-vista-tarjeta">
-            <header class="ve-tarjeta-cabecera"><h3>Prueba de FUE</h3><p class="ve-sub" data-vista="dif"></p></header>
-            <div class="ve-tirada"><span class="ve-natural">17</span><span class="ve-total">→ 18</span><span class="ve-resultado es-exito">Éxito</span></div>
-            <p class="hint"><span data-vista="asalto"></span> · <span data-vista="critico"></span> · <span data-vista="moneda"></span></p>
-            <footer><button type="button" tabindex="-1">Aplicar daño</button></footer>
+          <div data-panel-vista="chat" {{#unless vista_chat}}hidden{{/unless}}>
+            <div class="ve-tarjeta ve-forja-vista-tarjeta">
+              <header class="ve-tarjeta-cabecera"><h3>Prueba de FUE</h3><p class="ve-sub" data-vista="dif"></p></header>
+              <div class="ve-tirada"><span class="ve-natural">17</span><span class="ve-total">→ 18</span><span class="ve-resultado es-exito">Éxito</span></div>
+              <p class="hint"><span data-vista="asalto"></span> · <span data-vista="critico"></span> · <span data-vista="moneda"></span></p>
+              <footer><button type="button" tabindex="-1">Aplicar daño</button></footer>
+            </div>
+            <div class="ve-forja-vista-recursos" data-vista="recursos"></div>
+          </div>
+          <div data-panel-vista="selector" {{#unless vista_selector}}hidden{{/unless}}>
+            <div class="ve-forja-vista-selector">
+              <span class="ve-forja-vista-franja"></span>
+              <span class="ve-forja-vista-emblema grande"></span>
+              <strong data-vista="nombre-largo"></strong>
+              <em data-vista="genero"></em>
+              <p data-vista="descripcion"></p>
+            </div>
           </div>
         </div>
         <h4>Comprobación</h4>
         <ul class="ve-forja-validacion">
-          {{#each errores}}<li class="error"><i class="fa-solid fa-circle-xmark"></i> {{this}}</li>{{/each}}
-          {{#each avisos}}<li class="aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{this}}</li>{{/each}}
-          {{#unless (ve-or errores.length avisos.length)}}<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>{{/unless}}
+          {{#each detalles}}<li class="{{tipo}}"><i class="fa-solid {{#if (ve-eq tipo 'error')}}fa-circle-xmark{{else}}fa-triangle-exclamation{{/if}}"></i><span>{{msg}} <a data-action="irSeccion" data-seccion="{{seccion}}">{{etiqueta}}</a></span></li>
+          {{else}}<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>{{/each}}
         </ul>
       </aside>
     </div>
@@ -339,7 +389,11 @@
     {{#if editable}}
     <footer class="ve-forja-pie">
       <span class="ve-forja-estado {{#if sucio}}sucio{{/if}}"><i class="fa-solid fa-circle"></i><span class="si">Cambios sin guardar</span><span class="no">Guardado</span></span>
-      <span class="hint">Ctrl+S para guardar</span>
+      <span class="ve-forja-historial">
+        <button type="button" class="ve-forja-icono" data-action="deshacer" {{#unless puedeDeshacer}}disabled{{/unless}} data-tooltip="Deshacer (Ctrl+Z)"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+        <button type="button" class="ve-forja-icono" data-action="rehacer" {{#unless puedeRehacer}}disabled{{/unless}} data-tooltip="Rehacer (Ctrl+Mayús+Z)"><i class="fa-solid fa-arrow-rotate-right"></i></button>
+      </span>
+      <span class="hint">{{#if nCambios}}<a data-action="seccion" data-seccion="cambios">{{nCambios}} cambios respecto a {{refNombre}}</a> · {{/if}}Ctrl+S guarda</span>
       <button type="button" data-action="descartar"><i class="fa-solid fa-rotate-left"></i> Descartar</button>
       <button type="submit" {{#unless sucio}}disabled{{/unless}} {{#unless valido}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
     </footer>

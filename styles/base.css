@@ -702,3 +702,66 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-botonera-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .ve-botonera-grupo button { width: auto; }
 .ve-botonera-grupo .hint { margin-left: auto; }
+
+/* ---------- Forja 3: herramientas, cambios, vista previa con pestañas ---------- */
+.ve-forja-herramientas { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: var(--ve-fuente-texto); text-transform: none; letter-spacing: 0; font-weight: normal; }
+#ve-forja .ve-forja-herramientas select { height: 24px; font-size: 12px; padding: 0 4px; max-width: 150px; color: var(--ve-tinta-suave); }
+.ve-forja-herramientas a { font-size: 13px; color: var(--ve-tinta-suave); cursor: pointer; }
+.ve-forja-herramientas a:hover { color: var(--ve-acento); }
+.ve-forja-herramientas .ve-forja-restablecer { margin-left: 0; }
+.ve-forja-punto { color: #d39b2a; font-size: 7px !important; }
+#ve-forja .ve-forja-icono { width: 30px; padding: 0; justify-content: center; flex: none !important; }
+.ve-forja-secciones a { position: relative; }
+.ve-forja-insignia.aviso { background: #c08a22; }
+.ve-forja-insignia.neutra { background: var(--ve-tinta-suave); }
+.ve-forja-cambio { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--ve-acento-2); flex: none; }
+.ve-forja-paletas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#ve-forja .ve-forja-paleta { height: 28px; padding: 3px; gap: 0; display: flex; border-radius: 4px; overflow: hidden; background: #fff; }
+.ve-forja-paleta i { flex: 1; height: 100%; }
+.ve-forja-paleta i:first-child { flex: 2; border-radius: 2px 0 0 2px; } .ve-forja-paleta i:last-child { border-radius: 0 2px 2px 0; }
+.ve-forja-contraste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ve-forja-contraste li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: #fff; border: 1px solid var(--ve-linea-suave); border-radius: 4px; font-size: 12px; }
+.ve-forja-contraste li b { margin-left: auto; font-family: var(--ve-fuente-num); font-size: 14px; font-weight: normal; }
+.ve-forja-contraste li.bajo { border-color: #d39b2a; background: #fbf1dc; } .ve-forja-contraste li.bajo i { color: #b0801f; }
+.ve-forja-muestra-texto { width: 28px; height: 22px; display: grid; place-items: center; border-radius: 3px; font-weight: 600; border: 1px solid rgba(0,0,0,.12); flex: none; }
+.ve-forja-muestra-fuente { display: block; margin-top: 3px; font-size: 16px; color: var(--ve-tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ve-forja-fila-acciones { width: auto; }
+.ve-forja-ficha { grid-template-columns: 2fr 1fr 1fr 1fr auto; }
+.ve-forja-diff td { font-size: 12px; vertical-align: top; padding: 4px; border-bottom: 1px solid var(--ve-linea-suave) !important; }
+.ve-forja-diff td.antes { color: var(--ve-tinta-suave); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+.ve-forja-diff td.ahora { color: var(--ve-tinta); font-weight: 600; }
+.ve-forja-diff td.flecha { color: var(--ve-tinta-suave); width: 16px; }
+.ve-forja-diff code { white-space: nowrap; }
+.ve-forja-campos h4 a { color: inherit; cursor: pointer; } .ve-forja-campos h4 a:hover { color: var(--ve-acento); }
+.ve-forja-vista-tabs { display: flex; gap: 2px; margin-bottom: 6px; background: #e2ddd2; border-radius: 5px; padding: 2px; }
+.ve-forja-vista-tabs a { flex: 1; text-align: center; padding: 3px 0; border-radius: 4px; font-family: var(--ve-fuente-titulo); text-transform: uppercase; letter-spacing: .05em; font-size: 12px; color: var(--ve-tinta-suave); cursor: pointer; }
+.ve-forja-vista-tabs a.activa { background: #fff; color: var(--ve-tinta); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.ve-forja-vista [hidden] { display: none !important; }
+.ve-forja-vista-atributos { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.ve-forja-vista-atributos li { display: flex; flex-direction: column; align-items: center; padding: 3px 0; border: 1px solid var(--ve-linea, currentColor); border-radius: var(--ve-radio); line-height: 1.05; }
+.ve-forja-vista-atributos span { font-family: var(--ve-fuente-titulo); font-size: 10px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); }
+.ve-forja-vista-atributos b { font-family: var(--ve-fuente-num); font-size: 16px; font-weight: normal; }
+.ve-forja-vista-atributos i { font-style: normal; font-family: var(--ve-fuente-num); font-size: 11px; color: var(--ve-acento); }
+.ve-forja-vista-recurso { display: flex; align-items: center; gap: 8px; font-family: var(--ve-fuente-titulo); font-size: 12px; margin-bottom: 4px; }
+.ve-forja-vista-recurso > span:first-child { min-width: 52px; text-transform: var(--ve-mayus-titulo); }
+.ve-forja-vista-recurso .ve-pips { display: inline-flex; gap: 3px; }
+.ve-forja-vista-recurso .ve-pips i { width: 10px; height: 10px; border: 1.5px solid var(--ve-acento); border-radius: 50%; }
+.ve-forja-vista-recurso .ve-pips i.lleno { background: var(--ve-acento); }
+.ve-forja-vista-recurso .ve-barra { min-width: 90px; }
+.ve-forja-vista-recursos { flex-direction: column; align-items: stretch; }
+.ve-forja-vista-pie { margin: 6px 0 0; font-size: 11.5px; }
+.ve-forja-vista-selector { position: relative; overflow: hidden; min-height: 150px; padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 4px; }
+.ve-forja-vista-franja { position: absolute; inset: -12px -12px auto -12px; height: 6px; background: linear-gradient(90deg, var(--ve-acento) 0 60%, var(--ve-acento-2) 60%); }
+.ve-forja-vista-selector strong { font-family: var(--ve-fuente-titulo); font-size: 22px; font-weight: normal; line-height: 1.1; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); position: relative; }
+.ve-forja-vista-selector em { color: var(--ve-tinta-suave); font-size: 12.5px; position: relative; }
+.ve-forja-vista-selector p { margin: 6px 0 0; font-size: 12px; line-height: 1.4; position: relative; }
+.ve-forja-vista-emblema.grande { position: absolute; right: -8px; bottom: -10px; width: 90px; height: 90px; opacity: .22; }
+.ve-forja-validacion li span { flex: 1; }
+.ve-forja-validacion li a { display: inline-block; margin-left: 4px; font-size: 11px; color: var(--ve-tinta-suave); text-decoration: underline; cursor: pointer; }
+.ve-forja-historial { display: inline-flex; gap: 4px; }
+.ve-forja-pie .hint a { color: var(--ve-acento); cursor: pointer; }
+.ve-forja-lista-botones button.ve-forja-icono { flex: none !important; }
+.ve-forja-secciones a i.ve-forja-cambio { width: 7px; height: 7px; }
+.ve-forja-diff td.ruta { font-weight: 600; white-space: nowrap; color: var(--ve-tinta-suave); width: 30%; }
+.ve-forja-chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); margin-right: 5px; vertical-align: -2px; }
+.ve-forja-vista [data-vista=recursos] { flex-direction: row; flex-wrap: wrap; margin: 8px 0 0; }

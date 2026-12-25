@@ -6,6 +6,7 @@ import { SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.
 import { registrarAjustes, ajuste } from "./config/settings.mjs";
 import { activa, obtener, todas, deActor, invalidarCache, cadenaActiva, ambientacionDePack } from "./config/registry.mjs";
 import { SelectorAmbientacion, ambientacionElegida } from "./apps/selector.mjs";
+import { variablesAspecto } from "./config/aspecto.mjs";
 import { ESTADOS, ORDEN_AMBIENTACIONES } from "./config/ambientaciones.mjs";
 import { PersonajeData, PnjData, VehiculoData, GrupoData } from "./data/actor.mjs";
 import { ClaseData, TalentoData, PoderData, ArmaData, ArmaduraData, EquipoData, ImplanteData, RasgoData } from "./data/item.mjs";
@@ -20,8 +21,6 @@ import { ForjaAmbientaciones } from "./apps/forja.mjs";
 import { finDeSesion } from "./apps/sesion.mjs";
 import { TEMAS as TEMAS_DISPONIBLES } from "./config/temas.mjs";
 import { registrarSoporte } from "./soporte.mjs";
-import { variablesAspecto } from "./config/aspecto.mjs";
-export { variablesAspecto };
 
 registrarSoporte({ id: "vieja-escuela", tipo: "system", titulo: "Vieja Escuela", repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
 
