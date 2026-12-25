@@ -24,6 +24,8 @@ for (const f of fs.readdirSync(path.join(AQUI, "html")).filter(f => f.endsWith("
   await pag.goto(`file://${path.join(AQUI, "html", f)}`);
   await pag.evaluate(() => document.fonts.ready);
   await pag.waitForTimeout(400);
+  // Igual que ActorSheetBase#_ajustarNombre: el nombre largo encoge hasta caber
+  await pag.evaluate(() => { for (const el of document.querySelectorAll(".ve-cabecera .cab-nombre")) { el.style.fontSize = ""; const b = parseFloat(getComputedStyle(el).fontSize); let t = b; while (el.scrollWidth > el.clientWidth + 1 && t > b * .55) el.style.fontSize = `${--t}px`; } });
   const destino = f.endsWith("-otros.html") ? path.join(AQUI, "html", f.replace(".html", ".png")) : path.join(DEST, f.replace(".html", ".png"));
   await pag.screenshot({ path: destino, fullPage: true });
   console.log("captura:", path.relative(RAIZ, destino));

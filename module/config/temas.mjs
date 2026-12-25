@@ -22,5 +22,6 @@ export const TEMAS = {
   rupestre: "Pintura rupestre (prehistoria)",
   conflicto: "Cartel de los años 40 (II Guerra Mundial)",
   misterio: "Cuaderno de casos victoriano (siglo XIX)",
+  comando: "Carátula de VHS de acción",
   // ↑ temas nuevos encima de esta línea
 };

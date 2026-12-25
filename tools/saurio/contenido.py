@@ -17,7 +17,7 @@ AMB = {
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/saurio/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
     "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
-    "terminos": {"dj": "Narrador", "djLargo": "Narrador de hogueras", "pj": "Salvaje", "pjs": "Salvajes", "grupo": "Partida", "moneda": "colmillos",
+    "terminos": {"poderes": "Ritos", "dj": "Narrador", "djLargo": "Narrador de hogueras", "pj": "Salvaje", "pjs": "Salvajes", "grupo": "Partida", "moneda": "colmillos",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno",
                  "rotuloPx": "Hazañas"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},

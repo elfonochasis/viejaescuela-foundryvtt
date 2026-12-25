@@ -77,8 +77,24 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     return id ? this.document.items.get(id) : null;
   }
 
+  _ajustarNombre() {
+    const el = this.element?.querySelector(".ve-cabecera .cab-nombre");
+    if (!el?.isConnected || !el.clientWidth) return;
+    el.style.fontSize = "";
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    let t = base;
+    while (el.scrollWidth > el.clientWidth + 1 && t > base * .55) el.style.fontSize = `${--t}px`;
+  }
+
   _onRender(context, options) {
     super._onRender?.(context, options);
+    // Un nombre largo encoge hasta caber en la cabecera (como mucho al 55 %) en lugar de cortarse
+    this._ajustarNombre();
+    if (!this._nombreObservado) {
+      this._nombreObservado = true;
+      this.element.addEventListener("input", ev => { if (ev.target.matches(".cab-nombre")) this._ajustarNombre(); });
+      if (typeof ResizeObserver === "function") new ResizeObserver(() => this._ajustarNombre()).observe(this.element);
+    }
     // Arrastrar objetos de la hoja a la barra de macros
     for (const li of this.element.querySelectorAll("[data-item-id][draggable]")) {
       li.addEventListener("dragstart", (ev) => {

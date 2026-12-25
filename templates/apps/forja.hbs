@@ -357,6 +357,27 @@
             {{#if puedeCopiarBase}}<button type="button" data-action="copiarBase" data-tooltip="Duplica el material de {{baseNombre}} para editarlo"><i class="fa-solid fa-copy"></i> Copiar el contenido de {{baseNombre}}</button>{{/if}}
           </div>
           {{/if}}
+
+          <h3>Criatura equilibrada</h3>
+          <p class="hint">Valores de partida calibrados con simulaciones de combate: cuatro criaturas normales de nivel N son un combate justo para cuatro personajes de nivel N. Ajusta después lo que haga especial a la criatura.</p>
+          <div class="ve-forja-calc">
+            <div class="ve-forja-calc-entrada">
+              <label>Nombre <input type="text" data-calc="nombre" placeholder="Criatura sin nombre"></label>
+              <label>Nivel <input type="number" data-calc="nivel" min="0" max="12" step="1" value="{{calcNivel}}"></label>
+              <label>Papel <select data-calc="papel">{{#each papeles}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            </div>
+            <dl class="ve-forja-calc-salida" aria-live="polite">
+              <div><dt>ATQ</dt><dd data-salida="atq">{{calc.atq}}</dd></div>
+              <div><dt>PV</dt><dd data-salida="pv">{{calc.pv}}</dd></div>
+              <div><dt>DEF</dt><dd data-salida="def">{{calc.def}}</dd></div>
+              <div><dt>Daño</dt><dd data-salida="dano">{{calc.dano}}{{#if (ve-gt calc.ataques 1)}} ×{{calc.ataques}}{{/if}}</dd></div>
+              <div><dt>Horror</dt><dd data-salida="horror">{{calc.cordura.dificultad}} · {{calc.cordura.perdida}}</dd></div>
+            </dl>
+            <p class="hint" data-salida="nota">{{calc.nota}}</p>
+            {{#if editable}}<div class="ve-forja-fila-botones">
+              <button type="button" data-action="crearCriatura" data-pack="{{bestiario}}" {{#unless bestiario}}disabled data-tooltip="Crea antes los compendios de esta ambientación"{{/unless}}><i class="fa-solid fa-dragon"></i> Crear en el bestiario</button>
+            </div>{{/if}}
+          </div>
         {{/if}}
 
         {{#if s_cambios}}

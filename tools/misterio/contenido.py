@@ -16,7 +16,7 @@ AMB = {
     "emblema": "systems/vieja-escuela/icons/emblemas/misterio.svg",
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/misterio/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "terminos": {"dj": "Archivero", "djLargo": "Archivero de la Linterna", "pj": "Socio", "pjs": "Socios", "grupo": "Linterna", "moneda": "pesetas",
+    "terminos": {"poderes": "Ritos", "dj": "Archivero", "djLargo": "Archivero de la Linterna", "pj": "Socio", "pjs": "Socios", "grupo": "Linterna", "moneda": "pesetas",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Casos"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
     # Los seis ámbitos de siempre con el vocabulario de la investigación decimonónica

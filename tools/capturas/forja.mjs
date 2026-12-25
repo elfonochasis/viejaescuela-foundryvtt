@@ -38,10 +38,11 @@ const tpl = Handlebars.compile(fs.readFileSync(path.join(SYS, "templates", "apps
 const css = JSON.parse(fs.readFileSync(path.join(SYS, "system.json"), "utf8")).styles.map(s => `<link rel="stylesheet" href="file://${SYS}/${s}">`).join("\n");
 const FA = ["/opt/npm-tools/node_modules/@fortawesome/fontawesome-free/css/all.min.css"].find(p => fs.existsSync(p));
 const capturas = [];
-for (const [sel, seccion, nombre, vista, bajar] of [["frontera", "aspecto", "forja", "hoja"], ["saurio", "aspecto", "forja-diseno", "hoja", "Diseño"], ["saurio", "diario", "forja-diario", "hoja"], ["frontera", "cambios", "forja-cambios", "selector"], ["frontera", "recursos", "forja-recursos", "chat"], ["revisada", "reglas", "forja-integrada", "hoja"]]) {
+for (const [sel, seccion, nombre, vista, bajar] of [["frontera", "aspecto", "forja", "hoja"], ["saurio", "aspecto", "forja-diseno", "hoja", "Diseño"], ["saurio", "diario", "forja-diario", "hoja"], ["frontera", "cambios", "forja-cambios", "selector"], ["frontera", "recursos", "forja-recursos", "chat"], ["revisada", "reglas", "forja-integrada", "hoja"], ["saurio", "compendios", "forja-criaturas", "hoja"]]) {
   const f = new ForjaAmbientaciones();
   f.seleccion = sel; f.seccion = seccion; f.vista = vista;
   if (sel === "frontera" && seccion === "aspecto") f.sucio = true;
+  if (seccion === "compendios") { f.calcNivel = 6; f.calcPapel = "elite"; }
   const ctx = await f._prepareContext();
   let html = tpl(ctx);
   // La vista previa la pinta el mismo código que en Foundry (forja-vista.mjs), ya en el navegador
@@ -65,7 +66,7 @@ for (const [archivo, nombre] of capturas) {
   // Desplaza el formulario hasta un apartado (h4) para enseñarlo
   const bajar = capturas.find(c => c[0] === archivo)?.[2];
   if (bajar) await pag.evaluate((t) => { const h = [...document.querySelectorAll(".ve-forja-campos h4")].find(x => x.textContent.trim().startsWith(t)); h?.scrollIntoView({ block: "start" }); }, bajar);
-  const destino = ["forja", "forja-diseno", "forja-diario"].includes(nombre) ? path.join(SYS, "docs", "capturas", `${nombre}.png`) : path.join(OUT, `${nombre}.png`);
+  const destino = ["forja", "forja-diseno", "forja-diario", "forja-criaturas"].includes(nombre) ? path.join(SYS, "docs", "capturas", `${nombre}.png`) : path.join(OUT, `${nombre}.png`);
   await pag.screenshot({ path: destino }); console.log("captura:", path.relative(SYS, destino));
 }
 await nav.close();

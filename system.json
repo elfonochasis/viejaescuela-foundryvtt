@@ -35,6 +35,7 @@
     "styles/temas/rupestre.css",
     "styles/temas/conflicto.css",
     "styles/temas/misterio.css",
+    "styles/temas/comando.css",
     "styles/interfaz.css"
   ],
   "languages": [

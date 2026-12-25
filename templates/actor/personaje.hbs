@@ -115,7 +115,7 @@
     {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true vacio=(ve-concat "Arrastra talentos desde el compendio de " amb.corto ".")}}
     {{#if mostrarPoderes}}
     {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
-    {{> ve-lista-objetos titulo="Poderes y magia" tipo="poder" lista=objetos.poderes pack="poderes" packExt=extPacks.poderes poderes=true vacio="Sin poderes."}}
+    {{> ve-lista-objetos titulo=(ve-default t.poderes "Poderes y magia") tipo="poder" lista=objetos.poderes pack="poderes" packExt=extPacks.poderes poderes=true vacio="Sin poderes."}}
     {{/if}}
   </section>
 

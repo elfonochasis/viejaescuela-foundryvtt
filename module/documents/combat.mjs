@@ -46,7 +46,7 @@ export function registrarGanchosCombate() {
       if (!a) continue;
       if (a.type === "personaje" && a.system.estado?.vendasUsadas) await a.update({ "system.estado.vendasUsadas": false });
       for (const it of a.items) {
-        if (it.type === "talento" && it.system.usos.reinicio === "combate" && it.system.usos.valor < it.system.usos.max) await it.update({ "system.usos.valor": it.system.usos.max });
+        if (it.type === "talento" && ["combate", "escena"].includes(it.system.usos.reinicio) && it.system.usos.valor < it.system.usos.max) await it.update({ "system.usos.valor": it.system.usos.max });
       }
       for (const s of ["guardia-abierta", "apuntando", "arma-trabada", "encasquillado"]) if (a.statuses?.has(s)) await a.toggleStatusEffect(s, { active: false }).catch(() => null);
     }

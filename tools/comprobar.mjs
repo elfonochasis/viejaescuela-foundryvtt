@@ -53,5 +53,20 @@ console.log(`✔ system.json (${sys.packs.length} compendios)`);
 try { execFileSync(process.execPath, [path.join(RAIZ, "tools", "validar-ambientacion.mjs")], { stdio: "pipe" }); console.log("✔ ambientaciones"); }
 catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
 
+// 5. Calculadora de criaturas de la Forja: valores válidos y PV que nunca bajan al subir de nivel
+{
+  const { criaturaEquilibrada, PAPELES } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "equilibrio.mjs")));
+  for (const papel of Object.keys(PAPELES)) {
+    let prev = 0;
+    for (let n = 0; n <= 12; n++) {
+      const c = criaturaEquilibrada(n, papel);
+      if (!(c.pv >= prev && c.def >= 10 && /^\d+d\d+([+-]\d+)?$/.test(c.dano) && c.cordura.dificultad >= 10)) fallo(`calculadora: ${papel} ${n} da ${JSON.stringify(c)}`);
+      prev = c.pv;
+    }
+  }
+  if (criaturaEquilibrada(99, "nada").nivel !== 12) fallo("calculadora: no limita el nivel ni el papel");
+  console.log("✔ calculadora de criaturas");
+}
+
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
 console.log("\nTodo en orden.");

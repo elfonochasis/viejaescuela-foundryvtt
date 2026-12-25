@@ -97,7 +97,8 @@ def combate(pjs, enemigos, debilidad=True, max_asaltos=30):
                     o["vida"] -= d // 2 if R.randint(1, 20) + 1 >= 14 else d
                     continue
                 dano, area, ignora, drena = x["principal"]
-                for o in (R.sample(vivosP, min(2, len(vivosP))) if area else [R.choice(vivosP)]):
+                for o in [o for _ in range(x.get("ataques", 1)) for o in (R.sample(vivosP, min(2, len(vivosP))) if area else [R.choice(vivosP)])]:
+                    if o["vida"] <= 0: continue
                     r = golpe(x["atq"], o["def_"] - (o["armadura"] if ignora else 0))
                     if r:
                         d = dados(dano, maximo=(r == 2))

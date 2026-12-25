@@ -492,12 +492,12 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-lateral { border-left: 1px solid var(--ve-linea); padding: 14px 14px 20px; overflow-y: auto; background: #efebe3; }
 .ve-forja-lateral h4 { margin: 0 0 8px; font-family: var(--ve-fuente-titulo); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--ve-tinta-suave); border: none; }
 .ve-forja-lateral h4:not(:first-child) { margin-top: 16px; }
-#ve-forja .ve-forja-vista { padding: 12px; border-radius: 6px; background-color: var(--ve-papel); background-image: var(--ve-textura); color: var(--ve-tinta); font-family: var(--ve-fuente-texto); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+#ve-forja .ve-forja-vista { container-type: inline-size; padding: 12px; border-radius: 6px; background-color: var(--ve-papel); background-image: var(--ve-textura); color: var(--ve-tinta); font-family: var(--ve-fuente-texto); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .ve-forja-vista-cab { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 .ve-forja-vista-emblema { flex: none; width: 44px; height: 44px; background: var(--ve-acento); -webkit-mask: var(--ve-svg) center / contain no-repeat; mask: var(--ve-svg) center / contain no-repeat; }
 .ve-forja-vista-cab div { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .ve-forja-vista-cab small { color: var(--ve-acento); font-size: 11px; font-style: italic; }
-.ve-forja-vista-cab strong { font-family: var(--ve-fuente-titulo); font-size: 22px; font-weight: normal; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); overflow-wrap: anywhere; }
+.ve-forja-vista-cab strong { font-family: var(--ve-fuente-titulo); font-size: 22px; font-weight: normal; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); font-size: min(22px, 7.5cqi); overflow-wrap: break-word; text-wrap: balance; }
 .ve-forja-vista-cab em { color: var(--ve-tinta-suave); font-size: 12px; }
 .ve-forja-vista .ve-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 8px; }
 .ve-forja-vista-recursos { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; min-height: 20px; }
@@ -686,7 +686,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-par b { font-weight: normal; color: var(--ve-tinta-suave); }
 .ve-arrastrable { cursor: grab; } .ve-arrastrable:active { cursor: grabbing; }
 .ve-barra-mini { display: block; height: 14px; margin-top: 3px; min-width: 0; max-width: 220px; }
-.ve-barra-mini b { position: relative; display: block; text-align: center; font-family: var(--ve-fuente-num); font-size: 10.5px; line-height: 12px; font-weight: normal; }
+.ve-barra-mini b { position: relative; display: block; width: fit-content; margin: 0 auto; padding: 0 5px; background: var(--ve-papel); color: var(--ve-tinta); text-align: center; font-family: var(--ve-fuente-num); font-size: 10.5px; line-height: 12px; font-weight: normal; }
 .ve-barra-mini.caido i { background: var(--ve-fallo); }
 .ve-botonera-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .ve-botonera-grupo button { width: auto; }
@@ -757,7 +757,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 
 /* ---------- Forja: diseño (muestra de cabecera, iconos de pestañas, vista previa con barra) ---------- */
 .ve-forja-muestra-cabecera { margin: 10px 0 4px; border: 1px solid var(--ve-linea); border-radius: 6px; overflow: hidden; background-color: var(--ve-papel); background-image: var(--ve-textura); color: var(--ve-tinta); }
-.ve-forja-muestra-cabecera .ve-cabecera { width: 740px; zoom: .58; border-bottom: none; }
+.ve-forja-muestra-cabecera .ve-cabecera { width: 780px; zoom: .555; border-bottom: none; }
 .ve-forja-iconos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .ve-forja-icono-pestana { display: grid !important; grid-template-columns: 22px 110px minmax(0, 1fr); align-items: center; gap: 10px; }
 .ve-forja-icono-pestana .ve-svg { width: 22px; height: 22px; color: var(--ve-tinta); }
@@ -818,3 +818,14 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 #ve-forja .ve-forja-paginas textarea { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12px; line-height: 1.45; resize: vertical; }
 .ve-forja-diario-generado { display: flex; gap: 6px; align-items: baseline; }
 .ve-forja-diario-generado i { color: var(--ve-acento); }
+
+/* Forja · calculadora de criaturas equilibradas */
+.ve-forja-calc { padding: 12px; border: 1px solid var(--ve-linea); border-radius: 6px; background: color-mix(in srgb, var(--ve-papel) 50%, white); }
+.ve-forja-calc-entrada { display: grid; grid-template-columns: minmax(0, 1fr) 80px 130px; gap: 8px; }
+.ve-forja-calc-entrada label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.ve-forja-calc-salida { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 4px; }
+.ve-forja-calc-salida div { padding: 6px 4px; border: 1px solid var(--ve-linea); border-radius: 4px; background: #fff; text-align: center; }
+.ve-forja-calc-salida dt { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ve-tinta-suave); }
+.ve-forja-calc-salida dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ve-forja-calc > .hint { min-height: 2.6em; margin: 4px 0 8px; }
+.ve-forja-fila-botones + h3 { margin-top: 22px; }

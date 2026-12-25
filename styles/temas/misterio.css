@@ -100,3 +100,6 @@
 .ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera .ve-sub { color: color-mix(in srgb, #f1e4c8 75%, transparent); font-family: var(--ve-fuente-rotulo); letter-spacing: .05em; }
 .ve-tarjeta.ve-tema-misterio .ve-natural { clip-path: none; border-radius: 50%; border: 1.5px solid var(--ve-ms-oro); }
 .ve-tarjeta.ve-tema-misterio button { font-family: var(--ve-fuente-rotulo); font-weight: 700; }
+
+/* La gótica no se lee a 15 px: los nombres de objetos y talentos van en la letra de imprenta */
+.ve-tema-misterio .ve-item-nombre > span { font-family: var(--ve-fuente-texto); font-weight: 700; font-size: 14px; }

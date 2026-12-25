@@ -40,7 +40,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       ejes: amb.ejes ?? [],
       tiposRasgo: { secuela: "Secuela", debilidad: "Debilidad", supersticion: "Superstición", tara: "Tara sintética", herida: "Herida de guerra", marca: "Marca", fobia: "Fobia", trauma: "Trauma" },
       tiposArmadura: { ligera: "Ligera", media: "Media", pesada: "Pesada", escudo: "Escudo", casco: "Casco" },
-      reinicios: { "": "—", sesion: "Por sesión", dia: "Por día", descanso: "Por descanso", aventura: "Por aventura", combate: "Por combate" },
+      reinicios: { "": "—", sesion: "Por sesión", dia: "Por día", descanso: "Por descanso", aventura: "Por aventura", combate: "Por combate", escena: "Por escena (se recarga al acabar el combate)" },
       dados: ["", "d4", "d6", "d8", "d10", "d12", "d20"],
       ambitos: ["habilidad:*", ...(amb.habilidades?.lista ?? []).map(h => `habilidad:${h.key}`), "atributo:fue", "atributo:des", "atributo:con", "atributo:int", "atributo:sab", "atributo:car",
         "instintos:*", "instintos:fue", "instintos:des", "instintos:con", "instintos:int", "instintos:sab", "instintos:car", "ataque:*", "ataque:cac", "ataque:dis",

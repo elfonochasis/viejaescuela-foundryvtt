@@ -1,3 +1,4 @@
+import { criaturaEquilibrada, PAPELES } from "../config/equilibrio.mjs";
 import { SYSTEM_ID, RUTA, escapar, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, AMBIENTACION_BASE, idActiva } from "../config/registry.mjs";
 import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
@@ -16,10 +17,10 @@ import {
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
 /** Fuentes incluidas en el sistema (styles/fonts.css). */
-export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bebas Neue", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
+export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Archivo", "Audiowide", "Bangers", "Barlow Condensed", "Bebas Neue", "Black Ops One", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
   "Cinzel", "Comic Neue", "Cormorant Garamond", "Cormorant SC", "Courier Prime", "Creepster", "Crimson Pro", "EB Garamond", "Fredericka the Great", "Grenze Gotisch", "IBM Plex Mono", "IM Fell DW Pica",
   "IM Fell English", "Jura", "Libre Caslon Text", "Libre Franklin", "Londrina Solid", "Lora", "MedievalSharp", "Old Standard TT", "Oswald", "Permanent Marker", "Pirata One", "Poiret One",
-  "Rubik Dirt", "Rye", "Saira Stencil One", "Shippori Mincho", "Space Grotesk", "Special Elite", "Uncial Antiqua", "VT323"];
+  "Rubik Dirt", "Rye", "Saira Condensed", "Saira Stencil One", "Shippori Mincho", "Space Grotesk", "Special Elite", "Uncial Antiqua", "VT323"];
 
 /** Secciones del editor, en el orden de la barra lateral. */
 const SECCIONES = [
@@ -40,7 +41,8 @@ const SECCIONES = [
 
 const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
   ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"],
-  ["rotulo", "Rótulo de la cabecera (temas Oeste y Cosmo)", "Se busca"], ["rotuloPx", "Rótulo de la experiencia (tema Oeste)", "Recompensa"]];
+  ["rotulo", "Rótulo de la cabecera (temas Oeste y Cosmo)", "Se busca"], ["rotuloPx", "Rótulo de la experiencia (temas Oeste, Conflicto y Misterio)", "Recompensa"],
+  ["poderes", "Bloque de poderes en la hoja", "Poderes y magia"]];
 
 /** Filas que se editan como tablas: ruta en la definición y columnas. */
 const TABLAS = {
@@ -135,7 +137,8 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       deshacer: ForjaAmbientaciones.#deshacer, rehacer: ForjaAmbientaciones.#rehacer, bajarFila: ForjaAmbientaciones.#bajarFila, duplicarFila: ForjaAmbientaciones.#duplicarFila,
       revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
       copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
-      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana, crearDiario: ForjaAmbientaciones.#crearDiario
+      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana, crearDiario: ForjaAmbientaciones.#crearDiario,
+      crearCriatura: ForjaAmbientaciones.#crearCriatura
     }
   };
 
@@ -279,6 +282,8 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       estados: Object.entries(ESTADOS).map(([id, e]) => ({ id, label: e.label ?? id, img: `systems/${SYSTEM_ID}/icons/estados/${id}.svg`, sel: (d.estados ?? []).includes(id), hint: e.efecto ?? "" }))
         .sort((a, b) => a.label.localeCompare(b.label)),
       packs, puedeCopiarBase: editable && !!sel.base,
+      calc: this._calcular(), papeles: Object.entries(PAPELES).map(([value, p]) => ({ value, label: p.label, sel: value === (this.calcPapel ?? "normal") })),
+      calcNivel: this.calcNivel ?? 1, bestiario: packs.find(p => p.type === "Actor")?.collection ?? "",
       json: JSON.stringify(d, null, 2)
     };
   }
@@ -296,11 +301,13 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     // Edición en vivo: cada cambio actualiza el borrador, la vista previa y la validación
     el.addEventListener("input", (ev) => {
       if (ev.target.matches(".ve-forja-buscar")) return this._filtrar(ev.target.value);
+      if (ev.target.matches("[data-calc]")) return this._pintarCalculo();
       // Mover un selector de color activa ese color
       if (ev.target.matches("input[type=color]")) { const chk = ev.target.closest(".ve-forja-color")?.querySelector("input[type=checkbox]"); if (chk) chk.checked = true; }
       if (ev.target.closest(".ve-forja-campos") && !ev.target.matches("[name=json]")) this._sincronizar({ vista: true });
     });
     el.addEventListener("change", (ev) => {
+      if (ev.target.matches("[data-calc]")) return this._pintarCalculo();
       if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]") || ev.target.matches("[name=copiarRecursoDe], [name=copiarDe]")) return;
       if (ev.target.closest(".ve-forja-campos")) {
         this._sincronizar({ vista: true, validar: true }); this._registrar();
@@ -317,6 +324,22 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       if (k === "z" && !ev.shiftKey) { ev.preventDefault(); ForjaAmbientaciones.#deshacer.call(this); }
       if ((k === "z" && ev.shiftKey) || k === "y") { ev.preventDefault(); ForjaAmbientaciones.#rehacer.call(this); }
     });
+  }
+
+  /** Calculadora de criaturas (sección Compendios): valores con el nivel y el papel elegidos. */
+  _calcular() {
+    return criaturaEquilibrada(this.calcNivel ?? 1, this.calcPapel ?? "normal");
+  }
+
+  _pintarCalculo() {
+    const caja = this.element.querySelector(".ve-forja-calc");
+    if (!caja) return;
+    this.calcNivel = Number(caja.querySelector("[data-calc=nivel]").value) || 0;
+    this.calcPapel = caja.querySelector("[data-calc=papel]").value;
+    const c = this._calcular();
+    const pon = (k, v) => { const e = caja.querySelector(`[data-salida=${k}]`); if (e) e.textContent = v; };
+    pon("atq", c.atq); pon("pv", c.pv); pon("def", c.def); pon("dano", c.ataques > 1 ? `${c.dano} ×${c.ataques}` : c.dano);
+    pon("horror", `${c.cordura.dificultad} · ${c.cordura.perdida}`); pon("nota", c.nota);
   }
 
   _onClose(options) {
@@ -927,6 +950,28 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       ui.notifications.error(`No se pudo copiar: ${err.message}`);
     }
     this.render();
+  }
+
+  /** Crea en el bestiario de la ambientación un PNJ con los valores de la calculadora. */
+  static async #crearCriatura(event, target) {
+    const pack = game.packs.get(target.dataset.pack);
+    if (!pack) return ui.notifications.warn("Esta ambientación no tiene bestiario: crea antes sus compendios.");
+    const caja = this.element.querySelector(".ve-forja-calc");
+    const c = this._calcular();
+    const nombre = caja.querySelector("[data-calc=nombre]").value.trim() || `Criatura ${PAPELES[c.papel].label.toLowerCase()} de nivel ${c.nivel}`;
+    const ataques = Array.from({ length: c.ataques }, (_, i) => ({ nombre: c.ataques > 1 ? `Ataque ${i + 1}` : "Ataque", dano: c.dano, notas: "" }));
+    const usaCordura = this.seleccionada?.cordura?.modo !== "ninguno";
+    try {
+      const doc = await Actor.create({
+        name: nombre, type: "pnj",
+        system: { nivel: c.nivel, atq: c.atq, ins: c.ins, def: c.def, pv: { valor: c.pv, max: c.pv }, ataques, ...(usaCordura ? { cordura: c.cordura } : {}),
+          notas: `<p>${escapar(PAPELES[c.papel].label)} de nivel ${c.nivel}, creada con la calculadora de la Forja. ${escapar(c.nota)}</p>` }
+      }, { pack: pack.collection });
+      ui.notifications.info(`«${doc.name}» añadida a ${pack.metadata.label}.`);
+      doc.sheet?.render(true);
+    } catch (err) {
+      ui.notifications.error(`No se pudo crear la criatura: ${err.message}`);
+    }
   }
 
   static #abrirPack(event, target) {

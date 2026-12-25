@@ -15,7 +15,7 @@ AMB = {
     "emblema": "systems/vieja-escuela/icons/emblemas/conflicto.svg",
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/conflicto/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "terminos": {"dj": "Mando", "djLargo": "Oficial al mando", "pj": "Soldado", "pjs": "Soldados", "grupo": "Pelotón", "moneda": "cigarrillos",
+    "terminos": {"poderes": "Órdenes", "dj": "Mando", "djLargo": "Oficial al mando", "pj": "Soldado", "pjs": "Soldados", "grupo": "Pelotón", "moneda": "cigarrillos",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Servicio"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
     # Los seis ámbitos de siempre con el vocabulario del frente
