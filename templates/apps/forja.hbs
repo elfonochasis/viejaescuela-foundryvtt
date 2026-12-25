@@ -46,7 +46,7 @@
             <a data-action="copiarPortapapeles"><i class="fa-solid fa-copy"></i><span><strong>Copiar al portapapeles</strong><small>La definición en JSON, para pegarla en otro mundo o compartirla.</small></span></a>
             <a data-action="exportarJson"><i class="fa-solid fa-file-code"></i><span><strong>Definición (.json)</strong><small>Reglas, términos y aspecto. Se importa en la Forja de otro mundo.</small></span></a>
             <a data-action="exportarPaquete"><i class="fa-solid fa-box-archive"></i><span><strong>Paquete con compendios (.json)</strong><small>La definición y todo el contenido de sus compendios de mundo.</small></span></a>
-            <a data-action="exportarPdf"><i class="fa-solid fa-file-pdf"></i><span><strong>Libro en PDF</strong><small>Todo el juego maquetado para leer o imprimir: guía, personajes, talentos, poderes, equipo, bestiario, tablas y reglas.</small></span></a>
+            {{#if puedePdf}}<a data-action="exportarPdf"><i class="fa-solid fa-file-pdf"></i><span><strong>Libro en PDF</strong><small>Librito A5 con todo el contenido propio: guía, personajes, talentos, poderes, equipo, bestiario, tablas y reglas. Solo para ambientaciones de la Forja.</small></span></a>{{/if}}
             <a data-action="exportarModulo"><i class="fa-solid fa-puzzle-piece"></i><span><strong>Módulo de Foundry (.zip)</strong><small>Instalable en cualquier mundo; crea sus compendios al activarlo.</small></span></a>
           </div>
         </div>

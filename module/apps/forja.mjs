@@ -252,7 +252,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       externas: valores.filter(a => a.externa).map(item),
       personalizadas: valores.filter(a => a.integrada === false).map(item),
       filtro: this.filtro,
-      sel, d, editable, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
+      sel, d, editable, puedePdf: sel.integrada === false || !!sel.externa, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
       origen: sel.externa ? "de un módulo" : editable ? "personalizada" : "integrada",
       baseNombre: sel.base ? obtener(sel.base).nombre : "",
       emblema: emblema(d),

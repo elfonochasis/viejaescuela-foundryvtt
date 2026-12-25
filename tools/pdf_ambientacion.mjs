@@ -13,6 +13,7 @@ const entrada = process.argv[2];
 if (!entrada) { console.error("Uso: node tools/pdf_ambientacion.mjs <paquete.json> [salida.pdf]"); process.exit(2); }
 const paquete = JSON.parse(await readFile(entrada, "utf8"));
 const a = paquete.ambientacion;
+if (paquete.formato !== "vieja-escuela-ambientacion" || a.integrada) { console.error("Solo paquetes de ambientaciones de la Forja: los juegos incluidos provienen de libros publicados."); process.exit(1); }
 const css = await readFile(path.join(RAIZ, "styles", "temas", `${a.tema}.css`), "utf8").catch(() => "");
 const v = (k) => new RegExp(`--ve-${k}:\\s*(#[0-9a-f]{6})`, "i").exec(css)?.[1];
 const colores = { acento: v("acento"), acento2: v("acento-2"), tinta: v("tinta"), papel: v("papel") };

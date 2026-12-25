@@ -116,7 +116,8 @@ const texto = execFileSync("pdftotext", [pdfTmp, "-"]).toString();
 const visible = (nom) => nom.replace(/^(aliad[oa]|compañer[oa]):\s*/i, "").replace(/^./, (c) => c.toUpperCase());
 const plano = texto.replace(/\s+/g, " ");
 for (const doc of paquete.compendios.filter(c => c.type === "Actor").flatMap(c => c.documentos)) assert.ok(plano.includes(visible(doc.name)), `falta ${doc.name} en el PDF`);
-console.log(`✔ exportarPdf: ${paginas} páginas, ${(pdf.length / 1024).toFixed(0)} KB, con todo el bestiario`);
+await assert.rejects(P.exportarPdf("revisada"), /libros publicados/);
+console.log(`✔ exportarPdf: ${paginas} páginas, ${(pdf.length / 1024).toFixed(0)} KB, con todo el bestiario; los juegos incluidos se rechazan`);
 
 // ---------- 3. Mundo limpio con el módulo activo ----------
 mundoNuevo();
