@@ -20,5 +20,6 @@ export const TEMAS = {
   estrella: "Ópera espacial setentera",
   mitos: "Expediente de investigación",
   rupestre: "Pintura rupestre (prehistoria)",
+  conflicto: "Cartel de los años 40 (II Guerra Mundial)",
   // ↑ temas nuevos encima de esta línea
 };

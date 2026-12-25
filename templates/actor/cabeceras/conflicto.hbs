@@ -1,0 +1,17 @@
+<div class="cab cab-conflicto">
+  <figure class="cab-cf-sol">
+    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
+  </figure>
+  <div class="cab-cuerpo">
+    <p class="cab-cf-juego"><span class="ve-svg" style="--ve-svg:url('{{emblema}}')"></span>{{amb.corto}}{{#if t.rotulo}} · {{t.rotulo}}{{/if}}</p>
+    <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">
+    <p class="cab-cf-banderin">{{#if principal}}{{principal.name}}{{else}}Sin especialidad{{/if}}{{#if system.bio.apodo}} · «{{system.bio.apodo}}»{{/if}}</p>
+  </div>
+  <div class="cab-cf-placa">
+    <label class="cab-cf-dato"><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
+    <div class="cab-cf-dato"><span>Def</span><b>{{system.def}}</b></div>
+    <label class="cab-cf-dato"><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
+    <label class="cab-cf-dato"><span>{{#if t.rotuloPx}}{{t.rotuloPx}}{{else}}PX{{/if}}</span><input type="number" name="system.px" value="{{system.px}}"></label>
+    <i class="cab-cf-galones" style="--n:{{system.nivel}}" aria-hidden="true"></i>
+  </div>
+</div>

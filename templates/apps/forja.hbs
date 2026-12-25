@@ -318,6 +318,30 @@
         {{/if}}
         </fieldset>
 
+        {{#if s_diario}}
+          <h3>Diario {{> ve-forja-restablecer ruta="diario"}}</h3>
+          <p class="hint">Un diario para los jugadores con lo que hace falta saber de este juego. Tus páginas van primero; después, si quieres, una guía de reglas que se escribe sola a partir de la definición (y se actualiza al volver a crearlo).</p>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Título <input type="text" name="diario.titulo" value="{{diarioTitulo}}" placeholder="Guía del juego"></label>
+            <label class="ve-check col-2"><input type="checkbox" name="diario.reglas" {{#if diarioReglas}}checked{{/if}}> Incluir la guía de reglas generada</label>
+          </div>
+          {{#if diarioReglas}}<p class="hint ve-forja-diario-generado"><i class="fa-solid fa-wand-magic-sparkles"></i> Páginas generadas: {{#each diarioGenerado}}{{this}}{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
+          <h4>Páginas propias <span class="hint">admiten HTML sencillo: &lt;p&gt;, &lt;h2&gt;, &lt;strong&gt;, &lt;ul&gt;, &lt;table&gt;…</span></h4>
+          <ol class="ve-forja-fichas ve-forja-paginas" data-tabla="diario.paginas">
+            {{#each diarioPaginas}}
+            <li class="ve-forja-ficha" data-fila>
+              <label class="ancho">Título <input type="text" name="filas.diario.paginas.{{i}}.titulo" value="{{titulo}}"></label>
+              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
+              <label class="completo">Contenido <textarea name="filas.diario.paginas.{{i}}.html" rows="6" spellcheck="true">{{html}}</textarea></label>
+            </li>
+            {{else}}<li class="ve-vacio hint">Sin páginas propias.</li>{{/each}}
+          </ol>
+          <div class="ve-forja-fila-botones">
+            <a class="ve-forja-anadir" data-action="fila" data-ruta="diario.paginas"><i class="fa-solid fa-plus"></i> Añadir página</a>
+            <button type="button" data-action="crearDiario" data-tooltip="Crea el diario en el mundo, o lo actualiza si ya existe"><i class="fa-solid fa-book-open-reader"></i> Crear o actualizar el diario</button>
+          </div>
+        {{/if}}
+
         {{#if s_compendios}}
           <h3>Compendios</h3>
           <p class="hint">Los compendios de mundo de esta ambientación aparecen en las hojas, se exportan en el paquete y en el módulo, y sustituyen a los del juego base del mismo tipo.</p>

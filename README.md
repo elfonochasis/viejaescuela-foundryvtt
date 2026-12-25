@@ -86,6 +86,7 @@ Capturas generadas con las plantillas y estilos reales del sistema y con datos d
 | **Cosmophobia** ![Cosmophobia](docs/capturas/cosmo.png) | **Vieja Máscara** ![Vieja Máscara](docs/capturas/mascara.png) |
 | **Vieja Estrella** ![Vieja Estrella](docs/capturas/estrella.png) | **Viejos Mitos** ![Viejos Mitos](docs/capturas/mitos.png) |
 | **Viejo Saurio** (Forja) ![Viejo Saurio](docs/capturas/saurio.png) | **Viejo Saurio**: talentos y equipo ![Viejo Saurio, talentos y equipo](docs/capturas/saurio-objetos.png) |
+| **Viejo Conflicto** (Forja) ![Viejo Conflicto](docs/capturas/conflicto.png) | **Viejo Conflicto**: talentos y equipo ![Viejo Conflicto, talentos y equipo](docs/capturas/conflicto-objetos.png) |
 
 ### Listas plegables
 
@@ -220,17 +221,20 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 
 ![Diseño en la Forja: cabecera, fondo, marco, barra, ornamentos e iconos de pestañas](docs/capturas/forja-diseno.png)
 
+![Diario en la Forja: páginas propias y guía de reglas generada](docs/capturas/forja-diario.png)
+
 - **Punto de partida**: crea una ambientación en blanco, a partir de cualquier juego, o clona el que tengas seleccionado. Los juegos incluidos y los que llegan por módulo no se editan: se clonan.
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
-  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (39 familias incluidas), bordes y mayúsculas.
-  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los quince diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
+  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (40 familias incluidas), bordes y mayúsculas.
+  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciséis diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
   - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
   - *Reglas*: combate, salud, progresión, dinero y generador de PNJ.
   - *Recursos*: fichas con máximo por fórmula, recuperación y uso; se pueden copiar recursos de otros juegos.
   - *Estados y mente*: sistema de salud mental y qué estados aparecen en el HUD.
+  - *Diario*: páginas propias para los jugadores (HTML sencillo, se reordenan y duplican) y, si se quiere, una **guía de reglas que se escribe sola** a partir de la definición: cómo se tira, creación de personajes, habilidades, combate, recursos, mente y estados, equipo y palabras del juego. Un botón crea o actualiza el diario en el mundo; al exportar el paquete o el módulo, el diario va dentro del compendio de referencia.
   - *Compendios* y *JSON* completo, con formateo y aplicación al borrador.
 - **Vista previa en vivo** en tres pestañas:
   - *Hoja*: atributos de muestra con los modificadores de tu tabla, estadísticas, recursos como casillas o barra, ejes y habilidades.
@@ -253,14 +257,16 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
   - *Paquete con compendios (.json)*: además, todo el contenido de sus compendios de mundo. Al importarlo se recrean.
   - *Módulo de Foundry (.zip)*: se descomprime en `Data/modules` y se activa en cualquier mundo. La ambientación aparece en el selector de juego y, la primera vez, el sistema ofrece crear sus compendios.
 
-### Ambientación de ejemplo: Viejo Saurio
+### Ambientaciones de ejemplo: Viejo Saurio y Viejo Conflicto
 
 [**Viejo Saurio**](docs/viejo-saurio.md) es una ambientación completa hecha con la Forja: supervivencia prehistórica salvaje, al estilo de *Primal* y *Primal Quest*, con nombres y textos propios. Trae 5 sendas, 3 linajes, 41 talentos, 10 ritos, 35 armas, protecciones y objetos, un bestiario de 28 criaturas, 6 tablas y 8 páginas de reglas.
 
 - `ambientaciones-forja/viejo-saurio/viejo-saurio.json`: se importa con **Forja → Importar**.
 - `ambientaciones-forja/viejo-saurio/ve-saurio.zip`: el mismo contenido como módulo de Foundry.
 
-El bestiario está **balanceado con simulaciones**: `tools/saurio/simular.py` juega cientos de combates por criatura con las reglas del motor y comprueba qué nivel de partida hace falta contra 4, 2 o 1 de ellas. El método y la tabla completa están en [docs/viejo-saurio.md](docs/viejo-saurio.md). `tools/saurio/probar-paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
+[**Viejo Conflicto**](docs/viejo-conflicto.md) lleva Vieja Escuela a la **Segunda Guerra Mundial**: un pelotón con 4 procedencias y 6 especialidades (Fusilero, Ametrallador, Tirador, Sanitario, Zapador y Oficial con órdenes), 52 talentos, armas de la época con selector de fuego y dado de munición, 17 enemigos y 3 aliados, estrés de combate, 6 tablas, 9 páginas de reglas y su propio tema, **Cartel de los años 40**, con placa de identificación y galones. Paquete y módulo en `ambientaciones-forja/viejo-conflicto/`.
+
+Los dos bestiarios están **balanceados con simulaciones** (`tools/saurio/simular.py`, `tools/conflicto/simular.py`): cientos de combates por criatura con las reglas del motor para ver qué nivel de grupo hace falta contra 4, 2 o 1 de ellas. Las dos traen un diario explicativo. `tools/construir_paquete.py` genera paquete, iconos y diario a partir de un `contenido.py`, y `tools/probar_paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
 
 Viejo Saurio estrena el tema **Pintura rupestre**: pared de arenisca con manchas de óxido, cabecera con mano en negativo detrás del retrato, cuentas de muescas para el nivel, estadísticas en cantos rodados, cenefa de zigzag en ocre, barra lateral de basalto, tarjetas de chat como lajas y letras Rubik Dirt, Londrina Solid y Alegreya. Sus pestañas usan iconos propios elegidos desde la Forja. El tema y todas sus piezas quedan disponibles para cualquier ambientación.
 
@@ -324,7 +330,7 @@ module/             lógica: datos, documentos, hojas, motor de tiradas, chat, F
 module/config/      ambientaciones integradas, registro, temas y ajustes
 templates/          hojas, cabeceras por juego, tarjetas de chat, diálogos y Forja
 styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
-fonts/              39 familias tipográficas libres (OFL; Permanent Marker, Apache 2.0)
+fonts/              40 familias tipográficas libres (OFL; Permanent Marker, Apache 2.0)
 icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
 src/packs/          fuente JSON de los 125 compendios (básicos y expandidos)
@@ -332,7 +338,7 @@ ambientaciones/     cada juego en JSON, importable en la Forja
 ambientaciones-forja/  ambientaciones hechas con la Forja (paquete .json y módulo .zip)
 docs/               esquema de ambientaciones y capturas
 tools/              compilación, comprobaciones, andamiaje, capturas y generador
-tools/saurio/       contenido, simulador de balance y pruebas de Viejo Saurio
+tools/saurio/, tools/conflicto/  contenido y simulador de balance de las ambientaciones de ejemplo
 ```
 
 ## Licencias y créditos

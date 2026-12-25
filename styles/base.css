@@ -811,3 +811,10 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-menu-lista { transform-origin: top right; animation: ve-menu .12s ease-out; }
 @keyframes ve-menu { from { opacity: 0; transform: scale(.97) translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .ve-forja-menu-lista { animation: none; } }
+
+/* Forja: páginas del diario */
+.ve-forja-paginas .ve-forja-ficha { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.ve-forja-paginas .completo { grid-column: 1 / -1; }
+#ve-forja .ve-forja-paginas textarea { width: 100%; font-family: "IBM Plex Mono", monospace; font-size: 12px; line-height: 1.45; resize: vertical; }
+.ve-forja-diario-generado { display: flex; gap: 6px; align-items: baseline; }
+.ve-forja-diario-generado i { color: var(--ve-acento); }

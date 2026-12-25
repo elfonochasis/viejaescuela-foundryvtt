@@ -2,9 +2,9 @@
  * Prueba de extremo a extremo del paquete de Viejo Saurio con el código real de la Forja (module/apps/paquete.mjs),
  * sobre un Foundry simulado:
  *   1. importarArchivo(paquete)  → crea la ambientación personalizada y sus compendios de mundo.
- *   2. exportarModulo("saurio")  → genera el .zip del módulo (se guarda junto al paquete).
+ *   2. exportarModulo(id)  → genera el .zip del módulo (se guarda junto al paquete).
  *   3. En un mundo limpio, el script del módulo registra la ambientación e importarContenido crea los compendios.
- * Uso: node tools/saurio/probar-paquete.mjs
+ * Uso: node tools/probar_paquete.mjs ambientaciones-forja/viejo-saurio/viejo-saurio.json
  */
 import { readFile, writeFile, mkdtemp } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -13,10 +13,13 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const DIR = path.join(RAIZ, "ambientaciones-forja", "viejo-saurio");
-const paqueteTxt = await readFile(path.join(DIR, "viejo-saurio.json"), "utf8");
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+if (!process.argv[2]) { console.error("Uso: node tools/probar_paquete.mjs <paquete.json>"); process.exit(2); }
+const ARCHIVO = path.resolve(process.argv[2]);
+const DIR = path.dirname(ARCHIVO);
+const paqueteTxt = await readFile(ARCHIVO, "utf8");
 const paquete = JSON.parse(paqueteTxt);
+const ID = paquete.ambientacion.id, MOD = `ve-${ID}`;
 
 // ---------- Foundry simulado ----------
 const clone = (o) => structuredClone(o);
@@ -67,18 +70,18 @@ const R = await import(path.join(RAIZ, "module", "config", "registry.mjs"));
 // ---------- 1. Importar el paquete ----------
 const esperado = Object.fromEntries(paquete.compendios.map(c => [c.sufijo, c.documentos.length]));
 const id = await P.importarArchivo(paqueteTxt);
-assert.equal(id, "saurio");
-assert.equal(R.todas().saurio?.nombre, paquete.ambientacion.nombre);
-for (const [suf, n] of Object.entries(esperado)) assert.equal(packs.get(`world.saurio-${suf}`)?.docs.size, n, `compendio ${suf}`);
-// Segunda importación: no pisa la primera, crea «saurio-2»
-assert.equal(await P.importarArchivo(paqueteTxt), "saurio-2");
-console.log(`✔ importarArchivo: ${Object.keys(esperado).length} compendios, ${Object.values(esperado).reduce((a, b) => a + b)} documentos; reimportar crea «saurio-2»`);
+assert.equal(id, ID);
+assert.equal(R.todas()[ID]?.nombre, paquete.ambientacion.nombre);
+for (const [suf, n] of Object.entries(esperado)) assert.equal(packs.get(`world.${ID}-${suf}`)?.docs.size, n, `compendio ${suf}`);
+// Segunda importación: no pisa la primera, crea «<id>-2»
+assert.equal(await P.importarArchivo(paqueteTxt), `${ID}-2`);
+console.log(`✔ importarArchivo: ${Object.keys(esperado).length} compendios, ${Object.values(esperado).reduce((a, b) => a + b)} documentos; reimportar crea «${ID}-2»`);
 
 // Coherencia de los documentos importados
-const actores = [...packs.get("world.saurio-bestiario").docs.values()];
-assert.ok(actores.every(a => a.system.ambientacion === "saurio" && a.system.pv.max > 0 && a.system.ataques.length));
-const items = [...packs.get("world.saurio-equipo").docs.values()];
-assert.ok(items.every(i => i.flags["vieja-escuela"].ambientacion === "saurio"));
+const actores = [...packs.get(`world.${ID}-bestiario`).docs.values()];
+assert.ok(actores.every(a => a.system.ambientacion === ID && a.system.pv.max > 0 && a.system.ataques.length));
+const items = [...packs.get(`world.${ID}-equipo`).docs.values()];
+assert.ok(items.every(i => i.flags["vieja-escuela"].ambientacion === ID));
 const imgs = paquete.compendios.flatMap(c => c.documentos.map(d => d.img)).filter(Boolean);
 for (const img of new Set(imgs)) {
   if (img.startsWith("icons/svg/")) continue;
@@ -87,30 +90,30 @@ for (const img of new Set(imgs)) {
 console.log(`✔ documentos coherentes; ${new Set(imgs).size} iconos distintos presentes en el sistema`);
 
 // ---------- 2. Exportar como módulo ----------
-for (const k of [...packs.keys()]) if (k.startsWith("world.saurio-2-")) packs.delete(k);
-await P.exportarModulo("saurio");
+for (const k of [...packs.keys()]) if (k.startsWith(`world.${ID}-2-`)) packs.delete(k);
+await P.exportarModulo(ID);
 assert.ok(ultimoBlob, "no se generó el zip");
 const zip = Buffer.from(await ultimoBlob.arrayBuffer());
-await writeFile(path.join(DIR, "ve-saurio.zip"), zip);
-const tmp = await mkdtemp(path.join(tmpdir(), "ve-saurio-"));
-execFileSync("unzip", ["-q", path.join(DIR, "ve-saurio.zip"), "-d", tmp]);
-const manifiesto = JSON.parse(await readFile(path.join(tmp, "ve-saurio", "module.json"), "utf8"));
-assert.equal(manifiesto.id, "ve-saurio");
-console.log(`✔ exportarModulo: ve-saurio.zip (${(zip.length / 1024).toFixed(0)} KB)`);
+await writeFile(path.join(DIR, `${MOD}.zip`), zip);
+const tmp = await mkdtemp(path.join(tmpdir(), `${MOD}-`));
+execFileSync("unzip", ["-q", path.join(DIR, `${MOD}.zip`), "-d", tmp]);
+const manifiesto = JSON.parse(await readFile(path.join(tmp, MOD, "module.json"), "utf8"));
+assert.equal(manifiesto.id, MOD);
+console.log(`✔ exportarModulo: ${MOD}.zip (${(zip.length / 1024).toFixed(0)} KB)`);
 
 // ---------- 3. Mundo limpio con el módulo activo ----------
 mundoNuevo();
 const ganchos = {};
 globalThis.Hooks = { once: (h, fn) => { (ganchos[h] ??= []).push(fn); } };
 globalThis.CONFIG.viejaEscuela = {};
-const contenido = await readFile(path.join(tmp, "ve-saurio", "contenido.json"), "utf8");
+const contenido = await readFile(path.join(tmp, MOD, "contenido.json"), "utf8");
 globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(contenido) });
 globalThis.game.viejaEscuela = { importarContenido: P.importarContenido };
-await import(path.join(tmp, "ve-saurio", "ambientacion.mjs"));
+await import(path.join(tmp, MOD, "ambientacion.mjs"));
 ganchos.init.forEach(f => f());
 R.invalidarCache();
-assert.equal(R.todas().saurio?.externa, true, "el módulo no registró la ambientación");
-ajustes.ambientacion = "saurio";
+assert.equal(R.todas()[ID]?.externa, true, "el módulo no registró la ambientación");
+ajustes.ambientacion = ID;
 for (const f of ganchos.ready) await f();
-for (const [suf, n] of Object.entries(esperado)) assert.equal(packs.get(`world.saurio-${suf}`)?.docs.size, n, `módulo: compendio ${suf}`);
-console.log("✔ módulo en mundo limpio: registra «saurio» en init y crea sus compendios al abrir el mundo");
+for (const [suf, n] of Object.entries(esperado)) assert.equal(packs.get(`world.${ID}-${suf}`)?.docs.size, n, `módulo: compendio ${suf}`);
+console.log(`✔ módulo en mundo limpio: registra «${ID}» en init y crea sus compendios al abrir el mundo`);

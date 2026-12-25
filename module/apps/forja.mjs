@@ -5,6 +5,7 @@ import { TEMAS } from "../config/temas.mjs";
 import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../config/validar.mjs";
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
 import { pintarVistaPrevia } from "./forja-vista.mjs";
+import { paginasReglas, documentoDiario } from "../config/diario.mjs";
 import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 export { contraste } from "./forja-vista.mjs";
 import {
@@ -15,7 +16,7 @@ import {
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
 /** Fuentes incluidas en el sistema (styles/fonts.css). */
-export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
+export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bebas Neue", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
   "Cinzel", "Comic Neue", "Cormorant Garamond", "Courier Prime", "Creepster", "Crimson Pro", "EB Garamond", "Fredericka the Great", "IBM Plex Mono", "IM Fell DW Pica",
   "IM Fell English", "Jura", "Libre Franklin", "Londrina Solid", "Lora", "MedievalSharp", "Old Standard TT", "Oswald", "Permanent Marker", "Pirata One", "Poiret One",
   "Rubik Dirt", "Rye", "Saira Stencil One", "Shippori Mincho", "Space Grotesk", "Special Elite", "Uncial Antiqua", "VT323"];
@@ -31,6 +32,7 @@ const SECCIONES = [
   { id: "reglas", label: "Reglas", icono: "fa-scale-balanced" },
   { id: "recursos", label: "Recursos", icono: "fa-gem" },
   { id: "estados", label: "Estados y mente", icono: "fa-brain" },
+  { id: "diario", label: "Diario", icono: "fa-book-open-reader" },
   { id: "compendios", label: "Compendios", icono: "fa-book" },
   { id: "cambios", label: "Cambios", icono: "fa-code-compare" },
   { id: "json", label: "JSON", icono: "fa-code" }
@@ -47,14 +49,15 @@ const TABLAS = {
   "habilidades.lista": { columnas: ["key", "label", "hint"], nueva: { key: "", label: "", hint: "" } },
   "ejes": { columnas: ["key", "label", "principal"], nueva: { key: "", label: "" } },
   "progresion.campos": { columnas: ["key", "label", "abbr", "tipo"], nueva: { key: "", label: "", abbr: "" } },
-  "recursos": { columnas: ["key", "label", "abbr", "max", "reinicio", "uso", "barra"], nueva: { key: "", label: "", abbr: "", max: "", reinicio: "sesion", uso: "gasto", barra: true } }
+  "recursos": { columnas: ["key", "label", "abbr", "max", "reinicio", "uso", "barra"], nueva: { key: "", label: "", abbr: "", max: "", reinicio: "sesion", uso: "gasto", barra: true } },
+  "diario.paginas": { columnas: ["titulo", "html"], nueva: { titulo: "Nueva página", html: "<p></p>" } }
 };
 
 /** Qué partes de la definición edita cada sección (para marcar cambios y copiar de otro juego). */
 export const RUTAS_SECCION = {
   identidad: ["nombre", "corto", "genero", "licencia", "descripcion", "version", "emblema"],
   aspecto: ["tema", "colores", "fuentes", "aspecto"], terminos: ["terminos"], atributos: ["atributos", "dificultad"],
-  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"]
+  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"], diario: ["diario"]
 };
 
 /** Paletas listas para usar (papel, tinta, tinta suave, acento, acento 2, líneas). */
@@ -132,7 +135,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       deshacer: ForjaAmbientaciones.#deshacer, rehacer: ForjaAmbientaciones.#rehacer, bajarFila: ForjaAmbientaciones.#bajarFila, duplicarFila: ForjaAmbientaciones.#duplicarFila,
       revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
       copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
-      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana
+      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana, crearDiario: ForjaAmbientaciones.#crearDiario
     }
   };
 
@@ -255,6 +258,9 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       emblema: emblema(d),
       temas: sel2(TEMAS, d.tema),
       ...this._contextoDiseno(d),
+      diarioPaginas: (d.diario?.paginas ?? []).map((pg, i) => ({ i, ruta: "diario.paginas", titulo: pg.titulo, html: pg.html })),
+      diarioReglas: d.diario?.reglas !== false, diarioTitulo: d.diario?.titulo ?? "",
+      diarioGenerado: this.seccion === "diario" ? paginasReglas(d).map(p => p.name) : [],
       fuentes: ["titulo", "rotulos", "texto", "numeros"].map(k => ({ k, label: { titulo: "Títulos", rotulos: "Rótulos y botones", texto: "Texto", numeros: "Números" }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
       colores: [["papel", "Papel", "#efe6d2"], ["tinta", "Tinta", "#1d1a16"], ["tintaSuave", "Tinta suave", "#6b5f50"], ["acento", "Acento", "#a5281b"], ["acento2", "Acento 2", "#6b5a3a"], ["linea", "Líneas", "#3a3329"]]
         .map(([k, label, def]) => ({ k, label, valor: d.colores?.[k] || "", muestra: d.colores?.[k] || def })),
@@ -407,6 +413,10 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         ...(prev[i] ?? {}), key: clave(r.key, r.label), label: String(r.label ?? ""), abbr: String(r.abbr ?? ""), max: num(r.max, r.max ?? ""),
         reinicio: r.reinicio || "sesion", uso: r.uso || "gasto", barra: !!r.barra
       }));
+    }
+    if (s === "diario") {
+      d.diario = { titulo: String(datos.diario?.titulo ?? "").trim() || null, reglas: !!datos.diario?.reglas,
+        paginas: tabla("diario.paginas").map(pg => ({ titulo: String(pg.titulo ?? ""), html: String(pg.html ?? "") })) };
     }
     if (s === "estados") {
       d.cordura = { ...(d.cordura ?? {}), modo: datos.cordura?.modo, perdida: datos.cordura?.perdida || "1d6", permanente: num(datos.cordura?.permanente, 6) };
@@ -763,6 +773,25 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       }
     });
     fp.render(true);
+  }
+
+  /** Crea (o actualiza) en el mundo el diario con las páginas propias y la guía de reglas, y lo abre. */
+  static async #crearDiario() {
+    this._sincronizar();
+    const a = this.borrador;
+    const datos = documentoDiario(a);
+    if (!datos.pages.length) return ui.notifications.warn("El diario no tiene páginas: añade alguna o incluye la guía de reglas.");
+    const JE = CONFIG.JournalEntry.documentClass;
+    const previo = game.journal.find(j => j.getFlag(SYSTEM_ID, "ambientacion") === a.id && j.getFlag(SYSTEM_ID, "diario"));
+    let diario;
+    if (previo) {
+      await previo.deleteEmbeddedDocuments("JournalEntryPage", previo.pages.map(p => p.id));
+      await previo.update({ name: datos.name });
+      await previo.createEmbeddedDocuments("JournalEntryPage", datos.pages);
+      diario = previo;
+    } else diario = await JE.create(datos);
+    ui.notifications.info(`Diario «${datos.name}» ${previo ? "actualizado" : "creado"} con ${datos.pages.length} páginas.`);
+    diario.sheet.render(true);
   }
 
   static async #elegirIconoPestana(event, target) {

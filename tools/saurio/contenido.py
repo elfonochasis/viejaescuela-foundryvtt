@@ -21,14 +21,15 @@ AMB = {
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno",
                  "rotuloPx": "Hazañas"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
+    # Los seis ámbitos de siempre (percepción, trato, maña, saber, sigilo y supervivencia) con nombre de la edad de piedra
     "habilidades": {"lista": [
-        H("alerta", "Alerta", "Oler el peligro, oír pisadas lejanas, ver lo que se esconde en la maleza"),
-        H("comunicacion", "Gesto y grito", "Hacerse entender sin palabras, intimidar, calmar a una bestia"),
-        H("manipulacion", "Tallar y atar", "Trabajar sílex y hueso, nudos, trampas, curtir pieles"),
-        H("erudicion", "Memoria de la tribu", "Cantos antiguos, augurios, plantas y venenos, costumbres de otros clanes"),
-        H("subterfugio", "Sigilo", "Moverse sin ruido, esconderse, robar comida bajo el hocico de un depredador"),
-        H("supervivencia", "Supervivencia", "Rastrear, encontrar agua, hacer fuego, orientarse por las estrellas")],
-        "puntos": "4", "maxCreacion": 1, "max": 5, "porNivel": 1},
+        H("alerta", "Instinto", "Notar el peligro, oír, oler y ver lo escondido, registrar una cueva, evitar emboscadas"),
+        H("comunicacion", "Clan", "Hacerse entender sin palabras, convencer, intimidar, engañar, trocar con otras tribus y calmar animales"),
+        H("manipulacion", "Maña", "Tallar sílex y hueso, nudos y trampas, curtir pieles, desmontar o forzar lo que otros construyeron, hurtar"),
+        H("erudicion", "Memoria", "Cantos y leyendas, plantas, remedios y venenos, augurios, reconocer bestias y costumbres de otros clanes"),
+        H("subterfugio", "Sombra", "Moverse sin ruido, esconderse, camuflarse con barro, robar sin ser visto, tender una emboscada"),
+        H("supervivencia", "Monte", "Rastrear y cazar, encontrar agua, comida y refugio, hacer fuego, orientarse, aguantar el clima")],
+        "puntos": "4", "maxCreacion": 1, "max": 10, "porNivel": 2},
     "dificultad": {"base": 11, "escala": [["Arriesgada, o con prisas", 11], ["Peligrosa, o con presión", 14], ["Temeraria, con una bestia encima", 17], ["Solo la contarían los cantos", 20]]},
     "ejes": [{"key": "linaje", "label": "Linaje"}, {"key": "clase", "label": "Senda", "principal": True}],
     "progresion": {"campos": [{"key": "atq", "label": "Ataque", "abbr": "ATQ"}, {"key": "ins", "label": "Instintos", "abbr": "INS"},
@@ -92,9 +93,9 @@ TALENTOS = [
     # Linajes
     tal("Hueso ancho", "+1 PV por nivel. Ventaja en pruebas de CON contra el frío, el hambre y el agotamiento.", [V("atributo:con", "ventaja", "frío, hambre o agotamiento")],
         pvExtraNivel=1, restriccion="Gente de hueso ancho"),
-    tal("Paso largo", "+2 al movimiento. Ventaja en Supervivencia para orientarse y en pruebas de CON para marchas largas.", [V("habilidad:supervivencia", "ventaja", "orientarse")],
+    tal("Paso largo", "+2 al movimiento. Ventaja en Monte para orientarse y en pruebas de CON para marchas largas.", [V("habilidad:supervivencia", "ventaja", "orientarse")],
         efectos=[["system.bonos.mov", 2]], restriccion="Gente de paso largo"),
-    tal("Hijo del árbol", "+1 a la DEF si no llevas protección media ni pesada. Ventaja en Sigilo y para trepar.", [V("habilidad:subterfugio", "ventaja", "esconderse o trepar")],
+    tal("Hijo del árbol", "+1 a la DEF si no llevas protección media ni pesada. Ventaja en Sombra y para trepar.", [V("habilidad:subterfugio", "ventaja", "esconderse o trepar")],
         efectos=[["system.bonos.def", 1]], restriccion="Gente del árbol"),
     # Bruto
     tal("Sangre caliente", "Cuando gastas Furia en un ataque cuerpo a cuerpo, además de la ventaja sumas +2 al daño. Mientras te quede Furia, ignoras el estado Miedo.",
@@ -114,7 +115,7 @@ TALENTOS = [
     tal("Golpe de gracia", "Contra criaturas derribadas, apresadas o a la mitad de sus PV o menos, tu crítico es con 19-20.", critico=19, restriccion="Cazadora"),
     tal("Despiece", "Tras una caza, obtienes el doble de comida y un trofeo extra (piel, colmillo o hueso) de la presa.", restriccion="Cazadora"),
     # Batidor
-    tal("Pasos de humo", "Ventaja en Sigilo. Si atacas sin ser visto, +1d6 al daño.", [V("habilidad:subterfugio", "ventaja"), V("dano:*", "+1d6", "sin ser visto")], restriccion="Batidor"),
+    tal("Pasos de humo", "Ventaja en Sombra. Si atacas sin ser visto, +1d6 al daño.", [V("habilidad:subterfugio", "ventaja"), V("dano:*", "+1d6", "sin ser visto")], restriccion="Batidor"),
     tal("Lector de huellas", "Ventaja para rastrear y para saber qué criatura pasó, cuántas eran y hace cuánto.", [V("habilidad:supervivencia", "ventaja", "rastrear")], restriccion="Batidor"),
     tal("Emboscada", "En el primer asalto de un combate, si la partida no fue sorprendida, tienes ventaja en el ataque y el objetivo no puede reaccionar contra ti.", restriccion="Batidor"),
     tal("Trepador", "Trepas a tu movimiento normal y nunca caes de un árbol o pared por un fallo en la prueba, salvo pifia.", restriccion="Batidor"),
@@ -128,12 +129,12 @@ TALENTOS = [
         usos={"max": 1, "reinicio": "dia"}, restriccion="Hablahumos"),
     tal("Pintura de guerra", "Antes de un combate pintas a hasta tantos aliados como tu nivel: ventaja en su primera prueba contra el miedo o el Pavor de la escena.", restriccion="Hablahumos"),
     tal("Amigo de los espíritus", "+2 al Aliento máximo.", restriccion="Hablahumos"),
-    tal("Curandera", "Tus cataplasmas y el rito Cerrar heridas curan 2 PV más; detienes la hemorragia y el veneno con una prueba de Memoria de la tribu.", restriccion="Hablahumos"),
+    tal("Curandera", "Tus cataplasmas y el rito Cerrar heridas curan 2 PV más; detienes la hemorragia y el veneno con una prueba de Memoria.", restriccion="Hablahumos"),
     tal("Mal de ojo", "Una vez al día, señalas a una criatura: desventaja en su siguiente tirada.", usos={"max": 1, "reinicio": "dia"}, restriccion="Hablahumos"),
     # Amigo de bestias
     tal("Vínculo salvaje", "Tienes una bestia compañera (elige una del Bestiario, sección Compañeras). Usa tu nivel como el suyo, actúa en tu turno y entiende órdenes simples. "
         "Si cae a 0 PV no muere salvo golpe de gracia: se recupera contigo al descansar.", restriccion="Amigo de bestias"),
-    tal("Lengua de las bestias", "Ventaja en Gesto y grito para calmar, asustar o leer las intenciones de cualquier animal.", [V("habilidad:comunicacion", "ventaja", "con animales")], restriccion="Amigo de bestias"),
+    tal("Lengua de las bestias", "Ventaja en Clan para calmar, asustar o leer las intenciones de cualquier animal.", [V("habilidad:comunicacion", "ventaja", "con animales")], restriccion="Amigo de bestias"),
     tal("Jinete", "Puedes montar a tu compañera si es al menos de tu tamaño: moveos juntos a su movimiento y atacad los dos en el mismo turno.", restriccion="Amigo de bestias"),
     tal("Ataque a dúo", "Cuando tú y tu compañera impactáis al mismo objetivo en el mismo asalto, sumad +1d6 al último daño.", restriccion="Amigo de bestias"),
     tal("Guardián feroz", "Tu compañera gana +2 a la DEF mientras esté a tu lado y +1 al ataque contra quien te haya herido.", restriccion="Amigo de bestias"),
@@ -198,7 +199,7 @@ EQUIPO = [
     equipo("Pintura de ocre", "1", usos=3, notas="Pintura de guerra: ventaja en una prueba de miedo o Pavor. Tres usos."),
     equipo("Silbato de hueso", "1", notas="Se oye a un kilómetro. Las bestias compañeras lo reconocen."),
     equipo("Bolsa de piel", "1", notas="Lleva hasta 5 bultos de cosas pequeñas."),
-    equipo("Tambor de piel", "3", notas="Ventaja en Gesto y grito para reunir, asustar o dar órdenes a distancia."),
+    equipo("Tambor de piel", "3", notas="Ventaja en Clan para reunir, asustar o dar órdenes a distancia."),
     equipo("Huevo de saurio", "10", notas="Alimento para una partida entera o un trueque excelente. Su madre lo buscará."),
     equipo("Colmillo de tirano", "20", notas="Trofeo. Quien lo lleva tiene ventaja para impresionar o intimidar a otras tribus."),
     equipo("Grasa para el frío", "2", dadoUso="d6", notas="Untada en la piel, ventaja contra el frío durante un día."),
@@ -280,14 +281,14 @@ TABLAS = [
     {"nombre": "Encuentros en la selva", "formula": "1d12", "resultados": [
         [1, 1, "Enjambre de compsos atraído por la sangre.", ""], [2, 2, "Simios de la niebla (1d6+1) que quieren vuestro fuego.", ""],
         [3, 3, "Serpiente del río bajo un tronco caído que hace de puente.", ""], [4, 4, "Garra de hoz siguiendo a la partida desde los helechos.", ""],
-        [5, 5, "Un poblado de la Gente del árbol: os observan desde las copas.", ""], [6, 6, "Setas brillantes: comida, veneno o visiones (Memoria de la tribu contra 14).", ""],
+        [5, 5, "Un poblado de la Gente del árbol: os observan desde las copas.", ""], [6, 6, "Setas brillantes: comida, veneno o visiones (Memoria contra 14).", ""],
         [7, 7, "Tigre de colmillos de sable al acecho junto a una charca.", ""], [8, 8, "Infectados de la fiebre verde (1d4+1) entre los árboles.", ""],
         [9, 9, "Murciélagos sanguinos en una cueva que parecía un buen refugio.", ""], [10, 10, "Un Hablahumos enemigo y sus guerreros celebran un rito.", ""],
         [11, 11, "Un Oso cavernario defiende su madriguera.", ""], [12, 12, "Ruinas de piedra que nadie de vuestra tribu sabe quién levantó.", ""]]},
     {"nombre": "Peligros del camino", "formula": "1d8", "resultados": [
         [1, 1, "Tormenta de rayos: hay que buscar refugio o arriesgarse a que el fuego del cielo caiga cerca.", ""],
         [2, 2, "Estampida: prueba de DES contra 14 o 2d6 de daño.", ""], [3, 3, "Temblor de tierra: el camino se abre y algo despierta.", ""],
-        [4, 4, "Río crecido: cruzar exige FUE contra 14 o perder un objeto.", ""], [5, 5, "Niebla espesa durante un día: desventaja en Alerta y Supervivencia.", ""],
+        [4, 4, "Río crecido: cruzar exige FUE contra 14 o perder un objeto.", ""], [5, 5, "Niebla espesa durante un día: desventaja en Instinto y Monte.", ""],
         [6, 6, "Frío repentino: CON contra 12 o un nivel de agotamiento (desventaja en todo hasta descansar al calor).", ""],
         [7, 7, "Fiebre: alguien de la partida enferma (CON contra 12 o 1d4 de daño cada día hasta curarse).", ""], [8, 8, "Hambre: los animales han huido; tirad el dado de uso de la comida dos veces.", ""]]},
     {"nombre": "Reacción de las bestias", "formula": "2d6", "resultados": [
@@ -312,7 +313,7 @@ REGLAS = [
     ("Trueque", FUENTE, "<p>No hay monedas. Los precios están en <strong>colmillos</strong>, una medida de valor para comparar: una comida vale 1, una buena piel 5, un huevo de saurio 10 y un colmillo de tirano 20. Cada tribu valora las cosas a su manera.</p>"),
     ("La bestia compañera", FUENTE, "<p>El talento <em>Vínculo salvaje</em> da al Amigo de bestias una compañera del Bestiario (sección Compañeras). Usa el nivel de su Amigo de bestias y sube con él según su nota.</p>"
      "<p>Actúa en el turno de su Amigo de bestias, entiende órdenes simples (ataca, quieto, ven, busca) y nunca abandona a su Amigo salvo que este caiga. Si llega a 0 PV queda fuera de combate, no muerta, salvo que alguien la remate.</p>"
-     "<p>Otros Salvajes pueden ganarse a una bestia con tiempo, comida y una prueba de Gesto y grito contra 14 + su nivel, pero sin las ventajas del talento.</p>"),
+     "<p>Otros Salvajes pueden ganarse a una bestia con tiempo, comida y una prueba de Clan contra 14 + su nivel, pero sin las ventajas del talento.</p>"),
     ("Pavor ante lo gigante", FUENTE, "<p>Las criaturas con <em>Pavor</em> en su nota piden una prueba de SAB la primera vez que se las ve de cerca. Si se falla, se pierde la SAB indicada (temporal) y se sufre Miedo un asalto. Con un 6 en el dado de pérdida, 1 punto es permanente.</p>"),
     ("Criaturas enormes", FUENTE, "<p>Los ataques marcados como «todos los adyacentes» golpean a cada criatura junto a la bestia con una sola tirada. Contra una criatura enorme, trepar por su lomo (DES contra 14) permite atacar con ventaja a su cuello o sus ojos.</p>"),
     ("Cazar y despiezar", FUENTE, "<p>Una caza con éxito da comida y materiales: tira en la tabla <em>Botín de la presa</em>. Las criaturas grandes dan el doble; las enormes, para toda una tribu.</p>"),
@@ -352,3 +353,37 @@ ICONOS_PESTANA = {"ficha": "lorc/hand", "talentos": "lorc/claw-slashes", "equipo
 ICONO_TALENTO = "lorc/claw-slashes"
 ICONO_RITO = "lorc/fire-silhouette"
 ICONO_TABLA = "delapouite/cave-entrance"
+
+# Diario explicativo (Forja → Diario): páginas propias + guía de reglas generada por el sistema
+AMB["diario"] = {"titulo": "Guía del Salvaje", "reglas": True, "paginas": [
+    {"titulo": "Bienvenida: antes de las palabras", "html":
+     "<p>En <strong>Viejo Saurio</strong> interpretáis a Salvajes: personas de un tiempo en el que el fuego es un secreto recién robado, el sílex es la mejor herramienta conocida y los lagartos gigantes todavía mandan sobre la tierra.</p>"
+     "<p>No hay reinos, ni monedas, ni escritura. Hay hambre, frío, tribus rivales y bestias que pueden tragarse a un hombre entero. Ganar no es acumular tesoros: es <strong>volver vivos a la hoguera</strong>, con carne para el clan y una historia que pintar en la roca.</p>"
+     "<h2>El tono</h2><ul><li><strong>Pocas palabras.</strong> Los Salvajes se entienden con gestos, gritos y miradas. Describid con los sentidos: olor a sangre, crujido de ramas, calor del lomo de una bestia.</li>"
+     "<li><strong>La naturaleza no es justa.</strong> Un tirano no es un enemigo que haya que derrotar: es una tormenta con dientes. A veces lo listo es esconderse.</li>"
+     "<li><strong>Confiar cuesta.</strong> Entre una persona y una bestia, o entre dos clanes, la confianza se gana con hechos, no con palabras.</li></ul>"},
+    {"titulo": "Cómo es una partida", "html":
+     "<p>Una sesión típica sigue este ciclo:</p><ol>"
+     "<li><strong>Una necesidad.</strong> El clan pasa hambre, una manada se acerca, alguien ha robado el fuego, la fiebre verde se extiende.</li>"
+     "<li><strong>El viaje.</strong> Llanura, selva o montaña. El Narrador tira en las tablas de encuentros y peligros; cada día cuesta comida y agua, y las antorchas se apagan (dado de uso).</li>"
+     "<li><strong>El encuentro.</strong> Antes de pelear se tira la <em>reacción de las bestias</em>: muchas solo quieren que os vayáis. Huir, rodear o distraer son opciones tan válidas como luchar.</li>"
+     "<li><strong>La caza o el botín.</strong> Despiezar una presa da carne, pieles, hueso y colmillos, que son la moneda del trueque.</li>"
+     "<li><strong>La hoguera.</strong> Se descansa, se recupera Furia, se curan heridas y se cuenta lo vivido. Quien hizo algo memorable gana Hazañas.</li></ol>"
+     "<h2>Lo que hay que vigilar</h2><p><strong>Fuego, comida y agua.</strong> Sin ellos llega el agotamiento antes que cualquier colmillo. El compendio de equipo tiene antorchas, carne ahumada y odres con dado de uso: cuando el dado saca 1-2, baja un escalón.</p>"},
+    {"titulo": "Las sendas y la bestia compañera", "html":
+     "<p>Cada Salvaje elige un <strong>linaje</strong> (de dónde viene su gente) y una <strong>senda</strong> (lo que hace por el clan):</p><ul>"
+     "<li><strong>Bruto:</strong> el que se pone delante. Más vida, golpes que derriban y Furia para no caer.</li>"
+     "<li><strong>Cazadora:</strong> lanzas, arcos y paciencia. Mata de lejos y lee las huellas.</li>"
+     "<li><strong>Batidor:</strong> rápido y silencioso; golpea primero, desde la sombra.</li>"
+     "<li><strong>Hablahumos:</strong> lee el humo y los sueños, cura y ejecuta ritos con su Aliento.</li>"
+     "<li><strong>Amigo de bestias:</strong> comparte la vida con una bestia que crece con él.</li></ul>"
+     "<p>La <strong>bestia compañera</strong> tiene su propia ficha en el bestiario (sección Compañeras). Actúa en el turno de su amigo, entiende órdenes sencillas y, si la tratan mal, puede marcharse.</p>"},
+    {"titulo": "Consejos para el Narrador", "html":
+     "<ul><li><strong>Anuncia el peligro.</strong> Las huellas, el silencio repentino de los pájaros o los huesos roídos avisan antes de que llegue lo grande.</li>"
+     "<li><strong>Usa la tabla de reacción.</strong> Una bestia herida o con crías se comporta distinto que una saciada.</li>"
+     "<li><strong>Escala con cabeza.</strong> Cuatro criaturas del nivel del grupo son un combate duro pero justo; una criatura de dos a cinco niveles más es un jefe. Las cifras están comprobadas por simulación (página «Balance del bestiario» en el diario de reglas).</li>"
+     "<li><strong>El Coloso de ceniza no se vence.</strong> Es un desastre natural con patas: sirve para huir, no para luchar.</li>"
+     "<li><strong>Premia las ideas.</strong> Una trampa de foso, una estampida provocada o el fuego bien usado deberían cambiar el combate más que un buen dado.</li></ul>"},
+]}
+
+PAQUETE = {"carpeta": "viejo-saurio", "iconos": "saurio", "paleta": ("#7a2416", "#f0dfbf"), "emblema": ("lorc/dinosaur-rex", .78)}

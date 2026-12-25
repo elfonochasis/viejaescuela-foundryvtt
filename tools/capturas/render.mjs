@@ -78,7 +78,7 @@ for (const amb of definiciones) {
   });
   const armas = equipo.filter(i => i.type === "arma").slice(0, 3).map(i => ({ ...i, id: i._id, desc: i.system.descripcion, sub: i.system.tipo === "dis" ? "a distancia" : "cuerpo a cuerpo", atq: "+2", modos: Object.entries(i.system.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ") }));
   const ctx = {
-    actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley", saurio: "Ugga Paso Largo" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
+    actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley", saurio: "Ugga Paso Largo", conflicto: "Sgto. Elena Márquez" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
     amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: amb.emblema ?? `systems/vieja-escuela/icons/emblemas/${id}.svg`,
     system: {
       nivel: 3, px: 14, pv: { valor: 9, max: 14 }, def: R.defensa?.modo === "valor" ? 15 : 13, mov: 10, prog: { pod: 1, fmag: 2 }, implantesCuenta: 2,

@@ -22,7 +22,8 @@ Los iconos (`icons/saurio/`) y el emblema viajan con el sistema, así que hace f
 - **Aspecto**: tema propio, **Pintura rupestre**: pared de arenisca, ocre rojo y carbón; cabecera con el nombre del juego, mano en negativo tras el retrato, muescas de nivel y estadísticas en cantos rodados; barra lateral de basalto con iconos propios en cada pestaña y tarjetas de chat como lajas de piedra. La experiencia se llama *Hazañas*.
 - **Personajes**: 3 linajes (Gente de hueso ancho, de paso largo y del árbol) y 5 sendas: **Bruto** (d10), **Cazadora** (d8), **Batidor** (d6), **Hablahumos** (d6, ritos) y **Amigo de bestias** (d8, con una bestia compañera que crece con él).
 - **Recursos**: *Furia* (ventaja en ataques, FUE o miedo; 1 + nivel/3 por descanso) y *Aliento* para los ritos del humo.
-- **Habilidades** propias: Alerta, Gesto y grito, Tallar y atar, Memoria de la tribu, Sigilo y Supervivencia. Casi no hay palabras: se habla con gestos y gritos.
+- **Habilidades** que cubren los seis ámbitos de siempre con nombres de la edad de piedra: **Instinto** (percepción), **Clan** (trato, engaño y trueque), **Maña** (trabajos manuales, trampas, hurto), **Memoria** (saber, remedios, augurios), **Sombra** (sigilo y emboscadas) y **Monte** (supervivencia). Mismos puntos y máximos que el resto de juegos.
+- **Diario «Guía del Salvaje»** en el compendio de referencia: bienvenida y tono, cómo es una partida, sendas y bestia compañera, consejos para el Narrador y la guía de reglas que genera la Forja.
 - **41 talentos**, **10 ritos**, **14 armas**, **5 protecciones**, **16 objetos** de supervivencia con dado de uso (antorchas, carne ahumada, odre…).
 - **Bestiario** de 24 criaturas (de un enjambre de compsos al Coloso de ceniza) y 4 bestias compañeras. Las más terribles provocan pruebas de horror.
 - **6 tablas** (encuentros en llanura y selva, peligros del camino, reacción de las bestias, botín de la presa, augurios del humo) y un diario con 8 páginas de reglas: fuego y sílex, hambre, sed y frío, trueque, la bestia compañera, pavor ante lo gigante, criaturas enormes, cazar y despiezar y el balance del bestiario.
@@ -84,7 +85,7 @@ La primera pasada suspendió: las bestias con dos ataques de nivel medio (garra 
 ## Regenerar
 
 ```bash
-GAME_ICONS=/ruta/a/game-icons python3 tools/saurio/construir.py   # paquete + iconos
-python3 tools/saurio/simular.py --n 1500                          # balance (sale con error si hay avisos)
-node tools/saurio/probar-paquete.mjs                              # importa el paquete y el módulo con el código real de la Forja
+GAME_ICONS=/ruta/a/game-icons python3 tools/construir_paquete.py tools/saurio   # paquete, iconos y diario
+python3 tools/saurio/simular.py --n 1500                                        # balance (sale con error si hay avisos)
+node tools/probar_paquete.mjs ambientaciones-forja/viejo-saurio/viejo-saurio.json   # importa el paquete y el módulo con el código real de la Forja
 ```

@@ -74,39 +74,39 @@
    "lista": [
     {
      "key": "alerta",
-     "label": "Alerta",
-     "hint": "Oler el peligro, oír pisadas lejanas, ver lo que se esconde en la maleza"
+     "label": "Instinto",
+     "hint": "Notar el peligro, oír, oler y ver lo escondido, registrar una cueva, evitar emboscadas"
     },
     {
      "key": "comunicacion",
-     "label": "Gesto y grito",
-     "hint": "Hacerse entender sin palabras, intimidar, calmar a una bestia"
+     "label": "Clan",
+     "hint": "Hacerse entender sin palabras, convencer, intimidar, engañar, trocar con otras tribus y calmar animales"
     },
     {
      "key": "manipulacion",
-     "label": "Tallar y atar",
-     "hint": "Trabajar sílex y hueso, nudos, trampas, curtir pieles"
+     "label": "Maña",
+     "hint": "Tallar sílex y hueso, nudos y trampas, curtir pieles, desmontar o forzar lo que otros construyeron, hurtar"
     },
     {
      "key": "erudicion",
-     "label": "Memoria de la tribu",
-     "hint": "Cantos antiguos, augurios, plantas y venenos, costumbres de otros clanes"
+     "label": "Memoria",
+     "hint": "Cantos y leyendas, plantas, remedios y venenos, augurios, reconocer bestias y costumbres de otros clanes"
     },
     {
      "key": "subterfugio",
-     "label": "Sigilo",
-     "hint": "Moverse sin ruido, esconderse, robar comida bajo el hocico de un depredador"
+     "label": "Sombra",
+     "hint": "Moverse sin ruido, esconderse, camuflarse con barro, robar sin ser visto, tender una emboscada"
     },
     {
      "key": "supervivencia",
-     "label": "Supervivencia",
-     "hint": "Rastrear, encontrar agua, hacer fuego, orientarse por las estrellas"
+     "label": "Monte",
+     "hint": "Rastrear y cazar, encontrar agua, comida y refugio, hacer fuego, orientarse, aguantar el clima"
     }
    ],
    "puntos": "4",
    "maxCreacion": 1,
-   "max": 5,
-   "porNivel": 1
+   "max": 10,
+   "porNivel": 2
   },
   "dificultad": {
    "base": 11,
@@ -236,6 +236,28 @@
     "pv": "@nd8",
     "def": "11"
    }
+  },
+  "diario": {
+   "titulo": "Guía del Salvaje",
+   "reglas": true,
+   "paginas": [
+    {
+     "titulo": "Bienvenida: antes de las palabras",
+     "html": "<p>En <strong>Viejo Saurio</strong> interpretáis a Salvajes: personas de un tiempo en el que el fuego es un secreto recién robado, el sílex es la mejor herramienta conocida y los lagartos gigantes todavía mandan sobre la tierra.</p><p>No hay reinos, ni monedas, ni escritura. Hay hambre, frío, tribus rivales y bestias que pueden tragarse a un hombre entero. Ganar no es acumular tesoros: es <strong>volver vivos a la hoguera</strong>, con carne para el clan y una historia que pintar en la roca.</p><h2>El tono</h2><ul><li><strong>Pocas palabras.</strong> Los Salvajes se entienden con gestos, gritos y miradas. Describid con los sentidos: olor a sangre, crujido de ramas, calor del lomo de una bestia.</li><li><strong>La naturaleza no es justa.</strong> Un tirano no es un enemigo que haya que derrotar: es una tormenta con dientes. A veces lo listo es esconderse.</li><li><strong>Confiar cuesta.</strong> Entre una persona y una bestia, o entre dos clanes, la confianza se gana con hechos, no con palabras.</li></ul>"
+    },
+    {
+     "titulo": "Cómo es una partida",
+     "html": "<p>Una sesión típica sigue este ciclo:</p><ol><li><strong>Una necesidad.</strong> El clan pasa hambre, una manada se acerca, alguien ha robado el fuego, la fiebre verde se extiende.</li><li><strong>El viaje.</strong> Llanura, selva o montaña. El Narrador tira en las tablas de encuentros y peligros; cada día cuesta comida y agua, y las antorchas se apagan (dado de uso).</li><li><strong>El encuentro.</strong> Antes de pelear se tira la <em>reacción de las bestias</em>: muchas solo quieren que os vayáis. Huir, rodear o distraer son opciones tan válidas como luchar.</li><li><strong>La caza o el botín.</strong> Despiezar una presa da carne, pieles, hueso y colmillos, que son la moneda del trueque.</li><li><strong>La hoguera.</strong> Se descansa, se recupera Furia, se curan heridas y se cuenta lo vivido. Quien hizo algo memorable gana Hazañas.</li></ol><h2>Lo que hay que vigilar</h2><p><strong>Fuego, comida y agua.</strong> Sin ellos llega el agotamiento antes que cualquier colmillo. El compendio de equipo tiene antorchas, carne ahumada y odres con dado de uso: cuando el dado saca 1-2, baja un escalón.</p>"
+    },
+    {
+     "titulo": "Las sendas y la bestia compañera",
+     "html": "<p>Cada Salvaje elige un <strong>linaje</strong> (de dónde viene su gente) y una <strong>senda</strong> (lo que hace por el clan):</p><ul><li><strong>Bruto:</strong> el que se pone delante. Más vida, golpes que derriban y Furia para no caer.</li><li><strong>Cazadora:</strong> lanzas, arcos y paciencia. Mata de lejos y lee las huellas.</li><li><strong>Batidor:</strong> rápido y silencioso; golpea primero, desde la sombra.</li><li><strong>Hablahumos:</strong> lee el humo y los sueños, cura y ejecuta ritos con su Aliento.</li><li><strong>Amigo de bestias:</strong> comparte la vida con una bestia que crece con él.</li></ul><p>La <strong>bestia compañera</strong> tiene su propia ficha en el bestiario (sección Compañeras). Actúa en el turno de su amigo, entiende órdenes sencillas y, si la tratan mal, puede marcharse.</p>"
+    },
+    {
+     "titulo": "Consejos para el Narrador",
+     "html": "<ul><li><strong>Anuncia el peligro.</strong> Las huellas, el silencio repentino de los pájaros o los huesos roídos avisan antes de que llegue lo grande.</li><li><strong>Usa la tabla de reacción.</strong> Una bestia herida o con crías se comporta distinto que una saciada.</li><li><strong>Escala con cabeza.</strong> Cuatro criaturas del nivel del grupo son un combate duro pero justo; una criatura de dos a cinco niveles más es un jefe. Las cifras están comprobadas por simulación (página «Balance del bestiario» en el diario de reglas).</li><li><strong>El Coloso de ceniza no se vence.</strong> Es un desastre natural con patas: sirve para huir, no para luchar.</li><li><strong>Premia las ideas.</strong> Una trampa de foso, una estampida provocada o el fuego bien usado deberían cambiar el combate más que un buen dado.</li></ul>"
+    }
+   ]
   }
  },
  "compendios": [
@@ -1118,7 +1140,7 @@
      "type": "talento",
      "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
      "system": {
-      "descripcion": "<p>+2 al movimiento. Ventaja en Supervivencia para orientarse y en pruebas de CON para marchas largas.</p>",
+      "descripcion": "<p>+2 al movimiento. Ventaja en Monte para orientarse y en pruebas de CON para marchas largas.</p>",
       "restriccion": "Gente de paso largo",
       "comun": false,
       "ventajas": [
@@ -1209,7 +1231,7 @@
      "type": "talento",
      "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
      "system": {
-      "descripcion": "<p>+1 a la DEF si no llevas protección media ni pesada. Ventaja en Sigilo y para trepar.</p>",
+      "descripcion": "<p>+1 a la DEF si no llevas protección media ni pesada. Ventaja en Sombra y para trepar.</p>",
       "restriccion": "Gente del árbol",
       "comun": false,
       "ventajas": [
@@ -2026,7 +2048,7 @@
      "type": "talento",
      "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
      "system": {
-      "descripcion": "<p>Ventaja en Sigilo. Si atacas sin ser visto, +1d6 al daño.</p>",
+      "descripcion": "<p>Ventaja en Sombra. Si atacas sin ser visto, +1d6 al daño.</p>",
       "restriccion": "Batidor",
       "comun": false,
       "ventajas": [
@@ -2667,7 +2689,7 @@
      "type": "talento",
      "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
      "system": {
-      "descripcion": "<p>Tus cataplasmas y el rito Cerrar heridas curan 2 PV más; detienes la hemorragia y el veneno con una prueba de Memoria de la tribu.</p>",
+      "descripcion": "<p>Tus cataplasmas y el rito Cerrar heridas curan 2 PV más; detienes la hemorragia y el veneno con una prueba de Memoria.</p>",
       "restriccion": "Hablahumos",
       "comun": false,
       "ventajas": [],
@@ -2823,7 +2845,7 @@
      "type": "talento",
      "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
      "system": {
-      "descripcion": "<p>Ventaja en Gesto y grito para calmar, asustar o leer las intenciones de cualquier animal.</p>",
+      "descripcion": "<p>Ventaja en Clan para calmar, asustar o leer las intenciones de cualquier animal.</p>",
       "restriccion": "Amigo de bestias",
       "comun": false,
       "ventajas": [
@@ -4145,7 +4167,7 @@
       "equipada": true,
       "bonoAtq": 0,
       "bonoDano": "",
-      "critico": null,
+      "critico": 19,
       "descripcion": "<p>Una mandíbula de raptor con mango. Crítico con 19-20.</p>"
      },
      "effects": [],
@@ -4876,7 +4898,7 @@
       "cura": "",
       "maniobrabilidad": null,
       "vehiculo": false,
-      "descripcion": "<p>Ventaja en Gesto y grito para reunir, asustar o dar órdenes a distancia.</p>"
+      "descripcion": "<p>Ventaja en Clan para reunir, asustar o dar órdenes a distancia.</p>"
      },
      "effects": [],
      "flags": {
@@ -7212,8 +7234,8 @@
        "_key": "!tables.results!zDq1Rc0qOjS9RGIF.35j1bZJuVEoCGorW",
        "type": "text",
        "name": "Setas brillantes",
-       "description": "Setas brillantes: comida, veneno o visiones (Memoria de la tribu contra 14).",
-       "text": "Setas brillantes: comida, veneno o visiones (Memoria de la tribu contra 14).",
+       "description": "Setas brillantes: comida, veneno o visiones (Memoria contra 14).",
+       "text": "Setas brillantes: comida, veneno o visiones (Memoria contra 14).",
        "img": "icons/svg/d20-black.svg",
        "range": [
         6,
@@ -7537,8 +7559,8 @@
        "_key": "!tables.results!BE0W9A1ypbfPnc41.QmtNGB95Sw0MzsP4",
        "type": "text",
        "name": "Niebla espesa durante un día",
-       "description": "Niebla espesa durante un día: desventaja en Alerta y Supervivencia.",
-       "text": "Niebla espesa durante un día: desventaja en Alerta y Supervivencia.",
+       "description": "Niebla espesa durante un día: desventaja en Instinto y Monte.",
+       "text": "Niebla espesa durante un día: desventaja en Instinto y Monte.",
        "img": "icons/svg/d20-black.svg",
        "range": [
         5,
@@ -8186,6 +8208,117 @@
    "type": "JournalEntry",
    "documentos": [
     {
+     "_id": "diariosaurio0000",
+     "name": "Viejo Saurio · Guía del Salvaje",
+     "pages": [
+      {
+       "name": "Bienvenida: antes de las palabras",
+       "type": "text",
+       "sort": 100000,
+       "text": {
+        "format": 1,
+        "content": "<p>En <strong>Viejo Saurio</strong> interpretáis a Salvajes: personas de un tiempo en el que el fuego es un secreto recién robado, el sílex es la mejor herramienta conocida y los lagartos gigantes todavía mandan sobre la tierra.</p><p>No hay reinos, ni monedas, ni escritura. Hay hambre, frío, tribus rivales y bestias que pueden tragarse a un hombre entero. Ganar no es acumular tesoros: es <strong>volver vivos a la hoguera</strong>, con carne para el clan y una historia que pintar en la roca.</p><h2>El tono</h2><ul><li><strong>Pocas palabras.</strong> Los Salvajes se entienden con gestos, gritos y miradas. Describid con los sentidos: olor a sangre, crujido de ramas, calor del lomo de una bestia.</li><li><strong>La naturaleza no es justa.</strong> Un tirano no es un enemigo que haya que derrotar: es una tormenta con dientes. A veces lo listo es esconderse.</li><li><strong>Confiar cuesta.</strong> Entre una persona y una bestia, o entre dos clanes, la confianza se gana con hechos, no con palabras.</li></ul>"
+       }
+      },
+      {
+       "name": "Cómo es una partida",
+       "type": "text",
+       "sort": 200000,
+       "text": {
+        "format": 1,
+        "content": "<p>Una sesión típica sigue este ciclo:</p><ol><li><strong>Una necesidad.</strong> El clan pasa hambre, una manada se acerca, alguien ha robado el fuego, la fiebre verde se extiende.</li><li><strong>El viaje.</strong> Llanura, selva o montaña. El Narrador tira en las tablas de encuentros y peligros; cada día cuesta comida y agua, y las antorchas se apagan (dado de uso).</li><li><strong>El encuentro.</strong> Antes de pelear se tira la <em>reacción de las bestias</em>: muchas solo quieren que os vayáis. Huir, rodear o distraer son opciones tan válidas como luchar.</li><li><strong>La caza o el botín.</strong> Despiezar una presa da carne, pieles, hueso y colmillos, que son la moneda del trueque.</li><li><strong>La hoguera.</strong> Se descansa, se recupera Furia, se curan heridas y se cuenta lo vivido. Quien hizo algo memorable gana Hazañas.</li></ol><h2>Lo que hay que vigilar</h2><p><strong>Fuego, comida y agua.</strong> Sin ellos llega el agotamiento antes que cualquier colmillo. El compendio de equipo tiene antorchas, carne ahumada y odres con dado de uso: cuando el dado saca 1-2, baja un escalón.</p>"
+       }
+      },
+      {
+       "name": "Las sendas y la bestia compañera",
+       "type": "text",
+       "sort": 300000,
+       "text": {
+        "format": 1,
+        "content": "<p>Cada Salvaje elige un <strong>linaje</strong> (de dónde viene su gente) y una <strong>senda</strong> (lo que hace por el clan):</p><ul><li><strong>Bruto:</strong> el que se pone delante. Más vida, golpes que derriban y Furia para no caer.</li><li><strong>Cazadora:</strong> lanzas, arcos y paciencia. Mata de lejos y lee las huellas.</li><li><strong>Batidor:</strong> rápido y silencioso; golpea primero, desde la sombra.</li><li><strong>Hablahumos:</strong> lee el humo y los sueños, cura y ejecuta ritos con su Aliento.</li><li><strong>Amigo de bestias:</strong> comparte la vida con una bestia que crece con él.</li></ul><p>La <strong>bestia compañera</strong> tiene su propia ficha en el bestiario (sección Compañeras). Actúa en el turno de su amigo, entiende órdenes sencillas y, si la tratan mal, puede marcharse.</p>"
+       }
+      },
+      {
+       "name": "Consejos para el Narrador",
+       "type": "text",
+       "sort": 400000,
+       "text": {
+        "format": 1,
+        "content": "<ul><li><strong>Anuncia el peligro.</strong> Las huellas, el silencio repentino de los pájaros o los huesos roídos avisan antes de que llegue lo grande.</li><li><strong>Usa la tabla de reacción.</strong> Una bestia herida o con crías se comporta distinto que una saciada.</li><li><strong>Escala con cabeza.</strong> Cuatro criaturas del nivel del grupo son un combate duro pero justo; una criatura de dos a cinco niveles más es un jefe. Las cifras están comprobadas por simulación (página «Balance del bestiario» en el diario de reglas).</li><li><strong>El Coloso de ceniza no se vence.</strong> Es un desastre natural con patas: sirve para huir, no para luchar.</li><li><strong>Premia las ideas.</strong> Una trampa de foso, una estampida provocada o el fuego bien usado deberían cambiar el combate más que un buen dado.</li></ul>"
+       }
+      },
+      {
+       "name": "Cómo se juega",
+       "type": "text",
+       "sort": 500000,
+       "text": {
+        "format": 1,
+        "content": "<p><strong>Viejo Saurio</strong> — Supervivencia prehistórica salvaje. Antes de las palabras hubo colmillos. Una persona y una bestia que no deberían entenderse cruzan un mundo de lagartos del tamaño de montañas, fuego recién robado al rayo y tribus que no conocen la piedad.</p>\n<h2>La tirada</h2>\n<p>Cuando el resultado de una acción es incierto y fallar tiene consecuencias, el Narrador pide una prueba: se tira <strong>1d20</strong>, se suma el modificador del atributo que corresponda (y la habilidad, si la hay) y hay que <strong>igualar o superar la dificultad</strong>. Si nadie dice otra cosa, la dificultad es <strong>11</strong>.</p>\n<table><thead><tr><th>Situación</th><th>Dificultad</th></tr></thead><tbody><tr><td>Arriesgada, o con prisas</td><td>11</td></tr><tr><td>Peligrosa, o con presión</td><td>14</td></tr><tr><td>Temeraria, con una bestia encima</td><td>17</td></tr><tr><td>Solo la contarían los cantos</td><td>20</td></tr></tbody></table>\n<p><strong>Ventaja y desventaja:</strong> se tiran dos d20 y se queda el mejor o el peor. Un <strong>20</strong> natural es un crítico; un 1 natural, una pifia.</p>"
+       }
+      },
+      {
+       "name": "Crear un Salvaje",
+       "type": "text",
+       "sort": 600000,
+       "text": {
+        "format": 1,
+        "content": "<h2>Atributos</h2>\n<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>3d6 × 7, quedarse 6</strong>. Cada valor da un modificador:</p>\n<table><thead><tr><th>Valor</th><th>Modificador</th></tr></thead><tbody><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></tbody></table>\n<h2>Quién es</h2><p>Cada Salvaje se define por: <strong>Linaje</strong>, <strong>Senda</strong> (principal: marca el dado de golpe y la tabla de progresión).</p>\n<p>Su tabla de progresión marca, nivel a nivel: Ataque (ATQ), Instintos (INS), Aliento (ALI).</p>\n<h2>Puntos de vida</h2>\n<p>Al empezar, un Salvaje tiene el máximo de su dado de golpe más su modificador de CON. Al subir de nivel, tira su dado de golpe.</p>\n<p>El nivel máximo es <strong>10</strong>; para subir hacen falta 10 PX por nivel.</p>"
+       }
+      },
+      {
+       "name": "Habilidades",
+       "type": "text",
+       "sort": 700000,
+       "text": {
+        "format": 1,
+        "content": "<p>Las habilidades suman a la tirada cuando la acción encaja en su ámbito. Al crear el Salvaje se reparten <strong>4</strong> puntos (máximo 1 por habilidad); se ganan 2 por nivel y ninguna puede pasar de 10.</p>\n<table><thead><tr><th>Habilidad</th><th>Cubre</th></tr></thead><tbody><tr><td><strong>Instinto</strong></td><td>Notar el peligro, oír, oler y ver lo escondido, registrar una cueva, evitar emboscadas</td></tr><tr><td><strong>Clan</strong></td><td>Hacerse entender sin palabras, convencer, intimidar, engañar, trocar con otras tribus y calmar animales</td></tr><tr><td><strong>Maña</strong></td><td>Tallar sílex y hueso, nudos y trampas, curtir pieles, desmontar o forzar lo que otros construyeron, hurtar</td></tr><tr><td><strong>Memoria</strong></td><td>Cantos y leyendas, plantas, remedios y venenos, augurios, reconocer bestias y costumbres de otros clanes</td></tr><tr><td><strong>Sombra</strong></td><td>Moverse sin ruido, esconderse, camuflarse con barro, robar sin ser visto, tender una emboscada</td></tr><tr><td><strong>Monte</strong></td><td>Rastrear y cazar, encontrar agua, comida y refugio, hacer fuego, orientarse, aguantar el clima</td></tr></tbody></table>"
+       }
+      },
+      {
+       "name": "Combate",
+       "type": "text",
+       "sort": 800000,
+       "text": {
+        "format": 1,
+        "content": "<p>El combate se cuenta en asaltos de unos segundos. <strong>Iniciativa:</strong> actúa primero quien tenga más DES. En su turno, cada cual puede moverse hasta <strong>12</strong> metros y hacer una acción.</p>\n<p><strong>Atacar:</strong> 1d20 + ATQ de la tabla de progresión + mod. de FUE (cuerpo a cuerpo) o DES (a distancia) contra una Defensa de 10 + mod. DES + protección. Si impacta, se tira el daño del arma; un crítico hace el daño máximo.</p>\n<p><strong>Instintos (INS):</strong> la tabla de progresión también da un bono para reaccionar ante peligros, emboscadas y efectos que se esquivan o se resisten.</p>\n<h2>Heridas</h2>\n<p>A 0 PV se cae. Quien cae agoniza: si no lo atienden en 6 asaltos, muere. Unas vendas curan 1d4 PV. Un buen descanso devuelve 1 PV por nivel. Se pueden llevar FUE bultos sin ir sobrecargado.</p>"
+       }
+      },
+      {
+       "name": "Recursos",
+       "type": "text",
+       "sort": 900000,
+       "text": {
+        "format": 1,
+        "content": "<table><thead><tr><th>Recurso</th><th>Máximo</th><th>Se recupera</th><th>Uso</th></tr></thead><tbody><tr><td><strong>Furia</strong> (FUR)</td><td>1 + nivel / 3 (hacia abajo)</td><td>Al descansar</td><td>Da ventaja</td></tr><tr><td><strong>Aliento</strong> (ALI)</td><td>ALI de la tabla + mod. SAB</td><td>Cada día</td><td>Se gasta</td></tr></tbody></table>"
+       }
+      },
+      {
+       "name": "Mente y estados",
+       "type": "text",
+       "sort": 1000000,
+       "text": {
+        "format": 1,
+        "content": "<p><strong>Salud mental:</strong> SAB (1d6, con 6 permanente); cada golpe resta 1d4.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: Incapacitado, Inconsciente, Derribado, Aturdido, Apresado, Sangrando, Envenenado, Cegado, Miedo, Furia ciega, Sobrecargado, Guardia abierta, Infectado.</p>"
+       }
+      },
+      {
+       "name": "Equipo y palabras del juego",
+       "type": "text",
+       "sort": 1100000,
+       "text": {
+        "format": 1,
+        "content": "<p><strong>Dinero:</strong> monedas contadas una a una (colmillos); al empezar, 2d6.</p>\n<h2>Palabras del juego</h2><table><thead><tr><th>En el sistema</th><th>Aquí se dice</th></tr></thead><tbody><tr><td>Quien dirige</td><td><strong>Narrador</strong></td></tr><tr><td>Personaje</td><td><strong>Salvaje</strong></td></tr><tr><td>El grupo</td><td><strong>Partida</strong></td></tr><tr><td>Moneda</td><td><strong>colmillos</strong></td></tr><tr><td>Nivel</td><td><strong>nivel</strong></td></tr></tbody></table>"
+       }
+      }
+     ],
+     "flags": {
+      "vieja-escuela": {
+       "ambientacion": "saurio",
+       "diario": true
+      }
+     }
+    },
+    {
      "_id": "pk67gIbbLqTC092V",
      "_key": "!journal!pk67gIbbLqTC092V",
      "name": "Referencia: Viejo Saurio",
@@ -8200,7 +8333,7 @@
         "level": 1
        },
        "text": {
-        "content": "<h2>Viejo Saurio</h2><p><em>Supervivencia prehistórica salvaje</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +1 por nivel; máximo 5.</p><ul><li><strong>Alerta</strong>: Oler el peligro, oír pisadas lejanas, ver lo que se esconde en la maleza</li><li><strong>Gesto y grito</strong>: Hacerse entender sin palabras, intimidar, calmar a una bestia</li><li><strong>Tallar y atar</strong>: Trabajar sílex y hueso, nudos, trampas, curtir pieles</li><li><strong>Memoria de la tribu</strong>: Cantos antiguos, augurios, plantas y venenos, costumbres de otros clanes</li><li><strong>Sigilo</strong>: Moverse sin ruido, esconderse, robar comida bajo el hocico de un depredador</li><li><strong>Supervivencia</strong>: Rastrear, encontrar agua, hacer fuego, orientarse por las estrellas</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Arriesgada, o con prisas</td><td>11+</td></tr><tr><td>Peligrosa, o con presión</td><td>14+</td></tr><tr><td>Temeraria, con una bestia encima</td><td>17+</td></tr><tr><td>Solo la contarían los cantos</td><td>20+</td></tr></table>",
+        "content": "<h2>Viejo Saurio</h2><p><em>Supervivencia prehistórica salvaje</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Instinto</strong>: Notar el peligro, oír, oler y ver lo escondido, registrar una cueva, evitar emboscadas</li><li><strong>Clan</strong>: Hacerse entender sin palabras, convencer, intimidar, engañar, trocar con otras tribus y calmar animales</li><li><strong>Maña</strong>: Tallar sílex y hueso, nudos y trampas, curtir pieles, desmontar o forzar lo que otros construyeron, hurtar</li><li><strong>Memoria</strong>: Cantos y leyendas, plantas, remedios y venenos, augurios, reconocer bestias y costumbres de otros clanes</li><li><strong>Sombra</strong>: Moverse sin ruido, esconderse, camuflarse con barro, robar sin ser visto, tender una emboscada</li><li><strong>Monte</strong>: Rastrear y cazar, encontrar agua, comida y refugio, hacer fuego, orientarse, aguantar el clima</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Arriesgada, o con prisas</td><td>11+</td></tr><tr><td>Peligrosa, o con presión</td><td>14+</td></tr><tr><td>Temeraria, con una bestia encima</td><td>17+</td></tr><tr><td>Solo la contarían los cantos</td><td>20+</td></tr></table>",
         "format": 1
        },
        "sort": 0,

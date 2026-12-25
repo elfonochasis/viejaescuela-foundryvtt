@@ -10,6 +10,7 @@ import { SYSTEM_ID, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, ambientacionDePack } from "../config/registry.mjs";
 import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
+import { documentoDiario } from "../config/diario.mjs";
 
 export const FORMATO = "vieja-escuela-ambientacion";
 const CC = () => foundry.documents.collections.CompendiumCollection;
@@ -50,7 +51,20 @@ export async function crearPaquete(id, { conCompendios = true } = {}) {
     for (const pack of packsDeMundo(id)) {
       paquete.compendios.push({ sufijo: sufijo(pack, id), label: pack.metadata.label, type: pack.metadata.type, documentos: await documentosDe(pack) });
     }
+    if (a.diario) incluirDiario(paquete, a);
   }
+  return paquete;
+}
+
+/** Id fijo del diario de una ambientación, para que reimportar lo sustituya en lugar de duplicarlo. */
+export const idDiario = (id) => `diario${String(id).replace(/[^a-zA-Z0-9]/g, "")}0000000000000000`.slice(0, 16);
+
+/** Mete (o sustituye) el diario explicativo en el compendio de referencia del paquete. */
+export function incluirDiario(paquete, a) {
+  const doc = documentoDiario(a, { id: idDiario(a.id) });
+  let ref = paquete.compendios.find(c => c.type === "JournalEntry" && c.sufijo === "referencia") ?? paquete.compendios.find(c => c.type === "JournalEntry");
+  if (!ref) paquete.compendios.push(ref = { sufijo: "referencia", label: `${a.corto || a.nombre} · Referencia`, type: "JournalEntry", documentos: [] });
+  ref.documentos = [doc, ...ref.documentos.filter(d => d._id !== doc._id && !d.flags?.[SYSTEM_ID]?.diario)];
   return paquete;
 }
 
