@@ -32,7 +32,8 @@ const SECCIONES = [
 ];
 
 const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
-  ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"]];
+  ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"],
+  ["rotulo", "Rótulo de la cabecera (temas Oeste y Cosmo)", "Se busca"], ["rotuloPx", "Rótulo de la experiencia (tema Oeste)", "Recompensa"]];
 
 /** Filas que se editan como tablas: ruta en la definición y columnas. */
 const TABLAS = {

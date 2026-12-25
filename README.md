@@ -85,6 +85,7 @@ Capturas generadas con las plantillas y estilos reales del sistema y con datos d
 | **Cyberpunk** ![Cyberpunk](docs/capturas/cyber.png) | **¡Arrr!** ![¡Arrr!](docs/capturas/arrr.png) |
 | **Cosmophobia** ![Cosmophobia](docs/capturas/cosmo.png) | **Vieja Máscara** ![Vieja Máscara](docs/capturas/mascara.png) |
 | **Vieja Estrella** ![Vieja Estrella](docs/capturas/estrella.png) | **Viejos Mitos** ![Viejos Mitos](docs/capturas/mitos.png) |
+| **Viejo Saurio** (Forja) ![Viejo Saurio](docs/capturas/saurio.png) | **Viejo Saurio**: talentos y equipo ![Viejo Saurio, talentos y equipo](docs/capturas/saurio-objetos.png) |
 
 ### Listas plegables
 
@@ -221,7 +222,7 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
   - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, texto y números, bordes, mayúsculas y textura.
-  - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno.
+  - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
   - *Reglas*: combate, salud, progresión, dinero y generador de PNJ.
@@ -239,6 +240,17 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
   - *Definición (.json)*: reglas, términos y aspecto, para importarla en la Forja de otro mundo.
   - *Paquete con compendios (.json)*: además, todo el contenido de sus compendios de mundo. Al importarlo se recrean.
   - *Módulo de Foundry (.zip)*: se descomprime en `Data/modules` y se activa en cualquier mundo. La ambientación aparece en el selector de juego y, la primera vez, el sistema ofrece crear sus compendios.
+
+### Ambientación de ejemplo: Viejo Saurio
+
+[**Viejo Saurio**](docs/viejo-saurio.md) es una ambientación completa hecha con la Forja: supervivencia prehistórica salvaje, al estilo de *Primal* y *Primal Quest*, con nombres y textos propios. Trae 5 sendas, 3 linajes, 41 talentos, 10 ritos, 35 armas, protecciones y objetos, un bestiario de 28 criaturas, 6 tablas y 8 páginas de reglas.
+
+- `ambientaciones-forja/viejo-saurio/viejo-saurio.json`: se importa con **Forja → Importar**.
+- `ambientaciones-forja/viejo-saurio/ve-saurio.zip`: el mismo contenido como módulo de Foundry.
+
+El bestiario está **balanceado con simulaciones**: `tools/saurio/simular.py` juega cientos de combates por criatura con las reglas del motor y comprueba qué nivel de partida hace falta contra 4, 2 o 1 de ellas. El método y la tabla completa están en [docs/viejo-saurio.md](docs/viejo-saurio.md). `tools/saurio/probar-paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
+
+En la sección *Terminología* de la Forja, los rótulos de cabecera permiten cambiar el «Se busca» del tema Oeste (Viejo Saurio usa «Pintado en la roca») y el «Expediente de personal» de Cosmo.
 
 ### Con herramientas
 
@@ -303,8 +315,10 @@ icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
 src/packs/          fuente JSON de los 125 compendios (básicos y expandidos)
 ambientaciones/     cada juego en JSON, importable en la Forja
+ambientaciones-forja/  ambientaciones hechas con la Forja (paquete .json y módulo .zip)
 docs/               esquema de ambientaciones y capturas
 tools/              compilación, comprobaciones, andamiaje, capturas y generador
+tools/saurio/       contenido, simulador de balance y pruebas de Viejo Saurio
 ```
 
 ## Licencias y créditos
