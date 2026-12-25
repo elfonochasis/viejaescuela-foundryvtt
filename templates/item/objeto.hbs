@@ -44,12 +44,12 @@
     {{/if}}
     <section class="ve-bloque ve-listas-talentos">
       <div>
-        <h4 class="ve-subtitulo">Talentos iniciales <a class="ve-mas" data-action="listaMas" data-campo="talentosIniciales">+</a></h4>
-        {{#each listaIniciales}}<div class="ve-fila-lista"><input type="text" name="system.talentosIniciales.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosIniciales" data-indice="{{i}}">×</a></div>{{/each}}
+        <h4 class="ve-subtitulo">Talentos iniciales <a class="ve-mas" data-action="listaMas" data-campo="talentosIniciales" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
+        {{#each listaIniciales}}<div class="ve-fila-lista"><input type="text" name="system.talentosIniciales.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosIniciales" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
       </div>
       <div>
-        <h4 class="ve-subtitulo">Talentos para elegir <a class="ve-mas" data-action="listaMas" data-campo="talentosLista">+</a></h4>
-        {{#each listaOpciones}}<div class="ve-fila-lista"><input type="text" name="system.talentosLista.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosLista" data-indice="{{i}}">×</a></div>{{/each}}
+        <h4 class="ve-subtitulo">Talentos para elegir <a class="ve-mas" data-action="listaMas" data-campo="talentosLista" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
+        {{#each listaOpciones}}<div class="ve-fila-lista"><input type="text" name="system.talentosLista.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosLista" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
       </div>
     </section>
     <section class="ve-bloque ve-editor-tabla">
@@ -67,7 +67,7 @@
             <td><input type="checkbox" name="prog.{{i}}.atributo" {{#if atributo}}checked{{/if}}></td>
             <td><input type="checkbox" name="prog.{{i}}.poder" {{#if poder}}checked{{/if}}></td>
             <td><input class="ve-num" type="text" name="prog.{{i}}.pvExtra" value="{{pvExtra}}"></td>
-            <td><a class="ve-menos" data-action="filaMenos" data-indice="{{i}}">×</a></td>
+            <td><a class="ve-menos" data-action="filaMenos" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></td>
           </tr>
           {{/each}}
         </tbody>
@@ -103,7 +103,7 @@
         <input type="text" list="ve-ambitos" name="system.ventajas.{{@index}}.ambito" value="{{ambito}}" placeholder="habilidad:alerta">
         <input type="text" name="system.ventajas.{{@index}}.efecto" value="{{efecto}}" placeholder="ventaja" class="ve-corto">
         <input type="text" name="system.ventajas.{{@index}}.condicion" value="{{condicion}}" placeholder="condición (opcional)">
-        <a class="ve-menos" data-action="ventajaMenos" data-indice="{{@index}}">×</a>
+        <a class="ve-menos" data-action="ventajaMenos" data-indice="{{@index}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
       </div>
       {{/each}}
       <datalist id="ve-ambitos">{{#each ambitos}}<option value="{{this}}">{{/each}}</datalist>

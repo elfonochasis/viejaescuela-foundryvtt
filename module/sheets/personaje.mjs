@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, aRomano, icono, arreglarArrays } from "../helpers.mjs";
+import { RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, aRomano, icono, arreglarArrays } from "../helpers.mjs";
 import { HojaActorVE, prepararObjetos, efectosDe } from "./actor-base.mjs";
 import { filaProgresion } from "../data/actor.mjs";
 import { alSoltarEje, prepararEje, tirarAtributos } from "../apps/progresion.mjs";

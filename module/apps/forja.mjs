@@ -4,10 +4,7 @@ import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../con
 import { TEMAS } from "../config/temas.mjs";
 import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../config/validar.mjs";
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
-import {
-  guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo,
-  packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable
-} from "./paquete.mjs";
+import { guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo, packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable } from "./paquete.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 

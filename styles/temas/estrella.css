@@ -15,7 +15,7 @@
 .ve-tema-estrella .ve-nav-item.active::after { display: none; }
 .ve-tema-estrella.ve-hoja { --ve-nav-ancho: 90px; }
 .ve-tema-estrella .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 14px; }
-.ve-tema-estrella .ve-carta { background: #fff8e6; border: 2px solid var(--ve-tinta); border-radius: 14px 2px 14px 2px; }
+.ve-tema-estrella .ve-item-cuerpo { background: #fff8e6; border: 2px solid var(--ve-tinta); border-radius: 14px 2px 14px 2px; }
 .ve-tema-estrella button { border-radius: 20px; border-width: 2px; }
 .ve-tema-estrella button:hover { background: var(--ve-acento-2); color: var(--ve-tinta); border-color: var(--ve-tinta); }
 .cab-estrella { padding: 14px 18px 14px 40px !important; background: var(--ve-tinta); color: var(--ve-papel); }

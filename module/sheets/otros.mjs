@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, evaluar, escapar, arreglarArrays } from "../helpers.mjs";
+import { RUTA, ATRIBUTOS, ABREV_ATRIBUTO, firmar, evaluar, escapar, arreglarArrays } from "../helpers.mjs";
 import { HojaActorVE, prepararObjetos, efectosDe } from "./actor-base.mjs";
 import { lanzarMoneda } from "../dice/motor.mjs";
 

@@ -106,18 +106,9 @@ export function ambientacionDePack(pack) {
   return todas()[pref] ? pref : null;
 }
 
-/** Etiquetas útiles para plantillas. */
-export function termino(amb, clave, porDefecto = "") {
-  return amb?.terminos?.[clave] ?? porDefecto;
-}
-
 /** Recurso de la ambientación por clave. */
 export function recurso(amb, clave) {
   return (amb?.recursos ?? []).find(r => r.key === clave) ?? null;
-}
-
-export function opcionesSelect() {
-  return Object.fromEntries(lista().map(a => [a.id, a.integrada === false ? `${a.nombre} (personalizada)` : a.nombre]));
 }
 
 /**

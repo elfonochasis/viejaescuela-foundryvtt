@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, firmar, arreglarArrays } from "../helpers.mjs";
+import { RUTA, arreglarArrays } from "../helpers.mjs";
 import { deItem } from "../config/registry.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;

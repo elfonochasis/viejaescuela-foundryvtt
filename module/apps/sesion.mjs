@@ -1,4 +1,4 @@
-import { SYSTEM_ID, escapar } from "../helpers.mjs";
+import { escapar } from "../helpers.mjs";
 import { activa, deActor } from "../config/registry.mjs";
 
 const { DialogV2 } = foundry.applications.api;

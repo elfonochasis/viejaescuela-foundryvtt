@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, maxDado, firmar, escapar, normalizar, modificador } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, maxDado, firmar, escapar, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { filaProgresion } from "../data/actor.mjs";
 
