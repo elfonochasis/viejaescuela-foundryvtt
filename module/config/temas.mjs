@@ -21,5 +21,6 @@ export const TEMAS = {
   mitos: "Expediente de investigación",
   rupestre: "Pintura rupestre (prehistoria)",
   conflicto: "Cartel de los años 40 (II Guerra Mundial)",
+  misterio: "Cuaderno de casos victoriano (siglo XIX)",
   // ↑ temas nuevos encima de esta línea
 };

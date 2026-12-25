@@ -87,6 +87,7 @@ Capturas generadas con las plantillas y estilos reales del sistema y con datos d
 | **Vieja Estrella** ![Vieja Estrella](docs/capturas/estrella.png) | **Viejos Mitos** ![Viejos Mitos](docs/capturas/mitos.png) |
 | **Viejo Saurio** (Forja) ![Viejo Saurio](docs/capturas/saurio.png) | **Viejo Saurio**: talentos y equipo ![Viejo Saurio, talentos y equipo](docs/capturas/saurio-objetos.png) |
 | **Viejo Conflicto** (Forja) ![Viejo Conflicto](docs/capturas/conflicto.png) | **Viejo Conflicto**: talentos y equipo ![Viejo Conflicto, talentos y equipo](docs/capturas/conflicto-objetos.png) |
+| **Viejo Misterio** (Forja) ![Viejo Misterio](docs/capturas/misterio.png) | **Viejo Misterio**: talentos y equipo ![Viejo Misterio, talentos y equipo](docs/capturas/misterio-objetos.png) |
 
 ### Listas plegables
 
@@ -226,8 +227,8 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 - **Punto de partida**: crea una ambientación en blanco, a partir de cualquier juego, o clona el que tengas seleccionado. Los juegos incluidos y los que llegan por módulo no se editan: se clonan.
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
-  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (40 familias incluidas), bordes y mayúsculas.
-  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciséis diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
+  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (43 familias incluidas), bordes y mayúsculas.
+  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los diecisiete diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
   - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
@@ -258,17 +259,19 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
   - *Paquete con compendios (.json)*: además, todo el contenido de sus compendios de mundo. Al importarlo se recrean.
   - *Módulo de Foundry (.zip)*: se descomprime en `Data/modules` y se activa en cualquier mundo. La ambientación aparece en el selector de juego y, la primera vez, el sistema ofrece crear sus compendios.
 
-### Ambientaciones de ejemplo: Viejo Saurio y Viejo Conflicto
+### Ambientaciones de ejemplo: Viejo Saurio, Viejo Conflicto y Viejo Misterio
 
 [**Viejo Saurio**](docs/viejo-saurio.md) es una ambientación completa hecha con la Forja: supervivencia prehistórica salvaje, al estilo de *Primal* y *Primal Quest*, con nombres y textos propios. Trae 5 sendas, 3 linajes, 41 talentos, 10 ritos, 35 armas, protecciones y objetos, un bestiario de 28 criaturas, 6 tablas y 8 páginas de reglas.
 
 - `ambientaciones-forja/viejo-saurio/viejo-saurio.json`: se importa con **Forja → Importar**.
 - `ambientaciones-forja/viejo-saurio/ve-saurio.zip`: el mismo contenido como módulo de Foundry.
-- `ambientaciones-forja/viejo-saurio/viejo-saurio.pdf` y `…/viejo-conflicto/viejo-conflicto.pdf`: los libros en PDF generados con la Forja.
+- `ambientaciones-forja/viejo-saurio/viejo-saurio.pdf` `…/viejo-conflicto/viejo-conflicto.pdf` y `…/viejo-misterio/viejo-misterio.pdf`: los libros en PDF generados con la Forja.
 
 [**Viejo Conflicto**](docs/viejo-conflicto.md) lleva Vieja Escuela a la **Segunda Guerra Mundial**: un pelotón con 4 procedencias y 6 especialidades (Fusilero, Ametrallador, Tirador, Sanitario, Zapador y Oficial con órdenes), 52 talentos, armas de la época con selector de fuego y dado de munición, 17 enemigos y 3 aliados, estrés de combate, 6 tablas, 9 páginas de reglas y su propio tema, **Cartel de los años 40**, con placa de identificación y galones. Paquete y módulo en `ambientaciones-forja/viejo-conflicto/`.
 
-Los dos bestiarios están **balanceados con simulaciones** (`tools/saurio/simular.py`, `tools/conflicto/simular.py`): cientos de combates por criatura con las reglas del motor para ver qué nivel de grupo hace falta contra 4, 2 o 1 de ellas. Las dos traen un diario explicativo. `tools/construir_paquete.py` genera paquete, iconos y diario a partir de un `contenido.py`, y `tools/probar_paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
+[**Viejo Misterio**](docs/viejo-misterio.md) es **horror folclórico en el siglo XIX**: los socios de la Linterna investigan casos con 4 pasados y 6 oficios (Detective, Erudito, Médico, Ocultista con ritos, Cazador y Clérigo), la *Visión* para arrancar verdades al Archivero, 52 talentos, 9 ritos, armas y objetos de la época (sal, hierro frío, plata, agua bendita), 22 criaturas del folclore ibérico y europeo, cada una con su **debilidad**, y 3 aliados, 6 tablas, 9 páginas de reglas y el tema **Cuaderno de casos victoriano**, con camafeo oval y tarjeta de visita con orla de luto. Paquete, módulo y libro en `ambientaciones-forja/viejo-misterio/`.
+
+Los tres bestiarios están **balanceados con simulaciones** (`tools/saurio/simular.py`, `tools/conflicto/simular.py`, `tools/misterio/simular.py`, este último con y sin la debilidad de cada criatura): cientos de combates por criatura con las reglas del motor para ver qué nivel de grupo hace falta contra 4, 2 o 1 de ellas. Las tres traen un diario explicativo. `tools/construir_paquete.py` genera paquete, iconos y diario a partir de un `contenido.py`, y `tools/probar_paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
 
 Viejo Saurio estrena el tema **Pintura rupestre**: pared de arenisca con manchas de óxido, cabecera con mano en negativo detrás del retrato, cuentas de muescas para el nivel, estadísticas en cantos rodados, cenefa de zigzag en ocre, barra lateral de basalto, tarjetas de chat como lajas y letras Rubik Dirt, Londrina Solid y Alegreya. Sus pestañas usan iconos propios elegidos desde la Forja. El tema y todas sus piezas quedan disponibles para cualquier ambientación.
 
@@ -332,7 +335,7 @@ module/             lógica: datos, documentos, hojas, motor de tiradas, chat, F
 module/config/      ambientaciones integradas, registro, temas y ajustes
 templates/          hojas, cabeceras por juego, tarjetas de chat, diálogos y Forja
 styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
-fonts/              40 familias tipográficas libres (OFL; Permanent Marker, Apache 2.0)
+fonts/              43 familias tipográficas libres (OFL; Permanent Marker, Apache 2.0)
 icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
 src/packs/          fuente JSON de los 125 compendios (básicos y expandidos)
@@ -340,7 +343,7 @@ ambientaciones/     cada juego en JSON, importable en la Forja
 ambientaciones-forja/  ambientaciones hechas con la Forja (paquete .json y módulo .zip)
 docs/               esquema de ambientaciones y capturas
 tools/              compilación, comprobaciones, andamiaje, capturas y generador
-tools/saurio/, tools/conflicto/  contenido y simulador de balance de las ambientaciones de ejemplo
+tools/saurio/, tools/conflicto/, tools/misterio/  contenido y simulador de balance de las ambientaciones de ejemplo
 ```
 
 ## Licencias y créditos

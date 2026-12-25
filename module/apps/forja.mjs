@@ -17,8 +17,8 @@ const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applicat
 
 /** Fuentes incluidas en el sistema (styles/fonts.css). */
 export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bebas Neue", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
-  "Cinzel", "Comic Neue", "Cormorant Garamond", "Courier Prime", "Creepster", "Crimson Pro", "EB Garamond", "Fredericka the Great", "IBM Plex Mono", "IM Fell DW Pica",
-  "IM Fell English", "Jura", "Libre Franklin", "Londrina Solid", "Lora", "MedievalSharp", "Old Standard TT", "Oswald", "Permanent Marker", "Pirata One", "Poiret One",
+  "Cinzel", "Comic Neue", "Cormorant Garamond", "Cormorant SC", "Courier Prime", "Creepster", "Crimson Pro", "EB Garamond", "Fredericka the Great", "Grenze Gotisch", "IBM Plex Mono", "IM Fell DW Pica",
+  "IM Fell English", "Jura", "Libre Caslon Text", "Libre Franklin", "Londrina Solid", "Lora", "MedievalSharp", "Old Standard TT", "Oswald", "Permanent Marker", "Pirata One", "Poiret One",
   "Rubik Dirt", "Rye", "Saira Stencil One", "Shippori Mincho", "Space Grotesk", "Special Elite", "Uncial Antiqua", "VT323"];
 
 /** Secciones del editor, en el orden de la barra lateral. */
