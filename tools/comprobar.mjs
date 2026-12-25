@@ -68,5 +68,35 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
   console.log("✔ calculadora de criaturas");
 }
 
+// 6. Firma: las cuatro ambientaciones de ejemplo de la Forja cumplen toda la lista; una plantilla vacía, casi nada
+{
+  const { revisarFirma } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "firma.mjs")));
+  for (const p of ["saurio", "conflicto", "misterio", "comando"]) {
+    const a = JSON.parse(fs.readFileSync(path.join(RAIZ, "ambientaciones-forja", `viejo-${p}`, `viejo-${p}.json`), "utf8")).ambientacion;
+    const faltan = revisarFirma(a).filter(f => !f.ok).map(f => f.label);
+    if (faltan.length) fallo(`firma de viejo-${p}: falta ${faltan.join(", ")}`);
+  }
+  const vacia = revisarFirma({ tema: "revisada", terminos: {}, recursos: [] }, { tema: "revisada" });
+  if (vacia.filter(f => f.ok).length > 1) fallo("firma: una ambientación vacía no debería aprobar casi nada");
+  console.log("✔ firma de las ambientaciones de la Forja");
+}
+
+// 7. Perfiles de género: cada uno produce una ambientación válida y solo toca palancas que el motor aplica
+{
+  const { PERFILES, aplicarPerfil } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "perfiles.mjs")));
+  const { validarAmbientacion } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "validar.mjs")));
+  const { AMBIENTACIONES_INTEGRADAS } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "ambientaciones.mjs")));
+  const base = { ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-perfil", integrada: false };
+  for (const id of Object.keys(PERFILES)) {
+    const { def, cambios } = aplicarPerfil(base, id);
+    const r = validarAmbientacion(def);
+    if (r.errores?.length) fallo(`perfil ${id}: ${r.errores.map(e => e.texto ?? e).join("; ")}`);
+    if (id !== "clasico" && !cambios.length) fallo(`perfil ${id}: no cambia nada sobre Vieja Escuela`);
+    if (JSON.stringify(base) === JSON.stringify(def) && cambios.length) fallo(`perfil ${id}: modificó el original`);
+  }
+  if (aplicarPerfil(aplicarPerfil(base, "tiroteos").def, "tiroteos").cambios.length) fallo("perfiles: aplicar dos veces no debería cambiar nada");
+  console.log("✔ perfiles de género");
+}
+
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
 console.log("\nTodo en orden.");

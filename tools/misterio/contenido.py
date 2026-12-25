@@ -16,7 +16,7 @@ AMB = {
     "emblema": "systems/vieja-escuela/icons/emblemas/misterio.svg",
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/misterio/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "terminos": {"poderes": "Ritos", "dj": "Archivero", "djLargo": "Archivero de la Linterna", "pj": "Socio", "pjs": "Socios", "grupo": "Linterna", "moneda": "pesetas",
+    "terminos": {"critico": "¡Revelación!", "pifia": "Mal presagio", "poderes": "Ritos", "dj": "Archivero", "djLargo": "Archivero de la Linterna", "pj": "Socio", "pjs": "Socios", "grupo": "Linterna", "moneda": "pesetas",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Casos"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
     # Los seis ámbitos de siempre con el vocabulario de la investigación decimonónica
@@ -35,8 +35,10 @@ AMB = {
                               {"key": "vol", "label": "Voluntad", "abbr": "VOL"}]},
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
-               "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6, "coberturaParcial": 4,
+               "ventajaExtrema": True, "descansoPV": "@nivel", "pxSesion": "1-3", "vendas": "1d4", "muerteAsaltos": 6, "coberturaParcial": 4,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
+    "destacado": "vision",
+    "subsistemas": {"debilidades": True, "grupo": {"tipo": "sociedad", "recurso": "Prestigio de la Linterna", "abbr": "PRE", "baseNombre": "Sede", "relleno": "manual"}, "trasfondosNombrados": ["Lo que vi", "Mi secreto", "Por qué sigo"]},
     "recursos": [
         {"key": "vision", "label": "Visión", "abbr": "VIS", "max": "1+floor(@nivel/3)", "reinicio": "sesion", "uso": "gasto", "barra": False,
          "nota": "Gasta 1 para que el Archivero te diga algo cierto sobre lo sobrenatural que tienes delante (qué es, qué quiere o qué lo daña) "
@@ -315,6 +317,12 @@ BESTIARIO = [
         notas="Mayordomo, cochero o ama de llaves de la sede. Sabe guardar un secreto, cargar un baúl y fingir que no ha visto nada."),
 ]
 
+# La debilidad pasa a sus campos propios: el motor aplica la resistencia (mitad del daño) salvo con el botón «Debilidad»
+for _b in BESTIARIO:
+    if RES in _b["notas"]:
+        _b["resistente"] = True
+        _b["debilidad"] = _b["notas"].split("Debilidad: ", 1)[1].replace(RES, "").strip().rstrip(".") if "Debilidad: " in _b["notas"] else ""
+
 # ---------------------------------------------------------------- Tablas
 TABLAS = [
     {"nombre": "Encargos para la Linterna", "formula": "1d10", "resultados": [
@@ -358,6 +366,8 @@ TABLAS = [
 
 # ---------------------------------------------------------------- Reglas (diario de referencia)
 REGLAS = [
+    ('Prestigio de la Linterna', FUENTE,
+     '<p>La sociedad tiene <strong>Prestigio</strong> (hoja de grupo): empieza con un punto por socio. Se gasta 1 para abrir una puerta que el dinero no abre (un archivo episcopal, la morgue de una ciudad, la casa de un ministro) o para que un aliado de la Linterna acuda en ayuda. Sube un punto por cada caso resuelto con discreción; baja si el caso acaba en escándalo.</p>'),
     ("Pistas y deducción", FUENTE,
      "<p>Cada caso tiene entre tres y seis <strong>pistas clave</strong>. Las pistas clave no se pierden por fallar una tirada: si los socios buscan en el sitio correcto, las encuentran. "
      "La prueba de habilidad decide <em>cuánto</em> descubren, cuánto tardan o qué precio pagan (ruido, tiempo, una sospecha).</p>"
@@ -368,6 +378,8 @@ REGLAS = [
     ("Debilidades y resistencia", FUENTE,
      "<p>Casi todas las criaturas tienen una <strong>debilidad</strong>: un material (plata, hierro frío, sal), un lugar (agua corriente, un umbral), un momento (el amanecer, la noche de San Juan) "
      "o una acción (cumplir una promesa, robar un peine, arrancar un pelo). Sin ella, la criatura tiene <strong>resistencia</strong>: sufre la mitad del daño.</p>"
+     "<p>En Foundry, la ficha de cada criatura indica si es resistente y cuál es su debilidad, y el sistema reduce el daño a la mitad solo. Cuando los socios usan la debilidad, "
+     "se aplica el daño con el botón <strong>Debilidad</strong> de la tarjeta de daño.</p>"
      "<p>Algunas debilidades no hieren: <em>resuelven</em>. Liberar al ánima, devolver el tesoro o hacer un pacto puede acabar el caso sin un solo disparo, y suele dar más Casos (experiencia).</p>"),
     ("Horror", FUENTE,
      "<p>Ver a una criatura por primera vez, encontrar un cadáver mutilado o presenciar lo imposible obliga a una <strong>prueba de horror</strong>: SAB contra la dificultad indicada. "

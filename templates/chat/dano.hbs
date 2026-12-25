@@ -7,6 +7,7 @@
     <button type="button" data-ve-accion="aplicar" data-factor="1" data-tooltip="Aplicar a las fichas seleccionadas">×1</button>
     <button type="button" data-ve-accion="aplicar" data-factor="0.5" data-tooltip="Mitad">½</button>
     <button type="button" data-ve-accion="aplicar" data-factor="2" data-tooltip="Doble">×2</button>
+    {{#if debilidades}}<button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="debilidad" data-tooltip="Daño completo aunque la criatura sea resistente: se ha usado su debilidad">Debilidad</button>{{/if}}
     <button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="curar" data-tooltip="Curar a las seleccionadas">Curar</button>
   </footer>
 </div>

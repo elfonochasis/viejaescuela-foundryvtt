@@ -17,6 +17,7 @@ export function defensaDe(objetivo, { arma = null, amb = null } = {}) {
   if (arma?.system?.dificultadFija && arma.system.tipo === "dis") def = arma.system.dificultadFija;
   for (const st of objetivo.statuses ?? []) {
     if (st === "cobertura-parcial") def += amb?.reglas?.coberturaParcial ?? 4;
+    if (st === "en-carrera") def += amb?.reglas?.carreraDefensa ?? 2;
   }
   return def;
 }
@@ -209,7 +210,7 @@ export async function tirarDano(datos) {
   if (amb.reglas?.danoMinimo) total = Math.max(amb.reglas.danoMinimo, total);
   const objetivos = [...game.user.targets].map(t => ({ uuid: t.actor?.uuid, nombre: t.name })).filter(o => o.uuid);
   const content = await renderTemplate(`${RUTA}/templates/chat/dano.hbs`, {
-    tema: amb.tema, titulo: `Daño · ${datos.nombre ?? ""}`, formula, total, tirada: await roll.render(), objetivos
+    tema: amb.tema, titulo: `Daño · ${datos.nombre ?? ""}`, formula, total, tirada: await roll.render(), objetivos, debilidades: !!amb.subsistemas?.debilidades
   });
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), content, rolls: [roll], sound: CONFIG.sounds.dice,

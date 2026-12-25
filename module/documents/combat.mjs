@@ -18,7 +18,8 @@ export function registrarGanchosCombate() {
     if (actual?.statuses?.has("guardia-abierta") && ajuste("guardiaAbierta")) {
       await actual.toggleStatusEffect("guardia-abierta", { active: false }).catch(() => null);
     }
-    if (actual?.statuses?.has("apuntando")) await actual.toggleStatusEffect("apuntando", { active: false }).catch(() => null);
+    // Apuntar y correr duran hasta el siguiente turno de quien lo hizo
+    for (const st of ["apuntando", "en-carrera"]) if (actual?.statuses?.has(st)) await actual.toggleStatusEffect(st, { active: false }).catch(() => null);
     // Cuenta atrás de agonía al cambiar de asalto
     if ("round" in changed && ajuste("cuentaAtras")) {
       for (const c of combat.combatants) {
@@ -48,7 +49,7 @@ export function registrarGanchosCombate() {
       for (const it of a.items) {
         if (it.type === "talento" && ["combate", "escena"].includes(it.system.usos.reinicio) && it.system.usos.valor < it.system.usos.max) await it.update({ "system.usos.valor": it.system.usos.max });
       }
-      for (const s of ["guardia-abierta", "apuntando", "arma-trabada", "encasquillado"]) if (a.statuses?.has(s)) await a.toggleStatusEffect(s, { active: false }).catch(() => null);
+      for (const s of ["guardia-abierta", "apuntando", "en-carrera", "arma-trabada", "encasquillado"]) if (a.statuses?.has(s)) await a.toggleStatusEffect(s, { active: false }).catch(() => null);
     }
   });
 }

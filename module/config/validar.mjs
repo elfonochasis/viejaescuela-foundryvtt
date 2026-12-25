@@ -72,6 +72,9 @@ export function validarAmbientacion(a, { ids = [] } = {}) {
     if (r.uso) req(USOS[r.uso], `Recurso ${r.key}: uso «${r.uso}» no válido.`);
     if (typeof r.max === "string") req(FORMULA_SEGURA.test(r.max), `Recurso ${r.key}: la fórmula del máximo tiene caracteres no permitidos.`);
   }
+  sec = "firma";
+  if (a.destacado && !claves.has(a.destacado)) av(`El recurso estrella «${a.destacado}» no existe: la cabecera no lo mostrará.`);
+  if (a.subsistemas?.grupo && !a.subsistemas.grupo.recurso) av("El recurso del grupo necesita un nombre.");
   sec = "estados";
   if (a.cordura) req(CORDURA[a.cordura.modo], "Modo de salud mental desconocido.");
   sec = "atributos";

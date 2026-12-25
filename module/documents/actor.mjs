@@ -108,7 +108,7 @@ export class VEActor extends Actor {
    * Aplica daño con las reducciones de talentos y poderes (Firmeza, Invulnerable, Indómito, Armadura…).
    * @returns {Promise<{final:number, notas:string[]}>}
    */
-  async recibirDano(cantidad, { ignorarReducciones = false, silencioso = false } = {}) {
+  async recibirDano(cantidad, { ignorarReducciones = false, silencioso = false, debilidad = false } = {}) {
     const S = this.system;
     let dano = Math.max(0, Math.floor(Number(cantidad) || 0));
     const notas = [];
@@ -118,6 +118,10 @@ export class VEActor extends Actor {
       await this.update({ "system.aguante.valor": nuevo });
       if (!silencioso) await this._notaDano(dano, notas, nuevo, S.aguante.max, "Aguante", previo);
       return { final: dano, notas };
+    }
+    if (this.type === "pnj" && S.resistente && !debilidad && dano > 0 && deActor(this).subsistemas?.debilidades) {
+      dano = Math.floor(dano / 2);
+      notas.push(`Resistencia: mitad del daño${S.debilidad ? ` (su debilidad: ${escapar(S.debilidad)})` : ""}`);
     }
     if (!ignorarReducciones && this.type === "personaje") {
       for (const it of this.items) {

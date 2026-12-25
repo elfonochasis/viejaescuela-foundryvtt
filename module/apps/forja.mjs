@@ -1,4 +1,6 @@
 import { criaturaEquilibrada, PAPELES } from "../config/equilibrio.mjs";
+import { revisarFirma } from "../config/firma.mjs";
+import { PERFILES, aplicarPerfil } from "../config/perfiles.mjs";
 import { SYSTEM_ID, RUTA, escapar, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, AMBIENTACION_BASE, idActiva } from "../config/registry.mjs";
 import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
@@ -32,6 +34,7 @@ const SECCIONES = [
   { id: "ejes", label: "Ejes y avance", icono: "fa-stairs" },
   { id: "reglas", label: "Reglas", icono: "fa-scale-balanced" },
   { id: "recursos", label: "Recursos", icono: "fa-gem" },
+  { id: "firma", label: "Firma", icono: "fa-fingerprint" },
   { id: "estados", label: "Estados y mente", icono: "fa-brain" },
   { id: "diario", label: "Diario", icono: "fa-book-open-reader" },
   { id: "compendios", label: "Compendios", icono: "fa-book" },
@@ -42,7 +45,8 @@ const SECCIONES = [
 const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
   ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"],
   ["rotulo", "Rótulo de la cabecera (temas Oeste y Cosmo)", "Se busca"], ["rotuloPx", "Rótulo de la experiencia (temas Oeste, Conflicto y Misterio)", "Recompensa"],
-  ["poderes", "Bloque de poderes en la hoja", "Poderes y magia"]];
+  ["poderes", "Bloque de poderes en la hoja", "Poderes y magia"],
+  ["exito", "Veredicto: éxito", "Éxito"], ["critico", "Veredicto: crítico", "¡Crítico!"], ["fallo", "Veredicto: fallo", "Fallo"], ["pifia", "Veredicto: pifia", "Pifia"]];
 
 /** Filas que se editan como tablas: ruta en la definición y columnas. */
 const TABLAS = {
@@ -59,7 +63,7 @@ const TABLAS = {
 export const RUTAS_SECCION = {
   identidad: ["nombre", "corto", "genero", "licencia", "descripcion", "version", "emblema"],
   aspecto: ["tema", "colores", "fuentes", "aspecto"], terminos: ["terminos"], atributos: ["atributos", "dificultad"],
-  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"], diario: ["diario"]
+  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"], firma: ["destacado", "subsistemas.grupo", "subsistemas.trasfondosNombrados", "subsistemas.debilidades"], diario: ["diario"]
 };
 
 /** Paletas listas para usar (papel, tinta, tinta suave, acento, acento 2, líneas). */
@@ -93,6 +97,7 @@ export function diferencias(d, base, rutas) {
 
 /** Nombre legible de una ruta de la definición («colores.papel» → «Color · papel»). */
 const NOMBRES_RUTA = {
+  destacado: "Recurso estrella", subsistemas: "Subsistema",
   nombre: "Nombre", corto: "Nombre corto", genero: "Género", licencia: "Licencia", descripcion: "Descripción", version: "Versión", emblema: "Emblema", tema: "Tema base",
   colores: "Color", fuentes: "Fuente", aspecto: "Aspecto", terminos: "Término", atributos: "Atributos", dificultad: "Dificultad", habilidades: "Habilidades",
   ejes: "Ejes", progresion: "Tabla de avance", reglas: "Regla", dinero: "Dinero", pnj: "PNJ", recursos: "Recursos", cordura: "Salud mental", estados: "Estados"
@@ -138,7 +143,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
       copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
       vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana, crearDiario: ForjaAmbientaciones.#crearDiario,
-      crearCriatura: ForjaAmbientaciones.#crearCriatura
+      crearCriatura: ForjaAmbientaciones.#crearCriatura, aplicarPerfil: ForjaAmbientaciones.#aplicarPerfil
     }
   };
 
@@ -258,6 +263,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       sel, d, editable, puedePdf: sel.integrada === false || !!sel.externa, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
       origen: sel.externa ? "de un módulo" : editable ? "personalizada" : "integrada",
       baseNombre: sel.base ? obtener(sel.base).nombre : "",
+      ...this._contextoFirma(d, sel),
       emblema: emblema(d),
       temas: sel2(TEMAS, d.tema),
       ...this._contextoDiseno(d),
@@ -277,6 +283,9 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       R, defensaModo: R.defensa?.modo ?? "mod", defensaBase: R.defensa?.base ?? 10,
       opcIniciativa: sel2({ des: "Orden por DES", "1d20+des": "1d20 + mod. DES", "des+nivel": "DES + nivel", "1d20+des+nivel": "1d20 + DES + nivel" }, R.iniciativa ?? "des"),
       opcPvInicial: sel2({ "dgMax+con": "Máx. del DA + CON", "dgMax+4+con": "Máx. del DA + 4 + CON", "pvBase+con": "PV de la clase + CON", "1d6+4+con": "1d6 + 4 + CON" }, R.pvInicial ?? "dgMax+con"),
+      perfiles: Object.entries(PERFILES).map(([value, p]) => ({ value, label: `${p.label} (${p.inspirado})`, efecto: p.efecto })),
+      opcCriticoDano: sel2({ "": "Daño máximo (+1 si el arma lo indica)", maxx2: "Daño máximo ×2" }, R.criticoDano ?? ""),
+      opcDinero: sel2({ monedas: "Monedas (dinero inicial tirado)", nivel: "Nivel de vida (sin contar monedas)", ninguno: "Sin dinero (trueque o recursos)" }, d.dinero?.modo ?? "monedas"),
       opcPvSubida: sel2({ dg: "DA", "dg+con": "DA + CON", "mitad(dg+con)": "(DA + CON) / 2", eje: "Según la tabla (+PV)", dgReparto: "DA repartido con otro recurso", "": "No suben" }, R.pvSubida ?? ""),
       opcCordura: sel2(CORDURA, d.cordura?.modo ?? "sab"),
       estados: Object.entries(ESTADOS).map(([id, e]) => ({ id, label: e.label ?? id, img: `systems/${SYSTEM_ID}/icons/estados/${id}.svg`, sel: (d.estados ?? []).includes(id), hint: e.efecto ?? "" }))
@@ -301,12 +310,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     // Edición en vivo: cada cambio actualiza el borrador, la vista previa y la validación
     el.addEventListener("input", (ev) => {
       if (ev.target.matches(".ve-forja-buscar")) return this._filtrar(ev.target.value);
+      if (ev.target.matches("[name=perfilGenero]")) return this._pintarPerfil(ev.target);
       if (ev.target.matches("[data-calc]")) return this._pintarCalculo();
       // Mover un selector de color activa ese color
       if (ev.target.matches("input[type=color]")) { const chk = ev.target.closest(".ve-forja-color")?.querySelector("input[type=checkbox]"); if (chk) chk.checked = true; }
       if (ev.target.closest(".ve-forja-campos") && !ev.target.matches("[name=json]")) this._sincronizar({ vista: true });
     });
     el.addEventListener("change", (ev) => {
+      if (ev.target.matches("[name=perfilGenero]")) return this._pintarPerfil(ev.target);
       if (ev.target.matches("[data-calc]")) return this._pintarCalculo();
       if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]") || ev.target.matches("[name=copiarRecursoDe], [name=copiarDe]")) return;
       if (ev.target.closest(".ve-forja-campos")) {
@@ -326,9 +337,27 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     });
   }
 
+  /** Sección «Firma»: lo que hace única a la ambientación (module/config/firma.mjs). */
+  _contextoFirma(d, sel) {
+    const firma = revisarFirma(d, sel.base ? obtener(sel.base) : null);
+    const grupo = d.subsistemas?.grupo ?? {};
+    return {
+      firma, firmaOk: firma.filter(f => f.ok).length, firmaTotal: firma.length,
+      opcDestacado: (d.recursos ?? []).map(r => ({ value: r.key, label: r.label, sel: r.key === d.destacado })),
+      grupoF: { recurso: grupo.recurso ?? "", abbr: grupo.abbr ?? "", baseNombre: grupo.baseNombre ?? "", manual: grupo.relleno === "manual" },
+      bioF: (d.subsistemas?.trasfondosNombrados ?? []).join(", "), debilidadesF: !!d.subsistemas?.debilidades
+    };
+  }
+
   /** Calculadora de criaturas (sección Compendios): valores con el nivel y el papel elegidos. */
   _calcular() {
     return criaturaEquilibrada(this.calcNivel ?? 1, this.calcPapel ?? "normal");
+  }
+
+  _pintarPerfil(sel) {
+    const p = PERFILES[sel.value];
+    const caja = this.element.querySelector(".ve-forja-perfil-efecto");
+    if (caja) caja.textContent = p ? `${p.efecto} Inspirado en ${p.inspirado}.` : "";
   }
 
   _pintarCalculo() {
@@ -425,8 +454,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         objetivoAtaque: r.objetivoAtaque, atq: !!r.atq, ins: !!r.ins, ventajaExtrema: !!r.ventajaExtrema,
         mov: num(r.mov, r.mov || 10), px: r.px || null, iniciativa: r.iniciativa, critico: num(r.critico, 20), nivelMax: num(r.nivelMax, 10),
         pvInicial: r.pvInicial, pvSubida: r.pvSubida || null, descansoPV: r.descansoPV || "", vendas: r.vendas || null,
-        muerteAsaltos: num(r.muerteAsaltos, null), carga: r.carga || null
+        muerteAsaltos: num(r.muerteAsaltos, null), carga: r.carga || null,
+        criticoDano: r.criticoDano || null, coberturaParcial: num(r.coberturaParcial, null), carreraDefensa: num(r.carreraDefensa, null),
+        armasFuegoDificultad: num(r.armasFuegoDificultad, null), danoMinimo: num(r.danoMinimo, null), dadoMunicion: !!r.dadoMunicion,
+        encasquillar: r.encasquillar ? 1 : null, pxSesion: String(r.pxSesion ?? "").trim() || null, sinNiveles: !!r.sinNiveles
       }, { inplace: false });
+      // Las palancas apagadas no se guardan: el JSON exportado queda limpio
+      for (const k of ["criticoDano", "coberturaParcial", "carreraDefensa", "armasFuegoDificultad", "danoMinimo", "encasquillar", "pxSesion"]) if (d.reglas[k] === null) delete d.reglas[k];
+      for (const k of ["dadoMunicion", "sinNiveles"]) if (!d.reglas[k]) delete d.reglas[k];
       d.dinero = { ...(d.dinero ?? {}), ...(datos.dinero ?? {}) };
       d.pnj = { ...(d.pnj ?? {}), generador: { ...(d.pnj?.generador ?? {}), ...(datos.pnj?.generador ?? {}) } };
     }
@@ -436,6 +471,17 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         ...(prev[i] ?? {}), key: clave(r.key, r.label), label: String(r.label ?? ""), abbr: String(r.abbr ?? ""), max: num(r.max, r.max ?? ""),
         reinicio: r.reinicio || "sesion", uso: r.uso || "gasto", barra: !!r.barra
       }));
+    }
+    if (s === "firma") {
+      d.destacado = datos.destacado || null;
+      const sub = { ...(d.subsistemas ?? {}) };
+      const g = datos.grupoF ?? {};
+      if (String(g.recurso ?? "").trim()) sub.grupo = { ...(sub.grupo ?? {}), recurso: g.recurso.trim(), abbr: String(g.abbr ?? "").trim(), baseNombre: String(g.baseNombre ?? "").trim(), relleno: g.relleno === "manual" ? "manual" : "sesion" };
+      else delete sub.grupo;
+      const bio = String(datos.bioF ?? "").split(",").map(x => x.trim()).filter(Boolean);
+      if (bio.length) sub.trasfondosNombrados = bio; else delete sub.trasfondosNombrados;
+      if (datos.debilidadesF) sub.debilidades = true; else delete sub.debilidades;
+      d.subsistemas = sub;
     }
     if (s === "diario") {
       d.diario = { titulo: String(datos.diario?.titulo ?? "").trim() || null, reglas: !!datos.diario?.reglas,
@@ -972,6 +1018,21 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     } catch (err) {
       ui.notifications.error(`No se pudo crear la criatura: ${err.message}`);
     }
+  }
+
+  /** Aplica un perfil de género (module/config/perfiles.mjs) sobre el borrador: se puede deshacer como cualquier edición. */
+  static #aplicarPerfil(event, target) {
+    if (this.seleccionada?.integrada !== false) return;
+    const id = this.element.querySelector("[name=perfilGenero]")?.value;
+    if (!id) return ui.notifications.warn("Elige primero un perfil.");
+    this._sincronizar();
+    const { def, cambios } = aplicarPerfil(this.borrador, id);
+    if (!cambios.length) return ui.notifications.info(`La ambientación ya usa todo el perfil «${PERFILES[id].label}».`);
+    this.borrador = def;
+    this.sucio = true;
+    this._registrar();
+    ui.notifications.info(`Perfil «${PERFILES[id].label}»: ${cambios.length} ${cambios.length === 1 ? "cambio" : "cambios"} (${cambios.map(c => etiquetaRuta(c.ruta)).join(", ")}). Ctrl+Z lo deshace.`);
+    this.render();
   }
 
   static #abrirPack(event, target) {

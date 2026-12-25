@@ -24,7 +24,7 @@
   </section>
   <section class="tab ve-tab {{tabs.base.cssClass}}" data-group="primary" data-tab="base">
     <section class="ve-bloque ve-fila-campos">
-      <h3 class="ve-titulo-bloque">Base / centro de reunión</h3>
+      <h3 class="ve-titulo-bloque">{{#if sub.baseNombre}}{{sub.baseNombre}}{{else}}Base / centro de reunión{{/if}}</h3>
       <label class="ancho">Nombre <input type="text" name="system.base.nombre" value="{{system.base.nombre}}"></label>
       <label class="ancho">Descripción <input type="text" name="system.base.descripcion" value="{{system.base.descripcion}}"></label>
       <label class="ancho">Característica <input type="text" name="system.base.rasgo" value="{{system.base.rasgo}}" placeholder="Biblioteca, equipo médico, defensas arcanas…"></label>

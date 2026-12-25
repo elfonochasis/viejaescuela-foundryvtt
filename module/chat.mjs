@@ -17,7 +17,7 @@ export async function aplicarA(uuid, cantidad, modo = "dano") {
 
 async function ejecutarAplicacion(actor, cantidad, modo) {
   if (modo === "curar") return actor.curar(cantidad);
-  return actor.recibirDano(cantidad);
+  return actor.recibirDano(cantidad, { debilidad: modo === "debilidad" });
 }
 
 export function registrarSocket() {

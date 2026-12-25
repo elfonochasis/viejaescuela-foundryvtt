@@ -259,6 +259,8 @@ export class PnjData extends ActorBase {
       ataques: new f.ArrayField(new f.SchemaField({ nombre: txt("Ataque"), dano: txt("1d6"), bono: numN(), notas: txt("") })),
       atributos: new f.TypedObjectField(new f.NumberField({ integer: true, nullable: true })),
       cordura: new f.SchemaField({ dificultad: numN(), perdida: txt("") }),
+      // Subsistema «debilidades»: sin usar su debilidad, la criatura sufre la mitad del daño
+      resistente: new f.BooleanField({ initial: false }), debilidad: txt(""),
       notas: html()
     };
   }

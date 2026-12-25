@@ -71,6 +71,7 @@ export class HojaPersonaje extends HojaActorVE {
     };
     ctx.recursos = (S.recursosCalc ?? []).map(r => ({ ...r, pct: r.max ? Math.round((r.valor / r.max) * 100) : 0, puntos: r.max && r.max <= 12 ? Array.from({ length: r.max }, (_, i) => i < r.valor) : null,
       moneda: r.uso === "moneda", contador: r.uso === "contador" || r.max === null }));
+    ctx.destacado = ctx.recursos.find(r => r.key === amb.destacado) ?? null;
     ctx.carga = S.carga !== null ? { bultos: S.bultos, max: S.carga, pct: Math.min(100, Math.round((S.bultos / Math.max(1, S.carga)) * 100)), sobre: S.sobrecargado } : null;
     ctx.ejes = amb.ejes.map(e => ({ ...e, item: S.ejes?.[e.key] ?? null }));
     ctx.principal = S.principal;

@@ -39,18 +39,20 @@ Los criterios son los de Viejo Saurio: hasta nivel 5, cuatro enemigos de nivel N
 | Enemigo | Nivel | 4 enemigos | 2 enemigos | 1 enemigo | Prueba: pelotón | Victoria | Asaltos | PV perdidos | Caídos |
 |---|---|---|---|---|---|---|---|---|---|
 | Centinela | 1 | 1 | 1 | 1 | nivel 1 contra 4 | 97% | 2.4 | 25% | 0.7 |
-| Soldado de infantería | 2 | 3 | 2 | 1 | nivel 2 contra 4 | 52% | 3.2 | 80% | 2.6 |
-| Guardia de retaguardia | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 100% | 3.1 | 18% | 0.1 |
-| Perro de guerra | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 100% | 3.3 | 20% | 0.1 |
-| Ametrallador enemigo | 3 | 3 | 2 | 1 | nivel 3 contra 4 | 88% | 3.7 | 45% | 1.2 |
-| Suboficial | 3 | 4 | 2 | 1 | nivel 3 contra 4 | 65% | 3.4 | 72% | 2.1 |
-| Francotirador | 4 | 3 | 2 | 1 | nivel 4 contra 4 | 99% | 4.4 | 31% | 0.3 |
-| Granadero de asalto | 4 | 5 | 3 | 1 | nivel 4 contra 4 | 74% | 4.4 | 68% | 1.7 |
-| Motocicleta con sidecar | 4 | 4 | 2 | 1 | nivel 4 contra 4 | 93% | 3.9 | 42% | 0.8 |
-| Oficial enemigo | 5 | 5 | 3 | 1 | nivel 5 contra 4 | 94% | 5.5 | 45% | 0.7 |
-| Dotación de mortero | 5 | 6 | 3 | 1 | nivel 5 contra 4 | 78% | 4.2 | 64% | 1.4 |
-| Soldado con lanzallamas | 5 | 6 | 3 | 1 | nivel 5 contra 4 | 82% | 4.0 | 59% | 1.2 |
-| Comando enemigo | 6 | 9 | 4 | 2 | nivel 6 contra 2 | 99% | 3.9 | 27% | 0.2 |
+| Soldado de infantería | 2 | 3 | 2 | 1 | nivel 2 contra 4 | 52% | 3.1 | 79% | 2.6 |
+| Guardia de retaguardia | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 98% | 3.3 | 24% | 0.4 |
+| Perro de guerra | 2 | 1 | 1 | 1 | nivel 2 contra 4 | 99% | 3.5 | 25% | 0.3 |
+| Ametrallador enemigo | 3 | 3 | 2 | 1 | nivel 3 contra 4 | 86% | 3.7 | 46% | 1.2 |
+| Suboficial | 3 | 4 | 2 | 1 | nivel 3 contra 4 | 66% | 3.4 | 72% | 2.1 |
+| Francotirador | 4 | 4 | 2 | 1 | nivel 4 contra 4 | 96% | 4.4 | 36% | 0.6 |
+| Granadero de asalto | 4 | 5 | 3 | 1 | nivel 4 contra 4 | 71% | 4.3 | 70% | 1.8 |
+| Motocicleta con sidecar | 4 | 4 | 2 | 1 | nivel 4 contra 4 | 90% | 3.9 | 44% | 1.0 |
+| Oficial enemigo | 5 | 5 | 2 | 1 | nivel 5 contra 4 | 87% | 5.2 | 48% | 1.0 |
+| Dotación de mortero | 5 | 5 | 2 | 1 | nivel 5 contra 4 | 89% | 4.1 | 52% | 0.9 |
+| Soldado con lanzallamas | 5 | 6 | 3 | 1 | nivel 5 contra 4 | 77% | 3.9 | 63% | 1.5 |
+| Comando enemigo | 6 | 10 | 4 | 2 | nivel 6 contra 2 | 98% | 3.6 | 27% | 0.4 |
+
+Desde la segunda versión, Viejo Conflicto usa el **crítico de máximo ×2** del Salvaje Oeste para los dos bandos (las balas matan) y el estado **En carrera**; la simulación lo incluye. La dotación de mortero bajó a 2d6+1 para compensar.
 
 «4 / 2 / 1 enemigos» es el nivel de pelotón que gana al menos el 85 % de los combates. Los blindados, el caza y los aliados no se miden.
 

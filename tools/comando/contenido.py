@@ -16,9 +16,9 @@ AMB = {
     "emblema": "systems/vieja-escuela/icons/emblemas/comando.svg",
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/comando/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "terminos": {"poderes": "Intrusiones", "dj": "Director", "djLargo": "Director de la película", "pj": "Operador", "pjs": "Operadores", "grupo": "Equipo",
+    "terminos": {"critico": "¡Boom!", "pifia": "¡Corten!", "poderes": "Intrusiones", "dj": "Director", "djLargo": "Director de la película", "pj": "Operador", "pjs": "Operadores", "grupo": "Equipo",
                  "moneda": "dólares", "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Misiones"},
-    "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
+    "atributos": {"metodo": "4d6dlx6", "tabla": MOD_CLASICA},
     # Los seis ámbitos de siempre con el vocabulario de una operación
     "habilidades": {"lista": [
         H("alerta", "Radar", "Oler una emboscada, ver el reflejo de una mira, contar guardias, leer una sala de un vistazo, notar que te siguen"),
@@ -32,12 +32,13 @@ AMB = {
     "ejes": [{"key": "procedencia", "label": "Origen"}, {"key": "clase", "label": "Especialidad", "principal": True}],
     "progresion": {"campos": [{"key": "atq", "label": "Ataque", "abbr": "ATQ"}, {"key": "ins", "label": "Instintos", "abbr": "INS"},
                               {"key": "red", "label": "Red", "abbr": "RED"}]},
-    "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
+    "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg+con", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
                "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
                "selectorFuego": True, "dadoMunicion": True, "coberturaParcial": 4, "carreraDefensa": 2,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
-    "subsistemas": {"selectorFuego": True, "dadoMunicion": True, "coberturas": True},
+    "destacado": "adrenalina",
+    "subsistemas": {"grupo": {"tipo": "equipo", "recurso": "Favores", "abbr": "FAV", "baseNombre": "Piso franco", "relleno": "manual"}, "trasfondosNombrados": ["Indicativo", "La misión que salió mal", "A quién le debo", "Lema"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},
     "recursos": [
         {"key": "adrenalina", "label": "Adrenalina", "abbr": "ADR", "max": "1+floor(@nivel/2)", "reinicio": "sesion", "uso": "gasto", "barra": False,
          "nota": "Gasta 1 para repetir una tirada, para hacer una acción más este asalto o para quedarte a 1 PV en vez de caer. "
@@ -45,7 +46,7 @@ AMB = {
         {"key": "bateria", "label": "Batería", "abbr": "BAT", "max": "@prog.red + @mods.int", "reinicio": "descanso", "uso": "gasto", "barra": True, "soloSi": "prog.red",
          "nota": "La carga del equipo del Técnico: cada intrusión gasta Batería. Se recupera al descansar con un enchufe cerca."}],
     "cordura": {"modo": "ninguno"},
-    "estados": ["incapacitado", "estabilizado", "herido", "aturdido", "derribado", "sorprendido", "cobertura-parcial", "apuntando", "sangrando",
+    "estados": ["en-carrera", "incapacitado", "estabilizado", "herido", "aturdido", "derribado", "sorprendido", "cobertura-parcial", "apuntando", "sangrando",
                 "cegado", "envenenado", "sobrecargado"],
     "dinero": {"modo": "monedas", "formula": "3d6*100", "moneda": "dólares",
                "divisas": "Se cobra la mitad por adelantado y la otra mitad, si se vuelve. Un fusil de asalto en el mercado negro ronda los 800 $; un helicóptero alquilado sin preguntas, 20 000."},
@@ -277,7 +278,7 @@ BESTIARIO = [
                                                    A("Cohetes", "4d8", notas="Área de 5 m")], mov=120,
         notas="Obstáculo: solo le dañan los lanzacohetes, los explosivos y las armas pesadas (las demás armas no le hacen nada). Su llegada es una complicación, no un combate."),
     # Jefes
-    pnj("Exagente traidor", 5, 90, 5, 16, [A("Pistola de gran calibre", "2d6+2"), A("Cuchillo de combate", "1d6")], mov=12,
+    pnj("Exagente traidor", 5, 115, 5, 16, [A("Pistola de gran calibre", "2d6+2"), A("Cuchillo de combate", "1d6")], mov=12,
         notas="Era uno de los vuestros, o lo sigue siendo en los papeles. Conoce vuestro manual y siempre tiene un plan B, un rehén o una bomba." + JEFE),
     pnj("Jefe del cártel", 7, 120, 7, 16, [A("Fusil de asalto chapado en oro (ráfaga)", "2d10+2"), A("Granada", "3d6", notas="Una vez por combate; área de 5 m")], mov=10,
         notas="Mansión en la selva, tigre en el jardín y un ejército de esbirros. Prefiere ver pelear a los demás, hasta que se le acaban." + JEFE),
@@ -330,6 +331,8 @@ TABLAS = [
 
 # ---------------------------------------------------------------- Reglas (diario de referencia)
 REGLAS = [
+    ('Favores', FUENTE,
+     '<p>El equipo acumula <strong>Favores</strong> (hoja de grupo): empieza con un punto por operador. Se gasta 1 para conseguir algo que no está en ninguna tienda (un helicóptero sin preguntas, una extracción, un pasaporte en una hora) o para que un viejo conocido aparezca en el momento justo. Se gana un favor por cada misión en la que el equipo hace algo por alguien sin cobrar.</p>'),
     ("Carne de cañón", FUENTE,
      "<p>Los esbirros (los PNJ de nivel 1 y 2 que no tienen nombre) tienen pocos PV y caen al primer impacto casi siempre. Que lleguen de cuatro en cuatro es parte del espectáculo: "
      "un buen operador puede abrirse paso entre ellos. Los que sí importan son los profesionales con nombre y, sobre todo, los <strong>jefes</strong>.</p>"),
@@ -343,7 +346,7 @@ REGLAS = [
      "<p>Las armas automáticas disparan tiro a tiro (TT), en ráfaga (RF: −2 al ataque, se tira dos veces el dado de munición) o en automático (FA: desventaja salvo con "
      "<em>Ráfagas controladas</em>; el dado de munición baja un escalón sin tirar). El dado de munición baja con 1-2 (d10 → d8 → d6 → d4 → vacío); un cargador de repuesto lo devuelve a d10.</p>"),
     ("Coberturas y explosiones", FUENTE,
-     "<p>Cobertura parcial: +4 a la DEF. Correr da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. "
+     "<p>Cobertura parcial: +4 a la DEF. Correr (estado <em>En carrera</em>) da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. "
      "Una cobertura sólida (hormigón, un motor) protege de las explosiones; una de madera o de chapa, no.</p>"),
     ("Persecuciones y vehículos", FUENTE,
      "<p>En una persecución, cada asalto quien conduce tira DES (con ventaja si tiene <em>Volante</em>) y el Director saca un obstáculo de la tabla <em>Persecución</em>. "

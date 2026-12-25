@@ -299,7 +299,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-total { font-family: var(--ve-fuente-num); font-size: 30px; line-height: 1; }
 .ve-total-grande { font-family: var(--ve-fuente-num); font-size: 36px; line-height: 1; margin: 2px auto; }
 .ve-contra { font-size: 12px; color: var(--ve-tinta-suave); }
-.ve-veredicto { margin-left: auto; font-family: var(--ve-fuente-titulo); font-size: 20px; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
+.ve-veredicto { margin-left: auto; min-width: 0; max-width: 62%; text-align: right; line-height: 1.05; text-wrap: balance; font-family: var(--ve-fuente-titulo); font-size: 20px; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .es-exito .ve-veredicto, .ve-veredicto.exito { color: var(--ve-exito); }
 .es-fallo .ve-veredicto, .ve-veredicto.fallo { color: var(--ve-fallo); }
 .ve-tarjeta.es-critico .ve-natural { background: var(--ve-exito) !important; color: var(--ve-papel) !important; border-color: var(--ve-exito) !important; }
@@ -829,3 +829,26 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-calc-salida dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ve-forja-calc > .hint { min-height: 2.6em; margin: 4px 0 8px; }
 .ve-forja-fila-botones + h3 { margin-top: 22px; }
+
+/* Recurso estrella de la ambientación sobre el retrato (aspecto «destacado»; cada tema le da su objeto) */
+.cab-con-destacado { position: relative; }
+.cab-destacado { position: absolute; right: -16px; bottom: -12px; z-index: 3; display: grid; place-items: center; align-content: center; width: 56px; height: 56px; margin: 0; cursor: text; }
+.cab-destacado > span { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ve-fuente-rotulo); font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
+.cab-destacado input { width: 40px; height: 24px; padding: 0; border: none !important; background: transparent !important; text-align: center; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 24px; color: inherit; box-shadow: none; }
+.cab-destacado input:focus { outline: 1px dashed currentColor; outline-offset: 1px; }
+
+/* Forja · Firma: lista de comprobación de identidad */
+.ve-forja-firma { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 6px; }
+.ve-forja-firma li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; padding: 6px 8px; border: 1px solid var(--ve-linea); border-radius: 5px; }
+.ve-forja-firma li > i { margin-top: 3px; color: var(--ve-tinta-suave); }
+.ve-forja-firma li.ok > i { color: #2f7d46; }
+.ve-forja-firma li.ok { background: color-mix(in srgb, #2f7d46 7%, transparent); }
+.ve-forja-firma li a { font-weight: 600; cursor: pointer; }
+.ve-forja-firma li .hint { display: block; margin-top: 2px; }
+
+/* Forja · perfil de género */
+.ve-forja-perfil { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: end; margin: 6px 0 14px; padding: 10px 12px; border: 1px dashed var(--ve-linea); border-radius: 6px; }
+.ve-forja-perfil label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.ve-forja-perfil .hint { grid-column: 1 / -1; margin: 0; }
+.ve-forja-perfil-efecto { grid-column: 1 / -1; margin: 0; min-height: 1.3em; font-weight: 600; }
+.ve-forja-perfil-efecto:empty { display: none; }

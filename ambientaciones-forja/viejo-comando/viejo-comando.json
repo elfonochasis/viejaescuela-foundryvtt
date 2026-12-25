@@ -28,6 +28,8 @@
    }
   },
   "terminos": {
+   "critico": "¡Boom!",
+   "pifia": "¡Corten!",
    "poderes": "Intrusiones",
    "dj": "Director",
    "djLargo": "Director de la película",
@@ -42,7 +44,7 @@
    "rotuloPx": "Misiones"
   },
   "atributos": {
-   "metodo": "3d6x7",
+   "metodo": "4d6dlx6",
    "tabla": [
     [
      3,
@@ -162,7 +164,7 @@
   },
   "reglas": {
    "pvInicial": "dgMax+con",
-   "pvSubida": "dg",
+   "pvSubida": "dg+con",
    "defensa": {
     "modo": "mod",
     "base": 10
@@ -186,7 +188,21 @@
    "carreraDefensa": 2,
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
   },
+  "destacado": "adrenalina",
   "subsistemas": {
+   "grupo": {
+    "tipo": "equipo",
+    "recurso": "Favores",
+    "abbr": "FAV",
+    "baseNombre": "Piso franco",
+    "relleno": "manual"
+   },
+   "trasfondosNombrados": [
+    "Indicativo",
+    "La misión que salió mal",
+    "A quién le debo",
+    "Lema"
+   ],
    "selectorFuego": true,
    "dadoMunicion": true,
    "coberturas": true
@@ -218,6 +234,7 @@
    "modo": "ninguno"
   },
   "estados": [
+   "en-carrera",
    "incapacitado",
    "estabilizado",
    "herido",
@@ -5864,7 +5881,9 @@
       },
       "atributos": {},
       "notas": "<p>Carne de cañón: gafas de sol, camisa de flores y muy mala puntería. Aparecen de cuatro en cuatro y caen al primer impacto.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5929,7 +5948,9 @@
       },
       "atributos": {},
       "notas": "<p>Le pagan poco y lo sabe. Si se le da una excusa para no enterarse, la acepta.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5988,7 +6009,9 @@
       },
       "atributos": {},
       "notas": "<p>Dispara mucho y apunta poco. Si muere el jefe del grupo, el resto huye.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6047,7 +6070,9 @@
       },
       "atributos": {},
       "notas": "<p>Entrenado para morder y no soltar. Ladra antes de atacar: Radar contra 12 para que no os sorprenda.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6112,7 +6137,9 @@
       },
       "atributos": {},
       "notas": "<p>Soldado de un ejército privado o de un general sin escrúpulos. Pelea mejor en grupo y con cobertura.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6177,7 +6204,9 @@
       },
       "atributos": {},
       "notas": "<p>Traje oscuro, pinganillo y cero sentido del humor. Se interpone entre el jefe y el peligro: una vez por combate, recibe un impacto dirigido a su protegido.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6236,7 +6265,9 @@
       },
       "atributos": {},
       "notas": "<p>Ataca de pasada y desaparece entre el tráfico. Derribarlo de la moto (crítico o 8+ de daño) lo deja en el suelo.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6295,7 +6326,9 @@
       },
       "atributos": {},
       "notas": "<p>Desde una azotea o una colina. Hasta que dispara, Radar contra 16 para localizarlo.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6360,7 +6393,9 @@
       },
       "atributos": {},
       "notas": "<p>Igual que vosotros, pero trabaja para el otro bando. Quizá compartisteis trinchera alguna vez.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6425,7 +6460,9 @@
       },
       "atributos": {},
       "notas": "<p>Entra por el techo, pelea con acrobacias y desaparece en una nube de humo. Una vez por combate, se esfuma y reaparece donde quiere.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6484,7 +6521,9 @@
       },
       "atributos": {},
       "notas": "<p>Una camioneta con una ametralladora en la caja y dos tiradores. Destruir el vehículo (a 0 PV) deja a los ocupantes a pie y derribados.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6549,7 +6588,9 @@
       },
       "atributos": {},
       "notas": "<p>El matón favorito del villano: dos metros, ningún cuello, risa de trueno. Le gusta pelear a puñetazos aunque tenga un arma a mano.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6614,7 +6655,9 @@
       },
       "atributos": {},
       "notas": "<p>Gafas de visión nocturna, comunicaciones y entrenamiento de verdad. Siempre en parejas, siempre flanqueando.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6679,7 +6722,9 @@
       },
       "atributos": {},
       "notas": "<p>Patrulla el río o la costa con cuatro tripulantes. A 0 PV se hunde o se estrella contra la orilla.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6744,7 +6789,9 @@
       },
       "atributos": {},
       "notas": "<p>Obstáculo: solo le dañan los lanzacohetes, los explosivos y las armas pesadas (las demás armas no le hacen nada). Su llegada es una complicación, no un combate.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6778,8 +6825,8 @@
      "system": {
       "nivel": 5,
       "pv": {
-       "valor": 90,
-       "max": 90,
+       "valor": 115,
+       "max": 115,
        "formula": ""
       },
       "def": 16,
@@ -6809,7 +6856,9 @@
       },
       "atributos": {},
       "notas": "<p>Era uno de los vuestros, o lo sigue siendo en los papeles. Conoce vuestro manual y siempre tiene un plan B, un rehén o una bomba. Jefe: ataca dos veces por turno.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6874,7 +6923,9 @@
       },
       "atributos": {},
       "notas": "<p>Mansión en la selva, tigre en el jardín y un ejército de esbirros. Prefiere ver pelear a los demás, hasta que se le acaban. Jefe: ataca dos veces por turno.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6939,7 +6990,9 @@
       },
       "atributos": {},
       "notas": "<p>Gobierna una isla, una provincia o un país pequeño desde un búnker. Tiene un helicóptero, un tanque y ningún escrúpulo. Jefe: ataca dos veces por turno.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6998,7 +7051,9 @@
       },
       "atributos": {},
       "notas": "<p>Vuela lo que haga falta, donde haga falta, aunque le disparen. Cobra el doble por los aterrizajes en caliente.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -7057,7 +7112,9 @@
       },
       "atributos": {},
       "notas": "<p>Conoce a todo el mundo en la ciudad. Vende información a cualquiera, así que conviene pagarle bien.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -7116,7 +7173,9 @@
       },
       "atributos": {},
       "notas": "<p>Huele explosivos y enemigos ocultos: ventaja en Radar para detectarlos cerca de él.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -8880,7 +8939,7 @@
        "sort": 600000,
        "text": {
         "format": 1,
-        "content": "<h2>Atributos</h2>\n<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>3d6 × 7, quedarse 6</strong>. Cada valor da un modificador:</p>\n<table><thead><tr><th>Valor</th><th>Modificador</th></tr></thead><tbody><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></tbody></table>\n<h2>Quién es</h2><p>Cada Operador se define por: <strong>Origen</strong>, <strong>Especialidad</strong> (principal: marca el dado de golpe y la tabla de progresión).</p>\n<p>Su tabla de progresión marca, nivel a nivel: Ataque (ATQ), Instintos (INS), Red (RED).</p>\n<h2>Puntos de vida</h2>\n<p>Al empezar, un Operador tiene el máximo de su dado de golpe más su modificador de CON. Al subir de nivel, tira su dado de golpe.</p>\n<p>El nivel máximo es <strong>10</strong>; para subir hacen falta 10 PX por nivel.</p>"
+        "content": "<h2>Atributos</h2>\n<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>4d6 (−menor) × 6</strong>. Cada valor da un modificador:</p>\n<table><thead><tr><th>Valor</th><th>Modificador</th></tr></thead><tbody><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></tbody></table>\n<h2>Quién es</h2><p>Cada Operador se define por: <strong>Origen</strong>, <strong>Especialidad</strong> (principal: marca el dado de golpe y la tabla de progresión).</p>\n<p>Su tabla de progresión marca, nivel a nivel: Ataque (ATQ), Instintos (INS), Red (RED).</p>\n<h2>Puntos de vida</h2>\n<p>Al empezar, un Operador tiene el máximo de su dado de golpe más su modificador de CON. Al subir de nivel, tira su dado de golpe y suma su modificador de CON.</p>\n<p>El nivel máximo es <strong>10</strong>; para subir hacen falta 10 PX por nivel.</p>"
        }
       },
       {
@@ -8916,7 +8975,7 @@
        "sort": 1000000,
        "text": {
         "format": 1,
-        "content": "<p><strong>Salud mental:</strong> Sin salud mental.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: Incapacitado, Estabilizado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Sangrando, Cegado, Envenenado, Sobrecargado.</p>"
+        "content": "<p><strong>Salud mental:</strong> Sin salud mental.</p>\n<p><strong>Estados</strong> que aparecen en las fichas: En carrera, Incapacitado, Estabilizado, Herido, Aturdido, Derribado, Sorprendido, Cobertura parcial, Apuntando, Sangrando, Cegado, Envenenado, Sobrecargado.</p>"
        }
       },
       {
@@ -8951,7 +9010,7 @@
         "level": 1
        },
        "text": {
-        "content": "<h2>Viejo Comando</h2><p><em>Acción de los 80 y 90</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 3d6 siete veces y asigna seis resultados.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Radar</strong>: Oler una emboscada, ver el reflejo de una mira, contar guardias, leer una sala de un vistazo, notar que te siguen</li><li><strong>Labia</strong>: Negociar el precio, intimidar, interrogar, mentir con cara de póquer, conseguir un contacto o un favor, regatear con traficantes</li><li><strong>Cacharreo</strong>: Forzar cerraduras y alarmas, reparar motores y armas, puentear un coche, montar o desactivar explosivos, electrónica</li><li><strong>Inteligencia</strong>: Planos y mapas, idiomas, informes y expedientes, química, saber de armas y vehículos, primeros auxilios, investigar al objetivo</li><li><strong>Encubierto</strong>: Entrar sin que te vean, camuflarse, seguir a alguien, disfrazarse, falsificar papeles, pasar una frontera</li><li><strong>Terreno</strong>: Selva, desierto, nieve y alcantarillas, orientarse, rastrear, saltar en paracaídas, bucear, aguantar sin dormir ni comer</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Pan comido</td><td>11+</td></tr><tr><td>Con el reloj en contra</td><td>14+</td></tr><tr><td>Solo en las películas</td><td>17+</td></tr><tr><td>Ni en las películas</td><td>20+</td></tr></table>",
+        "content": "<h2>Viejo Comando</h2><p><em>Acción de los 80 y 90</em> · OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja</p><h3>Atributos</h3><p>Tira 4d6 (descarta el menor) seis veces.</p><table><tr><th>Valor</th><th>Mod.</th></tr><tr><td>3</td><td>-2</td></tr><tr><td>4–8</td><td>-1</td></tr><tr><td>9–12</td><td>+0</td></tr><tr><td>13–17</td><td>+1</td></tr><tr><td>18</td><td>+2</td></tr></table><h3>Habilidades</h3><p>4 puntos al crear (máx. 1 por habilidad); +2 por nivel; máximo 10.</p><ul><li><strong>Radar</strong>: Oler una emboscada, ver el reflejo de una mira, contar guardias, leer una sala de un vistazo, notar que te siguen</li><li><strong>Labia</strong>: Negociar el precio, intimidar, interrogar, mentir con cara de póquer, conseguir un contacto o un favor, regatear con traficantes</li><li><strong>Cacharreo</strong>: Forzar cerraduras y alarmas, reparar motores y armas, puentear un coche, montar o desactivar explosivos, electrónica</li><li><strong>Inteligencia</strong>: Planos y mapas, idiomas, informes y expedientes, química, saber de armas y vehículos, primeros auxilios, investigar al objetivo</li><li><strong>Encubierto</strong>: Entrar sin que te vean, camuflarse, seguir a alguien, disfrazarse, falsificar papeles, pasar una frontera</li><li><strong>Terreno</strong>: Selva, desierto, nieve y alcantarillas, orientarse, rastrear, saltar en paracaídas, bucear, aguantar sin dormir ni comer</li></ul><h3>Dificultades</h3><p>Base 11+.</p><table><tr><td>Pan comido</td><td>11+</td></tr><tr><td>Con el reloj en contra</td><td>14+</td></tr><tr><td>Solo en las películas</td><td>17+</td></tr><tr><td>Ni en las películas</td><td>20+</td></tr></table>",
         "format": 1
        },
        "sort": 0,
@@ -9035,6 +9094,33 @@
      "name": "Viejo Comando · Reglas de la ambientación",
      "pages": [
       {
+       "_id": "WtDGgMsiSQmduhZe",
+       "_key": "!journal.pages!plwSIkDRzJqVCCR1.WtDGgMsiSQmduhZe",
+       "name": "Favores",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>El equipo acumula <strong>Favores</strong> (hoja de grupo): empieza con un punto por operador. Se gasta 1 para conseguir algo que no está en ninguna tienda (un helicóptero sin preguntas, una extracción, un pasaporte en una hora) o para que un viejo conocido aparezca en el momento justo. Se gana un favor por cada misión en la que el equipo hace algo por alguien sin cobrar.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
        "_id": "aoLPsZ8gtpjourod",
        "_key": "!journal.pages!plwSIkDRzJqVCCR1.aoLPsZ8gtpjourod",
        "name": "Carne de cañón",
@@ -9047,7 +9133,7 @@
         "format": 1,
         "content": "<p>Los esbirros (los PNJ de nivel 1 y 2 que no tienen nombre) tienen pocos PV y caen al primer impacto casi siempre. Que lleguen de cuatro en cuatro es parte del espectáculo: un buen operador puede abrirse paso entre ellos. Los que sí importan son los profesionales con nombre y, sobre todo, los <strong>jefes</strong>.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 0,
+       "sort": 100,
        "ownership": {
         "default": -1
        },
@@ -9074,7 +9160,7 @@
         "format": 1,
         "content": "<p>Cada operador tiene <strong>Adrenalina</strong>: 1 + la mitad de su nivel por sesión. Gastando 1 puede repetir una tirada, hacer una acción más este asalto o quedarse a 1 PV en lugar de caer. Recupera 1 la primera vez en cada escena que derriba a un enemigo importante con una <strong>frase lapidaria</strong> (que la mesa la aplauda es requisito).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 100,
+       "sort": 200,
        "ownership": {
         "default": -1
        },
@@ -9101,7 +9187,7 @@
         "format": 1,
         "content": "<p>Antes de la misión, cada operador describe en una frase su escena del montaje: afilar el cuchillo, cargar cintas de munición, estudiar los planos con un puro en la boca. Gana <strong>ventaja en una tirada</strong> de la misión relacionada con lo que describió.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 200,
+       "sort": 300,
        "ownership": {
         "default": -1
        },
@@ -9128,7 +9214,7 @@
         "format": 1,
         "content": "<p>Las armas automáticas disparan tiro a tiro (TT), en ráfaga (RF: −2 al ataque, se tira dos veces el dado de munición) o en automático (FA: desventaja salvo con <em>Ráfagas controladas</em>; el dado de munición baja un escalón sin tirar). El dado de munición baja con 1-2 (d10 → d8 → d6 → d4 → vacío); un cargador de repuesto lo devuelve a d10.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 300,
+       "sort": 400,
        "ownership": {
         "default": -1
        },
@@ -9153,9 +9239,9 @@
        },
        "text": {
         "format": 1,
-        "content": "<p>Cobertura parcial: +4 a la DEF. Correr da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. Una cobertura sólida (hormigón, un motor) protege de las explosiones; una de madera o de chapa, no.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
+        "content": "<p>Cobertura parcial: +4 a la DEF. Correr (estado <em>En carrera</em>) da +2 a la DEF hasta tu próximo turno. Las explosiones alcanzan a todos en su área; una prueba de DES contra 13 reduce el daño a la mitad. Una cobertura sólida (hormigón, un motor) protege de las explosiones; una de madera o de chapa, no.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 400,
+       "sort": 500,
        "ownership": {
         "default": -1
        },
@@ -9182,7 +9268,7 @@
         "format": 1,
         "content": "<p>En una persecución, cada asalto quien conduce tira DES (con ventaja si tiene <em>Volante</em>) y el Director saca un obstáculo de la tabla <em>Persecución</em>. Tres éxitos seguidos de los perseguidos los ponen a salvo; tres de los perseguidores los alcanzan. Los vehículos tienen PV y DEF como un PNJ; a 0 PV se detienen, vuelcan o explotan.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 500,
+       "sort": 600,
        "ownership": {
         "default": -1
        },
@@ -9209,7 +9295,7 @@
         "format": 1,
         "content": "<p>Un <strong>jefe</strong> ataca dos veces por turno y aguanta lo que una escuadra entera. Puede enfrentarse solo al equipo de su nivel, pero casi nunca está solo: suele haber esbirros, una cuenta atrás o un rehén en juego. Cuando cae, lo hace a lo grande: una caída desde una azotea, una explosión, un depósito de combustible.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 600,
+       "sort": 700,
        "ownership": {
         "default": -1
        },
@@ -9236,7 +9322,7 @@
         "format": 1,
         "content": "<p>A 0 PV se cae agonizando: sin atención, se muere en 6 asaltos. El Sanitario estabiliza sin tirar; cualquiera puede intentarlo con Inteligencia contra 14. Un descanso de una noche devuelve PV igual al nivel; en un hospital o con <em>Cirugía de campaña</em>, el doble.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 700,
+       "sort": 800,
        "ownership": {
         "default": -1
        },
@@ -9263,7 +9349,7 @@
         "format": 1,
         "content": "<p>Hasta nivel 5, cuatro enemigos de nivel N son un combate justo para un equipo de nivel N; desde el nivel 6, dos. Un jefe de nivel N puede enfrentarse solo a un equipo de nivel N. El helicóptero artillado no se mide: pide un lanzacohetes o un plan. Las cifras se comprobaron con simulaciones (tools/comando/simular.py) y la calculadora de criaturas de la Forja.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Comando (Forja)</em></p>"
        },
-       "sort": 800,
+       "sort": 900,
        "ownership": {
         "default": -1
        },

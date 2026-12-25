@@ -28,6 +28,8 @@
    }
   },
   "terminos": {
+   "critico": "¡Revelación!",
+   "pifia": "Mal presagio",
    "poderes": "Ritos",
    "dj": "Archivero",
    "djLargo": "Archivero de la Linterna",
@@ -178,10 +180,27 @@
    "nivelMax": 10,
    "ventajaExtrema": true,
    "descansoPV": "@nivel",
+   "pxSesion": "1-3",
    "vendas": "1d4",
    "muerteAsaltos": 6,
    "coberturaParcial": 4,
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
+  },
+  "destacado": "vision",
+  "subsistemas": {
+   "debilidades": true,
+   "grupo": {
+    "tipo": "sociedad",
+    "recurso": "Prestigio de la Linterna",
+    "abbr": "PRE",
+    "baseNombre": "Sede",
+    "relleno": "manual"
+   },
+   "trasfondosNombrados": [
+    "Lo que vi",
+    "Mi secreto",
+    "Por qué sigo"
+   ]
   },
   "recursos": [
    {
@@ -5790,7 +5809,9 @@
       },
       "atributos": {},
       "notas": "<p>Vecino de día, encapuchado de noche. Obedece a su maestre por miedo o por fe; si este cae, la mitad huye.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5849,7 +5870,9 @@
       },
       "atributos": {},
       "notas": "<p>Le han pagado para que no hagáis preguntas. Se rinde en cuanto ve sangre propia.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5914,7 +5937,9 @@
       },
       "atributos": {},
       "notas": "<p>Patrulla en pareja. Pide papeles, desconfía de los forasteros y no cree en fantasmas… hasta que ve uno.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5973,7 +5998,9 @@
       },
       "atributos": {},
       "notas": "<p>Un vendedor ambulante amable con los niños. Mata para vender la grasa humana como ungüento milagroso. No tiene nada de sobrenatural, y eso es lo peor.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6044,7 +6071,9 @@
       },
       "atributos": {},
       "notas": "<p>Mecenas, coleccionista y, en secreto, quien abre las puertas que deberían seguir cerradas. Siempre tiene criados, sectarios o algo peor a su lado.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6103,7 +6132,9 @@
       },
       "atributos": {},
       "notas": "<p>Bajan de la sierra en los inviernos duros. En manada, rodean a la presa más débil.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6162,7 +6193,9 @@
       },
       "atributos": {},
       "notas": "<p>Duende doméstico, cojo y burlón: esconde cosas, rompe vajillas y no deja dormir. Debilidad: no resiste una tarea imposible (recoger un puñado de linaza derramada, blanquear lana negra); si se le pide, se marcha avergonzado. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "no resiste una tarea imposible (recoger un puñado de linaza derramada, blanquear lana negra); si se le pide, se marcha avergonzado"
      },
      "items": [],
      "effects": [],
@@ -6221,7 +6254,9 @@
       },
       "atributos": {},
       "notas": "<p>Aparece en los cruces de caminos y sigue a quien va a morir pronto. Sus ojos son brasas. Debilidad: no puede cruzar agua corriente y huye del fuego. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "no puede cruzar agua corriente y huye del fuego"
      },
      "items": [],
      "effects": [],
@@ -6280,7 +6315,9 @@
       },
       "atributos": {},
       "notas": "<p>Alguien que murió con una promesa sin cumplir. Atraviesa paredes y apaga las velas. Debilidad: el hierro, la sal y el fuego la dañan; cumplir su promesa la libera para siempre. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "el hierro, la sal y el fuego la dañan; cumplir su promesa la libera para siempre"
      },
      "items": [],
      "effects": [],
@@ -6345,7 +6382,9 @@
       },
       "atributos": {},
       "notas": "<p>Mujer hermosa con patas de ave que peina su cabello junto a ríos y fuentes. Debilidad: su peine de oro; quien se lo robe puede exigirle lo que quiera. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "su peine de oro; quien se lo robe puede exigirle lo que quiera"
      },
      "items": [],
      "effects": [],
@@ -6410,7 +6449,9 @@
       },
       "atributos": {},
       "notas": "<p>Curandera que eligió el otro camino. Seca el ganado, enferma a los niños y sabe quién viene antes de que llame. Debilidad: la ruda, el hierro y la sal; si se rompe el muñeco o el objeto con que hechiza, pierde su poder sobre la víctima. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la ruda, el hierro y la sal; si se rompe el muñeco o el objeto con que hechiza, pierde su poder sobre la víctima"
      },
      "items": [],
      "effects": [],
@@ -6475,7 +6516,9 @@
       },
       "atributos": {},
       "notas": "<p>Guardiana de un tesoro bajo un castro o una fuente, atada por un encantamiento antiguo. No siempre es enemiga. Debilidad: la noche de San Juan puede romperse su encantamiento, si alguien acepta su ofrecimiento sin mirar atrás. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la noche de San Juan puede romperse su encantamiento, si alguien acepta su ofrecimiento sin mirar atrás"
      },
      "items": [],
      "effects": [],
@@ -6540,7 +6583,9 @@
       },
       "atributos": {},
       "notas": "<p>Un vecino maldito que, las noches de luna, se convierte en lobo. De día no recuerda nada. Debilidad: la plata; y si se le hace sangrar, la maldición se rompe hasta la luna siguiente. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la plata; y si se le hace sangrar, la maldición se rompe hasta la luna siguiente"
      },
      "items": [],
      "effects": [],
@@ -6605,7 +6650,9 @@
       },
       "atributos": {},
       "notas": "<p>Una maravilla de engranajes con la cara de porcelana de una niña. Su creador le dio cuerda… y algo más. Debilidad: la llave de cuerda de su espalda (Oficio contra 15 para detenerlo si se está a su lado). Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la llave de cuerda de su espalda (Oficio contra 15 para detenerlo si se está a su lado)"
      },
      "items": [],
      "effects": [],
@@ -6670,7 +6717,9 @@
       },
       "atributos": {},
       "notas": "<p>Cosido con trozos de ajusticiados y devuelto a la vida con electricidad. Está solo y furioso. Debilidad: el fuego le da pánico y le hace daño completo. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "el fuego le da pánico y le hace daño completo"
      },
      "items": [],
      "effects": [],
@@ -6729,7 +6778,9 @@
       },
       "atributos": {},
       "notas": "<p>Espíritu que reclama la noche para sí y castiga a quien sale de casa después de oscurecer. Debilidad: la luz bendita de una vela o un quinqué consagrado; al amanecer se desvanece. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la luz bendita de una vela o un quinqué consagrado; al amanecer se desvanece"
      },
      "items": [],
      "effects": [],
@@ -6794,7 +6845,9 @@
       },
       "atributos": {},
       "notas": "<p>Gigante de un solo ojo, barba roja y dientes dobles. Arranca árboles, roba ganado y odia todo lo bueno. Debilidad: entre su barba roja crece un único pelo blanco; si se lo arrancan, muere. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "entre su barba roja crece un único pelo blanco; si se lo arrancan, muere"
      },
      "items": [],
      "effects": [],
@@ -6859,7 +6912,9 @@
       },
       "atributos": {},
       "notas": "<p>Señor de las tormentas, vestido de pieles y con un sombrero enorme. Arruina cosechas por capricho o por venganza. Debilidad: las campanas de una iglesia lo alejan; si se le ofrece refugio, a veces devuelve el favor. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "las campanas de una iglesia lo alejan; si se le ofrece refugio, a veces devuelve el favor"
      },
      "items": [],
      "effects": [],
@@ -6924,7 +6979,9 @@
       },
       "atributos": {},
       "notas": "<p>Procesión de ánimas que recorre los caminos a medianoche anunciando una muerte. Se huele a cera antes de verla. Debilidad: trazar un círculo en el suelo y quedarse dentro, o tumbarse boca abajo y no mirar; nunca hay que aceptar la vela. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "trazar un círculo en el suelo y quedarse dentro, o tumbarse boca abajo y no mirar; nunca hay que aceptar la vela"
      },
      "items": [],
      "effects": [],
@@ -6989,7 +7046,9 @@
       },
       "atributos": {},
       "notas": "<p>Señor del bosque, enorme y velludo, protector de los rebaños y enemigo de quien tala sin permiso. No es malvado: casi siempre conviene hablar con él. Debilidad: respeta las ofrendas y la palabra dada; quien rompe su promesa pierde su protección. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "respeta las ofrendas y la palabra dada; quien rompe su promesa pierde su protección"
      },
      "items": [],
      "effects": [],
@@ -7060,7 +7119,9 @@
       },
       "atributos": {},
       "notas": "<p>Un noble antiguo que llegó en tren con un baúl de tierra de su patria. Educado, paciente y hambriento. Debilidad: la luz del sol lo destruye; la estaca lo paraliza; el ajo y los símbolos sagrados lo mantienen a raya. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la luz del sol lo destruye; la estaca lo paraliza; el ajo y los símbolos sagrados lo mantienen a raya"
      },
      "items": [],
      "effects": [],
@@ -7125,7 +7186,9 @@
       },
       "atributos": {},
       "notas": "<p>Serpiente alada de escamas impenetrables que guarda un tesoro en una cueva y exige ganado (y algo peor) a los valles. No es un combate: es una leyenda. Debilidad: la noche de San Juan duerme y sus escamas se ablandan; también se cuenta que murió uno tras tragar pan relleno de alfileres. Resistencia: sin su debilidad, sufre la mitad del daño.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": true,
+      "debilidad": "la noche de San Juan duerme y sus escamas se ablandan; también se cuenta que murió uno tras tragar pan relleno de alfileres"
      },
      "items": [],
      "effects": [],
@@ -7184,7 +7247,9 @@
       },
       "atributos": {},
       "notas": "<p>Hada buena de las fuentes, con trenzas largas y bastón de espino. Una vez al día cura 1d8 PV a quien lo merezca y guía a los perdidos.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -7243,7 +7308,9 @@
       },
       "atributos": {},
       "notas": "<p>Gruñe ante lo sobrenatural antes que nadie: ventaja para detectar criaturas ocultas cerca de él.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -7302,7 +7369,9 @@
       },
       "atributos": {},
       "notas": "<p>Mayordomo, cochero o ama de llaves de la sede. Sabe guardar un secreto, cargar un baúl y fingir que no ha visto nada.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -9221,6 +9290,33 @@
      "name": "Viejo Misterio · Reglas de la ambientación",
      "pages": [
       {
+       "_id": "U7vpBWX5mx4PtMBq",
+       "_key": "!journal.pages!tw4HsoOUvguiID2e.U7vpBWX5mx4PtMBq",
+       "name": "Prestigio de la Linterna",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>La sociedad tiene <strong>Prestigio</strong> (hoja de grupo): empieza con un punto por socio. Se gasta 1 para abrir una puerta que el dinero no abre (un archivo episcopal, la morgue de una ciudad, la casa de un ministro) o para que un aliado de la Linterna acuda en ayuda. Sube un punto por cada caso resuelto con discreción; baja si el caso acaba en escándalo.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
        "_id": "2cDUGCfFm72iwudT",
        "_key": "!journal.pages!tw4HsoOUvguiID2e.2cDUGCfFm72iwudT",
        "name": "Pistas y deducción",
@@ -9233,7 +9329,7 @@
         "format": 1,
         "content": "<p>Cada caso tiene entre tres y seis <strong>pistas clave</strong>. Las pistas clave no se pierden por fallar una tirada: si los socios buscan en el sitio correcto, las encuentran. La prueba de habilidad decide <em>cuánto</em> descubren, cuánto tardan o qué precio pagan (ruido, tiempo, una sospecha).</p><p>Cuando los socios reúnen pistas suficientes, el Archivero no les da la solución: les deja deducirla. El Detective puede preguntar si su teoría es correcta (talento Deducción).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 0,
+       "sort": 100,
        "ownership": {
         "default": -1
        },
@@ -9260,7 +9356,7 @@
         "format": 1,
         "content": "<p>Todos los socios tienen <strong>Visión</strong>: la capacidad de ver lo que el resto del mundo se niega a ver. Gastando 1 punto, el Archivero responde con sinceridad a una pregunta sobre lo sobrenatural que tienes delante (¿qué es?, ¿qué quiere?, ¿qué lo daña?) o te permite repetir una prueba de horror. Se recupera al empezar cada sesión.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 100,
+       "sort": 200,
        "ownership": {
         "default": -1
        },
@@ -9285,9 +9381,9 @@
        },
        "text": {
         "format": 1,
-        "content": "<p>Casi todas las criaturas tienen una <strong>debilidad</strong>: un material (plata, hierro frío, sal), un lugar (agua corriente, un umbral), un momento (el amanecer, la noche de San Juan) o una acción (cumplir una promesa, robar un peine, arrancar un pelo). Sin ella, la criatura tiene <strong>resistencia</strong>: sufre la mitad del daño.</p><p>Algunas debilidades no hieren: <em>resuelven</em>. Liberar al ánima, devolver el tesoro o hacer un pacto puede acabar el caso sin un solo disparo, y suele dar más Casos (experiencia).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
+        "content": "<p>Casi todas las criaturas tienen una <strong>debilidad</strong>: un material (plata, hierro frío, sal), un lugar (agua corriente, un umbral), un momento (el amanecer, la noche de San Juan) o una acción (cumplir una promesa, robar un peine, arrancar un pelo). Sin ella, la criatura tiene <strong>resistencia</strong>: sufre la mitad del daño.</p><p>En Foundry, la ficha de cada criatura indica si es resistente y cuál es su debilidad, y el sistema reduce el daño a la mitad solo. Cuando los socios usan la debilidad, se aplica el daño con el botón <strong>Debilidad</strong> de la tarjeta de daño.</p><p>Algunas debilidades no hieren: <em>resuelven</em>. Liberar al ánima, devolver el tesoro o hacer un pacto puede acabar el caso sin un solo disparo, y suele dar más Casos (experiencia).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 200,
+       "sort": 300,
        "ownership": {
         "default": -1
        },
@@ -9314,7 +9410,7 @@
         "format": 1,
         "content": "<p>Ver a una criatura por primera vez, encontrar un cadáver mutilado o presenciar lo imposible obliga a una <strong>prueba de horror</strong>: SAB contra la dificultad indicada. Si se falla, se pierde la cantidad de SAB indicada (temporalmente); un 6 en el dado de pérdida deja una marca permanente: un tic, una fobia, una pesadilla recurrente.</p><p>Quien llega a 0 de SAB queda en <strong>Pánico</strong> hasta el final de la escena. El Médico (láudano), el Clérigo (consuelo) y un descanso devuelven la calma.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 300,
+       "sort": 400,
        "ownership": {
         "default": -1
        },
@@ -9341,7 +9437,7 @@
         "format": 1,
         "content": "<p>Los ritos del Ocultista son Poderes que cuestan <strong>Voluntad</strong>. Hay que pronunciarlos en voz alta, con las manos libres y los componentes a mano (tiza, sal, velas). Un rito interrumpido por un golpe exige una prueba de SAB contra 10 + el daño o se pierde la Voluntad gastada.</p><p>Cualquiera puede intentar un rito escrito en un grimorio con una prueba de Saber contra 17 y una hora de preparación, pagando el coste en PV en lugar de Voluntad.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 400,
+       "sort": 500,
        "ownership": {
         "default": -1
        },
@@ -9368,7 +9464,7 @@
         "format": 1,
         "content": "<p>A 0 PV se cae agonizando: sin atención, se muere al cabo de 6 asaltos. El Médico estabiliza sin tirar; cualquiera puede intentarlo con Saber contra 14. Las heridas de criaturas sobrenaturales pueden dejar <strong>secuelas</strong> extrañas (pestaña Secuelas): una mordedura que duele con la luna llena, una mano siempre fría.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 500,
+       "sort": 600,
        "ownership": {
         "default": -1
        },
@@ -9395,7 +9491,7 @@
         "format": 1,
         "content": "<ol><li><strong>El encargo</strong>: una carta, un telegrama, una visita a la sede.</li><li><strong>Preparativos</strong>: biblioteca, archivos, compras, el viaje en tren o diligencia.</li><li><strong>Llegada</strong>: el pueblo, sus vecinos y sus mentiras. De día se investiga.</li><li><strong>La noche</strong>: lo sobrenatural se muestra. Avanza el reloj de la amenaza.</li><li><strong>Enfrentamiento</strong>: expulsar, destruir, apaciguar o pactar.</li><li><strong>Epílogo</strong>: regreso a la sede, informe y Casos (experiencia).</li></ol><p>Cada noche que los socios no resuelven el caso, el Archivero tira en <em>Reloj de la amenaza</em> (o avanza un paso).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 600,
+       "sort": 700,
        "ownership": {
         "default": -1
        },
@@ -9422,7 +9518,7 @@
         "format": 1,
         "content": "<p>Los socios comparten una <strong>sede</strong>: una casona heredada, un piso sobre una librería, un convento desamortizado. Al terminar cada caso resuelto, la Linterna puede añadir una mejora a la sede (tabla <em>Mejoras de la sede</em>, o elegida por el grupo). La sede es también el lugar donde se descansa de verdad: allí se recupera toda la SAB temporal.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 700,
+       "sort": 800,
        "ownership": {
         "default": -1
        },
@@ -9449,7 +9545,7 @@
         "format": 1,
         "content": "<p>Un encuentro <strong>justo</strong> para cuatro socios de nivel N son unas cuatro criaturas de nivel N, o dos de nivel N+2, <em>si conocen su debilidad</em>. Sin ella, la resistencia las hace entre dos y cuatro niveles más peligrosas: investigar antes de pelear no es opcional. El Cuélebre no se mide así: es una leyenda que exige un plan. Las cifras se comprobaron con simulaciones (tools/misterio/simular.py).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Misterio (Forja)</em></p>"
        },
-       "sort": 800,
+       "sort": 900,
        "ownership": {
         "default": -1
        },

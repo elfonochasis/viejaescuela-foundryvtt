@@ -2,7 +2,7 @@
 """Simulador de combates de Viejo Conflicto con las reglas de Vieja Escuela (selector de fuego y dado de munición).
 
 Modelo (el que aplica el sistema en Foundry):
-- Ataque: d20 + ATQ contra DEF; 20 natural impacta con daño máximo; 1 natural falla. Ventaja: el mejor de dos d20.
+- Ataque: d20 + ATQ contra DEF; 20 natural impacta con daño máximo ×2 (criticoDano maxx2), para los dos bandos; 1 natural falla. Ventaja: el mejor de dos d20.
 - Selector de fuego: TT normal · RF −2 al ataque y se tira dos veces el dado de munición · FA con desventaja (salvo
   «Ráfagas controladas», desde nivel 3) y el dado de munición baja un escalón sin tirar.
 - Dado de munición: con 1-2 baja (d10 → d8 → d6 → d4 → vacío). Recargar es una acción; dos cargadores de repuesto.
@@ -18,13 +18,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import contenido as C
 
 R = random.Random(19440606)
+CRITICO_X = 2
 ESCALA = ["d10", "d8", "d6", "d4", ""]
 
 def dados(expr, maximo=False):
     m = re.match(r"^(\d*)d(\d+)([+-]\d+)?$", expr.replace(" ", ""))
     if not m: return int(expr) if expr.isdigit() else 0
     n, c, b = int(m.group(1) or 1), int(m.group(2)), int(m.group(3) or 0)
-    return (n * c if maximo else sum(R.randint(1, c) for _ in range(n))) + b
+    # Crítico de Viejo Conflicto (reglas.criticoDano = "maxx2"): daño máximo ×2
+    return ((n * c + b) * CRITICO_X if maximo else sum(R.randint(1, c) for _ in range(n)) + b)
 
 def tirada(ventaja=0):
     a, b = R.randint(1, 20), R.randint(1, 20)

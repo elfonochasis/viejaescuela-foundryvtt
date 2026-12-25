@@ -103,3 +103,15 @@
 
 /* La gótica no se lee a 15 px: los nombres de objetos y talentos van en la letra de imprenta */
 .ve-tema-misterio .ve-item-nombre > span { font-family: var(--ve-fuente-texto); font-weight: 700; font-size: 14px; }
+
+/* Visión: sello de lacre con borde festoneado */
+.cab-destacado-misterio { color: #f6e9d0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, transparent 0 19px, rgba(0,0,0,.22) 19px 20.5px, transparent 20.5px), radial-gradient(circle at 35% 30%, #a83246, var(--ve-acento) 55%, #4d0f19);
+  box-shadow: 0 0 0 2px #5a1220, 0 2px 4px rgba(0,0,0,.35); }
+.cab-destacado-misterio input { font-family: var(--ve-fuente-titulo); }
+
+/* Crítico: revelación en oro; pifia: la llama de la vela tiembla */
+.ve-tarjeta.ve-tema-misterio.es-critico .ve-veredicto { color: var(--ve-ms-oro); text-shadow: 0 0 6px rgba(168,130,58,.45); }
+.ve-tarjeta.ve-tema-misterio.es-pifia .ve-veredicto { color: var(--ve-acento); animation: ve-vela 1.4s ease-in-out 2; }
+@keyframes ve-vela { 0%, 100% { opacity: 1; } 30% { opacity: .45; } 45% { opacity: .9; } 60% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .ve-tarjeta.ve-tema-misterio.es-pifia .ve-veredicto { animation: none; } }
