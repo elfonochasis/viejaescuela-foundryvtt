@@ -1,4 +1,5 @@
 import { criaturaEquilibrada, PAPELES } from "../config/equilibrio.mjs";
+import { revisarFirma } from "../config/firma.mjs";
 import { SYSTEM_ID, RUTA, escapar, slug } from "../helpers.mjs";
 import { todas, obtener, invalidarCache, AMBIENTACION_BASE, idActiva } from "../config/registry.mjs";
 import { ESTADOS, AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
@@ -32,6 +33,7 @@ const SECCIONES = [
   { id: "ejes", label: "Ejes y avance", icono: "fa-stairs" },
   { id: "reglas", label: "Reglas", icono: "fa-scale-balanced" },
   { id: "recursos", label: "Recursos", icono: "fa-gem" },
+  { id: "firma", label: "Firma", icono: "fa-fingerprint" },
   { id: "estados", label: "Estados y mente", icono: "fa-brain" },
   { id: "diario", label: "Diario", icono: "fa-book-open-reader" },
   { id: "compendios", label: "Compendios", icono: "fa-book" },
@@ -42,7 +44,8 @@ const SECCIONES = [
 const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
   ["grupo", "Grupo", "Grupo"], ["nivel", "Nivel", "nivel"], ["moneda", "Moneda", "mo"], ["asalto", "Asalto", "asalto"], ["asaltos", "Asaltos", "asaltos"], ["turno", "Turno", "turno"],
   ["rotulo", "Rótulo de la cabecera (temas Oeste y Cosmo)", "Se busca"], ["rotuloPx", "Rótulo de la experiencia (temas Oeste, Conflicto y Misterio)", "Recompensa"],
-  ["poderes", "Bloque de poderes en la hoja", "Poderes y magia"]];
+  ["poderes", "Bloque de poderes en la hoja", "Poderes y magia"],
+  ["exito", "Veredicto: éxito", "Éxito"], ["critico", "Veredicto: crítico", "¡Crítico!"], ["fallo", "Veredicto: fallo", "Fallo"], ["pifia", "Veredicto: pifia", "Pifia"]];
 
 /** Filas que se editan como tablas: ruta en la definición y columnas. */
 const TABLAS = {
@@ -59,7 +62,7 @@ const TABLAS = {
 export const RUTAS_SECCION = {
   identidad: ["nombre", "corto", "genero", "licencia", "descripcion", "version", "emblema"],
   aspecto: ["tema", "colores", "fuentes", "aspecto"], terminos: ["terminos"], atributos: ["atributos", "dificultad"],
-  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"], diario: ["diario"]
+  habilidades: ["habilidades"], ejes: ["ejes", "progresion"], reglas: ["reglas", "dinero", "pnj"], recursos: ["recursos"], estados: ["cordura", "estados"], firma: ["destacado", "subsistemas.grupo", "subsistemas.trasfondosNombrados", "subsistemas.debilidades"], diario: ["diario"]
 };
 
 /** Paletas listas para usar (papel, tinta, tinta suave, acento, acento 2, líneas). */
@@ -93,6 +96,7 @@ export function diferencias(d, base, rutas) {
 
 /** Nombre legible de una ruta de la definición («colores.papel» → «Color · papel»). */
 const NOMBRES_RUTA = {
+  destacado: "Recurso estrella", subsistemas: "Subsistema",
   nombre: "Nombre", corto: "Nombre corto", genero: "Género", licencia: "Licencia", descripcion: "Descripción", version: "Versión", emblema: "Emblema", tema: "Tema base",
   colores: "Color", fuentes: "Fuente", aspecto: "Aspecto", terminos: "Término", atributos: "Atributos", dificultad: "Dificultad", habilidades: "Habilidades",
   ejes: "Ejes", progresion: "Tabla de avance", reglas: "Regla", dinero: "Dinero", pnj: "PNJ", recursos: "Recursos", cordura: "Salud mental", estados: "Estados"
@@ -258,6 +262,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       sel, d, editable, puedePdf: sel.integrada === false || !!sel.externa, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
       origen: sel.externa ? "de un módulo" : editable ? "personalizada" : "integrada",
       baseNombre: sel.base ? obtener(sel.base).nombre : "",
+      ...this._contextoFirma(d, sel),
       emblema: emblema(d),
       temas: sel2(TEMAS, d.tema),
       ...this._contextoDiseno(d),
@@ -324,6 +329,18 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       if (k === "z" && !ev.shiftKey) { ev.preventDefault(); ForjaAmbientaciones.#deshacer.call(this); }
       if ((k === "z" && ev.shiftKey) || k === "y") { ev.preventDefault(); ForjaAmbientaciones.#rehacer.call(this); }
     });
+  }
+
+  /** Sección «Firma»: lo que hace única a la ambientación (module/config/firma.mjs). */
+  _contextoFirma(d, sel) {
+    const firma = revisarFirma(d, sel.base ? obtener(sel.base) : null);
+    const grupo = d.subsistemas?.grupo ?? {};
+    return {
+      firma, firmaOk: firma.filter(f => f.ok).length, firmaTotal: firma.length,
+      opcDestacado: (d.recursos ?? []).map(r => ({ value: r.key, label: r.label, sel: r.key === d.destacado })),
+      grupoF: { recurso: grupo.recurso ?? "", abbr: grupo.abbr ?? "", baseNombre: grupo.baseNombre ?? "" },
+      bioF: (d.subsistemas?.trasfondosNombrados ?? []).join(", "), debilidadesF: !!d.subsistemas?.debilidades
+    };
   }
 
   /** Calculadora de criaturas (sección Compendios): valores con el nivel y el papel elegidos. */
@@ -436,6 +453,17 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         ...(prev[i] ?? {}), key: clave(r.key, r.label), label: String(r.label ?? ""), abbr: String(r.abbr ?? ""), max: num(r.max, r.max ?? ""),
         reinicio: r.reinicio || "sesion", uso: r.uso || "gasto", barra: !!r.barra
       }));
+    }
+    if (s === "firma") {
+      d.destacado = datos.destacado || null;
+      const sub = { ...(d.subsistemas ?? {}) };
+      const g = datos.grupoF ?? {};
+      if (String(g.recurso ?? "").trim()) sub.grupo = { ...(sub.grupo ?? {}), recurso: g.recurso.trim(), abbr: String(g.abbr ?? "").trim(), baseNombre: String(g.baseNombre ?? "").trim() };
+      else delete sub.grupo;
+      const bio = String(datos.bioF ?? "").split(",").map(x => x.trim()).filter(Boolean);
+      if (bio.length) sub.trasfondosNombrados = bio; else delete sub.trasfondosNombrados;
+      if (datos.debilidadesF) sub.debilidades = true; else delete sub.debilidades;
+      d.subsistemas = sub;
     }
     if (s === "diario") {
       d.diario = { titulo: String(datos.diario?.titulo ?? "").trim() || null, reglas: !!datos.diario?.reglas,

@@ -28,6 +28,8 @@
   },
   "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
   "terminos": {
+   "critico": "¡Gran caza!",
+   "pifia": "Mal agüero",
    "poderes": "Ritos",
    "dj": "Narrador",
    "djLargo": "Narrador de hogueras",
@@ -180,6 +182,30 @@
    "vendas": "1d4",
    "muerteAsaltos": 6,
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
+  },
+  "destacado": "furia",
+  "subsistemas": {
+   "entorno": [
+    "Hambre",
+    "Sed",
+    "Frío",
+    "Calor",
+    "Noche sin fuego"
+   ],
+   "dadoUso": true,
+   "bestiaCompanera": true,
+   "criaturasEnormes": true,
+   "grupo": {
+    "tipo": "clan",
+    "recurso": "Fuego del clan",
+    "abbr": "FUE",
+    "baseNombre": "Cueva"
+   },
+   "trasfondosNombrados": [
+    "Tótem",
+    "Cicatriz",
+    "Lo que temo"
+   ]
   },
   "recursos": [
    {
@@ -5030,7 +5056,9 @@
       },
       "atributos": {},
       "notas": "<p>Una marea de lagartos del tamaño de gallinas. Mitad de daño de armas que no sean de área o fuego; se dispersa a la mitad de PV.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5089,7 +5117,9 @@
       },
       "atributos": {},
       "notas": "<p>Pterosaurio pequeño que sigue a los cazadores para robarles. Vuela. Huye a la mitad de PV.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5154,7 +5184,9 @@
       },
       "atributos": {},
       "notas": "<p>Cazador del tamaño de un niño, siempre en grupo. Ventaja al atacar si otro rapaz está junto a su presa.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5213,7 +5245,9 @@
       },
       "atributos": {},
       "notas": "<p>Manadas de seis a diez. Huyen si cae el jefe de la manada.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5272,7 +5306,9 @@
       },
       "atributos": {},
       "notas": "<p>Del tamaño de un perro, cazan en nubes en las cuevas. Vuela. Odia el fuego: desventaja contra quien lleve antorcha.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5337,7 +5373,9 @@
       },
       "atributos": {},
       "notas": "<p>Casi humanos, cubiertos de pelo gris; roban crías y fuego. Lanzan piedras desde los árboles.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5396,7 +5434,9 @@
       },
       "atributos": {},
       "notas": "<p>Simios o humanos con los ojos verdes y espuma en la boca. No sienten dolor: no huyen nunca. El fuego los hace retroceder.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5461,7 +5501,9 @@
       },
       "atributos": {},
       "notas": "<p>Seis metros de músculo bajo el agua turbia. Arrastra a su presa al fondo.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5520,7 +5562,9 @@
       },
       "atributos": {},
       "notas": "<p>Va en partidas de cuatro a ocho. Huyen si cae la mitad.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5579,7 +5623,9 @@
       },
       "atributos": {},
       "notas": "<p>Cubierto de cicatrices y pintura roja. Lucha hasta el final si su jefe mira.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5644,7 +5690,9 @@
       },
       "atributos": {},
       "notas": "<p>Usa los ritos Humo cegador, Canto del miedo y Fuego vivo (2d6), una vez cada uno por combate.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5709,7 +5757,9 @@
       },
       "atributos": {},
       "notas": "<p>Raptor del tamaño de un caballo, con una garra curva en cada pata. Salta sobre su presa: ventaja en el primer ataque si carga.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5768,7 +5818,9 @@
       },
       "atributos": {},
       "notas": "<p>Pterosaurio enorme. Vuela; ataca en picado desde el sol (desventaja para verlo venir).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5833,7 +5885,9 @@
       },
       "atributos": {},
       "notas": "<p>Acecha durante horas. Si sorprende, su primer mordisco tiene ventaja.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5898,7 +5952,9 @@
       },
       "atributos": {},
       "notas": "<p>Defiende su cueva hasta la muerte. Si impacta con los dos zarpazos, apresa.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5957,7 +6013,9 @@
       },
       "atributos": {},
       "notas": "<p>Una vez por combate, su grito da +1 al ataque a todos los suyos durante tres asaltos. Si cae, sus guerreros hacen prueba de moral.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6016,7 +6074,9 @@
       },
       "atributos": {},
       "notas": "<p>Aún no ha crecido del todo, y ya mata a todo lo que se mueve. Pavor: SAB contra 12 (1d2).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6075,7 +6135,9 @@
       },
       "atributos": {},
       "notas": "<p>Doce metros de escamas que esperan en los vados. Pavor: SAB contra 13 (1d3). Bajo el agua, ventaja en sus ataques.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6134,7 +6196,9 @@
       },
       "atributos": {},
       "notas": "<p>Herbívoro acorazado; no ataca si no lo provocan. Su vientre es su única zona blanda (+2 al daño si alguien está derribado bajo él).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6199,7 +6263,9 @@
       },
       "atributos": {},
       "notas": "<p>Territorial y rápido para su tamaño. Carga en línea recta: todos los que estén en su camino hacen una prueba de DES contra 14 o reciben la embestida. Pavor: SAB contra 13 (1d3).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6264,7 +6330,9 @@
       },
       "atributos": {},
       "notas": "<p>Las manadas protegen a sus crías. Cazarlo alimenta a una tribu un invierno entero. Pavor: SAB contra 13 (1d3).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6329,7 +6397,9 @@
       },
       "atributos": {},
       "notas": "<p>El señor de la llanura. Rugido (una vez por combate): todos los que lo oigan hacen una prueba de Pavor contra 15 (1d4). Mientras tiene a alguien apresado, solo pisotea.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6394,7 +6464,9 @@
       },
       "atributos": {},
       "notas": "<p>Una montaña que camina. Pacífico salvo si la manada se asusta: entonces es una estampida. Pavor: SAB contra 14 (1d4).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6459,7 +6531,9 @@
       },
       "atributos": {},
       "notas": "<p>Un saurio negro que duerme dentro del volcán y despierta cuando la montaña tiembla. Inmune al fuego. Pavor: SAB contra 16 (1d6). Leyenda, no un encuentro.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6518,7 +6592,9 @@
       },
       "atributos": {},
       "notas": "<p>Bestia compañera. Sube de nivel con su Amigo de bestias: +1 ATQ y +5 PV por nivel; a nivel 5 su mordisco pasa a 2d6 y puede llevar jinete. Pavor para quien no la conozca.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6577,7 +6653,9 @@
       },
       "atributos": {},
       "notas": "<p>Bestia compañera. Sube de nivel con su Amigo de bestias: +1 ATQ y +4 PV por nivel; a nivel 4 gana un segundo ataque (Mordisco 1d4). Rastrea por el olor con ventaja.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6636,7 +6714,9 @@
       },
       "atributos": {},
       "notas": "<p>Bestia compañera. Sube de nivel con su Amigo de bestias: +1 ATQ y +4 PV por nivel. Avisa siempre de las emboscadas: la partida no puede ser sorprendida.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6695,7 +6775,9 @@
       },
       "atributos": {},
       "notas": "<p>Bestia compañera. Sube de nivel con su Amigo de bestias: +1 ATQ y +6 PV por nivel; a nivel 4 su embestida pasa a 1d10 y puede llevar jinete.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -8418,6 +8500,33 @@
      "name": "Viejo Saurio · Reglas de la ambientación",
      "pages": [
       {
+       "_id": "yemMWXY4vB7aiLHD",
+       "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.yemMWXY4vB7aiLHD",
+       "name": "El fuego del clan",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>El grupo comparte el <strong>Fuego del clan</strong> (hoja de grupo): empieza con un punto por miembro. Se gasta 1 para que cualquiera repita una tirada en la que todo el clan se juega algo, o para que un miembro caído se levante con 1 PV. Se recupera un punto al volver a la cueva con comida o tras una gran caza.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
        "_id": "sO659V3wulRCbD06",
        "_key": "!journal.pages!Y51Ae5Jxg6Jr8427.sO659V3wulRCbD06",
        "name": "Fuego y sílex",
@@ -8430,7 +8539,7 @@
         "format": 1,
         "content": "<p>El fuego es la mayor riqueza de la partida. Una brasa viva en un cuerno permite encender una hoguera en un turno; con pedernal y yesca hace falta un turno de exploración y no funciona bajo la lluvia.</p><p>Las bestias que no sean grandes respetan el fuego: desventaja en su primer ataque contra quien empuñe una antorcha. Las criaturas grandes solo se enfurecen.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 0,
+       "sort": 100,
        "ownership": {
         "default": -1
        },
@@ -8457,7 +8566,7 @@
         "format": 1,
         "content": "<p>La comida, el agua, las antorchas y la grasa usan <strong>dados de uso</strong>: tira el dado cuando se consuma (cada día o cada hora); con 1 o 2, baja un paso (d8 → d6 → d4). Con 1 o 2 en un d4, se acaba.</p><p>Un día sin comer o sin agua: prueba de CON contra 12 o desventaja en todo hasta comer y descansar. Dos días seguidos: 1d4 de daño por día.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 100,
+       "sort": 200,
        "ownership": {
         "default": -1
        },
@@ -8484,7 +8593,7 @@
         "format": 1,
         "content": "<p>No hay monedas. Los precios están en <strong>colmillos</strong>, una medida de valor para comparar: una comida vale 1, una buena piel 5, un huevo de saurio 10 y un colmillo de tirano 20. Cada tribu valora las cosas a su manera.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 200,
+       "sort": 300,
        "ownership": {
         "default": -1
        },
@@ -8511,7 +8620,7 @@
         "format": 1,
         "content": "<p>El talento <em>Vínculo salvaje</em> da al Amigo de bestias una compañera del Bestiario (sección Compañeras). Usa el nivel de su Amigo de bestias y sube con él según su nota.</p><p>Actúa en el turno de su Amigo de bestias, entiende órdenes simples (ataca, quieto, ven, busca) y nunca abandona a su Amigo salvo que este caiga. Si llega a 0 PV queda fuera de combate, no muerta, salvo que alguien la remate.</p><p>Otros Salvajes pueden ganarse a una bestia con tiempo, comida y una prueba de Clan contra 14 + su nivel, pero sin las ventajas del talento.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 300,
+       "sort": 400,
        "ownership": {
         "default": -1
        },
@@ -8538,7 +8647,7 @@
         "format": 1,
         "content": "<p>Las criaturas con <em>Pavor</em> en su nota piden una prueba de SAB la primera vez que se las ve de cerca. Si se falla, se pierde la SAB indicada (temporal) y se sufre Miedo un asalto. Con un 6 en el dado de pérdida, 1 punto es permanente.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 400,
+       "sort": 500,
        "ownership": {
         "default": -1
        },
@@ -8565,7 +8674,7 @@
         "format": 1,
         "content": "<p>Los ataques marcados como «todos los adyacentes» golpean a cada criatura junto a la bestia con una sola tirada. Contra una criatura enorme, trepar por su lomo (DES contra 14) permite atacar con ventaja a su cuello o sus ojos.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 500,
+       "sort": 600,
        "ownership": {
         "default": -1
        },
@@ -8592,7 +8701,7 @@
         "format": 1,
         "content": "<p>Una caza con éxito da comida y materiales: tira en la tabla <em>Botín de la presa</em>. Las criaturas grandes dan el doble; las enormes, para toda una tribu.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 600,
+       "sort": 700,
        "ownership": {
         "default": -1
        },
@@ -8619,7 +8728,7 @@
         "format": 1,
         "content": "<p>Un encuentro <strong>estándar</strong> para cuatro Salvajes de nivel N son unas cuatro criaturas de nivel N, o dos de nivel N+2. Una criatura sola de nivel N+2 a N+5 es un encuentro <strong>de jefe</strong>: la partida suele ganar, pero alguien puede caer.</p><p>Las cifras se han ajustado con simulaciones de miles de combates; el informe completo está en el repositorio del sistema.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Saurio (Forja)</em></p>"
        },
-       "sort": 700,
+       "sort": 800,
        "ownership": {
         "default": -1
        },

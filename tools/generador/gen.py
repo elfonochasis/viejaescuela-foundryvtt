@@ -283,7 +283,8 @@ def build_setting(mod):
                   "def": b.get("def") if b.get("def") is not None else 10, "atq": b.get("atq") if b.get("atq") is not None else 0, "ins": b.get("ins", b.get("nivel") or 0),
                   "des": b.get("des"), "mov": b.get("mov", 10), "iniciativa": b.get("iniciativa"), "ataques": ataques, "ambientacion": amb,
                   "cordura": b.get("cordura") or b.get("estres") or {"dificultad": None, "perdida": ""},
-                  "atributos": b.get("atributos") or {}, "notas": html(b.get("notas", "")), "rango": ""}
+                  "atributos": b.get("atributos") or {}, "notas": html(b.get("notas", "")), "rango": "",
+                  "resistente": bool(b.get("resistente")), "debilidad": b.get("debilidad", "")}
         if system["cordura"] is None:
             system["cordura"] = {"dificultad": None, "perdida": ""}
         docs.append({"_id": _id, "_key": f"!actors!{_id}", "name": b["nombre"], "type": "pnj", "img": icn, "system": system, "items": [], "effects": [],

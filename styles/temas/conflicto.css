@@ -99,3 +99,14 @@
 .ve-tarjeta.ve-tema-conflicto .ve-tarjeta-cabecera .ve-sub { color: color-mix(in srgb, var(--ve-papel) 80%, transparent); }
 .ve-tarjeta.ve-tema-conflicto .ve-natural { clip-path: none; border-radius: 50%; border: 2px solid var(--ve-acento-2); }
 .ve-tarjeta.ve-tema-conflicto button { font-family: var(--ve-fuente-rotulo); font-weight: 600; }
+
+/* Agallas: medalla de latón colgada de una cinta tricolor */
+.cab-destacado-conflicto { padding-top: 6px; color: #3b2a0c; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6dc8e, #c9952f 55%, #8a6114); box-shadow: 0 0 0 2px #6e4c10, 0 2px 4px rgba(0,0,0,.35); }
+.cab-destacado-conflicto::before { content: ""; position: absolute; top: -12px; left: 50%; width: 20px; height: 16px; transform: translateX(-50%); z-index: -1;
+  background: linear-gradient(90deg, var(--ve-acento) 0 33%, #f3ead6 33% 66%, var(--ve-acento-2) 66%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+.cab-destacado-conflicto > span { font-size: 7.5px; }
+
+/* Crítico: sello «EN EL BLANCO»; pifia: tinta corrida */
+.ve-tarjeta.ve-tema-conflicto.es-critico .ve-veredicto { display: inline-block; padding: 1px 8px; border: 2px solid currentColor; transform: rotate(-4deg); color: var(--ve-acento-2); }
+.ve-tarjeta.ve-tema-conflicto.es-pifia .ve-veredicto { color: var(--ve-acento); text-decoration: line-through 2px; }

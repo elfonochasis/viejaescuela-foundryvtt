@@ -68,5 +68,18 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
   console.log("✔ calculadora de criaturas");
 }
 
+// 6. Firma: las cuatro ambientaciones de ejemplo de la Forja cumplen toda la lista; una plantilla vacía, casi nada
+{
+  const { revisarFirma } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "firma.mjs")));
+  for (const p of ["saurio", "conflicto", "misterio", "comando"]) {
+    const a = JSON.parse(fs.readFileSync(path.join(RAIZ, "ambientaciones-forja", `viejo-${p}`, `viejo-${p}.json`), "utf8")).ambientacion;
+    const faltan = revisarFirma(a).filter(f => !f.ok).map(f => f.label);
+    if (faltan.length) fallo(`firma de viejo-${p}: falta ${faltan.join(", ")}`);
+  }
+  const vacia = revisarFirma({ tema: "revisada", terminos: {}, recursos: [] }, { tema: "revisada" });
+  if (vacia.filter(f => f.ok).length > 1) fallo("firma: una ambientación vacía no debería aprobar casi nada");
+  console.log("✔ firma de las ambientaciones de la Forja");
+}
+
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
 console.log("\nTodo en orden.");

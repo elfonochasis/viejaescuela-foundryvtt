@@ -17,7 +17,16 @@
       </ol>
       <div class="ve-botonera">
         {{#if usaIns}}<button type="button" data-action="instintosPnj" data-clave="des"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Instintos</button>{{/if}}
-        {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> Provocar {{#if estresCordura}}estrés{{else}}prueba de cordura{{/if}}</button>{{/if}}
+        {{#if debilidades}}
+    <section class="ve-bloque">
+      <h3 class="ve-titulo-bloque">Resistencia y debilidad</h3>
+      <div class="ve-fila-campos">
+        <label class="ve-check ancho"><input type="checkbox" name="system.resistente" {{#if system.resistente}}checked{{/if}}> Resistente: sufre la mitad del daño salvo con su debilidad</label>
+        <label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}" placeholder="Plata, hierro frío, la luz del sol…"></label>
+      </div>
+    </section>
+    {{/if}}
+    {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> Provocar {{#if estresCordura}}estrés{{else}}prueba de cordura{{/if}}</button>{{/if}}
         {{#unless sinNivel}}<button type="button" data-action="generar" data-tooltip="Calcula ATQ, INS, DEF y PV a partir del nivel"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'forja'}}')"></span> Generar por nivel</button>{{/unless}}
         <span class="ve-boton-con-campo"><button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Tirar PV</button><input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="{{#if system.nivel}}{{system.nivel}}d8{{else}}2d8{{/if}}" data-tooltip="Fórmula de PV"></span>
       </div>

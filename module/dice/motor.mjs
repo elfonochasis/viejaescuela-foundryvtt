@@ -231,7 +231,9 @@ export async function publicarPrueba(cfg, r) {
   const amb = r.amb;
   const botones = [...(cfg.botones ?? [])];
   if (r.exito === false && actor && !cfg.sinRepeticion) botones.push(...opcionesRepeticion(actor, amb));
-  const veredicto = r.exito === null ? "" : r.exito ? (r.critico ? "¡Crítico!" : "Éxito") : (r.pifia ? "Pifia" : "Fallo");
+  // La ambientación puede dar voz propia a los cuatro veredictos (Forja → Términos)
+  const t = amb?.terminos ?? {};
+  const veredicto = r.exito === null ? "" : r.exito ? (r.critico ? t.critico || "¡Crítico!" : t.exito || "Éxito") : (r.pifia ? t.pifia || "Pifia" : t.fallo || "Fallo");
   const contexto = {
     tema: amb?.tema ?? "revisada",
     titulo: cfg.titulo, subtitulo: cfg.subtitulo ?? "", icono: cfg.icono ?? null,

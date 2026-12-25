@@ -303,6 +303,30 @@
           </div>
         {{/if}}
 
+        {{#if s_firma}}
+          <h3>Firma <span class="hint">{{firmaOk}} de {{firmaTotal}}</span></h3>
+          <p class="hint">Lo que tienen en común los catorce juegos incluidos para sentirse únicos. Cada punto enlaza con la sección donde se ajusta.</p>
+          <ul class="ve-forja-firma">
+            {{#each firma}}<li class="{{#if ok}}ok{{/if}}"><i class="fa-solid {{#if ok}}fa-circle-check{{else}}fa-circle{{/if}}" aria-hidden="true"></i>
+              <div><a data-action="irSeccion" data-seccion="{{seccion}}">{{label}}</a>{{#unless ok}}<span class="hint">{{consejo}}</span>{{/unless}}</div></li>{{/each}}
+          </ul>
+          <h4>Recurso estrella</h4>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Se luce sobre el retrato <select name="destacado" {{#unless editable}}disabled{{/unless}}><option value="">— ninguno —</option>{{#each opcDestacado}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <p class="hint col-2">Lo muestran las cabeceras Pintura rupestre, Conflicto, Cuaderno de casos y Carátula de VHS, cada una con su objeto (piedra de ocre, medalla, sello de lacre, pegatina).</p>
+          </div>
+          <h4>Lo que comparte el grupo <span class="hint">hoja de grupo</span></h4>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Nombre de la reserva <input type="text" name="grupoF.recurso" value="{{grupoF.recurso}}" placeholder="Prestigio, Favores, Moral…" {{#unless editable}}disabled{{/unless}}></label>
+            <label>Abreviatura <input type="text" name="grupoF.abbr" value="{{grupoF.abbr}}" maxlength="5" {{#unless editable}}disabled{{/unless}}></label>
+            <label>Nombre de la base <input type="text" name="grupoF.baseNombre" value="{{grupoF.baseNombre}}" placeholder="Sede, Cueva, Piso franco…" {{#unless editable}}disabled{{/unless}}></label>
+          </div>
+          <h4>Preguntas de la biografía <span class="hint">separadas por comas; aparecen en Trasfondos</span></h4>
+          <h4>Mecánica lista para usar</h4>
+          <div class="ve-forja-rejilla"><label class="ve-check col-4"><input type="checkbox" name="debilidadesF" {{#if debilidadesF}}checked{{/if}} {{#unless editable}}disabled{{/unless}}> Resistencia y debilidad: las criaturas marcadas como resistentes sufren la mitad del daño salvo con el botón «Debilidad» de la tarjeta de daño</label></div>
+          <div class="ve-forja-rejilla"><label class="col-4">Preguntas <input type="text" name="bioF" value="{{bioF}}" placeholder="Lo que vi, Mi secreto, Por qué sigo" {{#unless editable}}disabled{{/unless}}></label></div>
+        {{/if}}
+
         {{#if s_estados}}
           <h3>Salud mental {{> ve-forja-restablecer ruta="cordura,estados"}}</h3>
           <div class="ve-forja-rejilla">

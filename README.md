@@ -148,6 +148,7 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 - Barras de token conectadas a PV, aguante, tripulación y reservas de grupo. Editarlas desde el HUD respeta reducciones y salvavidas.
 - Estados de cada juego en el HUD de token, con su efecto mecánico aplicado a las tiradas.
 - **Nombres largos** en la cabecera de la hoja: la letra encoge hasta que caben (como mucho al 55 %) en lugar de cortarse, también al escribir y al redimensionar la ventana.
+- **Resistencia y debilidad** (Viejo Misterio y cualquier ambientación que la active): las criaturas resistentes sufren la mitad del daño, y el botón **Debilidad** de la tarjeta de daño aplica el daño completo.
 - Los talentos con usos **por escena** se recargan al terminar el combate, igual que los de *por combate*; el bloque de poderes de la hoja usa el nombre de cada ambientación (Ritos, Órdenes, Intrusiones…) y el PNJ llama *Estrés* a lo que provoca en los juegos de estrés.
 - **Listas plegables**: talentos, poderes, armas, protecciones, equipo, implantes y secuelas se despliegan con un clic en el nombre para leer su descripción y sus datos (daño, alcance, bultos, precio, Alma…). La hoja recuerda qué tenías abierto y cada lista tiene un botón para desplegarlo o plegarlo todo.
 - **Enviar al chat** cualquier objeto con el icono del bocadillo; la tarjeta lleva botones para atacar, usar el poder o el talento, tirar el dado de uso o consumir un objeto curativo desde el propio chat. Clic en la imagen del objeto para usarlo directamente.
@@ -257,6 +258,16 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
   - buscador en la lista;
   - botón para devolver cada sección a los valores del juego base.
 - **Compendios**: crea compendios de mundo vacíos o **copia todo el contenido del juego base** (incluidos los expandidos) para editarlo. Las copias sustituyen a los originales en las hojas y en la barra lateral.
+- **Firma**: diez comprobaciones sacadas del análisis de los catorce juegos incluidos ([docs/identidad-ambientaciones.md](docs/identidad-ambientaciones.md)), con enlace a la sección donde se ajusta cada una. Desde aquí se eligen:
+  - el **recurso estrella** que se luce sobre el retrato;
+  - la **reserva común del grupo** y el nombre de su base;
+  - las **preguntas propias de la biografía**;
+  - la mecánica de **resistencia y debilidad** para las criaturas.
+
+  En *Terminología*, los cuatro **veredictos** (éxito, crítico, fallo, pifia) pueden tener voz propia.
+
+  ![Sección Firma en la Forja](docs/capturas/forja-firma.png)
+
 - **Calculadora de criaturas equilibradas** (en *Compendios*): elige nivel y papel (esbirro, normal, élite o jefe) y obtén ATQ, PV, DEF, daño y prueba de horror calibrados con simulaciones de combate; un clic la crea en el bestiario de la ambientación. Ver [docs/calculadora-criaturas.md](docs/calculadora-criaturas.md).
 
   ![Calculadora de criaturas en la Forja](docs/capturas/forja-criaturas.png)

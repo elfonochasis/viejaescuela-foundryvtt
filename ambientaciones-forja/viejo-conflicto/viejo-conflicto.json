@@ -28,6 +28,8 @@
    }
   },
   "terminos": {
+   "critico": "¡En el blanco!",
+   "pifia": "¡Fubar!",
    "poderes": "Órdenes",
    "dj": "Mando",
    "djLargo": "Oficial al mando",
@@ -187,7 +189,19 @@
    "carreraDefensa": 2,
    "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."
   },
+  "destacado": "agallas",
   "subsistemas": {
+   "grupo": {
+    "tipo": "peloton",
+    "recurso": "Moral del pelotón",
+    "abbr": "MOR",
+    "baseNombre": "Puesto de mando"
+   },
+   "trasfondosNombrados": [
+    "Unidad",
+    "Carta de casa",
+    "Lo que me llevo de la guerra"
+   ],
    "selectorFuego": true,
    "dadoMunicion": true,
    "coberturas": true
@@ -5877,7 +5891,9 @@
       },
       "atributos": {},
       "notas": "<p>Aburrido, con frío y con ganas de que acabe el turno. Si ve algo raro, primero grita y después dispara.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -5942,7 +5958,9 @@
       },
       "atributos": {},
       "notas": "<p>Bien entrenado y en grupos de cuatro a ocho. Busca cobertura antes de disparar.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6007,7 +6025,9 @@
       },
       "atributos": {},
       "notas": "<p>Policía militar, guardia de almacén o de estación. Pide papeles, desconfía de todo.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6066,7 +6086,9 @@
       },
       "atributos": {},
       "notas": "<p>Huele a quien se esconde: ventaja para encontrar a gente oculta. Huye si su guía cae.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6125,7 +6147,9 @@
       },
       "atributos": {},
       "notas": "<p>En un nido con sacos terreros: cobertura parcial (ya incluida en su DEF). Atacarlo de flanco o con granadas quita esa ventaja.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6190,7 +6214,9 @@
       },
       "atributos": {},
       "notas": "<p>Mientras siga en pie, sus soldados repiten las pruebas de estrés fallidas.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6249,7 +6275,9 @@
       },
       "atributos": {},
       "notas": "<p>Camuflado: hace falta Vigilancia contra 15 para localizarlo. Cambia de posición después de cada baja.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6314,7 +6342,9 @@
       },
       "atributos": {},
       "notas": "<p>Tropa de choque: avanza deprisa y lanza granadas antes de entrar en una casa.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6373,7 +6403,9 @@
       },
       "atributos": {},
       "notas": "<p>Dos tripulantes: el piloto y el ametrallador. Si cae el piloto, la moto vuelca (2d6 a ambos).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6438,7 +6470,9 @@
       },
       "atributos": {},
       "notas": "<p>Sus soldados a la vista tienen +1 al ataque. Si cae, haz una prueba de moral (2d6: 7 o menos, se retiran).</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6503,7 +6537,9 @@
       },
       "atributos": {},
       "notas": "<p>Tres servidores. No puede disparar a menos de 50 m. Con un observador que os vea, su primer disparo tiene ventaja.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6562,7 +6598,9 @@
       },
       "atributos": {},
       "notas": "<p>Un crítico contra él hace estallar el depósito: 3d6 a todo lo que esté a 5 m.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6627,7 +6665,9 @@
       },
       "atributos": {},
       "notas": "<p>Infiltrador experto: ventaja en Infiltración y en el primer asalto si os sorprende.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6686,7 +6726,9 @@
       },
       "atributos": {},
       "notas": "<p>Blindado: solo le dañan armas antitanque, explosivos y los críticos. Lleva hasta diez soldados de infantería.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6751,7 +6793,9 @@
       },
       "atributos": {},
       "notas": "<p>Blindado: solo le dañan armas antitanque, explosivos y los críticos. Ciego por detrás: quien llegue a su espalda sin ser visto puede colocar una carga.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6810,7 +6854,9 @@
       },
       "atributos": {},
       "notas": "<p>Una pasada cada 1d4 asaltos. Solo le afectan armas automáticas y fusiles (a la mitad) o la antiaérea. Cuerpo a tierra reduce el daño a la mitad.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6875,7 +6921,9 @@
       },
       "atributos": {},
       "notas": "<p>Una fortaleza con orugas. No es un combate: es un problema que se resuelve con minas, con artillería, con astucia… o huyendo. Blindado: solo le dañan armas antitanque y explosivos.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6940,7 +6988,9 @@
       },
       "atributos": {},
       "notas": "<p>Guía, contacto y combatiente. Conoce cada sendero; ventaja en Infiltración y Campaña en su región.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -6999,7 +7049,9 @@
       },
       "atributos": {},
       "notas": "<p>Un refuerzo prestado. Hace lo que se le ordena, pero no se juega la vida por desconocidos.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -7058,7 +7110,9 @@
       },
       "atributos": {},
       "notas": "<p>Lleva mensajes entre posiciones a cualquier distancia que conozca. Avisa de intrusos con un gruñido.</p>",
-      "rango": ""
+      "rango": "",
+      "resistente": false,
+      "debilidad": ""
      },
      "items": [],
      "effects": [],
@@ -8865,6 +8919,33 @@
      "name": "Viejo Conflicto · Reglas de la ambientación",
      "pages": [
       {
+       "_id": "8ifR0WilqHwIeZfU",
+       "_key": "!journal.pages!19bngj7VlKIjnLkS.8ifR0WilqHwIeZfU",
+       "name": "Moral del pelotón",
+       "type": "text",
+       "title": {
+        "show": true,
+        "level": 1
+       },
+       "text": {
+        "format": 1,
+        "content": "<p>El pelotón comparte su <strong>Moral</strong> (hoja de grupo): empieza con un punto por soldado. Se gasta 1 para ignorar una prueba de estrés de todo el grupo o para que un compañero repita una tirada mientras otro le cubre. Baja un punto cuando cae un compañero y sube uno con correo de casa, un permiso o una victoria clara.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
+       },
+       "sort": 0,
+       "ownership": {
+        "default": -1
+       },
+       "flags": {},
+       "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "vieja-escuela",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764950400000,
+        "modifiedTime": 1764950400000,
+        "lastModifiedBy": "veBuilder000000"
+       }
+      },
+      {
        "_id": "9dMJYtwDOsY4hbDu",
        "_key": "!journal.pages!19bngj7VlKIjnLkS.9dMJYtwDOsY4hbDu",
        "name": "Cobertura y fuego",
@@ -8877,7 +8958,7 @@
         "format": 1,
         "content": "<p><strong>Cobertura parcial</strong> (un muro bajo, un tronco, una esquina): +4 a la DEF contra ataques a distancia. <strong>Cobertura total</strong>: no se puede atacar a quien la tiene salvo con explosivos o fuego indirecto. <strong>En carrera</strong>: +2 a la DEF ese asalto. <strong>Apuntar</strong> (renunciar al movimiento) da ventaja.</p><p>El diálogo de ataque del sistema ya incluye cobertura, carrera y apuntar.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 0,
+       "sort": 100,
        "ownership": {
         "default": -1
        },
@@ -8904,7 +8985,7 @@
         "format": 1,
         "content": "<p><strong>TT</strong>: un disparo. <strong>RF</strong>: ráfaga corta, −2 al ataque, más daño y se tira dos veces el dado de munición. <strong>FA</strong>: fuego automático, desventaja (salvo talento o bípode), mucho daño y el dado de munición baja un escalón directamente.</p><p>Tras cada disparo se tira el <strong>dado de munición</strong>: con 1-2 baja un escalón (d10 → d8 → d6 → d4 → vacío). Recargar un cargador lleno es una acción. Con un 1 natural en el ataque, el arma se encasquilla.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 100,
+       "sort": 200,
        "ownership": {
         "default": -1
        },
@@ -8931,7 +9012,7 @@
         "format": 1,
         "content": "<p>Cualquier arma automática puede hacer <strong>fuego de supresión</strong> en lugar de atacar: baja el dado de munición y cada enemigo en una zona de 10 m hace una prueba de INS contra 10 + nivel del tirador o no puede atacar ni moverse salvo para cubrirse hasta el siguiente turno del tirador. El Ametrallador lo hace mejor (talento).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 200,
+       "sort": 300,
        "ownership": {
         "default": -1
        },
@@ -8958,7 +9039,7 @@
         "format": 1,
         "content": "<p>Las explosiones afectan a un área (normalmente 5 m). Cada criatura en ella prueba DES contra 13: si la supera, sufre la mitad. <strong>Cuerpo a tierra</strong> (reacción) reduce el daño a la mitad a cambio de quedar derribado.</p><p>Las cargas de demolición hacen 4d6 a estructuras y vehículos; un puente pequeño aguanta unos 20 puntos; uno de piedra, el doble.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 300,
+       "sort": 400,
        "ownership": {
         "default": -1
        },
@@ -8985,7 +9066,7 @@
         "format": 1,
         "content": "<p>Semiorugas y tanques solo sufren daño por armas antitanque, explosivos y críticos. Las armas ligeras no los dañan, pero sí pueden obligar a la tripulación a cerrar escotillas (desventaja en sus ataques). Atacar por la espalda o desde arriba, o un crítico con un lanzacohetes, inmoviliza las orugas.</p><p>Un tanque no es un enemigo más: es un obstáculo. Minas, artillería, un puente volado o simplemente esconderse son soluciones tan buenas como pelear.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 400,
+       "sort": 500,
        "ownership": {
         "default": -1
        },
@@ -9012,7 +9093,7 @@
         "format": 1,
         "content": "<p>Bombardeos, compañeros caídos, un tanque que surge de la niebla: el Mando pide una <strong>prueba de estrés</strong> (SAB contra la dificultad indicada). Si se falla, se sufre la pérdida indicada y, según cuánto, se pasa a <strong>Nerviosismo ligero</strong>, <strong>Nerviosismo fuerte</strong>, <strong>Pánico</strong>, <strong>Bloqueo</strong> o <strong>Shock</strong> (estados de la ficha). Un cigarrillo, una orden del Oficial o una Arenga ayudan a recuperarse.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 500,
+       "sort": 600,
        "ownership": {
         "default": -1
        },
@@ -9039,7 +9120,7 @@
         "format": 1,
         "content": "<p>A 0 PV se cae agonizando: sin atención, se muere al cabo de 6 asaltos. Un Sanitario estabiliza sin tirar; cualquiera puede intentarlo con Instrucción contra 14. Quien cae y se recupera queda <strong>Herido</strong> hasta un descanso largo. Las heridas graves se arrastran: el Mando puede pedir una secuela (pestaña Secuelas).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 600,
+       "sort": 700,
        "ownership": {
         "default": -1
        },
@@ -9066,7 +9147,7 @@
         "format": 1,
         "content": "<p>Cada misión tiene un <strong>objetivo</strong>, un <strong>plazo</strong> y una <strong>complicación</strong> (tablas). Los PX se llaman <em>Servicio</em>: se ganan por cumplir objetivos, por sacar a todos con vida y por las buenas ideas, no por cada enemigo abatido.</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 700,
+       "sort": 800,
        "ownership": {
         "default": -1
        },
@@ -9093,7 +9174,7 @@
         "format": 1,
         "content": "<p>Un encuentro <strong>justo</strong> para cuatro soldados de nivel N son unos cuatro enemigos de nivel N, o dos de nivel N+2. Un enemigo solo de nivel N+2 a N+5 es un encuentro duro. Los blindados y el caza no se miden así: son obstáculos que exigen armas antitanque o un plan. Las cifras se comprobaron con simulaciones (tools/conflicto/simular.py).</p><p class=\"ve-fuente\"><em>Fuente: Viejo Conflicto (Forja)</em></p>"
        },
-       "sort": 800,
+       "sort": 900,
        "ownership": {
         "default": -1
        },

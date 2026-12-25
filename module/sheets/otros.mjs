@@ -42,6 +42,7 @@ export class HojaPnj extends HojaActorVE {
     ctx.iniciativaFija = !!amb.pnj?.iniciativaFija;
     ctx.usaCordura = !["ninguno"].includes(amb.cordura?.modo);
     ctx.estresCordura = ["calma", "zombi"].includes(amb.cordura?.modo);
+    ctx.debilidades = !!amb.subsistemas?.debilidades;
     ctx.atributosPnj = ATRIBUTOS.map(k => ({ key: k, abbr: ABREV_ATRIBUTO[k], valor: S.atributos?.[k] ?? null }));
     ctx.rangos = amb.pnj?.rangos ?? null;
     return ctx;
@@ -190,7 +191,7 @@ export class HojaGrupo extends HojaActorVE {
     cuerpo: { template: `${RUTA}/templates/actor/grupo.hbs`, scrollable: [".ve-contenido"] }
   };
   _pestanas() {
-    return [{ id: "miembros", label: "Miembros", icono: "grupo" }, { id: "base", label: "Base", icono: "escudo" }, { id: "notas", label: "Notas", icono: "pluma" }];
+    return [{ id: "miembros", label: "Miembros", icono: "grupo" }, { id: "base", label: this.amb?.subsistemas?.grupo?.baseNombre || "Base", icono: "escudo" }, { id: "notas", label: "Notas", icono: "pluma" }];
   }
   async _prepareContext(options) {
     const ctx = await super._prepareContext(options);

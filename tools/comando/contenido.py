@@ -16,7 +16,7 @@ AMB = {
     "emblema": "systems/vieja-escuela/icons/emblemas/comando.svg",
     "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/comando/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "terminos": {"poderes": "Intrusiones", "dj": "Director", "djLargo": "Director de la película", "pj": "Operador", "pjs": "Operadores", "grupo": "Equipo",
+    "terminos": {"critico": "¡Boom!", "pifia": "¡Corten!", "poderes": "Intrusiones", "dj": "Director", "djLargo": "Director de la película", "pj": "Operador", "pjs": "Operadores", "grupo": "Equipo",
                  "moneda": "dólares", "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Misiones"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
     # Los seis ámbitos de siempre con el vocabulario de una operación
@@ -37,7 +37,8 @@ AMB = {
                "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
                "selectorFuego": True, "dadoMunicion": True, "coberturaParcial": 4, "carreraDefensa": 2,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
-    "subsistemas": {"selectorFuego": True, "dadoMunicion": True, "coberturas": True},
+    "destacado": "adrenalina",
+    "subsistemas": {"grupo": {"tipo": "equipo", "recurso": "Favores", "abbr": "FAV", "baseNombre": "Piso franco"}, "trasfondosNombrados": ["Indicativo", "La misión que salió mal", "A quién le debo", "Lema"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},
     "recursos": [
         {"key": "adrenalina", "label": "Adrenalina", "abbr": "ADR", "max": "1+floor(@nivel/2)", "reinicio": "sesion", "uso": "gasto", "barra": False,
          "nota": "Gasta 1 para repetir una tirada, para hacer una acción más este asalto o para quedarte a 1 PV en vez de caer. "
@@ -330,6 +331,8 @@ TABLAS = [
 
 # ---------------------------------------------------------------- Reglas (diario de referencia)
 REGLAS = [
+    ('Favores', FUENTE,
+     '<p>El equipo acumula <strong>Favores</strong> (hoja de grupo): empieza con un punto por operador. Se gasta 1 para conseguir algo que no está en ninguna tienda (un helicóptero sin preguntas, una extracción, un pasaporte en una hora) o para que un viejo conocido aparezca en el momento justo. Se gana un favor por cada misión en la que el equipo hace algo por alguien sin cobrar.</p>'),
     ("Carne de cañón", FUENTE,
      "<p>Los esbirros (los PNJ de nivel 1 y 2 que no tienen nombre) tienen pocos PV y caen al primer impacto casi siempre. Que lleguen de cuatro en cuatro es parte del espectáculo: "
      "un buen operador puede abrirse paso entre ellos. Los que sí importan son los profesionales con nombre y, sobre todo, los <strong>jefes</strong>.</p>"),

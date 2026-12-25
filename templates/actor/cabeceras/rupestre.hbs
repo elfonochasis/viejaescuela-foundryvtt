@@ -1,7 +1,10 @@
 <div class="cab cab-rupestre">
-  <figure class="cab-r-retrato">
-    <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
-  </figure>
+  <div class="cab-con-destacado">
+    <figure class="cab-r-retrato">
+      <img class="cab-retrato" src="{{actor.img}}" alt="" data-action="cambiarImagen" data-tooltip="Clic: cambiar · Mayús+clic: mostrar a todos">
+    </figure>
+    {{#if destacado}}<label class="cab-destacado cab-destacado-rupestre" data-tooltip="{{destacado.label}}{{#if destacado.max}}: {{destacado.valor}} de {{destacado.max}}{{/if}}"><span>{{destacado.label}}</span><input type="number" name="system.recursos.{{destacado.key}}.valor" value="{{destacado.valor}}" aria-label="{{destacado.label}}"></label>{{/if}}
+  </div>
   <div class="cab-cuerpo">
     <p class="cab-r-juego"><span class="ve-svg" style="--ve-svg:url('{{emblema}}')"></span>{{amb.corto}}{{#if t.rotulo}} · {{t.rotulo}}{{/if}}</p>
     <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre">

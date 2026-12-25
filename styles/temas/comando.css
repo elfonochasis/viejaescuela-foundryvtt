@@ -100,3 +100,16 @@
 .ve-tarjeta.ve-tema-comando .ve-tarjeta-cabecera .ve-sub { color: var(--ve-cm-amarillo); font-family: var(--ve-fuente-rotulo); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .ve-tarjeta.ve-tema-comando .ve-natural { clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); border-radius: 0; }
 .ve-tarjeta.ve-tema-comando button { font-family: var(--ve-fuente-rotulo); font-weight: 700; text-transform: uppercase; border-radius: 0; }
+
+/* Adrenalina: pegatina de estallido del videoclub */
+.cab-destacado-comando { right: -20px; bottom: -14px; width: 62px; height: 62px; padding-top: 2px; color: var(--ve-cm-negro); transform: rotate(-12deg);
+  background: radial-gradient(circle, var(--ve-cm-amarillo) 0 55%, var(--ve-acento) 56%);
+  clip-path: polygon(50% 0, 61% 18%, 82% 10%, 79% 32%, 100% 38%, 84% 54%, 96% 74%, 74% 76%, 70% 98%, 52% 84%, 33% 100%, 28% 78%, 6% 80%, 16% 59%, 0 42%, 20% 32%, 16% 10%, 38% 18%); }
+.cab-destacado-comando > span { font-size: 7px; letter-spacing: .04em; }
+.cab-destacado-comando input { font-family: var(--ve-fuente-titulo); font-size: 21px; }
+
+/* Crítico: explosión detrás del veredicto; pifia: la cinta pierde el tracking */
+.ve-tarjeta.ve-tema-comando.es-critico .ve-veredicto { display: inline-block; padding: 2px 10px; color: var(--ve-cm-negro); background: radial-gradient(circle, var(--ve-cm-amarillo) 30%, var(--ve-acento) 75%); transform: skewX(-8deg); }
+.ve-tarjeta.ve-tema-comando.es-pifia .ve-veredicto { animation: ve-tracking .5s steps(3) 3; }
+@keyframes ve-tracking { 0%, 100% { transform: none; filter: none; } 33% { transform: translateX(-3px) skewX(10deg); filter: blur(.6px); } 66% { transform: translateX(3px); clip-path: inset(30% 0 20% 0); } }
+@media (prefers-reduced-motion: reduce) { .ve-tarjeta.ve-tema-comando.es-pifia .ve-veredicto { animation: none; } }
