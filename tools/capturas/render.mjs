@@ -24,7 +24,7 @@ Handlebars.registerPartial("ve-recursos", fs.readFileSync(`${SYS}/templates/acto
 // Paquete de la Forja extra (VE_PAQUETE=ruta.json): se previsualiza como una ambientación más, con su aspecto personalizado
 const EXTRA = process.env.VE_PAQUETE ? JSON.parse(fs.readFileSync(process.env.VE_PAQUETE, "utf8")) : null;
 const packsExtra = Object.fromEntries((EXTRA?.compendios ?? []).map(c => [`${EXTRA.ambientacion.id}-${c.sufijo}`, c.documentos]));
-const { variablesAspecto } = await import(`${SYS}/module/config/aspecto.mjs`);
+const { variablesAspecto, reglasAspecto, cabeceraDe, iconoPestana } = await import(`${SYS}/module/config/aspecto.mjs`);
 const leerPack = n => { if (packsExtra[n]) return structuredClone(packsExtra[n]); const d = `${SYS}/src/packs/${n}`; return fs.existsSync(d) ? fs.readdirSync(d).map(f => JSON.parse(fs.readFileSync(`${d}/${f}`, "utf8"))) : []; };
 const ruta = s => s?.startsWith("systems/vieja-escuela/") ? s.replace("systems/vieja-escuela/", `${SYS}/`) : s;
 const fix = o => JSON.parse(JSON.stringify(o).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
@@ -69,7 +69,7 @@ for (const amb of definiciones) {
   const atributos = H.ATRIBUTOS.map(k => ({ key: k, label: H.NOMBRES_ATRIBUTO[k], abbr: H.ABREV_ATRIBUTO[k], valor: vals[k], temp: k === "sab" ? 2 : 0, mod: firmar(mods[k]), danado: k === "sab" }));
   const R = amb.reglas ?? {};
   const pestanas = [["ficha", "Ficha", "dado"], ["talentos", "Talentos", "chispa"], ["equipo", "Equipo", "mochila"], ...(amb.subsistemas?.implantes ? [["implantes", "Implantes", "chip"]] : []), ["secuelas", "Secuelas", "cicatriz"], ["progresion", "Progresión", "nivel"], ["bio", "Historia", "pluma"], ["efectos", "Efectos", "efecto"]]
-    .map(([pid, label, ic], i) => ({ id: pid, label, iconoUrl: ICON(ic), cssClass: i === 0 ? "active" : "", active: i === 0 }));
+    .map(([pid, label, ic], i) => ({ id: pid, label, iconoUrl: iconoPestana(amb, pid, ICON(ic)), cssClass: i === 0 ? "active" : "", active: i === 0 }));
   const tabs = Object.fromEntries(pestanas.map(p => [p.id, p]));
   const recursos = (amb.recursos ?? []).filter(r => !r.soloSi).map(r => {
     const max = typeof r.max === "number" ? r.max : (r.key === "alma" ? 4 : 3);
@@ -78,8 +78,8 @@ for (const amb of definiciones) {
   });
   const armas = equipo.filter(i => i.type === "arma").slice(0, 3).map(i => ({ ...i, id: i._id, desc: i.system.descripcion, sub: i.system.tipo === "dis" ? "a distancia" : "cuerpo a cuerpo", atq: "+2", modos: Object.entries(i.system.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ") }));
   const ctx = {
-    actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
-    amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${amb.tema}`,
+    actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley", saurio: "Ugga Paso Largo" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
+    amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: amb.emblema ?? `systems/vieja-escuela/icons/emblemas/${id}.svg`,
     system: {
       nivel: 3, px: 14, pv: { valor: 9, max: 14 }, def: R.defensa?.modo === "valor" ? 15 : 13, mov: 10, prog: { pod: 1, fmag: 2 }, implantesCuenta: 2,
       bio: { apodo: "la Sombra", concepto: "Superviviente", procedencia: "", notas: "" }, dinero: { valor: 120, nivel: 1 }, estado: {},
@@ -107,8 +107,8 @@ for (const amb of definiciones) {
   const p = best[0];
   let pnjHtml = "";
   if (p) {
-    const pctx = { ...ctx, actor: { ...p, id: "pnj", img: p.img }, system: { ...p.system, mods: {} }, pestanas: [{ id: "perfil", label: "Perfil", iconoUrl: ICON("espadas"), cssClass: "active" }, { id: "objetos", label: "Objetos", iconoUrl: ICON("mochila"), cssClass: "" }, { id: "notas", label: "Notas", iconoUrl: ICON("pluma"), cssClass: "" }], tabs: { perfil: { cssClass: "active" }, objetos: {}, notas: {} }, usaIns: true, usaCordura: true, ataques: (p.system.ataques ?? []).map((a, i) => ({ ...a, i })), objetos: { armas: [], talentos: [], poderes: [] }, notasEnriquecidas: p.system.notas, efectos: [] };
-    try { pnjHtml = ventana(`vieja-escuela ve-hoja ve-pnj ve-tema-${amb.tema}`, pnjTpl.cab(pctx), sheetTpl.nav(pctx), pnjTpl.cuerpo(pctx), 560, 520); } catch (e) { pnjHtml = `<pre style="color:red">${e.message}</pre>`; }
+    const pctx = { ...ctx, actor: { ...p, id: "pnj", img: p.img }, system: { ...p.system, mods: {} }, pestanas: [{ id: "perfil", label: "Perfil", iconoUrl: iconoPestana(amb, "perfil", ICON("espadas")), cssClass: "active" }, { id: "objetos", label: "Objetos", iconoUrl: iconoPestana(amb, "objetos", ICON("mochila")), cssClass: "" }, { id: "notas", label: "Notas", iconoUrl: iconoPestana(amb, "notas", ICON("pluma")), cssClass: "" }], tabs: { perfil: { cssClass: "active" }, objetos: {}, notas: {} }, usaIns: true, usaCordura: true, ataques: (p.system.ataques ?? []).map((a, i) => ({ ...a, i })), objetos: { armas: [], talentos: [], poderes: [] }, notasEnriquecidas: p.system.notas, efectos: [] };
+    try { pnjHtml = ventana(`vieja-escuela ve-hoja ve-pnj ve-tema-${amb.tema} ve-amb-${id}`, pnjTpl.cab(pctx), sheetTpl.nav(pctx), pnjTpl.cuerpo(pctx), 560, 520); } catch (e) { pnjHtml = `<pre style="color:red">${e.message}</pre>`; }
   }
 
   // Chat
@@ -138,7 +138,7 @@ for (const amb of definiciones) {
     const it = equipo.find(i => i.type === "arma");
     if (it) otros += `<div id="chat">${objetoTpl({ tema: amb.tema, item: it, descripcion: it.system.descripcion || "<p>Descripción del arma.</p>", etiquetas: ["Cuerpo a cuerpo", `Daño ${it.system.dano}`], botones: [{ accion: "usarObjeto", etiqueta: "Atacar", datos: {}, icono: "espadas" }] })}${aplicadoTpl({ tema: amb.tema, nombre: "Bandido", img: RETRATO, dano: 5, nuevo: 0, max: 5, etiqueta: "PV", notas: ["Firmeza: −1"], caido: true, deshacer: { uuid: "x", previo: {} } })}</div>`;
   } catch (e) { otros += `<pre style="color:red">${e.message}</pre>`; }
-  const aspecto = EXTRA ? `.ve-amb-${id}, .ve-tema-${amb.tema}, #chat .ve-tarjeta{${variablesAspecto(amb).join(";")}}` : "";
+  const aspecto = EXTRA ? `.ve-amb-${id}, #chat .ve-tarjeta{${variablesAspecto(amb).join(";")}}\n${reglasAspecto(amb, { hoja: `.ve-amb-${id}.vieja-escuela`, chat: "#chat .ve-tarjeta" })}` : "";
   const pagina = (cuerpo) => paginaBase(cuerpo, aspecto);
   fs.writeFileSync(`${OUT}/${id}-otros.html`, pagina(otros).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
   fs.writeFileSync(`${OUT}/${id}-objetos.html`, pagina(objetosHtml).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));

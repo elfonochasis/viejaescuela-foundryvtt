@@ -76,7 +76,7 @@
 .ve-nav-item {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 9px 4px; text-align: center; cursor: pointer; position: relative;
-  font-family: var(--ve-fuente-titulo); font-size: 11px; line-height: 1.1;
+  font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 11px; line-height: 1.1;
   letter-spacing: var(--ve-tracking-titulo); text-transform: var(--ve-mayus-titulo);
   color: var(--ve-tinta-suave);
 }
@@ -99,7 +99,7 @@
 .ve-cabecera .cab-nombre:hover, .ve-cabecera .cab-nombre:focus { border-bottom-color: var(--ve-linea); outline: none; }
 .ve-cabecera .cab-datos { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: flex-end; }
 .ve-cabecera .cab-datos label { display: flex; align-items: center; gap: 4px; font-size: 12px; }
-.ve-cabecera .cab-datos label > span { font-family: var(--ve-fuente-titulo); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); color: var(--ve-tinta-suave); }
+.ve-cabecera .cab-datos label > span { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); color: var(--ve-tinta-suave); }
 .ve-cabecera .cab-datos input { width: 44px; height: 26px; font-size: 16px; }
 .ve-cabecera .cab-datos b { font-weight: normal; color: var(--ve-tinta-suave); }
 .ve-cabecera .cab-valor { font-family: var(--ve-fuente-num); font-size: 18px; color: var(--ve-tinta) !important; min-width: 28px; text-align: center; }
@@ -125,7 +125,7 @@
 
 /* ---------- Botones ---------- */
 .vieja-escuela button, .ve-tarjeta button, .ve-dialogo button {
-  font-family: var(--ve-fuente-titulo); letter-spacing: var(--ve-tracking-titulo); text-transform: var(--ve-mayus-titulo);
+  font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); letter-spacing: var(--ve-tracking-titulo); text-transform: var(--ve-mayus-titulo);
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   color: var(--ve-tinta); background: transparent; border: 1px solid var(--ve-tinta); border-radius: var(--ve-radio);
   padding: 3px 10px; min-height: 28px; line-height: 1.1; box-shadow: none; cursor: pointer; width: auto;
@@ -156,7 +156,7 @@
 /* ---------- Combate ---------- */
 .ve-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 0; }
 .ve-stat { border: 1px solid var(--ve-linea); text-align: center; padding: 4px 2px 3px; border-radius: var(--ve-radio); }
-.ve-stat dt { font-family: var(--ve-fuente-titulo); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
+.ve-stat dt { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-stat dd { margin: 0; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 1.1; }
 .ve-stat-def { border-color: var(--ve-tinta); border-width: 2px; }
 .ve-agonia { color: var(--ve-fallo); border: 1px dashed var(--ve-fallo); padding: 4px 8px; }
@@ -231,7 +231,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 /* ---------- Progresión ---------- */
 .ve-ejes-lista { display: flex; flex-wrap: wrap; gap: 10px; }
 .ve-eje { flex: 1; min-width: 220px; border: 1px solid var(--ve-linea); padding: 6px 8px; }
-.ve-eje-label { display: block; font-family: var(--ve-fuente-titulo); font-size: 12px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); }
+.ve-eje-label { display: block; font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 12px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); }
 .ve-eje-item { display: flex; align-items: center; gap: 8px; }
 .ve-eje-item img { width: 32px; height: 32px; border: none; }
 .ve-eje-item a { font-family: var(--ve-fuente-titulo); font-size: 17px; cursor: pointer; flex: 1; }
@@ -251,7 +251,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 
 /* ---------- Historia ---------- */
 .ve-bio-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
-.ve-bio-campos label, .ve-fila-campos label { display: flex; flex-direction: column; gap: 2px; font-family: var(--ve-fuente-titulo); font-size: 12px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
+.ve-bio-campos label, .ve-fila-campos label { display: flex; flex-direction: column; gap: 2px; font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 12px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-bio-campos label input, .ve-fila-campos label input, .ve-fila-campos label select, .ve-fila-campos label textarea { font-family: var(--ve-fuente-texto); font-size: 14px; color: var(--ve-tinta); text-transform: none; letter-spacing: 0; }
 .ve-bio-campos .ancho, .ve-fila-campos .ancho { grid-column: span 3; }
 .ve-fila-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; align-items: end; }
@@ -381,7 +381,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
   min-width: 900px; min-height: 560px;
 }
 #ve-forja .window-content { padding: 0; overflow: hidden; background: var(--ve-papel); color: var(--ve-tinta); font-family: var(--ve-fuente-texto); font-size: 13px; }
-#ve-forja input, #ve-forja select, #ve-forja textarea { font-family: var(--ve-fuente-texto); font-size: 13px; background: #fff; border: 1px solid var(--ve-linea); border-radius: 3px; color: var(--ve-tinta); }
+#ve-forja :is(input, select, textarea):not(.ve-forja-muestra-cabecera *) { font-family: var(--ve-fuente-texto); font-size: 13px; background: #fff; border: 1px solid var(--ve-linea); border-radius: 3px; color: var(--ve-tinta); }
 #ve-forja input:focus, #ve-forja select:focus, #ve-forja textarea:focus { outline: 2px solid color-mix(in srgb, var(--ve-acento) 55%, transparent); outline-offset: -1px; border-color: var(--ve-acento); box-shadow: none; }
 #ve-forja button { font-family: var(--ve-fuente-titulo); text-transform: uppercase; letter-spacing: .04em; font-size: 13px; height: 30px; padding: 0 12px; width: auto;
   background: #fff; color: var(--ve-tinta); border: 1px solid var(--ve-linea); border-radius: 3px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -433,7 +433,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-menu-lista small { color: var(--ve-tinta-suave); font-size: 11.5px; line-height: 1.3; }
 .ve-forja-aviso { margin: 0; padding: 8px 18px; background: #f0e6cf; border-bottom: 1px solid #e2d3b0; font-size: 12.5px; }
 .ve-forja-aviso i { color: #9a7a2f; margin-right: 4px; }
-.ve-forja-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr) 260px; }
+.ve-forja-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr) 280px; }
 .ve-forja-secciones { display: flex; flex-direction: column; gap: 1px; padding: 10px 0; border-right: 1px solid var(--ve-linea); overflow-y: auto; }
 .ve-forja-secciones a { display: flex; align-items: center; gap: 9px; padding: 7px 14px; color: var(--ve-tinta-suave); cursor: pointer; border-left: 3px solid transparent; }
 .ve-forja-secciones a i { width: 16px; text-align: center; }
@@ -655,13 +655,13 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 /* ---------- Cabecera del PNJ: estadísticas en casillas ---------- */
 .ve-cabecera-pnj .cab .cab-datos { display: grid; grid-template-columns: repeat(auto-fill, 52px); gap: 6px 8px; align-items: start; margin-top: 4px; }
 .ve-cabecera-pnj .cab .cab-datos > label { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1px; margin: 0; line-height: 1.2; }
-.ve-cabecera-pnj .cab-datos > label > span:first-child { font-family: var(--ve-fuente-titulo); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); text-align: center; }
+.ve-cabecera-pnj .cab-datos > label > span:first-child { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); text-align: center; }
 .ve-cabecera-pnj .cab .cab-datos input { width: 100%; min-width: 0; margin: 0; flex: none; height: 28px; text-align: center; font-family: var(--ve-fuente-num); font-size: 16px; }
 .ve-cabecera-pnj .cab .cab-datos .cab-pv { grid-column: span 2; }
 .ve-cabecera-pnj .cab-par { display: flex; align-items: center; gap: 3px; height: 28px; }
 .ve-cabecera-pnj .cab .cab-par input { flex: 1 1 0; }
 .ve-cabecera-pnj .cab-par b { font-weight: normal; color: var(--ve-tinta-suave); }
-.ve-ataques-pnj .ve-fila-cabecera { font-family: var(--ve-fuente-titulo); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); border-bottom: none; padding-bottom: 0; min-height: 0; }
+.ve-ataques-pnj .ve-fila-cabecera { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); border-bottom: none; padding-bottom: 0; min-height: 0; }
 .ve-ataques-pnj .ve-fila-cabecera > span:first-child { width: 22px; flex: none; }
 .ve-ataques-pnj .ve-col-bono { flex: 0 0 52px; text-align: center; }
 .ve-ataques-pnj .ve-col-x { width: 14px; flex: none; }
@@ -684,7 +684,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-ficha > label:nth-of-type(6) { grid-column: 2 / 4; }
 .ve-forja-ficha > label.ve-check { flex-direction: row; align-items: center; gap: 6px; color: var(--ve-tinta); height: 28px; }
 .ve-forja-ficha > .ve-forja-fila-acciones { grid-column: 5; grid-row: 1; align-self: center; }
-#ve-forja input[type=number] { text-align: left; }
+#ve-forja input[type=number]:not(.ve-forja-muestra-cabecera *) { text-align: left; }
 .ve-forja-rejilla > label { justify-content: flex-end; }
 .ve-forja-rejilla > label.ve-check { padding-top: 0; min-height: 30px; align-self: end; }
 .ve-campos-otros > summary { cursor: pointer; font-family: var(--ve-fuente-titulo); color: var(--ve-tinta-suave); padding: 4px 0; }
@@ -739,10 +739,10 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-vista [hidden] { display: none !important; }
 .ve-forja-vista-atributos { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
 .ve-forja-vista-atributos li { display: flex; flex-direction: column; align-items: center; padding: 3px 0; border: 1px solid var(--ve-linea, currentColor); border-radius: var(--ve-radio); line-height: 1.05; }
-.ve-forja-vista-atributos span { font-family: var(--ve-fuente-titulo); font-size: 10px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); }
+.ve-forja-vista-atributos span { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); }
 .ve-forja-vista-atributos b { font-family: var(--ve-fuente-num); font-size: 16px; font-weight: normal; }
 .ve-forja-vista-atributos i { font-style: normal; font-family: var(--ve-fuente-num); font-size: 11px; color: var(--ve-acento); }
-.ve-forja-vista-recurso { display: flex; align-items: center; gap: 8px; font-family: var(--ve-fuente-titulo); font-size: 12px; margin-bottom: 4px; }
+.ve-forja-vista-recurso { display: flex; align-items: center; gap: 8px; font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 12px; margin-bottom: 4px; }
 .ve-forja-vista-recurso > span:first-child { min-width: 52px; text-transform: var(--ve-mayus-titulo); }
 .ve-forja-vista-recurso .ve-pips { display: inline-flex; gap: 3px; }
 .ve-forja-vista-recurso .ve-pips i { width: 10px; height: 10px; border: 1.5px solid var(--ve-acento); border-radius: 50%; }
@@ -765,3 +765,17 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-diff td.ruta { font-weight: 600; white-space: nowrap; color: var(--ve-tinta-suave); width: 30%; }
 .ve-forja-chip { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); margin-right: 5px; vertical-align: -2px; }
 .ve-forja-vista [data-vista=recursos] { flex-direction: row; flex-wrap: wrap; margin: 8px 0 0; }
+
+/* ---------- Forja: diseño (muestra de cabecera, iconos de pestañas, vista previa con barra) ---------- */
+.ve-forja-muestra-cabecera { margin: 10px 0 4px; border: 1px solid var(--ve-linea); border-radius: 6px; overflow: hidden; background-color: var(--ve-papel); background-image: var(--ve-textura); color: var(--ve-tinta); }
+.ve-forja-muestra-cabecera .ve-cabecera { width: 740px; zoom: .6; border-bottom: none; }
+.ve-forja-iconos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.ve-forja-icono-pestana { display: grid !important; grid-template-columns: 22px 110px minmax(0, 1fr); align-items: center; gap: 10px; }
+.ve-forja-icono-pestana .ve-svg { width: 22px; height: 22px; color: var(--ve-tinta); }
+.ve-forja-icono-nombre { font-size: 12px; color: var(--ve-tinta-suave); }
+.ve-forja-vista-hoja:not([hidden]) { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.ve-forja-vista-hoja > :not(.ve-forja-vista-nav) { grid-column: 2; }
+.ve-forja-vista .ve-forja-vista-nav { grid-row: 1 / span 8; align-self: stretch; padding: 4px 0; margin: -12px 0 -12px -12px; min-height: calc(100% + 24px); }
+.ve-forja-vista-nav .ve-nav-item { padding: 8px 0; }
+.ve-forja-vista-nav .ve-nav-item .ve-svg { width: 18px; height: 18px; }
+.ve-forja-vista .ve-titulo-bloque { font-size: 14px; margin-bottom: 6px; }

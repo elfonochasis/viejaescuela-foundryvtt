@@ -48,13 +48,18 @@ def main():
                 d["prototypeToken"]["texture"]["src"] = d["img"]
     gen.render_icons()
 
-    # Emblema: glifo solo, negro (el sistema lo tiñe con el color de tinta del tema)
-    svg = open(f"{gen.GI}/lorc/dinosaur-rex.svg", encoding="utf-8").read()
-    trazos = [p for p in re.findall(r'<path[^>]*?d="([^"]+)"', svg) if p.strip() != "M0 0h512v512H0z"]
-    os.makedirs(f"{gen.SYS}/icons/emblemas", exist_ok=True)
-    open(f"{gen.SYS}/icons/emblemas/saurio.svg", "w").write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(56 56) scale(.78)">'
-        + "".join(f'<path fill="#000" d="{d}"/>' for d in trazos) + "</g></svg>")
+    # Emblema e iconos de pestaña: solo el glifo (el sistema los tiñe con máscara CSS)
+    def glifo(ruta, destino, escala=1.0):
+        svg = open(f"{gen.GI}/{ruta}.svg", encoding="utf-8").read()
+        trazos = [p for p in re.findall(r'<path[^>]*?d="([^"]+)"', svg) if p.strip() != "M0 0h512v512H0z"]
+        assert trazos, ruta
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        m = 256 * (1 - escala)
+        open(destino, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate({m:g} {m:g}) scale({escala:g})">'
+                                 + "".join(f'<path fill="currentColor" d="{d}"/>' for d in trazos) + "</g></svg>")
+    glifo("lorc/dinosaur-rex", f"{gen.SYS}/icons/emblemas/saurio.svg", .78)
+    for pestana, ruta in C.ICONOS_PESTANA.items():
+        glifo(ruta, f"{gen.SYS}/icons/saurio/ui/{pestana}.svg")
 
     definicion = dict(C.AMB)
     definicion["version"] = "1.0.0"

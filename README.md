@@ -218,10 +218,13 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 
 ![La Forja de ambientaciones](docs/capturas/forja.png)
 
+![Diseño en la Forja: cabecera, fondo, marco, barra, ornamentos e iconos de pestañas](docs/capturas/forja-diseno.png)
+
 - **Punto de partida**: crea una ambientación en blanco, a partir de cualquier juego, o clona el que tengas seleccionado. Los juegos incluidos y los que llegan por módulo no se editan: se clonan.
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
-  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, texto y números, bordes, mayúsculas y textura.
+  - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (39 familias incluidas), bordes y mayúsculas.
+  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los quince diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
   - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
@@ -259,7 +262,9 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 
 El bestiario está **balanceado con simulaciones**: `tools/saurio/simular.py` juega cientos de combates por criatura con las reglas del motor y comprueba qué nivel de partida hace falta contra 4, 2 o 1 de ellas. El método y la tabla completa están en [docs/viejo-saurio.md](docs/viejo-saurio.md). `tools/saurio/probar-paquete.mjs` importa el paquete y el módulo con el código real de la Forja.
 
-En la sección *Terminología* de la Forja, los rótulos de cabecera permiten cambiar el «Se busca» del tema Oeste (Viejo Saurio usa «Pintado en la roca») y el «Expediente de personal» de Cosmo.
+Viejo Saurio estrena el tema **Pintura rupestre**: pared de arenisca con manchas de óxido, cabecera con mano en negativo detrás del retrato, cuentas de muescas para el nivel, estadísticas en cantos rodados, cenefa de zigzag en ocre, barra lateral de basalto, tarjetas de chat como lajas y letras Rubik Dirt, Londrina Solid y Alegreya. Sus pestañas usan iconos propios elegidos desde la Forja. El tema y todas sus piezas quedan disponibles para cualquier ambientación.
+
+En la sección *Terminología* de la Forja, los rótulos de cabecera permiten cambiar el «Se busca» del tema Oeste y el «Expediente de personal» de Cosmo.
 
 ### Con herramientas
 
@@ -319,7 +324,7 @@ module/             lógica: datos, documentos, hojas, motor de tiradas, chat, F
 module/config/      ambientaciones integradas, registro, temas y ajustes
 templates/          hojas, cabeceras por juego, tarjetas de chat, diálogos y Forja
 styles/             base.css, temas/<juego>.css, interfaz.css y fuentes
-fonts/              27 familias tipográficas libres (OFL)
+fonts/              39 familias tipográficas libres (OFL; Permanent Marker, Apache 2.0)
 icons/              iconos tintados por juego, de estados y de interfaz
 lang/               traducción al español
 src/packs/          fuente JSON de los 125 compendios (básicos y expandidos)

@@ -8,26 +8,23 @@
   "nombre": "Viejo Saurio",
   "corto": "Viejo Saurio",
   "genero": "Supervivencia prehistórica salvaje",
-  "tema": "oeste",
+  "tema": "rupestre",
   "version": "1.0.0",
   "licencia": "OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja",
   "descripcion": "Antes de las palabras hubo colmillos. Una persona y una bestia que no deberían entenderse cruzan un mundo de lagartos del tamaño de montañas, fuego recién robado al rayo y tribus que no conocen la piedad.",
-  "colores": {
-   "papel": "#ead7b2",
-   "tinta": "#1d130c",
-   "tintaSuave": "#6b4e34",
-   "acento": "#a8261c",
-   "acento2": "#c76b1f",
-   "linea": "#2c1b11"
-  },
-  "fuentes": {
-   "titulo": "Alfa Slab One",
-   "texto": "Crimson Pro",
-   "numeros": "Oswald"
-  },
   "aspecto": {
-   "radio": 0,
-   "mayusculas": true
+   "iconos": {
+    "ficha": "systems/vieja-escuela/icons/saurio/ui/ficha.svg",
+    "talentos": "systems/vieja-escuela/icons/saurio/ui/talentos.svg",
+    "equipo": "systems/vieja-escuela/icons/saurio/ui/equipo.svg",
+    "secuelas": "systems/vieja-escuela/icons/saurio/ui/secuelas.svg",
+    "progresion": "systems/vieja-escuela/icons/saurio/ui/progresion.svg",
+    "bio": "systems/vieja-escuela/icons/saurio/ui/bio.svg",
+    "efectos": "systems/vieja-escuela/icons/saurio/ui/efectos.svg",
+    "perfil": "systems/vieja-escuela/icons/saurio/ui/perfil.svg",
+    "objetos": "systems/vieja-escuela/icons/saurio/ui/objetos.svg",
+    "notas": "systems/vieja-escuela/icons/saurio/ui/notas.svg"
+   }
   },
   "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
   "terminos": {
@@ -41,7 +38,6 @@
    "asalto": "asalto",
    "asaltos": "asaltos",
    "turno": "turno",
-   "rotulo": "Pintado en la roca",
    "rotuloPx": "Hazañas"
   },
   "atributos": {
@@ -1171,7 +1167,7 @@
        "_id": "ph79l1xLc5FiGYD3",
        "_key": "!items.effects!4WdoQOCFKHkTKnwk.ph79l1xLc5FiGYD3",
        "name": "Paso largo",
-       "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1262,7 +1258,7 @@
        "_id": "Ccq4xuibq41vJbt4",
        "_key": "!items.effects!OKvUS55oIm8w9b7j.Ccq4xuibq41vJbt4",
        "name": "Hijo del árbol",
-       "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1411,7 +1407,7 @@
        "_id": "EBDF37vgQbcj83m6",
        "_key": "!items.effects!ErLwkGenrdMuLQqz.EBDF37vgQbcj83m6",
        "name": "Brazo de roca",
-       "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1716,7 +1712,7 @@
        "_id": "AZpB0omhVqAaxeKl",
        "_key": "!items.effects!45YVB5s0mTh5NFs5.AZpB0omhVqAaxeKl",
        "name": "Brazo lanzador",
-       "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -3292,7 +3288,7 @@
        "_id": "NXCIx3mgWNliRARx",
        "_key": "!items.effects!bJrhAwCQ2o3qjyDH.NXCIx3mgWNliRARx",
        "name": "Corredor",
-       "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [

@@ -86,7 +86,7 @@
 
         {{#if s_aspecto}}
           <h3>Aspecto {{> ve-forja-restablecer ruta="tema,colores,fuentes,aspecto"}}</h3>
-          <p class="hint">Parte de uno de los catorce temas y ajusta sus colores y fuentes. La vista previa de la derecha se actualiza al momento.</p>
+          <p class="hint">Parte de uno de los temas, ajusta colores y fuentes y combina su diseño con piezas de otros. La vista previa se actualiza al momento.</p>
           <div class="ve-forja-rejilla">
             <label class="col-2">Tema base <select name="tema">{{#each temas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
             <label>Bordes (px) <input type="number" name="aspecto.radio" value="{{d.aspecto.radio}}" min="0" max="16" placeholder="del tema"></label>
@@ -94,7 +94,28 @@
               <option value="" {{#unless (ve-or (ve-eq d.aspecto.mayusculas true) (ve-eq d.aspecto.mayusculas false))}}selected{{/unless}}>Como el tema</option>
               <option value="si" {{#if (ve-eq d.aspecto.mayusculas true)}}selected{{/if}}>Sí</option>
               <option value="no" {{#if (ve-eq d.aspecto.mayusculas false)}}selected{{/if}}>No</option></select></label>
-            <label class="ve-check col-4"><input type="checkbox" name="aspecto.sinTextura" {{#if d.aspecto.sinTextura}}checked{{/if}}> Fondo liso, sin la textura del tema</label>
+          </div>
+          <h4>Diseño <span class="hint">combina piezas de cualquier tema; vacío = lo del tema base</span></h4>
+          <div class="ve-forja-rejilla">
+            <label class="col-2">Cabecera de la hoja <select name="aspecto.cabecera">{{#each cabeceras}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">Fondo <select name="aspecto.textura">{{#each texturas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Marco <select name="aspecto.marco">{{#each marcos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Barra lateral <select name="aspecto.nav">{{#each navs}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Títulos <select name="aspecto.titulos">{{#each alineaciones}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>Ornamento <select name="aspecto.ornamento">{{#each ornamentos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">Retratos e iconos <select name="aspecto.filtro">{{#each filtros}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+          </div>
+          <div class="ve-forja-muestra-cabecera vieja-escuela ve-hoja ve-tema-{{d.tema}} ve-forja-aspecto-vivo" inert aria-label="Muestra de la cabecera">
+            <div class="ve-cabecera">{{> (lookup @root "parcialMuestra") muestraCabecera}}</div>
+          </div>
+          <h4>Iconos de las pestañas <span class="hint">cualquier SVG o imagen; vacío = el del sistema</span></h4>
+          <div class="ve-forja-iconos">
+            {{#each iconosPestana}}
+            <label class="ve-forja-icono-pestana">
+              <span class="ve-svg" style="--ve-svg:url('{{actual}}')"></span><span class="ve-forja-icono-nombre">{{label}}</span>
+              <span class="ve-forja-con-boton"><input type="text" name="aspecto.iconos.{{id}}" value="{{valor}}" placeholder="del sistema"><button type="button" data-action="elegirIconoPestana" data-id="{{id}}" data-tooltip="Elegir archivo" aria-label="Elegir icono para {{label}}"><i class="fa-solid fa-folder-open"></i></button></span>
+            </label>
+            {{/each}}
           </div>
           <h4>Paletas</h4>
           <div class="ve-forja-paletas">
@@ -116,7 +137,7 @@
           <div class="ve-forja-rejilla">
             {{#each fuentes}}
             <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">Del tema</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select>
-              <span class="ve-forja-muestra-fuente ve-forja-mf-{{k}}">{{#if (ve-eq k "numeros")}}0123456789 +2 −1{{else if (ve-eq k "titulo")}}La espada y la Bruja{{else}}El veterano tiró los dados.{{/if}}</span></label>
+              <span class="ve-forja-muestra-fuente ve-forja-mf-{{k}}">{{#if (ve-eq k "numeros")}}0123456789 +2 −1{{else if (ve-eq k "titulo")}}La espada y la Bruja{{else if (ve-eq k "rotulos")}}DEFENSA · NIVEL · TIRAR{{else}}El veterano tiró los dados.{{/if}}</span></label>
             {{/each}}
           </div>
         {{/if}}
@@ -345,11 +366,15 @@
           <a class="{{#if vista_selector}}activa{{/if}}" data-action="vistaTab" data-vista="selector">Selector</a>
         </div>
         <div class="ve-forja-vista ve-tema-{{d.tema}}">
-          <div data-panel-vista="hoja" {{#unless vista_hoja}}hidden{{/unless}}>
+          <div data-panel-vista="hoja" class="ve-forja-vista-hoja" {{#unless vista_hoja}}hidden{{/unless}}>
+            <nav class="ve-nav ve-forja-vista-nav" aria-hidden="true">
+              {{#each iconosPestana}}{{#if (ve-lt @index 4)}}<span class="ve-nav-item {{#if (ve-eq @index 0)}}active{{/if}}"><span class="ve-svg" style="--ve-svg:url('{{actual}}')"></span></span>{{/if}}{{/each}}
+            </nav>
             <div class="ve-forja-vista-cab">
               <span class="ve-forja-vista-emblema"></span>
               <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="ejes"></em></div>
             </div>
+            <h3 class="ve-titulo-bloque">Atributos</h3>
             <ol class="ve-forja-vista-atributos" data-vista="atributos"></ol>
             <dl class="ve-stats">
               <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>

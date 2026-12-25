@@ -1,5 +1,7 @@
 import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, icono, aRomano, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
+import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
+import { emblema } from "../apps/selector.mjs";
 import { leerEvento } from "../dice/motor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -56,11 +58,11 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     const amb = this.amb;
     const pest = this._pestanas();
     if (!this.tabGroups.primary || !pest.some(p => p.id === this.tabGroups.primary)) this.tabGroups.primary = pest[0]?.id;
-    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: icono(p.icono) }]));
+    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: iconoPestana(amb, p.id, icono(p.icono)) }]));
     Object.assign(ctx, {
       actor, system: actor.system, amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas: Object.values(tabs),
       editable: this.isEditable, owner: actor.isOwner, gm: game.user.isGM,
-      parcialCabecera: `ve-cab-${amb.tema}`,
+      parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: emblema(amb),
       extPacks: Object.fromEntries(["talentos", "poderes", "armas", "armaduras", "objetos", "implantes", "clases", "rasgos"]
         .map(t => [t, compendio(amb, `ext-${t}`) ? `ext-${t}` : null]))
     });

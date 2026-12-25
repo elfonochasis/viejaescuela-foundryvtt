@@ -2,7 +2,7 @@
  * Vista previa de la Forja (hoja, chat y selector) y comprobación de contraste.
  * Sin dependencias de Foundry: también la usa el banco de capturas (tools/capturas/forja.mjs).
  */
-import { variablesAspecto } from "../config/aspecto.mjs";
+import { variablesAspecto, reglasAspecto } from "../config/aspecto.mjs";
 
 const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -31,13 +31,19 @@ export function contraste(a, b) {
 export function pintarVistaPrevia(raiz, d, { emblema = "" } = {}) {
 const vista = raiz.querySelector(".ve-forja-vista");
 if (!vista || !d) return;
-  for (const c of [...vista.classList]) if (c.startsWith("ve-tema-")) vista.classList.remove(c);
-  vista.classList.add(`ve-tema-${d.tema}`);
-  vista.style.cssText = "";
-  for (const decl of variablesAspecto(d)) {
-    const i = decl.indexOf(":");
-    vista.style.setProperty(decl.slice(0, i), decl.slice(i + 1));
+  // Variables de aspecto en la vista previa y en la muestra de cabecera; reglas de diseño en una hoja de estilo propia
+  for (const nodo of [vista, ...raiz.querySelectorAll(".ve-forja-muestra-cabecera")]) {
+    for (const c of [...nodo.classList]) if (c.startsWith("ve-tema-")) nodo.classList.remove(c);
+    nodo.classList.add(`ve-tema-${d.tema}`, "ve-forja-aspecto-vivo");
+    nodo.style.cssText = "";
+    for (const decl of variablesAspecto(d)) {
+      const i = decl.indexOf(":");
+      nodo.style.setProperty(decl.slice(0, i), decl.slice(i + 1));
+    }
   }
+  let estilo = raiz.querySelector("style.ve-forja-reglas");
+  if (!estilo) { const doc = raiz.ownerDocument ?? raiz; estilo = doc.createElement("style"); estilo.className = "ve-forja-reglas"; (raiz.body ?? raiz).append(estilo); }
+  estilo.textContent = reglasAspecto(d, { hoja: ".ve-forja-aspecto-vivo", contenido: ".ve-forja-vista.ve-forja-aspecto-vivo, .ve-forja-muestra-cabecera.ve-forja-aspecto-vivo", chat: ".ve-forja-vista .ve-tarjeta" });
   const t = (k, def) => d.terminos?.[k] || def;
   const set = (sel, txt) => { const n = vista.querySelector(sel); if (n) n.textContent = txt; };
   set("[data-vista=nombre]", d.corto || d.nombre || "Sin nombre");
@@ -76,10 +82,10 @@ if (!vista || !d) return;
     return `<li class="${ok ? "ok" : "bajo"}" data-tooltip="Mínimo recomendado ${min}:1"><span class="ve-forja-muestra-texto" style="color:${a};background:${b}">Aa</span>${label}<b>${r ? r.toFixed(1) + ":1" : "—"}</b>${ok ? "" : '<i class="fa-solid fa-triangle-exclamation"></i>'}</li>`;
   }).join("");
   // Muestras de fuente con la elegida o la del tema
-  const fuenteVar = { titulo: "--ve-fuente-titulo", texto: "--ve-fuente-texto", numeros: "--ve-fuente-num" };
+  const fuenteVar = { titulo: "--ve-fuente-titulo", rotulos: "--ve-fuente-rotulo", texto: "--ve-fuente-texto", numeros: "--ve-fuente-num" };
   for (const [k, nombre] of Object.entries(fuenteVar)) {
     const m = raiz.querySelector(`.ve-forja-mf-${k}`);
-    if (m) m.style.fontFamily = d.fuentes?.[k] ? `'${d.fuentes[k]}'` : v(nombre);
+    if (m) m.style.fontFamily = d.fuentes?.[k] ? `'${d.fuentes[k]}'` : (v(nombre) || v("--ve-fuente-titulo"));
   }
   // Los selectores de color sin activar arrancan en el color del tema
   const varDe = { papel: "--ve-papel", tinta: "--ve-tinta", tintaSuave: "--ve-tinta-suave", acento: "--ve-acento", acento2: "--ve-acento-2", linea: "--ve-linea" };

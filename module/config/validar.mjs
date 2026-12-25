@@ -31,6 +31,10 @@ export function validarAmbientacion(a, { ids = [] } = {}) {
   for (const [k, v] of Object.entries(a.colores ?? {})) {
     if (v && typeof v === "string" && /^(papel|tinta|tintaSuave|acento|acento2|linea)$/.test(k)) req(/^#[0-9a-f]{3,8}$/i.test(v), `Color ${k} no válido (${v}).`);
   }
+  const s = a.aspecto ?? {};
+  if (s.cabecera) req(TEMAS[s.cabecera], `Diseño de cabecera desconocido «${s.cabecera}».`);
+  for (const [k, v] of Object.entries(s.iconos ?? {})) req(typeof v === "string" && !/[<>"'()\\]/.test(v), `Icono de la pestaña ${k} no válido.`);
+  if (s.ornamento && /["\\;{}<>]/.test(s.ornamento)) err("El ornamento de los títulos no puede llevar comillas, llaves ni barras invertidas.");
   sec = "atributos";
   if (a.atributos) {
     req(METODOS[a.atributos.metodo], "Método de atributos desconocido.");

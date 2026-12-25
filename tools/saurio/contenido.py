@@ -9,17 +9,17 @@ from content.common import *  # noqa: F401,F403
 FUENTE = "Viejo Saurio (Forja)"
 
 AMB = {
-    "id": "saurio", "nombre": "Viejo Saurio", "corto": "Viejo Saurio", "genero": "Supervivencia prehistórica salvaje", "tema": "oeste",
+    "id": "saurio", "nombre": "Viejo Saurio", "corto": "Viejo Saurio", "genero": "Supervivencia prehistórica salvaje", "tema": "rupestre",
     "version": "1.0.0", "licencia": "OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja",
     "descripcion": "Antes de las palabras hubo colmillos. Una persona y una bestia que no deberían entenderse cruzan un mundo de lagartos del tamaño de montañas, "
                    "fuego recién robado al rayo y tribus que no conocen la piedad.",
-    "colores": {"papel": "#ead7b2", "tinta": "#1d130c", "tintaSuave": "#6b4e34", "acento": "#a8261c", "acento2": "#c76b1f", "linea": "#2c1b11"},
-    "fuentes": {"titulo": "Alfa Slab One", "texto": "Crimson Pro", "numeros": "Oswald"},
-    "aspecto": {"radio": 0, "mayusculas": True},
+    # Tema propio (styles/temas/rupestre.css); la Forja solo cambia los iconos de las pestañas
+    "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/saurio/ui/{k}.svg" for k in
+                           ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
     "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
     "terminos": {"dj": "Narrador", "djLargo": "Narrador de hogueras", "pj": "Salvaje", "pjs": "Salvajes", "grupo": "Partida", "moneda": "colmillos",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno",
-                 "rotulo": "Pintado en la roca", "rotuloPx": "Hazañas"},
+                 "rotuloPx": "Hazañas"},
     "atributos": {"metodo": "3d6x7", "tabla": MOD_CLASICA},
     "habilidades": {"lista": [
         H("alerta", "Alerta", "Oler el peligro, oír pisadas lejanas, ver lo que se esconde en la maleza"),
@@ -346,6 +346,9 @@ ICONOS = {
     "Compañera: cría de tirano": "lorc/dinosaur-rex", "Compañera: rapaz domado": "delapouite/velociraptor", "Compañera: lobo de la tribu": "lorc/wolf-howl",
     "Compañera: cornudo joven": "delapouite/triceratops-head",
 }
+ICONOS_PESTANA = {"ficha": "lorc/hand", "talentos": "lorc/claw-slashes", "equipo": "lorc/stone-axe", "secuelas": "lorc/scar-wound",
+                  "progresion": "lorc/footprint", "bio": "delapouite/paint-brush", "efectos": "lorc/spiral-bloom", "perfil": "lorc/fangs-circle",
+                  "objetos": "delapouite/shoulder-bag", "notas": "delapouite/cave-entrance"}
 ICONO_TALENTO = "lorc/claw-slashes"
 ICONO_RITO = "lorc/fire-silhouette"
 ICONO_TABLA = "delapouite/cave-entrance"

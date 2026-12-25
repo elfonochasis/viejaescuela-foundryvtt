@@ -1,0 +1,103 @@
+/* PINTURA RUPESTRE — pared de arenisca a la luz del fuego: ocre rojo, carbón y ocre amarillo,
+   manos en negativo, cuentas de muescas y trazos hechos con el dedo. */
+.ve-tema-rupestre, body.ve-ui[data-ve-tema="rupestre"] {
+  --ve-papel: #dcc29a; --ve-papel-2: #c7a676; --ve-tinta: #1f140c; --ve-tinta-suave: #5c412a;
+  --ve-acento: #9a2a16; --ve-acento-2: #a86d16;
+  --ve-linea: color-mix(in srgb, #1f140c 38%, transparent);
+  --ve-fuente-titulo: "Rubik Dirt", "Londrina Solid", "Alegreya", sans-serif; --ve-fuente-texto: "Alegreya", serif; --ve-fuente-num: "Londrina Solid", "Alegreya", sans-serif;
+  /* Londrina no trae × ni otros signos: Alegreya los cubre */
+  --ve-fuente-rotulo: "Londrina Solid", "Alegreya", sans-serif;
+  --ve-tracking-titulo: .02em; --ve-mayus-titulo: uppercase; --ve-radio: 4px;
+  --ve-rup-basalto: #241912;
+  /* manchas grandes de óxido + grano fino + vetas */
+  --ve-textura:
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(154,42,22,.10), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, rgba(60,30,10,.14), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .18 0 0 0 0 .07 0 0 0 .30 -.06'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .1 0 0 0 0 .04 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+/* Títulos de bloque: un trazo de ocre arrastrado con el dedo en lugar del filete */
+.ve-tema-rupestre .ve-titulo-bloque { border-bottom: none; padding-bottom: 6px; font-size: 19px;
+  background: linear-gradient(90deg, var(--ve-acento) 0, color-mix(in srgb, var(--ve-acento) 70%, transparent) 30%, transparent 85%) left bottom / 100% 3px no-repeat; }
+.ve-tema-rupestre .ve-subtitulo { font-family: var(--ve-fuente-rotulo); color: var(--ve-acento); letter-spacing: .04em; }
+.ve-tema-rupestre .ve-titulo-bloque .hint { font-family: var(--ve-fuente-texto); }
+/* La letra rugosa solo luce en grande: rótulos pequeños, cabeceras de tabla y etiquetas en Londrina */
+.ve-tema-rupestre .cab-datos label > span, .ve-tema-rupestre th, .ve-tema-rupestre .ve-etiqueta, .ve-tema-rupestre .ve-recurso-nombre abbr,
+.ve-tema-rupestre label > span:not(.hint), .ve-tema-rupestre .ve-item-nombre > span, .ve-tema-rupestre summary { font-family: var(--ve-fuente-rotulo); letter-spacing: .04em; }
+
+/* Barra lateral de basalto, con iconos en ocre claro; la pestaña activa es una lasca de arenisca */
+.ve-tema-rupestre .ve-nav { background: var(--ve-rup-basalto) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='240'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.05 .09' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>"); border-right: none; }
+.ve-tema-rupestre .ve-nav-item { color: #d9bc8c; font-family: var(--ve-fuente-rotulo); font-size: 11px; letter-spacing: .06em; }
+.ve-tema-rupestre .ve-nav-item:hover { color: #f3dcb2; }
+.ve-tema-rupestre .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-acento);
+  clip-path: polygon(0 6%, 92% 0, 100% 48%, 94% 100%, 4% 94%); }
+.ve-tema-rupestre .ve-nav-item.active::after { display: none; }
+
+/* Estadísticas en cantos rodados; cada uno con su forma */
+.ve-tema-rupestre .ve-stat { border: 2px solid var(--ve-tinta); background: color-mix(in srgb, var(--ve-papel) 75%, white 25%);
+  border-radius: 46% 54% 42% 58% / 58% 44% 56% 42%; padding: 5px 2px 4px; }
+.ve-tema-rupestre .ve-stat:nth-child(3n+2) { border-radius: 55% 45% 60% 40% / 45% 58% 42% 55%; }
+.ve-tema-rupestre .ve-stat:nth-child(3n) { border-radius: 40% 60% 48% 52% / 52% 40% 60% 48%; }
+.ve-tema-rupestre .ve-stat dt { font-family: var(--ve-fuente-rotulo); letter-spacing: .08em; }
+.ve-tema-rupestre .ve-stat-def { border-color: var(--ve-acento); border-width: 3px; }
+.ve-tema-rupestre .ve-atributo-nombre abbr { font-family: var(--ve-fuente-rotulo); font-size: 20px; color: var(--ve-acento); }
+
+/* Puntos de ocre puestos con la yema del dedo */
+.ve-tema-rupestre .ve-pip, .ve-tema-rupestre .ve-pips i { border: 1.5px solid color-mix(in srgb, var(--ve-tinta) 55%, transparent); border-radius: 48% 52% 55% 45% / 50% 46% 54% 50%; }
+.ve-tema-rupestre .ve-pip.lleno, .ve-tema-rupestre .ve-pips i.lleno { background: var(--ve-acento); border-color: var(--ve-acento); box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); }
+
+/* Botones y campos */
+.ve-tema-rupestre button { font-family: var(--ve-fuente-rotulo); letter-spacing: .05em; border-width: 2px; }
+.ve-tema-rupestre input, .ve-tema-rupestre select, .ve-tema-rupestre textarea { background: color-mix(in srgb, var(--ve-papel) 65%, white 35%); }
+.ve-tema-rupestre .ve-item-cuerpo { border-left: 3px solid var(--ve-acento-2); }
+
+/* ---------- Cabecera: una pared pintada ---------- */
+.cab-rupestre { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px !important; padding: 14px 18px 20px !important; align-items: center !important; overflow: hidden; }
+/* cenefa de zigzag pintada bajo la cabecera */
+.cab-rupestre::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 8px; opacity: .85;
+  background: linear-gradient(135deg, var(--ve-acento) 25%, transparent 25%) -5px 0 / 10px 8px repeat-x,
+              linear-gradient(225deg, var(--ve-acento) 25%, transparent 25%) -5px 0 / 10px 8px repeat-x; }
+/* mano en negativo, como las de las cuevas, detrás del retrato */
+.cab-rupestre .cab-r-retrato { position: relative; margin: 0; width: 104px; height: 112px; }
+.cab-rupestre .cab-r-retrato::before { content: ""; position: absolute; inset: -30px -46px -6px -18px; background: color-mix(in srgb, var(--ve-acento) 55%, transparent);
+  -webkit-mask: url("../../icons/ui/mano.svg") center / contain no-repeat; mask: url("../../icons/ui/mano.svg") center / contain no-repeat; transform: rotate(-14deg); }
+.cab-rupestre .cab-retrato { position: relative; width: 104px !important; height: 112px !important; border: none !important; background: var(--ve-papel-2);
+  clip-path: polygon(6% 3%, 95% 0, 100% 40%, 96% 97%, 40% 100%, 2% 94%, 0 35%); filter: sepia(.45) contrast(1.08) saturate(.9); }
+.cab-rupestre .cab-r-juego { margin: 0; display: flex; align-items: center; gap: 6px; font-family: var(--ve-fuente-rotulo); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ve-acento); }
+.cab-rupestre .cab-r-juego .ve-svg { width: 18px; height: 18px; }
+.cab-rupestre .cab-nombre { font-family: var(--ve-fuente-titulo); font-size: 34px; line-height: 1.05; text-transform: uppercase; letter-spacing: .02em; }
+.cab-rupestre .cab-alias { margin: 0; font-style: italic; color: var(--ve-tinta-suave); }
+.cab-rupestre .cab-r-piedras { display: grid; grid-template-columns: repeat(2, auto); gap: 6px 8px; }
+.cab-rupestre .cab-r-piedra { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 74px; padding: 5px 8px 6px;
+  background: color-mix(in srgb, var(--ve-papel) 72%, white 28%); border: 2px solid var(--ve-tinta); border-radius: 50% 46% 54% 44% / 56% 50% 48% 52%; }
+.cab-rupestre .cab-r-piedra:nth-child(2) { border-radius: 44% 56% 46% 54% / 50% 58% 42% 50%; }
+.cab-rupestre .cab-r-piedra:nth-child(3) { border-radius: 56% 44% 50% 50% / 46% 52% 48% 54%; border-color: var(--ve-acento); }
+.cab-rupestre .cab-r-piedra > span { font-family: var(--ve-fuente-rotulo); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ve-tinta-suave); }
+.cab-rupestre .cab-r-piedra input { width: 38px; height: 24px; padding: 0; border: none; background: transparent; text-align: center; font-family: var(--ve-fuente-num); font-size: 21px; }
+.cab-rupestre .cab-r-piedra input:focus { outline: 2px solid var(--ve-acento); outline-offset: 1px; }
+.cab-rupestre .cab-r-piedra b { font-family: var(--ve-fuente-num); font-size: 21px; font-weight: normal; line-height: 24px; }
+.cab-rupestre .cab-r-vida { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 0; }
+.cab-rupestre .cab-r-vida > span { width: 100%; text-align: center; }
+.cab-rupestre .cab-r-vida i { font-style: normal; color: var(--ve-tinta-suave); }
+/* muescas del nivel: una raya por nivel, en grupos de cinco */
+.cab-rupestre .cab-r-marcas { display: block; height: 9px; width: calc(min(var(--n, 1), 10) * 5px); margin-top: 1px;
+  background: repeating-linear-gradient(90deg, var(--ve-acento) 0 2px, transparent 2px 5px); }
+
+/* En hojas estrechas las piedras bajan a una fila bajo el nombre */
+.ve-cabecera:has(> .cab-rupestre), .ve-cabecera:has(> * > .cab-rupestre) { container-type: inline-size; }
+.cab-rupestre .cab-nombre { font-size: clamp(22px, 4.6cqi, 34px); }
+@container (max-width: 660px) {
+  .cab-rupestre { grid-template-columns: auto minmax(0, 1fr); row-gap: 10px !important; }
+  .cab-rupestre .cab-r-piedras { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cab-rupestre .cab-r-retrato, .cab-rupestre .cab-retrato { width: 84px !important; height: 92px !important; }
+}
+
+/* ---------- Tarjetas de chat: lajas de piedra ---------- */
+.ve-tarjeta.ve-tema-rupestre { border: 2px solid var(--ve-tinta); border-radius: 6px 12px 5px 14px / 10px 6px 12px 6px; }
+.ve-tarjeta.ve-tema-rupestre .ve-tarjeta-cabecera { border-bottom: none; padding-bottom: 10px;
+  background: linear-gradient(135deg, var(--ve-acento) 25%, transparent 25%) -4px 100% / 8px 6px repeat-x,
+              linear-gradient(225deg, var(--ve-acento) 25%, transparent 25%) -4px 100% / 8px 6px repeat-x; }
+.ve-tarjeta.ve-tema-rupestre .ve-tarjeta-cabecera h3 { font-size: 18px; }
+.ve-tarjeta.ve-tema-rupestre .ve-natural { clip-path: polygon(8% 12%, 62% 0, 100% 30%, 92% 88%, 40% 100%, 0 70%); border: none; background: color-mix(in srgb, var(--ve-tinta) 14%, transparent); }
+.ve-tarjeta.ve-tema-rupestre button { font-family: var(--ve-fuente-rotulo); }

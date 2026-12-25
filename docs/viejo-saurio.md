@@ -19,7 +19,7 @@ Los iconos (`icons/saurio/`) y el emblema viajan con el sistema, así que hace f
 
 ## Qué trae
 
-- **Aspecto**: tema Oeste reteñido a ocre, carbón y rojo óxido, tipos de losa, sin redondeos; la cabecera es una pintura rupestre («Pintado en la roca») y la experiencia se llama *Hazañas*.
+- **Aspecto**: tema propio, **Pintura rupestre**: pared de arenisca, ocre rojo y carbón; cabecera con el nombre del juego, mano en negativo tras el retrato, muescas de nivel y estadísticas en cantos rodados; barra lateral de basalto con iconos propios en cada pestaña y tarjetas de chat como lajas de piedra. La experiencia se llama *Hazañas*.
 - **Personajes**: 3 linajes (Gente de hueso ancho, de paso largo y del árbol) y 5 sendas: **Bruto** (d10), **Cazadora** (d8), **Batidor** (d6), **Hablahumos** (d6, ritos) y **Amigo de bestias** (d8, con una bestia compañera que crece con él).
 - **Recursos**: *Furia* (ventaja en ataques, FUE o miedo; 1 + nivel/3 por descanso) y *Aliento* para los ritos del humo.
 - **Habilidades** propias: Alerta, Gesto y grito, Tallar y atar, Memoria de la tribu, Sigilo y Supervivencia. Casi no hay palabras: se habla con gestos y gritos.

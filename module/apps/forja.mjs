@@ -5,6 +5,7 @@ import { TEMAS } from "../config/temas.mjs";
 import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../config/validar.mjs";
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
 import { pintarVistaPrevia } from "./forja-vista.mjs";
+import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 export { contraste } from "./forja-vista.mjs";
 import {
   guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, importarArchivo,
@@ -14,9 +15,10 @@ import {
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
 /** Fuentes incluidas en el sistema (styles/fonts.css). */
-export const FUENTES = ["Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bodoni Moda", "Bungee", "Chakra Petch", "Cinzel", "Comic Neue",
-  "Cormorant Garamond", "Courier Prime", "Crimson Pro", "EB Garamond", "IBM Plex Mono", "IM Fell DW Pica", "IM Fell English", "Jura", "Libre Franklin",
-  "Old Standard TT", "Oswald", "Pirata One", "Poiret One", "Rye", "Saira Stencil One", "Shippori Mincho", "Special Elite", "VT323"];
+export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Audiowide", "Bangers", "Barlow Condensed", "Bodoni Moda", "Bungee", "Caveat Brush", "Chakra Petch",
+  "Cinzel", "Comic Neue", "Cormorant Garamond", "Courier Prime", "Creepster", "Crimson Pro", "EB Garamond", "Fredericka the Great", "IBM Plex Mono", "IM Fell DW Pica",
+  "IM Fell English", "Jura", "Libre Franklin", "Londrina Solid", "Lora", "MedievalSharp", "Old Standard TT", "Oswald", "Permanent Marker", "Pirata One", "Poiret One",
+  "Rubik Dirt", "Rye", "Saira Stencil One", "Shippori Mincho", "Space Grotesk", "Special Elite", "Uncial Antiqua", "VT323"];
 
 /** Secciones del editor, en el orden de la barra lateral. */
 const SECCIONES = [
@@ -130,7 +132,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       deshacer: ForjaAmbientaciones.#deshacer, rehacer: ForjaAmbientaciones.#rehacer, bajarFila: ForjaAmbientaciones.#bajarFila, duplicarFila: ForjaAmbientaciones.#duplicarFila,
       revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
       copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
-      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion
+      vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana
     }
   };
 
@@ -252,7 +254,8 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       baseNombre: sel.base ? obtener(sel.base).nombre : "",
       emblema: emblema(d),
       temas: sel2(TEMAS, d.tema),
-      fuentes: ["titulo", "texto", "numeros"].map(k => ({ k, label: { titulo: "Títulos", texto: "Texto", numeros: "Números" }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
+      ...this._contextoDiseno(d),
+      fuentes: ["titulo", "rotulos", "texto", "numeros"].map(k => ({ k, label: { titulo: "Títulos", rotulos: "Rótulos y botones", texto: "Texto", numeros: "Números" }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
       colores: [["papel", "Papel", "#efe6d2"], ["tinta", "Tinta", "#1d1a16"], ["tintaSuave", "Tinta suave", "#6b5f50"], ["acento", "Acento", "#a5281b"], ["acento2", "Acento 2", "#6b5a3a"], ["linea", "Líneas", "#3a3329"]]
         .map(([k, label, def]) => ({ k, label, valor: d.colores?.[k] || "", muestra: d.colores?.[k] || def })),
       terminos: TERMINOS.map(([k, label, ph]) => ({ k, label, ph, valor: d.terminos?.[k] ?? "" })),
@@ -293,7 +296,11 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     });
     el.addEventListener("change", (ev) => {
       if (ev.target.matches(".ve-forja-buscar") || ev.target.matches("[name=json]") || ev.target.matches("[name=copiarRecursoDe], [name=copiarDe]")) return;
-      if (ev.target.closest(".ve-forja-campos")) { this._sincronizar({ vista: true, validar: true }); this._registrar(); }
+      if (ev.target.closest(".ve-forja-campos")) {
+        this._sincronizar({ vista: true, validar: true }); this._registrar();
+        // La muestra de cabecera es la plantilla real: cambiar de tema o de diseño exige volver a pintarla
+        if (["tema", "aspecto.cabecera"].includes(ev.target.name) || ev.target.name?.startsWith("aspecto.iconos.") || ev.target.name?.startsWith("terminos.rotulo")) this.render();
+      }
     });
     el.addEventListener("keydown", (ev) => {
       if (!(ev.ctrlKey || ev.metaKey)) return;
@@ -325,7 +332,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const form = this.element;
     const FDE = foundry.applications?.ux?.FormDataExtended ?? globalThis.FormDataExtended;
     const datos = foundry.utils.expandObject(new FDE(form).object);
-    delete datos.json; delete datos.filtro;
+    delete datos.json; delete datos.filtro; delete datos.name; delete datos.system;  // name y system: campos de la muestra de cabecera
     const d = this.borrador;
     const s = this.seccion;
     const fijar = (ruta, v) => foundry.utils.setProperty(d, ruta, v);
@@ -348,7 +355,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       const fu = {};
       for (const [k, v] of Object.entries(datos.fuentes ?? {})) if (v) fu[k] = v;
       d.fuentes = Object.keys(fu).length ? fu : null;
-      d.aspecto = { radio: num(datos.aspecto?.radio), sinTextura: !!datos.aspecto?.sinTextura, mayusculas: datos.aspecto?.mayusculas === "si" ? true : datos.aspecto?.mayusculas === "no" ? false : null };
+      const as = datos.aspecto ?? {};
+      const iconos = Object.fromEntries(Object.entries(as.iconos ?? {}).map(([k, v]) => [k, String(v ?? "").trim()]).filter(([, v]) => v));
+      d.aspecto = {
+        radio: num(as.radio), mayusculas: as.mayusculas === "si" ? true : as.mayusculas === "no" ? false : null,
+        cabecera: as.cabecera || null, textura: as.textura || null, marco: as.marco || null, nav: as.nav || null,
+        titulos: as.titulos || null, ornamento: as.ornamento || null, filtro: as.filtro || null,
+        iconos: Object.keys(iconos).length ? iconos : null
+      };
     }
     if (s === "terminos") d.terminos = { ...(d.terminos ?? {}), ...datos.terminos };
     if (s === "atributos") {
@@ -749,6 +763,43 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       }
     });
     fp.render(true);
+  }
+
+  static async #elegirIconoPestana(event, target) {
+    const id = target.dataset.id;
+    const FP = foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    new FP({
+      type: "image", current: this.borrador.aspecto?.iconos?.[id] || `systems/${SYSTEM_ID}/icons/ui/`,
+      callback: (ruta) => {
+        const inp = this.element.querySelector(`[name="aspecto.iconos.${id}"]`);
+        if (!inp) return;
+        inp.value = ruta;
+        this._sincronizar({ vista: true, validar: true }); this._registrar(); this.render();
+      }
+    }).render(true);
+  }
+
+  /** Opciones de la parte «Diseño» del aspecto y la muestra de cabecera con la plantilla real. */
+  _contextoDiseno(d) {
+    const s = d.aspecto ?? {};
+    const opc = (o, v) => Object.entries(o).map(([value, label]) => ({ value, label: typeof label === "string" ? label : label.label, sel: value === (v ?? "") }));
+    const principal = (d.ejes ?? []).find(e => e.principal) ?? d.ejes?.[0];
+    return {
+      cabeceras: [{ value: "", label: `La del tema (${TEMAS[d.tema] ?? d.tema})`, sel: !s.cabecera }, ...Object.entries(TEMAS).map(([value, label]) => ({ value, label, sel: value === s.cabecera }))],
+      texturas: opc(TEXTURAS, s.sinTextura ? "ninguna" : s.textura),
+      marcos: opc(MARCOS, s.marco), navs: opc(NAVS, s.nav), alineaciones: opc(ALINEACIONES, s.titulos), filtros: opc(FILTROS, s.filtro),
+      ornamentos: ORNAMENTOS.map(o => ({ value: o, label: o === "" ? "El del tema" : o === "ninguno" ? "Sin ornamento" : o, sel: o === (s.ornamento ?? "") })),
+      iconosPestana: PESTANAS_ICONO.map(([id, label, def]) => {
+        const porDefecto = `${RUTA}/icons/ui/${def}.svg`;
+        return { id, label, porDefecto, valor: s.iconos?.[id] ?? "", actual: iconoPestana(d, id, porDefecto) };
+      }),
+      parcialMuestra: `ve-cab-${cabeceraDe(d)}`,
+      muestraCabecera: {
+        actor: { img: "icons/svg/mystery-man.svg", name: "Ugga Paso Largo" },
+        system: { pv: { valor: 9, max: 14 }, nivel: 3, def: 13, px: 120, bio: { apodo: "la Sombra" }, cordura: { valor: 11, max: 14 }, pod: { valor: 2, max: 3 } },
+        t: d.terminos ?? {}, amb: d, emblema: emblema(d), principal: { name: principal?.label ?? "Clase" }, ejes: []
+      }
+    };
   }
 
   static async #importar() {

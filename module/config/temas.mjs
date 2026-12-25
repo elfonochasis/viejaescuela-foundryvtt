@@ -19,5 +19,6 @@ export const TEMAS = {
   mascara: "Cómic de superhéroes",
   estrella: "Ópera espacial setentera",
   mitos: "Expediente de investigación",
+  rupestre: "Pintura rupestre (prehistoria)",
   // ↑ temas nuevos encima de esta línea
 };

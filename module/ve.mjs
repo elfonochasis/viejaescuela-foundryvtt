@@ -6,7 +6,7 @@ import { SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.
 import { registrarAjustes, ajuste } from "./config/settings.mjs";
 import { activa, obtener, todas, deActor, invalidarCache, cadenaActiva, ambientacionDePack } from "./config/registry.mjs";
 import { SelectorAmbientacion, ambientacionElegida } from "./apps/selector.mjs";
-import { variablesAspecto } from "./config/aspecto.mjs";
+import { variablesAspecto, reglasAspecto } from "./config/aspecto.mjs";
 import { ESTADOS, ORDEN_AMBIENTACIONES } from "./config/ambientaciones.mjs";
 import { PersonajeData, PnjData, VehiculoData, GrupoData } from "./data/actor.mjs";
 import { ClaseData, TalentoData, PoderData, ArmaData, ArmaduraData, EquipoData, ImplanteData, RasgoData } from "./data/item.mjs";
@@ -174,6 +174,7 @@ function aplicarTema() {
     if (a.integrada !== false && !a.externa) continue;
     const v = variablesAspecto(a);
     if (v.length) reglas.push(`.ve-amb-${a.id}, .ve-amb-${a.id} .ve-tarjeta, body[data-ve-amb="${a.id}"].ve-ui, body[data-ve-amb="${a.id}"] .ve-tarjeta{${v.join(";")}}`);
+    reglas.push(reglasAspecto(a, { hoja: `.ve-amb-${a.id}.vieja-escuela`, chat: `body[data-ve-amb="${a.id}"] .ve-tarjeta` }));
   }
   let st = document.getElementById("ve-colores-personalizados");
   if (!st) { st = document.createElement("style"); st.id = "ve-colores-personalizados"; document.head.append(st); }
