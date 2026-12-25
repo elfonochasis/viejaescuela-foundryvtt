@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, maxDado, firmar, escapar, normalizar } from "../helpers.mjs";
+import { RUTA, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, escapar, normalizar } from "../helpers.mjs";
 import { deActor, idActiva } from "../config/registry.mjs";
 import { ajuste } from "../config/settings.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";

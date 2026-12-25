@@ -18,7 +18,7 @@
 .ve-tema-cosmo .ve-nav-item.active::after { display: none; }
 .ve-tema-cosmo .ve-stat { border-color: var(--ve-tinta); position: relative; }
 .ve-tema-cosmo .ve-stat::before { content: ""; position: absolute; left: -1px; top: -1px; width: 6px; height: 6px; border-left: 2px solid var(--ve-acento-2); border-top: 2px solid var(--ve-acento-2); }
-.ve-tema-cosmo .ve-carta { background: rgba(255,176,0,.04); border: 1px solid rgba(255,176,0,.35); }
+.ve-tema-cosmo .ve-item-cuerpo { background: rgba(255,176,0,.04); border: 1px solid rgba(255,176,0,.35); }
 .ve-tema-cosmo button { color: var(--ve-tinta); border-color: var(--ve-tinta); font-weight: 600; }
 .ve-tema-cosmo button:hover { background: var(--ve-tinta); color: #120e05; text-shadow: none; }
 .ve-tema-cosmo .ve-pip, .ve-tema-cosmo .ve-pips i { border-radius: 0; height: 10px; border-color: var(--ve-tinta); }

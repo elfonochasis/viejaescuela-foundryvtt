@@ -130,7 +130,7 @@
   color: var(--ve-tinta); background: transparent; border: 1px solid var(--ve-tinta); border-radius: var(--ve-radio);
   padding: 3px 10px; min-height: 28px; line-height: 1.1; box-shadow: none; cursor: pointer; width: auto;
 }
-.vieja-escuela button:hover, .ve-tarjeta button:hover, .ve-dialogo button:hover { background: var(--ve-tinta); color: var(--ve-papel); box-shadow: none; }
+.vieja-escuela button:hover:not(:disabled), .ve-tarjeta button:hover:not(:disabled), .ve-dialogo button:hover:not(:disabled) { background: var(--ve-tinta); color: var(--ve-papel); box-shadow: none; }
 .vieja-escuela button.ve-destacado { background: var(--ve-acento); border-color: var(--ve-acento); color: var(--ve-papel); }
 .ve-botonera { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .ve-botonera.vertical { flex-direction: column; }
@@ -189,22 +189,11 @@
 .ve-dado-guardado { display: inline-block; min-width: 26px; text-align: center; border: 1px solid var(--ve-tinta); margin: 0 3px; font-family: var(--ve-fuente-num); }
 
 /* ---------- Cartas (talentos, poderes, implantes) ---------- */
-.ve-cartas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-.ve-carta { border: 1px solid var(--ve-linea); padding: 8px 10px; border-radius: var(--ve-radio); background: color-mix(in srgb, var(--ve-papel) 88%, white 12%); }
-.ve-carta header { display: flex; align-items: center; gap: 8px; }
-.ve-carta header img { width: 30px; height: 30px; border: none; border-radius: var(--ve-radio); }
-.ve-carta h4 { margin: 0; flex: 1; font-family: var(--ve-fuente-titulo); font-size: 15px; font-weight: normal; }
-.ve-carta h4 a { cursor: pointer; }
-.ve-carta-texto { font-size: 13px; line-height: 1.35; margin-top: 4px; }
-.ve-carta-texto p { margin: 0 0 4px; }
-.ve-carta footer { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.ve-carta.averiado { opacity: 0.6; border-style: dashed; }
 .ve-usos { display: inline-flex; gap: 3px; cursor: pointer; }
 .ve-usos i { width: 10px; height: 10px; border: 1.5px solid var(--ve-acento); transform: rotate(45deg); }
 .ve-usos i.lleno { background: var(--ve-acento); }
 .ve-etiqueta { font-size: 11px; padding: 0 6px; border: 1px solid var(--ve-linea); border-radius: 20px; color: var(--ve-tinta-suave); white-space: nowrap; }
 .ve-controles { display: inline-flex; gap: 8px; font-size: 12px; color: var(--ve-tinta-suave); opacity: 0.5; }
-.ve-carta:hover .ve-controles, .ve-fila:hover .ve-controles { opacity: 1; }
 .ve-vacio { font-style: italic; color: var(--ve-tinta-suave); padding: 8px 0; list-style: none; }
 
 /* ---------- Filas (equipo, efectos) ---------- */
@@ -565,8 +554,8 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-item-cabecera .ve-celda-extra { flex: 0 1 auto; max-width: 34%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ve-item .ve-controles { flex: none; }
 .ve-item:hover .ve-controles, .ve-item.abierto .ve-controles, .ve-item:focus-within .ve-controles { opacity: 1; }
-.ve-item-cuerpo { display: none; margin: 0 2px 8px 38px; padding: 6px 10px 6px 12px; border-left: 2px solid var(--ve-acento);
-  background: color-mix(in srgb, var(--ve-papel) 86%, var(--ve-tinta) 4%); font-size: 13px; line-height: 1.4; }
+.ve-item-cuerpo { display: none; position: relative; margin: 0 2px 8px 38px; padding: 7px 11px; border: 1px solid var(--ve-linea-suave); border-radius: var(--ve-radio);
+  background: color-mix(in srgb, var(--ve-papel) 90%, var(--ve-tinta) 4%); font-size: 13px; line-height: 1.4; }
 .ve-item.abierto .ve-item-cuerpo { display: block; animation: ve-desplegar .14s ease-out; }
 .ve-item-texto > :first-child { margin-top: 0; }
 .ve-item-texto > :last-child { margin-bottom: 0; }
@@ -768,7 +757,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 
 /* ---------- Forja: diseño (muestra de cabecera, iconos de pestañas, vista previa con barra) ---------- */
 .ve-forja-muestra-cabecera { margin: 10px 0 4px; border: 1px solid var(--ve-linea); border-radius: 6px; overflow: hidden; background-color: var(--ve-papel); background-image: var(--ve-textura); color: var(--ve-tinta); }
-.ve-forja-muestra-cabecera .ve-cabecera { width: 740px; zoom: .6; border-bottom: none; }
+.ve-forja-muestra-cabecera .ve-cabecera { width: 740px; zoom: .58; border-bottom: none; }
 .ve-forja-iconos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .ve-forja-icono-pestana { display: grid !important; grid-template-columns: 22px 110px minmax(0, 1fr); align-items: center; gap: 10px; }
 .ve-forja-icono-pestana .ve-svg { width: 22px; height: 22px; color: var(--ve-tinta); }
@@ -779,3 +768,46 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-vista-nav .ve-nav-item { padding: 8px 0; }
 .ve-forja-vista-nav .ve-nav-item .ve-svg { width: 18px; height: 18px; }
 .ve-forja-vista .ve-titulo-bloque { font-size: 14px; margin-bottom: 6px; }
+
+/* =====================================================================
+   Pulido común: foco, estados, pulsación, táctil y cifras
+   ===================================================================== */
+/* Foco de teclado visible en todos los temas, con el acento del juego */
+.vieja-escuela :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.ve-tarjeta :is(a, button):focus-visible, .ve-dialogo :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ve-acento); outline-offset: 2px; box-shadow: none;
+}
+.ve-forja-busqueda:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ve-acento) 70%, transparent); }
+.ve-forja-lista li[data-id]:focus-visible { box-shadow: inset 0 0 0 2px var(--ve-acento); }
+.ve-selector-juego:focus-visible { outline: 2px solid #ece6d8 !important; outline-offset: 3px; }
+/* Desactivado: no reacciona ni lo aparenta */
+.vieja-escuela button:disabled, .ve-tarjeta button:disabled, .ve-dialogo button:disabled { opacity: .45; cursor: not-allowed; }
+/* Pulsación breve en botones (no en enlaces ni filas, que se usan sin parar) */
+.vieja-escuela button, .ve-tarjeta button, .ve-dialogo button { transition: background-color .12s, color .12s, border-color .12s, transform .08s ease-out; }
+.vieja-escuela button:active:not(:disabled), .ve-tarjeta button:active:not(:disabled), .ve-dialogo button:active:not(:disabled) { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .vieja-escuela button:active:not(:disabled), .ve-tarjeta button:active:not(:disabled), .ve-dialogo button:active:not(:disabled) { transform: none; }
+}
+/* En pantallas táctiles no hay «pasar por encima»: los controles de fila siempre a la vista */
+@media (hover: none) {
+  .ve-controles, .ve-item .ve-controles, .ve-fila .ve-controles { opacity: 1; }
+  .ve-item-img i { opacity: 0; }
+}
+/* Iconos pequeños con zona de pulsación mayor sin mover el diseño */
+.ve-controles a, .ve-acciones-titulo a, .ve-menos, .ve-mas, .ve-forja-fila-acciones a { position: relative; }
+.ve-controles a::after, .ve-acciones-titulo a::after, .ve-menos::after, .ve-mas::after, .ve-forja-fila-acciones a::after { content: ""; position: absolute; inset: -6px -4px; }
+/* Cifras que cambian sin que bailen sus vecinas */
+.vieja-escuela :is(input[type=number], .ve-num, .ve-stat dd, .ve-atributo, .ve-cantidad b, .ve-celda, .ve-barra b, .ve-dado-uso, .ve-forja-mapa, .ve-forja-contraste b),
+.ve-tarjeta :is(.ve-total, .ve-natural, .ve-tirada) { font-variant-numeric: tabular-nums; }
+/* Controles nativos y selección con el color del juego */
+.vieja-escuela, .ve-tarjeta, .ve-dialogo { accent-color: var(--ve-acento); }
+.vieja-escuela ::selection, .ve-tarjeta ::selection { background: color-mix(in srgb, var(--ve-acento) 32%, transparent); color: inherit; }
+.vieja-escuela .ve-contenido { scrollbar-color: color-mix(in srgb, var(--ve-tinta) 30%, transparent) transparent; scrollbar-width: thin; }
+/* Iconos de control (antes, glifos ×, + y −) */
+.ve-menos, .ve-mas { display: inline-grid; place-items: center; min-width: 16px; cursor: pointer; color: var(--ve-tinta-suave); font-size: 11px; }
+.ve-menos:hover, .ve-mas:hover { color: var(--ve-acento); }
+.ve-cantidad a i { font-size: 9px; }
+.vieja-escuela :is(input, select, textarea):focus-visible, .ve-dialogo :is(input, select):focus-visible { outline-offset: -1px; }
+.ve-forja-menu-lista { transform-origin: top right; animation: ve-menu .12s ease-out; }
+@keyframes ve-menu { from { opacity: 0; transform: scale(.97) translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .ve-forja-menu-lista { animation: none; } }

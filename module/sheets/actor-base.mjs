@@ -1,8 +1,7 @@
-import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, firmar, icono, aRomano, normalizar } from "../helpers.mjs";
+import { firmar, icono, aRomano, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 import { emblema } from "../apps/selector.mjs";
-import { leerEvento } from "../dice/motor.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;

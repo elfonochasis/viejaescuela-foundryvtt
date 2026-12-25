@@ -18,8 +18,7 @@
 .ve-tema-peplum .ve-nav-item.active { background: var(--ve-acento); color: #f7e7c4; }
 .ve-tema-peplum .ve-nav-item.active::after { background: var(--ve-acento-2); }
 .ve-tema-peplum .ve-stat { border: none; border-left: 1px solid var(--ve-acento-2); border-right: 1px solid var(--ve-acento-2); }
-.ve-tema-peplum .ve-carta { background: rgba(255,255,255,.5); border: 1px solid var(--ve-acento-2); }
-.ve-tema-peplum .ve-carta h4 { font-weight: 600; }
+.ve-tema-peplum .ve-item-cuerpo { background: rgba(255,255,255,.5); border: 1px solid var(--ve-acento-2); }
 .cab-peplum { padding: 14px 18px !important; gap: 18px !important; }
 .cab-peplum .cab-laurel { position: relative; width: 112px; height: 112px; flex: none; display: grid; place-items: center; }
 .cab-peplum .cab-laurel::before { content: ""; position: absolute; inset: -4px; background: var(--ve-acento-2); -webkit-mask: url("../../icons/ui/laurels.svg") center / contain no-repeat; mask: url("../../icons/ui/laurels.svg") center / contain no-repeat; }

@@ -58,11 +58,6 @@ export function degradarDado(dado) {
   if (i <= 0) return "";
   return CADENA_DADOS[i - 1];
 }
-export function subirDado(dado, pasos = 1) {
-  const i = CADENA_DADOS.indexOf(String(dado).toLowerCase());
-  if (i < 0) return dado;
-  return CADENA_DADOS[Math.min(i + pasos, 4)];
-}
 export function mayorDado(a, b) {
   return maxDado(a) >= maxDado(b) ? a : b;
 }
@@ -91,15 +86,6 @@ export function icono(nombre) {
 /** Normaliza texto para comparaciones (sin tildes, minúsculas). */
 export function normalizar(s) {
   return String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-}
-
-export function notificar(msg, tipo = "info") {
-  ui.notifications?.[tipo]?.(msg);
-}
-
-/** Primer token controlado o del actor. */
-export function tokenDe(actor) {
-  return actor?.getActiveTokens?.()[0] ?? null;
 }
 
 export function registrarHelpersHandlebars() {

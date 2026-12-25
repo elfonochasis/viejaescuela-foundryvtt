@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, escapar, normalizar } from "../helpers.mjs";
+import { SYSTEM_ID, escapar, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { tirarPrueba } from "./motor.mjs";
 

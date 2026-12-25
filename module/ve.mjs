@@ -7,7 +7,7 @@ import { registrarAjustes, ajuste } from "./config/settings.mjs";
 import { activa, obtener, todas, deActor, invalidarCache, cadenaActiva, ambientacionDePack } from "./config/registry.mjs";
 import { SelectorAmbientacion, ambientacionElegida } from "./apps/selector.mjs";
 import { variablesAspecto, reglasAspecto } from "./config/aspecto.mjs";
-import { ESTADOS, ORDEN_AMBIENTACIONES } from "./config/ambientaciones.mjs";
+import { ESTADOS } from "./config/ambientaciones.mjs";
 import { PersonajeData, PnjData, VehiculoData, GrupoData } from "./data/actor.mjs";
 import { ClaseData, TalentoData, PoderData, ArmaData, ArmaduraData, EquipoData, ImplanteData, RasgoData } from "./data/item.mjs";
 import { VEActor } from "./documents/actor.mjs";

@@ -14,7 +14,7 @@
 .ve-tema-arrr .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-acento); }
 .ve-tema-arrr .ve-nav-item.active::after { display: none; }
 .ve-tema-arrr .ve-stat { border: 1px solid var(--ve-tinta); border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px; }
-.ve-tema-arrr .ve-carta { background: rgba(255,250,235,.4); border: 1px solid var(--ve-acento-2); }
+.ve-tema-arrr .ve-item-cuerpo { background: rgba(255,250,235,.4); border: 1px solid var(--ve-acento-2); }
 .ve-tema-arrr .ve-pip, .ve-tema-arrr .ve-pips i { border-color: var(--ve-acento-2); }
 .ve-tema-arrr .ve-pip.lleno, .ve-tema-arrr .ve-pips i.lleno { background: radial-gradient(circle at 35% 35%, #f4d77a, #a07a2c 70%); border-color: #7b5c1d; }
 .cab-arrr { padding: 14px 18px !important; overflow: hidden; }

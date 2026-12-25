@@ -1,4 +1,4 @@
-import { SYSTEM_ID, escapar } from "./helpers.mjs";
+import { SYSTEM_ID } from "./helpers.mjs";
 import { deActor } from "./config/registry.mjs";
 import { lanzarMoneda, repetirDesdeMensaje, tirarSimple } from "./dice/motor.mjs";
 

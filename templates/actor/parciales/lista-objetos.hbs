@@ -32,7 +32,7 @@
         {{/if}}
         {{#if ../equipo}}
           {{#if system.dadoUso}}<span class="ve-dado-uso" data-tooltip="Dado de uso">{{system.dadoUso}}</span>{{/if}}
-          <span class="ve-cantidad" data-tooltip="Clic: −1 · Mayús+clic: +1"><a data-action="cantidad" data-paso="-1">−</a><b>{{system.cantidad}}</b><a data-action="cantidad" data-paso="1">+</a></span>
+          <span class="ve-cantidad" data-tooltip="Clic: −1 · Mayús+clic: +1"><a data-action="cantidad" data-paso="-1" aria-label="Uno menos"><i class="fa-solid fa-minus" aria-hidden="true"></i></a><b>{{system.cantidad}}</b><a data-action="cantidad" data-paso="1" aria-label="Uno más"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></span>
         {{/if}}
         {{#if ../implantes}}
           <label class="ve-interruptor ve-interruptor-alerta" data-tooltip="Averiado: pierde sus beneficios"><input type="checkbox" {{#if system.averiado}}checked{{/if}} data-action="toggleItem" data-campo="system.averiado"><i></i></label>
