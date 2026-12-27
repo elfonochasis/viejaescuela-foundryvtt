@@ -234,7 +234,7 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
   - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (46 familias incluidas), bordes y mayúsculas.
-  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciocho diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **grabado** (siete ornamentos de imprenta del siglo XIX en dominio público, desde un rosetón hasta un friso de palmetas, que adornan los títulos y las tarjetas de chat), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
+  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciocho diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **grabado** (ornamentos de imprenta del siglo XIX en dominio público, un galeón de carta náutica o una mira telescópica, que adornan los títulos y las tarjetas de chat), **trama de cabecera** (olas seigaiha, circuito impreso, muro de ladrillo, curvas de nivel o panal hexagonal, muy tenue tras el nombre), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
   - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
@@ -344,7 +344,7 @@ GAME_ICONS=/ruta/a/icons python3 tools/generador/gen.py
 cd tools && npm run packs
 ```
 
-- **Grabados**: `icons/grabados/` guarda ornamentos de imprenta del siglo XIX (cartela, volutas, florones, rosetón, palmetas, cresta modernista) que los temas usan como máscaras CSS teñidas con su paleta: la cartela dorada del retrato de Viejo Misterio, las volutas del «Se busca» del Oeste o los florones que cuelgan de las tarjetas de chat. Proceden de [vintageart](https://github.com/WelshPixie/vintageart) (CC0), extraídos de revistas y publicaciones antiguas; ninguno está generado por IA. `tools/grabados.mjs` los vuelve a vectorizar a tamaño de pantalla para que pesen poco (`VINTAGEART=/ruta/al/clon node tools/grabados.mjs`), y `module/config/aspecto.mjs` (`GRABADOS`) los ofrece en la Forja.
+- **Grabados y tramas**: `icons/grabados/` y `icons/tramas/` guardan el material gráfico que los temas usan como máscaras CSS teñidas con su paleta. Ninguna pieza está generada por IA. Los ornamentos de imprenta del siglo XIX vienen de [vintageart](https://github.com/WelshPixie/vintageart) (CC0): la cartela del retrato de Viejo Misterio, las volutas del «Se busca», los florones del chat o el remate del filete de Vieja Escuela. El galeón de ¡Arrr! y la mira de Viejo Comando son de [Kenney](https://kenney.nl) (CC0). Las tramas tenues de las cabeceras de Japón Feudal, Cyberpunk, Vieja Ciudad, Zombies y Cosmophobia son [Hero Patterns](https://heropatterns.com), de Steve Schoger (CC BY 4.0). `tools/grabados.mjs` lo regenera todo a tamaño de pantalla (`VINTAGEART=… KENNEY=… HERO_PATTERNS=… node tools/grabados.mjs`), y `module/config/aspecto.mjs` (`GRABADOS`, `TRAMAS`) lo ofrece en la Forja.
 - **Recarga en caliente**: el manifiesto activa `hotReload` para CSS, plantillas y traducciones.
 
 ## Publicación automática
@@ -384,6 +384,7 @@ tools/equilibrio_*.py  calibración y comprobación de la calculadora de criatur
 - Código: MIT ([LICENSE](LICENSE)).
 - Contenido de juego: Open Game License 1.0a ([LICENSE-OGL.md](LICENSE-OGL.md)) y las licencias que indica cada juego.
 - Iconos de [game-icons.net](https://game-icons.net) (CC BY 3.0) y tipografías con licencia OFL.
-- Grabados de época de [vintageart](https://github.com/WelshPixie/vintageart) (CC0 1.0), detallados en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
+- Grabados de [vintageart](https://github.com/WelshPixie/vintageart) y de [Kenney](https://kenney.nl) (CC0 1.0), detallados en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
+- Tramas de [Hero Patterns](https://heropatterns.com), de Steve Schoger (CC BY 4.0), detalladas en [icons/tramas/CREDITOS.md](icons/tramas/CREDITOS.md).
 
 Autores de los juegos, de los suplementos, de los iconos y de las fuentes en [CREDITS.md](CREDITS.md). Los manuales de cada juego son la referencia completa: si te gusta alguno, apoya a sus autores.

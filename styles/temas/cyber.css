@@ -44,3 +44,8 @@
 .ve-tarjeta.ve-tema-cyber.es-pifia .ve-veredicto { animation: ve-glitch .6s steps(2) 3; }
 @keyframes ve-glitch { 0% { transform: translate(2px,-1px); text-shadow: -2px 0 var(--ve-acento-2); } 50% { transform: translate(-2px,1px); text-shadow: 2px 0 var(--ve-acento); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cab-cyber .cab-scan, .ve-tarjeta.ve-tema-cyber.es-pifia .ve-veredicto { animation: none; } }
+
+/* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
+.cab-cyber { isolation: isolate; }
+.cab-cyber::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-acento); opacity: .16;
+  -webkit-mask: url("../../icons/tramas/circuito.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/circuito.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); mask-composite: intersect; }

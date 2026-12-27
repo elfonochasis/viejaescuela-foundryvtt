@@ -113,3 +113,8 @@
 .ve-tarjeta.ve-tema-comando.es-pifia .ve-veredicto { animation: ve-tracking .5s steps(3) 3; }
 @keyframes ve-tracking { 0%, 100% { transform: none; filter: none; } 33% { transform: translateX(-3px) skewX(10deg); filter: blur(.6px); } 66% { transform: translateX(3px); clip-path: inset(30% 0 20% 0); } }
 @media (prefers-reduced-motion: reduce) { .ve-tarjeta.ve-tema-comando.es-pifia .ve-veredicto { animation: none; } }
+
+/* ---------- Grabado (Kenney, CC0, icons/grabados/CREDITOS.md): mira telescópica tras el nombre ---------- */
+.cab-comando .cab-cuerpo { position: relative; isolation: isolate; }
+.cab-comando .cab-cuerpo::before { content: ""; position: absolute; right: 6%; top: 50%; width: 96px; height: 96px; translate: 0 -50%; z-index: -1; pointer-events: none; opacity: .22; background: var(--ve-cm-amarillo);
+  -webkit-mask: url("../../icons/grabados/mira.svg") center / contain no-repeat; mask: url("../../icons/grabados/mira.svg") center / contain no-repeat; }

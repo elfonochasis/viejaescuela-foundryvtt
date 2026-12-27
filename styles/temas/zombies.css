@@ -29,3 +29,8 @@
 .ve-tarjeta.ve-tema-zombies::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(-45deg, var(--ve-peligro) 0 6px, #111 6px 12px); }
 .ve-tarjeta.ve-tema-zombies .ve-natural { clip-path: none; border: 2px dashed var(--ve-tinta); }
 .ve-tema-zombies .ve-nav-texto { font-size: 9.5px; }
+
+/* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
+.cab-zombies { isolation: isolate; }
+.cab-zombies::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-tinta); opacity: .11;
+  -webkit-mask: url("../../icons/tramas/curvas.svg") repeat, linear-gradient(90deg, transparent 20%, #000 70%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/curvas.svg") repeat, linear-gradient(90deg, transparent 20%, #000 70%); mask-composite: intersect; }

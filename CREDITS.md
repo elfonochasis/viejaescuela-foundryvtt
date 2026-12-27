@@ -43,6 +43,10 @@ Iconos de [game-icons.net](https://game-icons.net), con licencia [CC BY 3.0](htt
 
 Grabados de época (`icons/grabados/`) de [vintageart](https://github.com/WelshPixie/vintageart), de WelshPixie, con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): ornamentos de publicaciones de finales del siglo XIX y principios del XX, ya en dominio público y pasados a vectores. Aquí se han revectorizado a tamaño de pantalla; la relación de piezas está en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
 
+Iconos de mapa y mira de [Kenney](https://kenney.nl) (Cartography Pack y Crosshair Pack), con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): el galeón de ¡Arrr! y la mira de Viejo Comando, en `icons/grabados/`.
+
+Tramas de cabecera (`icons/tramas/`) de [Hero Patterns](https://heropatterns.com), de Steve Schoger, con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), extraídas del paquete [hero-patterns](https://github.com/lowmess/hero-patterns) de Alec Lomas (MIT). La relación está en [icons/tramas/CREDITOS.md](icons/tramas/CREDITOS.md).
+
 ## Tipografías
 
 Todas con licencia SIL Open Font License 1.1, empaquetadas desde Fontsource: IM Fell English, IM Fell DW Pica, EB Garamond, Shippori Mincho, Alfa Slab One, Crimson Pro, Oswald, Rye, Old Standard TT, Saira Stencil One, IBM Plex Mono, Bodoni Moda, Libre Franklin, Cinzel, Cormorant Garamond, Bungee, Courier Prime, Chakra Petch, VT323, Pirata One, Barlow Condensed, Bangers, Comic Neue, Audiowide, Jura, Poiret One y Special Elite.

@@ -35,3 +35,8 @@
 .ve-tarjeta.ve-tema-ciudad .ve-tarjeta-cabecera { border-bottom-color: #3a3b45; }
 .ve-tarjeta.ve-tema-ciudad .ve-tarjeta-cabecera h3 { font-style: italic; color: var(--ve-acento); }
 .ve-tarjeta.ve-tema-ciudad .ve-natural { background: #0b0c10; border-color: var(--ve-acento); color: var(--ve-acento); }
+
+/* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
+.cab-ciudad { isolation: isolate; }
+.cab-ciudad::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-tinta); opacity: .07;
+  -webkit-mask: url("../../icons/tramas/ladrillo.svg") repeat, linear-gradient(90deg, transparent 30%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/ladrillo.svg") repeat, linear-gradient(90deg, transparent 30%, #000 60%, transparent); mask-composite: intersect; }

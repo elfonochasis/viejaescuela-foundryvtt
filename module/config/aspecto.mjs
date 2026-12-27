@@ -28,8 +28,9 @@ export const NAVS = { "": "La del tema", oscura: "Oscura", papel: "Del color del
 
 /** Ornamentos para los títulos de bloque (vacío = el del tema; «ninguno» lo quita). */
 /**
- * Grabados de época (icons/grabados/, CC0, ver CREDITOS.md): ornamentos de imprenta del siglo XIX ya en dominio público.
- * `origen` y `alto` sirven a tools/grabados.mjs para regenerarlos; `proporcion` (ancho/alto) dimensiona la máscara.
+ * Grabados (icons/grabados/, ver CREDITOS.md): ornamentos de imprenta del siglo XIX en dominio público (vintageart, CC0)
+ * e iconos de mapa y mira dibujados a mano por Kenney (CC0). Ninguno generado por IA.
+ * `fuente`, `origen` y `alto` sirven a tools/grabados.mjs para regenerarlos; `proporcion` (ancho/alto) dimensiona la máscara.
  */
 export const GRABADOS = {
   cartela: { label: "Cartela ovalada", uso: "marco del retrato en Viejo Misterio", origen: "frames/frame33.svg", alto: 420, proporcion: .96 },
@@ -38,9 +39,25 @@ export const GRABADOS = {
   pinjante: { label: "Pinjante", uso: "tarjetas de chat del Oeste", origen: "ornaments/ornament7.svg", alto: 140, proporcion: 2.15 },
   roseton: { label: "Rosetón", uso: "opción de la Forja", origen: "ornaments/ornament22.svg", alto: 140, proporcion: 1 },
   palmetas: { label: "Friso de palmetas", uso: "opción de la Forja", origen: "ornaments/ornament26.svg", alto: 140, proporcion: 1.92 },
-  modernista: { label: "Cresta modernista", uso: "tarjetas de chat de Mitos", origen: "ornaments/ornament40.svg", alto: 160, proporcion: 2.16 }
+  modernista: { label: "Cresta modernista", uso: "tarjetas de chat de Mitos", origen: "ornaments/ornament40.svg", alto: 160, proporcion: 2.16 },
+  remate: { label: "Remate de filete", uso: "filete bajo el nombre en Vieja Escuela", origen: "dividers/divider37.svg", alto: 110, proporcion: 3.17 },
+  galeon: { label: "Galeón de carta náutica", uso: "cabecera de ¡Arrr!", fuente: "kenney", origen: "cartographypack/PNG/Retina/ship.png", alto: 384, proporcion: 1 },
+  mira: { label: "Mira telescópica", uso: "cabecera de Viejo Comando", fuente: "kenney", origen: "crosshairpack_kenney/PNG/Black Retina/crosshair078.png", alto: 384, proporcion: 1 }
+};
+
+/**
+ * Tramas de fondo para la cabecera (icons/tramas/): Hero Patterns de Steve Schoger (CC BY 4.0), dibujadas a mano en vectores.
+ * `origen` es el nombre del patrón en hero-patterns; la tesela se usa a su tamaño natural.
+ */
+export const TRAMAS = {
+  seigaiha: { label: "Olas (seigaiha)", uso: "Japón Feudal", origen: "endless-clouds" },
+  circuito: { label: "Circuito impreso", uso: "Cyberpunk", origen: "circuit-board" },
+  ladrillo: { label: "Muro de ladrillo", uso: "Vieja Ciudad", origen: "brick-wall" },
+  curvas: { label: "Curvas de nivel", uso: "Zombies", origen: "topography" },
+  hexagonos: { label: "Panal hexagonal", uso: "Cosmophobia", origen: "hexagons" }
 };
 const urlGrabado = (id) => `url("systems/vieja-escuela/icons/grabados/${id}.svg")`;
+const urlTrama = (id) => `url("systems/vieja-escuela/icons/tramas/${id}.svg")`;
 
 export const ORNAMENTOS = ["", "ninguno", "✦", "◆", "❖", "✶", "✠", "☙", "●", "▲", "☽", "⁂", "§", "—", "//", "▶"];
 
@@ -137,6 +154,12 @@ export function reglasAspecto(a, { hoja, contenido = `${hoja} .window-content`, 
     r.push(`${hoja} .ve-titulo-bloque::before{${mascara(.7)};margin-right:.45em}`,
       `${hoja} .ve-titulo-bloque::after{${centrado ? mascara(.7) : "content:none"};margin-left:.45em}`);
     if (selChat) r.push(`${selChat} .ve-tarjeta-cabecera::after{${mascara(1.1)};display:block;position:static;translate:none;margin:4px auto 0;font-size:16px}`);
+  }
+  // Trama: patrón muy tenue tras la cabecera, desvanecido hacia la izquierda para no ensuciar el retrato
+  if (TRAMAS[s.trama]) {
+    const m = `${urlTrama(s.trama)} repeat, linear-gradient(90deg, transparent 20%, #000 75%)`;
+    r.push(`${hoja} .ve-cabecera .cab{isolation:isolate}`,
+      `${hoja} .ve-cabecera .cab::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--ve-acento);opacity:.1;-webkit-mask:${m};-webkit-mask-composite:source-in;mask:${m};mask-composite:intersect}`);
   }
   // Filtro de retratos e iconos
   if (CSS_FILTROS[s.filtro]) r.push(`${hoja} .cab-retrato, ${hoja} .cab-retrato img, ${hoja} .ve-item-img img, ${hoja} .ve-eje-item img{filter:${CSS_FILTROS[s.filtro]}}`);
