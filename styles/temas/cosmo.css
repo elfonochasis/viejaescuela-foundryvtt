@@ -41,3 +41,6 @@
 .cab-cosmo { isolation: isolate; }
 .cab-cosmo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-acento); opacity: .13;
   -webkit-mask: url("../../icons/tramas/hexagonos.svg") repeat, linear-gradient(90deg, transparent 25%, #000 80%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/hexagonos.svg") repeat, linear-gradient(90deg, transparent 25%, #000 80%); mask-composite: intersect; }
+
+/* barra de título de la ventana: más oscura que el papel, con la tinta del tema */
+.ve-tema-cosmo { --ve-ventana-fondo: #070604; --ve-ventana-texto: var(--ve-tinta); }

@@ -112,6 +112,8 @@ Pestañas de Talentos y Equipo con un objeto desplegado. Hay una captura así po
 
 La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
 
+La cifra que más se consulta va primero: bajo los puntos de vida de la cabecera hay una barra que se acorta y cambia de color al bajar de dos tercios y de un tercio. Los modificadores de atributo se leen por el signo y el color (verde suma, rojo resta, gris neutro). Los botones tienen relieve y se hunden al pulsarlos, para no confundirlos con las casillas de solo lectura. La barra de título de cada ventana, diálogos incluidos, lleva la letra y los colores de su juego.
+
 ### Tiradas
 
 - Clic en un **atributo**, **habilidad**, **instinto** o **arma**.

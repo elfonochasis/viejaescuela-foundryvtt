@@ -49,3 +49,6 @@
 .cab-cyber { isolation: isolate; }
 .cab-cyber::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-acento); opacity: .16;
   -webkit-mask: url("../../icons/tramas/circuito.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/circuito.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); mask-composite: intersect; }
+
+/* barra de título de la ventana: más oscura que el papel, con la tinta del tema */
+.ve-tema-cyber { --ve-ventana-fondo: #050608; --ve-ventana-texto: var(--ve-tinta); }
