@@ -31,3 +31,12 @@
 .ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera { text-align: center; border-bottom: 2px solid var(--ve-tinta); }
 .ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera h3 { text-transform: uppercase; }
 .ve-tarjeta.ve-tema-oeste .ve-natural { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+/* ---------- Grabados de imprenta (CC0, icons/grabados/CREDITOS.md) ---------- */
+/* cresta de volutas bajo el «Se busca», como en los carteles de imprenta */
+.cab-oeste .cab-se-busca::after { content: ""; display: block; width: 64px; height: 38px; margin: 2px auto 4px; background: var(--ve-tinta);
+  -webkit-mask: url("../../icons/grabados/voluta.svg") center / contain no-repeat; mask: url("../../icons/grabados/voluta.svg") center / contain no-repeat; }
+/* pinjante colgando del filete de la tarjeta */
+.ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera { position: relative; margin-bottom: 18px; }
+.ve-tarjeta.ve-tema-oeste .ve-tarjeta-cabecera::after { content: ""; position: absolute; left: 50%; bottom: -16px; width: 32px; height: 15px; translate: -50% 0; background: var(--ve-tinta);
+  -webkit-mask: url("../../icons/grabados/pinjante.svg") center top / contain no-repeat; mask: url("../../icons/grabados/pinjante.svg") center top / contain no-repeat; }
