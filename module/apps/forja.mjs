@@ -9,7 +9,7 @@ import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../confi
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
 import { pintarVistaPrevia } from "./forja-vista.mjs";
 import { paginasReglas, documentoDiario } from "../config/diario.mjs";
-import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, GRABADOS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
+import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, GRABADOS, TRAMAS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 export { contraste } from "./forja-vista.mjs";
 import {
   guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, exportarPdf, importarArchivo,
@@ -418,7 +418,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       d.aspecto = {
         radio: num(as.radio), mayusculas: as.mayusculas === "si" ? true : as.mayusculas === "no" ? false : null,
         cabecera: as.cabecera || null, textura: as.textura || null, marco: as.marco || null, nav: as.nav || null,
-        titulos: as.titulos || null, ornamento: as.ornamento || null, grabado: as.grabado || null, filtro: as.filtro || null,
+        titulos: as.titulos || null, ornamento: as.ornamento || null, grabado: as.grabado || null, trama: as.trama || null, filtro: as.filtro || null,
         iconos: Object.keys(iconos).length ? iconos : null
       };
     }
@@ -886,6 +886,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       cabeceras: [{ value: "", label: `La del tema (${TEMAS[d.tema] ?? d.tema})`, sel: !s.cabecera }, ...Object.entries(TEMAS).map(([value, label]) => ({ value, label, sel: value === s.cabecera }))],
       texturas: opc(TEXTURAS, s.sinTextura ? "ninguna" : s.textura),
       marcos: opc(MARCOS, s.marco), navs: opc(NAVS, s.nav), alineaciones: opc(ALINEACIONES, s.titulos), filtros: opc(FILTROS, s.filtro),
+      tramas: [{ value: "", label: "Sin trama", sel: !s.trama }, ...Object.entries(TRAMAS).map(([value, t]) => ({ value, label: t.label, sel: value === s.trama }))],
       grabados: [{ value: "", label: "Sin grabado", sel: !s.grabado }, ...Object.entries(GRABADOS).map(([value, g]) => ({ value, label: g.label, sel: value === s.grabado }))],
       ornamentos: ORNAMENTOS.map(o => ({ value: o, label: o === "" ? "El del tema" : o === "ninguno" ? "Sin ornamento" : o, sel: o === (s.ornamento ?? "") })),
       iconosPestana: PESTANAS_ICONO.map(([id, label, def]) => {

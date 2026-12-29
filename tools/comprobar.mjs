@@ -100,7 +100,7 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
 
 // Grabados: cada pieza del catálogo existe, tiene crédito y la Forja la acepta (y rechaza una inventada)
 {
-  const { GRABADOS, reglasAspecto } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "aspecto.mjs")));
+  const { GRABADOS, TRAMAS, reglasAspecto } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "aspecto.mjs")));
   const { validarAmbientacion } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "validar.mjs")));
   const { AMBIENTACIONES_INTEGRADAS } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "ambientaciones.mjs")));
   const creditos = fs.readFileSync(path.join(RAIZ, "icons", "grabados", "CREDITOS.md"), "utf8");
@@ -108,11 +108,22 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
     if (!fs.existsSync(path.join(RAIZ, "icons", "grabados", `${id}.svg`))) fallo(`grabado ${id}: falta icons/grabados/${id}.svg`);
     if (!creditos.includes(`${id}.svg`)) fallo(`grabado ${id}: sin entrada en CREDITOS.md`);
   }
+  const creditosTramas = fs.readFileSync(path.join(RAIZ, "icons", "tramas", "CREDITOS.md"), "utf8");
+  for (const id of Object.keys(TRAMAS)) {
+    if (!fs.existsSync(path.join(RAIZ, "icons", "tramas", `${id}.svg`))) fallo(`trama ${id}: falta icons/tramas/${id}.svg`);
+    if (!creditosTramas.includes(`${id}.svg`)) fallo(`trama ${id}: sin entrada en CREDITOS.md`);
+  }
+  // cada url de icons/grabados o icons/tramas citada en los temas existe
+  for (const f of fs.readdirSync(path.join(RAIZ, "styles", "temas"))) {
+    for (const [, ruta] of fs.readFileSync(path.join(RAIZ, "styles", "temas", f), "utf8").matchAll(/url\("\.\.\/\.\.\/(icons\/(?:grabados|tramas)\/[^"]+)"\)/g))
+      if (!fs.existsSync(path.join(RAIZ, ruta))) fallo(`${f}: no existe ${ruta}`);
+  }
+  if (!validarAmbientacion({ ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-trama", integrada: false, aspecto: { trama: "nada" } }).errores?.length) fallo("trama: la Forja acepta una trama inexistente");
   const con = (grabado) => ({ ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-grabado", integrada: false, aspecto: { grabado } });
   if (validarAmbientacion(con("roseton")).errores?.length) fallo("grabado: la Forja rechaza un grabado válido");
   if (!validarAmbientacion(con("inventado")).errores?.length) fallo("grabado: la Forja acepta un grabado inexistente");
   if (!reglasAspecto(con("roseton"), { hoja: ".h", chat: ".c" }).includes("icons/grabados/roseton.svg")) fallo("grabado: reglasAspecto no lo aplica");
-  console.log("✔ grabados");
+  console.log("✔ grabados y tramas");
 }
 
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
