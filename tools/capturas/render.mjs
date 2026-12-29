@@ -38,9 +38,10 @@ const paginaBase = (cuerpo, extra = "") => `<!doctype html><html><head><meta cha
 <link rel="stylesheet" href="${FA ? `file://${FA}` : "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"}">
 ${cssLinks}
 <style>
-  body{margin:0;padding:20px;background:#26262a;font-family:sans-serif;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;width:1180px}
+  body{margin:0;padding:20px;background:#26262a;font-family:sans-serif;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;width:1240px}
   .application{position:relative;display:flex;flex-direction:column;box-shadow:0 0 20px #000;border-radius:6px;overflow:hidden}
   .window-header{background:#111;color:#ddd;padding:4px 10px;font-size:13px;height:30px;display:flex;align-items:center}
+  .window-content{flex:1;min-height:0}
   .tab:not(.active){display:none}
   #chat{width:300px;border-radius:6px;display:flex;flex-direction:column;gap:8px;background:#1c1c1c;padding:8px}
   ${extra}
@@ -101,7 +102,7 @@ for (const amb of definiciones) {
     extPacks: { talentos: "ext-talentos", armas: "ext-armas" }
   };
   const ventana = (clases, cab, nav, cuerpo, w = 820, h = 720) => `<div class="application sheet actor ${clases}" style="width:${w}px;height:${h}px"><header class="window-header">${ctx.actor.name}</header><section class="window-content">${cab}${nav}${cuerpo}</section></div>`;
-  const hoja = ventana(`vieja-escuela ve-hoja ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(ctx), sheetTpl.nav(ctx), sheetTpl.cuerpo(ctx));
+  const hoja = ventana(`vieja-escuela ve-hoja ve-personaje ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(ctx), sheetTpl.nav(ctx), sheetTpl.cuerpo(ctx), 880, 780);
 
   // PNJ
   const p = best.find(b => b.system.resistente) ?? best[0];
@@ -120,7 +121,7 @@ for (const amb of definiciones) {
   const conTab = (tab) => ({ ...ctx, tabs: Object.fromEntries(pestanas.map(pp => [pp.id, { ...pp, cssClass: pp.id === tab ? "active" : "", active: pp.id === tab }])), pestanas: pestanas.map(pp => ({ ...pp, cssClass: pp.id === tab ? "active" : "", active: pp.id === tab })) });
   let objetosHtml = "";
   try {
-    for (const tab of ["talentos", "equipo"]) { const c = conTab(tab); objetosHtml += ventana(`vieja-escuela ve-hoja ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(c), sheetTpl.nav(c), sheetTpl.cuerpo(c), 560, 640); }
+    for (const tab of ["talentos", "equipo"]) { const c = conTab(tab); objetosHtml += ventana(`vieja-escuela ve-hoja ve-personaje ve-tema-${amb.tema} ve-amb-${id}`, sheetTpl.cab(c), sheetTpl.nav(c), sheetTpl.cuerpo(c), 880, 640); }
   } catch (e) { objetosHtml = `<pre style="color:red">${e.message}</pre>`; }
   // Vehículo y grupo (solo para revisión visual: tools/capturas/html/<juego>-otros.html)
   let otros = "";

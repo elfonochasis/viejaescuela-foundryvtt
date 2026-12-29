@@ -112,7 +112,7 @@ Pestañas de Talentos y Equipo con un objeto desplegado. Hay una captura así po
 
 ### La hoja de personaje
 
-La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
+La hoja es un cuaderno abierto. La cabecera va en banda sobre todo el ancho; debajo, la página izquierda reúne quién es el personaje (atributos y trasfondos) y la derecha lo que hace (combate, recursos y habilidades). Las pestañas son cintas de marcapáginas en el canto derecho, y el resto de pestañas fluye de una página a otra; en ventanas estrechas queda una sola página. Cada familia de juegos viste el cuaderno a su manera: libro encuadernado, dos pantallas, carpeta con anillas, viñetas de cómic, libreta de espiral o losas de piedra (detalle en [DESIGN.md](DESIGN.md)). Pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
 
 La cifra que más se consulta va primero: bajo los puntos de vida de la cabecera hay una barra que se acorta y cambia de color al bajar de dos tercios y de un tercio. Los modificadores de atributo se leen por el signo y el color (verde suma, rojo resta, gris neutro). Los botones tienen relieve y se hunden al pulsarlos, para no confundirlos con las casillas de solo lectura. La barra de título de cada ventana, diálogos incluidos, lleva la letra y los colores de su juego.
 
@@ -243,7 +243,7 @@ Las fichas buscan primero en el compendio básico y después en el expandido: lo
 
 ### Sin programar: la Forja
 
-El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) abre el editor de ambientaciones.
+El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) abre el editor de ambientaciones. Las secciones van agrupadas en Mundo, Aspecto, Reglas y Avanzado; la biblioteca se pliega a una tira de emblemas para ganar sitio, y la vista previa usa el mismo marcado que la hoja, así que la forma de los atributos y las cintas se ven tal como saldrán.
 
 ![La Forja de ambientaciones](docs/capturas/forja.png)
 
