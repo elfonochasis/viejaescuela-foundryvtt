@@ -11,7 +11,7 @@
     <p class="cab-alias">{{#if system.bio.apodo}}«{{system.bio.apodo}}» · {{/if}}{{#if principal}}{{principal.name}}{{else}}sin senda{{/if}}</p>
   </div>
   <div class="cab-r-piedras">
-    <label class="cab-r-piedra cab-r-vida"><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
+    <label class="cab-r-piedra cab-r-vida" {{ve-vida system.pv.valor system.pv.max}}><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
     <label class="cab-r-piedra"><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"><i class="cab-r-marcas" style="--n:{{system.nivel}}" aria-hidden="true"></i></label>
     <div class="cab-r-piedra"><span>Defensa</span><b>{{system.def}}</b></div>
     <label class="cab-r-piedra"><span>{{#if t.rotuloPx}}{{t.rotuloPx}}{{else}}PX{{/if}}</span><input type="number" name="system.px" value="{{system.px}}"></label>

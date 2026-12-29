@@ -40,3 +40,6 @@
 .cab-ciudad { isolation: isolate; }
 .cab-ciudad::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-tinta); opacity: .07;
   -webkit-mask: url("../../icons/tramas/ladrillo.svg") repeat, linear-gradient(90deg, transparent 30%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/ladrillo.svg") repeat, linear-gradient(90deg, transparent 30%, #000 60%, transparent); mask-composite: intersect; }
+
+/* barra de título de la ventana: más oscura que el papel, con la tinta del tema */
+.ve-tema-ciudad { --ve-ventana-fondo: #0b0c10; --ve-ventana-texto: var(--ve-tinta); }

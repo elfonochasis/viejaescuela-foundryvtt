@@ -67,6 +67,12 @@ export function firmar(n) {
   return v >= 0 ? `+${v}` : `${v}`;
 }
 
+/** Vida restante para la barra de la cabecera: porcentaje (0-100) y tramo («bajo» por debajo de un tercio). */
+export function vitalidad(valor, max) {
+  const m = Number(max) || 0, pct = m > 0 ? Math.round(Math.min(1, Math.max(0, (Number(valor) || 0) / m)) * 100) : 0;
+  return { pct, tramo: pct <= 33 ? "bajo" : pct <= 66 ? "medio" : "alto" };
+}
+
 export function aRomano(n) {
   const m = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
   let r = "", v = Math.max(0, Math.floor(n));
@@ -91,6 +97,8 @@ export function normalizar(s) {
 export function registrarHelpersHandlebars() {
   const H = Handlebars;
   H.registerHelper("ve-firmar", n => firmar(n));
+  H.registerHelper("ve-signo", n => Math.sign(Number(n) || 0));
+  H.registerHelper("ve-vida", (valor, max) => { const v = vitalidad(valor, max); return new H.SafeString(`data-vida="${v.tramo}" style="--ve-vida:${v.pct}%"`); });
   H.registerHelper("ve-romano", n => aRomano(n));
   H.registerHelper("ve-eq", (a, b) => a === b);
   H.registerHelper("ve-ne", (a, b) => a !== b);

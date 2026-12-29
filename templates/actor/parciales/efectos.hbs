@@ -1,6 +1,5 @@
 <section class="ve-bloque ve-efectos">
-  <h3 class="ve-titulo-bloque">Efectos activos {{#if editable}}<span class="ve-acciones-titulo"><a data-action="efectoCrear"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
-  <p class="hint">Los talentos y poderes con bonificaciones fijas aplican aquí sus efectos (rutas <code>system.bonos.atq</code>, <code>def</code>, <code>ins</code>, <code>mov</code>, <code>dano</code>…).</p>
+  <h3 class="ve-titulo-bloque" data-tooltip="Las bonificaciones fijas de talentos y poderes se aplican aquí">Efectos activos {{#if editable}}<span class="ve-acciones-titulo"><a data-action="efectoCrear"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
   <ol class="ve-filas">
     {{#each efectos}}
     <li class="ve-fila {{#if disabled}}apagado{{/if}}" data-efecto="{{uuid}}">

@@ -8,7 +8,7 @@
       <span class="cab-mascara" data-tooltip="Quién finges ser">{{#if system.ejes.mascara}}<i class="cab-pieza cab-pieza-{{system.ejes.mascara.system.simbolo}}"></i>{{system.ejes.mascara.name}}{{else}}Máscara{{/if}}</span>
     </p>
     <div class="cab-datos">
-      <label><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+      <label {{ve-vida system.pv.valor system.pv.max}}><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
       <label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
       <label><span>PE</span><input type="number" name="system.px" value="{{system.px}}"></label>
       <label><span>F. Mág.</span><b class="cab-valor">{{ve-default system.prog.fmag "—"}}</b></label>

@@ -109,3 +109,6 @@
 /* Crítico: huella de mano; pifia: piedra agrietada */
 .ve-tarjeta.ve-tema-rupestre.es-critico .ve-veredicto::before { content: "✋ "; }
 .ve-tarjeta.ve-tema-rupestre.es-pifia .ve-veredicto { color: var(--ve-tinta-suave); letter-spacing: .12em; }
+
+/* barra de vida dentro de la piedra, no colgando entre las piedras */
+.cab-rupestre .cab-r-vida::after { left: 24%; right: 24%; bottom: 7px; }

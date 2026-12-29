@@ -77,10 +77,10 @@
 
     {{#if (ve-eq tipo "talento")}}
     <section class="ve-bloque ve-fila-campos">
-      <label class="ancho">Requisito / origen <input type="text" name="system.restriccion" value="{{system.restriccion}}"></label>
+      <label class="ancho" data-tooltip="Quién puede usarlo o de dónde sale">Requisito <input type="text" name="system.restriccion" value="{{system.restriccion}}"></label>
       <label>Coste <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
-      <label>Usos (quedan / máximo) <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
+      <label data-tooltip="Quedan y máximo">Usos <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
       <label>Se recupera <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
       <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
       <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
@@ -96,8 +96,7 @@
 
     {{#if (ve-or (ve-eq tipo "talento") (ve-eq tipo "rasgo"))}}
     <section class="ve-bloque ve-ventajas">
-      <h3 class="ve-titulo-bloque">Modificadores sugeridos en las tiradas <span class="ve-acciones-titulo"><a data-action="ventajaMas"><i class="fa-solid fa-plus"></i></a></span></h3>
-      <p class="hint">Aparecen como casillas en el diálogo de tirada cuando coincide el ámbito. Efecto: «ventaja», «desventaja», «+2», «-1» o un dado de daño como «+1d6». Sin condición, se marcan solos.</p>
+      <h3 class="ve-titulo-bloque" data-tooltip="Salen como casillas en el diálogo de tirada cuando coincide el ámbito; sin condición, ya marcadas. Efecto: ventaja, desventaja, +2, -1 o un dado como +1d6.">Modificadores de tirada <span class="ve-acciones-titulo"><a data-action="ventajaMas"><i class="fa-solid fa-plus"></i></a></span></h3>
       {{#each system.ventajas}}
       <div class="ve-fila-lista">
         <input type="text" list="ve-ambitos" name="system.ventajas.{{@index}}.ambito" value="{{ambito}}" placeholder="habilidad:alerta">
@@ -119,10 +118,10 @@
       <label class="ve-check"><input type="checkbox" name="system.activo" {{#if system.activo}}checked{{/if}}> Activo (gasta)</label>
       <label>Coste <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
-      <label>Daño / curación <input type="text" name="system.dano" value="{{system.dano}}" placeholder="1d6+@nivel"></label>
+      <label data-tooltip="Si marcas «Cura», es lo que cura">Daño <input type="text" name="system.dano" value="{{system.dano}}" placeholder="1d6+@nivel"></label>
       <label class="ve-check"><input type="checkbox" name="system.curacion" {{#if system.curacion}}checked{{/if}}> Cura</label>
       <label>Ataque <select name="system.ataque"><option value=""></option><option value="dis" {{#if (ve-eq system.ataque "dis")}}selected{{/if}}>A distancia</option><option value="mental" {{#if (ve-eq system.ataque "mental")}}selected{{/if}}>Mental</option></select></label>
-      <label>Clase / esencias <input type="text" name="system.clase" value="{{system.clase}}"></label>
+      <label data-tooltip="Clase de poder o esencias que exige">Clase <input type="text" name="system.clase" value="{{system.clase}}"></label>
       <label>Cordura: dificultad <input class="ve-num" type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}"></label>
       <label>Cordura: pérdida <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}"></label>
       <label>Sintonía <input class="ve-num" type="number" name="system.sintonia" value="{{system.sintonia}}"></label>

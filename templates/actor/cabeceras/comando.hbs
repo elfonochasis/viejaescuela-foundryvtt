@@ -11,7 +11,7 @@
     <p class="cab-cm-reparto">como <b>{{#if principal}}{{principal.name}}{{else}}{{t.pj}}{{/if}}</b>{{#if system.bio.apodo}} «{{system.bio.apodo}}»{{/if}}</p>
   </div>
   <div class="cab-cm-etiqueta">
-    <label class="cab-cm-dato"><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
+    <label class="cab-cm-dato" {{ve-vida system.pv.valor system.pv.max}}><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
     <div class="cab-cm-dato"><span>Defensa</span><b>{{system.def}}</b></div>
     <label class="cab-cm-dato"><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
     <label class="cab-cm-dato"><span>{{#if t.rotuloPx}}{{t.rotuloPx}}{{else}}PX{{/if}}</span><input type="number" name="system.px" value="{{system.px}}"></label>

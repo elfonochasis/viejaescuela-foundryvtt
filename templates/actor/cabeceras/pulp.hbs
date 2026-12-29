@@ -6,7 +6,7 @@
       <input class="cab-nombre" type="text" name="name" value="{{actor.name}}" placeholder="¡El héroe!">
       <p class="cab-banda">{{#if principal}}{{principal.name}}{{else}}Elige una clase{{/if}}</p>
       <div class="cab-datos">
-        <label><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
+        <label {{ve-vida system.pv.valor system.pv.max}}><span>PV</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}"><b>/</b><input type="number" name="system.pv.max" value="{{system.pv.max}}"></label>
         <label><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
         <label><span>PE</span><input type="number" name="system.px" value="{{system.px}}"></label>
         <label><span>Def.</span><b class="cab-valor">{{system.def}}</b></label>

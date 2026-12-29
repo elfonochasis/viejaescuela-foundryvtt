@@ -22,7 +22,7 @@
               <abbr>{{abbr}}</abbr><span>{{label}}</span>
             </a>
             <input class="ve-num" type="number" name="system.atributos.{{key}}.valor" value="{{valor}}" data-tooltip="Valor">
-            <span class="ve-mod" data-tooltip="Modificador">{{mod}}</span>
+            <span class="ve-mod" data-signo="{{ve-signo mod}}" data-tooltip="Modificador">{{mod}}</span>
             {{#if (ve-or danado (ve-eq key "sab"))}}
             <label class="ve-temp" data-tooltip="Pérdida temporal"><span>−</span><input type="number" name="system.atributos.{{key}}.temp" value="{{temp}}" min="0"></label>
             {{else}}<span class="ve-temp-hueco" aria-hidden="true"></span>
@@ -112,7 +112,7 @@
 
   {{!-- ============ TALENTOS ============ --}}
   <section class="tab ve-tab {{tabs.talentos.cssClass}}" data-group="primary" data-tab="talentos">
-    {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true vacio=(ve-concat "Arrastra talentos desde el compendio de " amb.corto ".")}}
+    {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true}}
     {{#if mostrarPoderes}}
     {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
     {{> ve-lista-objetos titulo=(ve-default t.poderes "Poderes y magia") tipo="poder" lista=objetos.poderes pack="poderes" packExt=extPacks.poderes poderes=true vacio="Sin poderes."}}
@@ -162,7 +162,7 @@
       {{#each rasgosPorTipo}}
       {{> ve-lista-objetos titulo=tipo tipo="rasgo" lista=items rasgos=true amb=../amb editable=../editable}}
       {{else}}
-      <p class="ve-vacio">Sin secuelas, fobias, taras ni cicatrices… de momento. <span class="hint">Arrastra rasgos desde el compendio.</span></p>
+      <p class="ve-vacio" data-tooltip="Arrastra rasgos desde el compendio">Sin secuelas, fobias, taras ni cicatrices… de momento.</p>
       {{/each}}
     </section>
   </section>
