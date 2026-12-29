@@ -1,0 +1,173 @@
+/* =====================================================================
+   COMPOSICIONES POR GÉNERO
+   Cada ambientación da forma propia al bloque de atributos y al marco de la
+   ventana, a partir de los objetos de su género en manuales, películas y
+   videojuegos. Se carga después de los temas: aquí solo va la forma; color y
+   letra siguen viniendo de cada tema.
+
+   escudos    Vieja Escuela: los escudos de las hojas clásicas de fantasía.
+   monedas    Péplum (denarios de plata) e ¡Arrr! (doblones de oro).
+   sellos     Japón: el hanko rojo que firma los documentos.
+   celdas     Cyberpunk (chaflán y esquinas de HUD), Estrella (cápsulas de
+              consola setentera) y Vieja Ciudad (letrero de neón).
+   terminal   Cosmophobia: listado de terminal ámbar con puntos guía.
+   chapas     Conflicto, Comando y Zombies: placas de identificación.
+   naipes     Oeste: cartas de póquer, con palo en la esquina.
+   viñetas    Máscara y Pulp: viñetas de cómic con cartela.
+   pegatinas  Último Verano: pegatinas troqueladas en la libreta.
+   piedras    Saurio: cantos rodados, como los de la cabecera.
+   Misterio y Mitos conservan la lista del expediente.
+   ===================================================================== */
+
+/* ---------- Base común de las composiciones en losetas ---------- */
+:is(.ve-tema-revisada, .ve-tema-peplum, .ve-tema-arrr, .ve-tema-japon, .ve-tema-cyber, .ve-tema-estrella, .ve-tema-ciudad,
+    .ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies, .ve-tema-oeste, .ve-tema-mascara, .ve-tema-pulp, .ve-tema-verano, .ve-tema-rupestre) {
+  & .ve-lista-atributos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding: 4px 2px 8px; }
+  & .ve-atributo { position: relative; grid-template-columns: none; grid-template-areas: "n" "v" "m"; justify-items: center; align-content: start; gap: 3px; padding: 6px 2px; border-bottom: 0; text-align: center; }
+  & .ve-atributo-nombre { grid-area: n; flex-direction: column; align-items: center; gap: 0; }
+  & .ve-atributo-nombre abbr { min-width: 0; }
+  & .ve-atributo-nombre span { font-size: 11px; line-height: 1.1; }
+  & .ve-atributo > input { grid-area: v; width: 58px; height: 46px; font-size: 24px; text-align: center; }
+  & .ve-atributo .ve-mod { grid-area: m; min-width: 34px; font-weight: 700; }
+  /* pérdida temporal: insignia pequeña en la esquina, sin tapar el nombre */
+  & .ve-atributo .ve-temp { position: absolute; top: 3px; right: 3px; z-index: 1; display: flex; align-items: center; gap: 1px; padding: 0 3px; border: 1px solid var(--ve-fallo); border-radius: 8px;
+    font-size: 11px; line-height: 1; color: var(--ve-fallo); background: var(--ve-papel); }
+  & .ve-atributo .ve-temp input { width: 22px; height: 16px; padding: 0; border: 0; font-size: 11px; color: inherit; background: transparent; text-align: center; }
+  & .ve-atributo .ve-temp-hueco { display: none; }
+}
+
+/* ---------- Escudos: Vieja Escuela ---------- */
+.ve-tema-revisada .ve-atributo > input {
+  height: 60px; padding-bottom: 10px; border: 0; color: var(--ve-papel); background: var(--ve-tinta);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+}
+.ve-tema-revisada .ve-atributo > input:focus { background: var(--ve-acento); outline: none; }
+.ve-tema-revisada .ve-atributo .ve-mod { margin-top: -2px; padding: 0 10px; border-block: 1px solid var(--ve-tinta); background: var(--ve-papel); }
+
+/* ---------- Monedas: Péplum (plata) y ¡Arrr! (oro) ---------- */
+:is(.ve-tema-peplum, .ve-tema-arrr) .ve-atributo > input {
+  width: 60px; height: 60px; border-radius: 50%; border: 3px double var(--ve-moneda-canto); color: var(--ve-moneda-tinta);
+  background: radial-gradient(circle at 35% 30%, var(--ve-moneda-luz), var(--ve-moneda) 58%, var(--ve-moneda-sombra));
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .35), inset 0 0 0 4px color-mix(in srgb, var(--ve-moneda-sombra) 40%, transparent);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--ve-moneda-luz) 70%, transparent);
+}
+.ve-tema-peplum { --ve-moneda-luz: #f4f1e8; --ve-moneda: #bdb6a3; --ve-moneda-sombra: #6f6856; --ve-moneda-canto: #5a5444; --ve-moneda-tinta: #2b271d; }
+.ve-tema-arrr { --ve-moneda-luz: #ffe9a3; --ve-moneda: #d4a23a; --ve-moneda-sombra: #7d5512; --ve-moneda-canto: #6b4710; --ve-moneda-tinta: #3a2606; }
+
+/* ---------- Sellos: Japón ---------- */
+.ve-tema-japon .ve-atributo > input {
+  width: 52px; height: 52px; border: 2.5px solid var(--ve-acento); border-radius: 4px; color: var(--ve-acento); background: color-mix(in srgb, var(--ve-acento) 6%, transparent);
+  box-shadow: inset 0 0 0 3px var(--ve-papel), inset 0 0 0 4px color-mix(in srgb, var(--ve-acento) 60%, transparent);
+}
+.ve-tema-japon .ve-atributo:nth-child(odd) input { rotate: -3deg; }
+.ve-tema-japon .ve-atributo:nth-child(even) input { rotate: 2deg; }
+
+/* ---------- Celdas: Cyberpunk, Estrella y Vieja Ciudad ---------- */
+:is(.ve-tema-cyber, .ve-tema-estrella, .ve-tema-ciudad) {
+  & .ve-atributo { grid-template-areas: "n n" "v m"; grid-template-columns: 1fr auto; justify-items: start; align-items: end; padding: 6px 10px 6px 12px;
+    background: color-mix(in srgb, var(--ve-acento) 9%, transparent); }
+  & .ve-atributo-nombre { align-items: flex-start; }
+  & .ve-atributo > input { width: 100%; min-width: 2.4ch; height: 32px; padding: 0; border: 0; background: transparent; text-align: left; font-size: 25px; }
+  & .ve-atributo .ve-mod { justify-self: end; }
+}
+.ve-tema-cyber .ve-atributo {
+  border-left: 2px solid var(--ve-acento);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.ve-tema-estrella .ve-atributo { border-radius: 22px; border-left: 9px solid var(--ve-acento); padding: 6px 8px 6px 10px; }
+.ve-tema-estrella .ve-atributo .ve-mod { min-width: 0; font-size: 13px; }
+.ve-tema-estrella .ve-atributo:nth-child(3n+2) { border-left-color: var(--ve-acento-2); }
+.ve-tema-ciudad .ve-atributo { border-radius: 4px; background: transparent; box-shadow: 0 0 0 1px var(--ve-acento), 0 0 10px color-mix(in srgb, var(--ve-acento) 45%, transparent), inset 0 0 10px color-mix(in srgb, var(--ve-acento) 25%, transparent); }
+
+/* ---------- Terminal: Cosmophobia ---------- */
+.ve-tema-cosmo .ve-atributo { grid-template-columns: minmax(0, 1fr) 46px 36px 46px; border-bottom: 0; padding: 1px 0; }
+.ve-tema-cosmo .ve-atributo-nombre { width: 100%; }
+.ve-tema-cosmo .ve-atributo-nombre span { display: none; }
+.ve-tema-cosmo .ve-atributo-nombre::after { content: ""; flex: 1; align-self: center; margin: 0 4px 0 8px; border-bottom: 2px dotted color-mix(in srgb, var(--ve-tinta) 45%, transparent); }
+.ve-tema-cosmo .ve-atributo > input { border: 0; background: transparent; text-align: right; }
+
+/* ---------- Chapas: Conflicto, Comando y Zombies ---------- */
+:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) {
+  & .ve-atributo { padding: 16px 4px 8px; border-radius: 14px; color: #1d1f1c;
+    background: radial-gradient(circle at 50% 8px, var(--ve-papel) 0 4px, #4a4d48 4.5px 5.5px, transparent 6px), linear-gradient(165deg, var(--ve-chapa-luz), var(--ve-chapa) 55%, var(--ve-chapa-sombra));
+    box-shadow: 0 2px 3px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  & .ve-atributo-nombre abbr, & .ve-atributo-nombre span { color: #1d1f1c; }
+  & .ve-atributo > input { border: 0; background: transparent; color: #1d1f1c; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+  & .ve-atributo .ve-mod { padding: 0 6px; border-radius: 3px; background: rgba(0, 0, 0, .12); }
+}
+.ve-tema-conflicto, .ve-tema-comando { --ve-chapa-luz: #e3e5df; --ve-chapa: #aeb2aa; --ve-chapa-sombra: #7d8279; }
+.ve-tema-zombies { --ve-chapa-luz: #d8d6b8; --ve-chapa: #a6a37a; --ve-chapa-sombra: #6f6c47; }
+
+/* ---------- Naipes: Oeste ---------- */
+.ve-tema-oeste .ve-atributo {
+  aspect-ratio: 5 / 7; padding: 18px 4px 6px; border: 1px solid #2b2118; border-radius: 7px; color: #2b2118;
+  background: linear-gradient(#fbf6e8, #efe5cc); box-shadow: 0 2px 4px rgba(40, 25, 10, .35), inset 0 0 0 3px #fbf6e8, inset 0 0 0 4px rgba(43, 33, 24, .35);
+}
+.ve-tema-oeste .ve-atributo::before { content: attr(data-abbr) "\A♠"; white-space: pre; position: absolute; left: 6px; top: 4px; font: 700 10px/1 var(--ve-fuente-titulo); text-align: center; }
+.ve-tema-oeste .ve-atributo:nth-child(4n+2)::before { content: attr(data-abbr) "\A♥"; color: #a3201b; }
+.ve-tema-oeste .ve-atributo:nth-child(4n+3)::before { content: attr(data-abbr) "\A♦"; color: #a3201b; }
+.ve-tema-oeste .ve-atributo:nth-child(4n)::before { content: attr(data-abbr) "\A♣"; }
+.ve-tema-oeste .ve-atributo-nombre abbr, .ve-tema-oeste .ve-atributo-nombre span { display: none; }
+.ve-tema-oeste .ve-atributo > input { border: 0; background: transparent; font-size: 30px; color: inherit; }
+
+/* ---------- Viñetas: Máscara y Pulp ---------- */
+:is(.ve-tema-mascara, .ve-tema-pulp) {
+  & .ve-atributo { padding: 28px 4px 6px; border: 3px solid #111; background: var(--ve-papel); box-shadow: 4px 4px 0 #111; }
+  & .ve-atributo:nth-child(odd) { rotate: -1.2deg; }
+  & .ve-atributo:nth-child(even) { rotate: 1deg; }
+  & .ve-atributo-nombre { grid-area: auto; position: absolute; left: -3px; top: -3px; align-items: flex-start; padding: 2px 6px; border: 3px solid #111; background: var(--ve-acento-2); }
+  & .ve-atributo-nombre abbr { font-size: 14px; color: #111; }
+  & .ve-atributo-nombre span { display: none; }
+  & .ve-atributo > input { height: 40px; margin-top: 4px; border: 0; background: transparent; font-size: 30px; font-style: italic; font-weight: 900; }
+}
+.ve-tema-mascara .ve-atributo-nombre { background: #ffe14d; }
+
+/* ---------- Pegatinas: Último Verano ---------- */
+.ve-tema-verano .ve-atributo {
+  padding: 8px 4px; border: 3px solid #fff; border-radius: 12px; background: color-mix(in srgb, var(--ve-sticker, var(--ve-acento)) 26%, #fffdf6);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .12);
+}
+.ve-tema-verano .ve-atributo:nth-child(3n+1) { rotate: -2deg; }
+.ve-tema-verano .ve-atributo:nth-child(3n+2) { rotate: 1.5deg; --ve-sticker: var(--ve-acento-2); }
+.ve-tema-verano .ve-atributo:nth-child(3n) { rotate: -.5deg; --ve-sticker: #ffcf33; }
+.ve-tema-verano .ve-atributo > input { border: 0; background: transparent; }
+
+/* ---------- Piedras: Saurio ---------- */
+.ve-tema-rupestre .ve-atributo {
+  padding: 10px 4px; border: 2px solid var(--ve-tinta); border-radius: 48% 52% 44% 56% / 56% 44% 56% 44%;
+  background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--ve-papel) 70%, #fff), color-mix(in srgb, var(--ve-acento-2) 30%, var(--ve-papel)) 70%);
+}
+.ve-tema-rupestre .ve-atributo:nth-child(even) { border-radius: 55% 45% 58% 42% / 44% 56% 44% 56%; }
+.ve-tema-rupestre .ve-atributo > input { border: 0; background: transparent; }
+
+/* =====================================================================
+   Marco de la ventana: la silueta del objeto, sin tocar el asa de redimensionar
+   ===================================================================== */
+.application.ve-hoja:is(.ve-tema-revisada, .ve-tema-peplum, .ve-tema-japon, .ve-tema-misterio, .ve-tema-mitos, .ve-tema-oeste, .ve-tema-arrr) {
+  border-radius: 3px; box-shadow: 0 0 0 1px var(--ve-papel), 0 0 0 3px var(--ve-tinta), 0 14px 40px rgba(0, 0, 0, .55);
+}
+.application.ve-hoja:is(.ve-tema-cyber, .ve-tema-cosmo, .ve-tema-estrella, .ve-tema-ciudad) {
+  border-radius: 0; box-shadow: 0 0 0 1px var(--ve-acento), 0 0 18px color-mix(in srgb, var(--ve-acento) 30%, transparent), 0 14px 40px rgba(0, 0, 0, .6);
+}
+.application.ve-hoja:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) { border-radius: 0; box-shadow: 0 0 0 2px #1d1f1c, 0 14px 40px rgba(0, 0, 0, .55); }
+.application.ve-hoja:is(.ve-tema-mascara, .ve-tema-pulp, .ve-tema-verano) { border-radius: 2px; box-shadow: 0 0 0 3px #111, 8px 8px 0 #111; }
+.application.ve-hoja.ve-tema-rupestre { border-radius: 14px; box-shadow: 0 0 0 2px var(--ve-tinta), 0 14px 40px rgba(0, 0, 0, .5); }
+
+/* =====================================================================
+   Chat: el dado natural repite la forma de los atributos de la hoja
+   (el crítico y la pifia siguen pintándolo de verde o rojo)
+   ===================================================================== */
+.ve-tarjeta.ve-tema-revisada .ve-natural { height: 48px; padding-bottom: 8px; border: 0; color: var(--ve-papel); background: var(--ve-tinta); clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); }
+.ve-tarjeta:is(.ve-tema-peplum, .ve-tema-arrr) .ve-natural { clip-path: none; border-radius: 50%; border: 3px double var(--ve-moneda-canto); color: var(--ve-moneda-tinta);
+  background: radial-gradient(circle at 35% 30%, var(--ve-moneda-luz), var(--ve-moneda) 58%, var(--ve-moneda-sombra)); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+.ve-tarjeta.ve-tema-japon .ve-natural { clip-path: none; border-radius: 4px; border: 2.5px solid var(--ve-acento); color: var(--ve-acento); background: transparent; rotate: -4deg;
+  box-shadow: inset 0 0 0 3px var(--ve-papel), inset 0 0 0 4px color-mix(in srgb, var(--ve-acento) 60%, transparent); }
+.ve-tarjeta.ve-tema-oeste .ve-natural { width: 36px; height: 50px; clip-path: none; border-radius: 5px; border: 1px solid #2b2118; color: #2b2118; background: linear-gradient(#fbf6e8, #efe5cc);
+  box-shadow: inset 0 0 0 2px #fbf6e8, inset 0 0 0 3px rgba(43, 33, 24, .35), 0 2px 3px rgba(40, 25, 10, .35); rotate: -5deg; }
+.ve-tarjeta.ve-tema-cyber .ve-natural { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); border: 0; background: color-mix(in srgb, var(--ve-acento) 22%, transparent); }
+.ve-tarjeta:is(.ve-tema-conflicto, .ve-tema-comando) .ve-natural { clip-path: none; height: 50px; padding-top: 8px; border: 0; border-radius: 10px; color: #1d1f1c;
+  background: radial-gradient(circle at 50% 6px, var(--ve-papel) 0 3px, transparent 3.5px), linear-gradient(165deg, var(--ve-chapa-luz), var(--ve-chapa) 55%, var(--ve-chapa-sombra)); }
+.ve-tarjeta.ve-tema-rupestre .ve-natural { clip-path: none; border: 2px solid var(--ve-tinta); border-radius: 48% 52% 44% 56% / 56% 44% 56% 44%; }
+.ve-tarjeta.ve-tema-cosmo .ve-natural { display: flex; align-items: center; gap: 2px; clip-path: none; border: 0; width: auto; padding: 0 2px; }
+.ve-tarjeta.ve-tema-cosmo .ve-natural::before { content: "["; opacity: .6; }
+.ve-tarjeta.ve-tema-cosmo .ve-natural::after { content: "]"; opacity: .6; }

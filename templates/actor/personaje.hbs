@@ -17,7 +17,7 @@
         <h3 class="ve-titulo-bloque">Atributos</h3>
         <ol class="ve-lista-atributos">
           {{#each atributos}}
-          <li class="ve-atributo {{#if danado}}danado{{/if}}">
+          <li class="ve-atributo {{#if danado}}danado{{/if}}" data-abbr="{{abbr}}">
             <a class="ve-tirable ve-atributo-nombre" data-action="tirarAtributo" data-clave="{{key}}" data-tooltip="Prueba de {{label}}">
               <abbr>{{abbr}}</abbr><span>{{label}}</span>
             </a>

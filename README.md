@@ -114,6 +114,23 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 
 La cifra que más se consulta va primero: bajo los puntos de vida de la cabecera hay una barra que se acorta y cambia de color al bajar de dos tercios y de un tercio. Los modificadores de atributo se leen por el signo y el color (verde suma, rojo resta, gris neutro). Los botones tienen relieve y se hunden al pulsarlos, para no confundirlos con las casillas de solo lectura. La barra de título de cada ventana, diálogos incluidos, lleva la letra y los colores de su juego.
 
+Cada juego da forma propia a los atributos, al marco de la ventana y al dado del chat, a partir de objetos de su género en manuales, películas y videojuegos:
+
+| Forma | Juegos | Referencia |
+|---|---|---|
+| Escudos | Vieja Escuela | Las hojas clásicas de fantasía |
+| Monedas | Péplum (denarios), ¡Arrr! (doblones) | Monedas de época, tesoros piratas |
+| Sellos | Japón Feudal | El hanko rojo de los documentos |
+| Celdas | Cyberpunk (chaflán), Estrella (cápsulas), Vieja Ciudad (neón) | Interfaces de HUD, consolas setenteras, letreros nocturnos |
+| Terminal | Cosmophobia | Terminales ámbar de la ciencia ficción de los setenta |
+| Chapas | Conflicto, Comando, Zombies | Placas de identificación militares |
+| Naipes | Salvaje Oeste | Cartas de póquer de saloon |
+| Viñetas | Máscara, Pulp | Cómic y revistas pulp, con cartela |
+| Pegatinas | Último Verano | Pegatinas troqueladas en la libreta escolar |
+| Piedras | Saurio | Cantos rodados, como los de la cabecera |
+
+Misterio y Mitos conservan la lista del expediente. Todo está en `styles/composiciones.css`; las ambientaciones de la Forja heredan la forma de su tema base.
+
 ### Tiradas
 
 - Clic en un **atributo**, **habilidad**, **instinto** o **arma**.
