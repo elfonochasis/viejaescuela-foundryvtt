@@ -38,9 +38,9 @@ const tpl = Handlebars.compile(fs.readFileSync(path.join(SYS, "templates", "apps
 const css = JSON.parse(fs.readFileSync(path.join(SYS, "system.json"), "utf8")).styles.map(s => `<link rel="stylesheet" href="file://${SYS}/${s}">`).join("\n");
 const FA = ["/opt/npm-tools/node_modules/@fortawesome/fontawesome-free/css/all.min.css"].find(p => fs.existsSync(p));
 const capturas = [];
-for (const [sel, seccion, nombre, vista, bajar] of [["frontera", "aspecto", "forja", "hoja"], ["saurio", "aspecto", "forja-diseno", "hoja", "Diseño"], ["saurio", "diario", "forja-diario", "hoja"], ["frontera", "cambios", "forja-cambios", "selector"], ["frontera", "recursos", "forja-recursos", "chat"], ["revisada", "reglas", "forja-integrada", "hoja"], ["saurio", "compendios", "forja-criaturas", "hoja"], ["frontera", "firma", "forja-firma", "hoja"], ["frontera", "reglas", "forja-reglas", "hoja"]]) {
+for (const [sel, seccion, nombre, vista, bajar] of [["frontera", "aspecto", "forja", "hoja"], ["saurio", "aspecto", "forja-diseno", "hoja", "Diseño"], ["saurio", "diario", "forja-diario", "hoja"], ["frontera", "cambios", "forja-cambios", "selector"], ["frontera", "recursos", "forja-recursos", "chat"], ["revisada", "reglas", "forja-integrada", "hoja"], ["saurio", "compendios", "forja-criaturas", "hoja"], ["frontera", "firma", "forja-firma", "hoja"], ["frontera", "reglas", "forja-reglas", "hoja"], ["frontera", "identidad", "forja-plegada", "hoja"]]) {
   const f = new ForjaAmbientaciones();
-  f.seleccion = sel; f.seccion = seccion; f.vista = vista;
+  f.seleccion = sel; f.seccion = seccion; f.vista = vista; f.listaPlegada = nombre === "forja-plegada";
   if (sel === "frontera" && seccion === "aspecto") f.sucio = true;
   if (seccion === "compendios") { f.calcNivel = 6; f.calcPapel = "elite"; }
   const ctx = await f._prepareContext();

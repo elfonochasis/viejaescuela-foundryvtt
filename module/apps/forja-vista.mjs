@@ -59,9 +59,11 @@ if (!vista || !d) return;
   for (const em of vista.querySelectorAll(".ve-forja-vista-emblema")) em.style.setProperty("--ve-svg", `url('${emblema}')`);
   // Hoja de muestra: modificadores según la tabla del borrador
   const tabla = d.atributos?.tabla ?? [];
-  const mod = (v) => { const f = tabla.find(([mi, ma]) => v >= mi && v <= ma); const m = f ? f[2] : 0; return m > 0 ? `+${m}` : String(m); };
+  const mod = (v) => { const f = tabla.find(([mi, ma]) => v >= mi && v <= ma); const m = f ? f[2] : 0; return m >= 0 ? `+${m}` : String(m); };
   const atr = vista.querySelector("[data-vista=atributos]");
-  if (atr) atr.innerHTML = Object.entries(MUESTRA_ATRIBUTOS).map(([k, v]) => `<li><span>${k.toUpperCase()}</span><b>${v}</b><i>${mod(v)}</i></li>`).join("");
+  // mismo marcado que la hoja: la forma de su género (escudos, naipes, chapas…) se ve ya en la vista previa
+  if (atr) atr.innerHTML = Object.entries(MUESTRA_ATRIBUTOS).map(([k, v]) => { const m = mod(v), K = k.toUpperCase();
+    return `<li class="ve-atributo" data-abbr="${K}"><span class="ve-atributo-nombre"><abbr>${K}</abbr></span><input class="ve-num" type="text" value="${v}" readonly tabindex="-1"><span class="ve-mod" data-signo="${Math.sign(parseInt(m, 10) || 0)}">${m}</span></li>`; }).join("");
   const pips = vista.querySelector("[data-vista=recursos-hoja]");
   if (pips) pips.innerHTML = (d.recursos ?? []).slice(0, 3).map(r => {
     const max = Math.max(1, Math.min(6, Number(r.max) || 3));

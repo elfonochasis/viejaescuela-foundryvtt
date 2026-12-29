@@ -13,9 +13,10 @@
   {{#if @root.sel.base}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="Volver a los valores de {{@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
 </span>{{/if}}
 {{/inline}}
-<div class="ve-forja-raiz">
+<div class="ve-forja-raiz {{#if listaPlegada}}lista-plegada{{/if}}">
   {{!-- Lista de ambientaciones --}}
   <aside class="ve-forja-lista">
+    <button type="button" class="ve-forja-plegar" data-action="plegarLista" data-tooltip="Plegar o desplegar la lista" aria-label="Plegar o desplegar la lista"><i class="fa-solid fa-angles-left"></i></button>
     <label class="ve-forja-busqueda"><i class="fa-solid fa-magnifying-glass"></i><input class="ve-forja-buscar" type="search" name="filtro" value="{{filtro}}" placeholder="Buscar…" aria-label="Buscar ambientación"></label>
     <ul>
       {{#if personalizadas.length}}<li class="ve-forja-grupo">Tus ambientaciones</li>{{#each personalizadas}}{{> ve-forja-item}}{{/each}}{{/if}}
@@ -62,6 +63,7 @@
     <div class="ve-forja-cuerpo">
       <nav class="ve-forja-secciones" aria-label="Secciones">
         {{#each secciones}}
+        {{#if cabecera}}<span class="ve-forja-secciones-grupo">{{cabecera}}</span>{{/if}}
         <a class="{{#if activa}}activa{{/if}} {{#if cambiada}}cambiada{{/if}}" data-action="seccion" data-seccion="{{id}}"><i class="fa-solid {{icono}}"></i><span>{{label}}</span>
           {{#if errores}}<b class="ve-forja-insignia" data-tooltip="{{errores}} error(es)">{{errores}}</b>{{else if avisos}}<b class="ve-forja-insignia aviso" data-tooltip="{{avisos}} aviso(s)">{{avisos}}</b>{{else if n}}<b class="ve-forja-insignia neutra">{{n}}</b>{{else if cambiada}}<i class="ve-forja-cambio" data-tooltip="Distinta de {{@root.refNombre}}"></i>{{/if}}</a>
         {{/each}}
@@ -458,7 +460,7 @@
         </div>
         <div class="ve-forja-vista ve-tema-{{d.tema}}">
           <div data-panel-vista="hoja" class="ve-forja-vista-hoja" {{#unless vista_hoja}}hidden{{/unless}}>
-            <nav class="ve-nav ve-forja-vista-nav" aria-hidden="true">
+            <nav class="ve-nav ve-forja-vista-nav ve-forja-vista-cintas" aria-hidden="true">
               {{#each iconosPestana}}{{#if (ve-lt @index 4)}}<span class="ve-nav-item {{#if (ve-eq @index 0)}}active{{/if}}"><span class="ve-svg" style="--ve-svg:url('{{actual}}')"></span></span>{{/if}}{{/each}}
             </nav>
             <div class="ve-forja-vista-cab">
@@ -466,7 +468,7 @@
               <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="ejes"></em></div>
             </div>
             <h3 class="ve-titulo-bloque">Atributos</h3>
-            <ol class="ve-forja-vista-atributos" data-vista="atributos"></ol>
+            <ol class="ve-lista-atributos ve-forja-vista-atributos" data-vista="atributos" aria-hidden="true"></ol>
             <dl class="ve-stats">
               <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>
               <div class="ve-stat"><dt>PV</dt><dd>9</dd></div>
