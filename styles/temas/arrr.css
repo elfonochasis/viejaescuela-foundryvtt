@@ -38,3 +38,6 @@
 /* ---------- Grabado (Kenney, CC0, icons/grabados/CREDITOS.md): galeón de carta náutica junto a la rosa ---------- */
 .cab-arrr::before { content: ""; position: absolute; right: 150px; bottom: 6px; width: 50px; height: 50px; pointer-events: none; opacity: .3; background: var(--ve-tinta);
   -webkit-mask: url("../../icons/grabados/galeon.svg") center / contain no-repeat; mask: url("../../icons/grabados/galeon.svg") center / contain no-repeat; }
+
+/* la letra de imprenta pirata asienta bajo: subimos las cifras al centro de su casilla */
+.ve-tema-arrr input[type=number] { padding-top: 0; padding-bottom: 6px; }

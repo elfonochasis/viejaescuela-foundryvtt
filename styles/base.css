@@ -143,6 +143,13 @@
 .ve-mas, .ve-menos { cursor: pointer; font-family: var(--ve-fuente-num); color: var(--ve-acento); padding: 0 4px; font-size: 16px; }
 
 /* ---------- Atributos ---------- */
+/* los campos miden lo que dicen medir, con su relleno y su borde dentro: nada se sale de su celda */
+.vieja-escuela :is(input, select, textarea), .ve-tarjeta :is(input, select, textarea), .ve-dialogo :is(input, select, textarea) { box-sizing: border-box; }
+/* sin flechitas del navegador: reservan sitio a la derecha y descentran la cifra; las teclas ↑↓ y la rueda siguen sumando */
+.vieja-escuela input[type=number], .ve-tarjeta input[type=number], .ve-dialogo input[type=number] { appearance: textfield; -moz-appearance: textfield; }
+.vieja-escuela input[type=number]::-webkit-inner-spin-button, .vieja-escuela input[type=number]::-webkit-outer-spin-button,
+.ve-tarjeta input[type=number]::-webkit-inner-spin-button, .ve-tarjeta input[type=number]::-webkit-outer-spin-button,
+.ve-dialogo input[type=number]::-webkit-inner-spin-button, .ve-dialogo input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .ve-lista-atributos { list-style: none; margin: 0; padding: 0; }
 .ve-atributo { display: grid; grid-template-columns: minmax(0, 1fr) 52px 36px 50px; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--ve-linea-suave); }
 .ve-atributo-nombre { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }

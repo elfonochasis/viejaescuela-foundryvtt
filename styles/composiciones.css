@@ -38,7 +38,7 @@
 
 /* ---------- Escudos: Vieja Escuela ---------- */
 .ve-tema-revisada .ve-atributo > input {
-  height: 60px; padding-bottom: 10px; border: 0; color: var(--ve-papel); background: var(--ve-tinta);
+  height: 60px; padding-bottom: 22px; border: 0; color: var(--ve-papel); background: var(--ve-tinta);
   clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
 }
 .ve-tema-revisada .ve-atributo > input:focus { background: var(--ve-acento); outline: none; }
@@ -52,6 +52,7 @@
   text-shadow: 0 1px 0 color-mix(in srgb, var(--ve-moneda-luz) 70%, transparent);
 }
 .ve-tema-peplum { --ve-moneda-luz: #f4f1e8; --ve-moneda: #bdb6a3; --ve-moneda-sombra: #6f6856; --ve-moneda-canto: #5a5444; --ve-moneda-tinta: #2b271d; }
+.ve-tema-arrr .ve-atributo > input { padding-bottom: 12px; }
 .ve-tema-arrr { --ve-moneda-luz: #ffe9a3; --ve-moneda: #d4a23a; --ve-moneda-sombra: #7d5512; --ve-moneda-canto: #6b4710; --ve-moneda-tinta: #3a2606; }
 
 /* ---------- Sellos: Japón ---------- */
@@ -67,7 +68,7 @@
   & .ve-atributo { grid-template-areas: "n n" "v m"; grid-template-columns: 1fr auto; justify-items: start; align-items: end; padding: 6px 10px 6px 12px;
     background: color-mix(in srgb, var(--ve-acento) 9%, transparent); }
   & .ve-atributo-nombre { align-items: flex-start; }
-  & .ve-atributo > input { width: 100%; min-width: 2.4ch; height: 32px; padding: 0; border: 0; background: transparent; text-align: left; font-size: 25px; }
+  & .ve-atributo > input { width: 100%; min-width: 2.4ch; height: 32px; padding: 0; border: 0; background: transparent; text-align: center; font-size: 25px; }
   & .ve-atributo .ve-mod { justify-self: end; }
 }
 .ve-tema-cyber .ve-atributo {
@@ -171,3 +172,5 @@
 .ve-tarjeta.ve-tema-cosmo .ve-natural { display: flex; align-items: center; gap: 2px; clip-path: none; border: 0; width: auto; padding: 0 2px; }
 .ve-tarjeta.ve-tema-cosmo .ve-natural::before { content: "["; opacity: .6; }
 .ve-tarjeta.ve-tema-cosmo .ve-natural::after { content: "]"; opacity: .6; }
+/* en crítico y pifia el color tapa el agujero de la chapa: la cifra vuelve al centro */
+.ve-tarjeta:is(.es-critico, .es-pifia):is(.ve-tema-conflicto, .ve-tema-comando) .ve-natural { padding: 0; }

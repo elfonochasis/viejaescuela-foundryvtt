@@ -41,3 +41,6 @@
 /* cresta modernista de los años veinte bajo la cabecera de la tarjeta */
 .ve-tarjeta.ve-tema-mitos .ve-tarjeta-cabecera::after { content: ""; display: block; width: 54px; height: 25px; margin: 4px auto 0; background: var(--ve-tinta-suave);
   -webkit-mask: url("../../icons/grabados/modernista.svg") center / contain no-repeat; mask: url("../../icons/grabados/modernista.svg") center / contain no-repeat; }
+
+/* la máquina de escribir asienta alto: bajamos la cifra del dado al centro óptico */
+.ve-tarjeta.ve-tema-mitos .ve-natural { padding-top: 8px; }

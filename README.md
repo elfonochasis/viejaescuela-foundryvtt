@@ -76,6 +76,8 @@ Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existe
 
 Capturas generadas con las plantillas y estilos reales del sistema y con datos de sus compendios (`npm run capturas`). En cada una aparecen la hoja de personaje, tres tarjetas de chat (éxito, pifia y daño) y un PNJ del bestiario.
 
+`node tools/capturas/auditar.mjs` revisa esas mismas páginas y avisa si una cifra no cabe en su campo o no está centrada, si un texto se sale de su caja o si un control sobresale de la ventana.
+
 | | |
 |---|---|
 | **Vieja Escuela** ![Vieja Escuela](docs/capturas/revisada.png) | **Japón Feudal** ![Japón Feudal](docs/capturas/japon.png) |
