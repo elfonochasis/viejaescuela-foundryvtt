@@ -2,7 +2,7 @@
   "id": "vieja-escuela",
   "title": "Vieja Escuela",
   "version": "1.0.0",
-  "description": "Sistema para jugar a Vieja Escuela (edición revisada) y a sus juegos derivados: Japón Feudal, Pulp, Salvaje Oeste, Zombies, Vieja Ciudad, Péplum, Nuestro Último Verano, Cyberpunk, ¡Arrr!, Cosmophobia, Vieja Máscara, Vieja Estrella y Viejos Mitos. Hojas temáticas por ambientación, compendios, automatización de tiradas y una Forja para crear nuevas versiones.",
+  "description": "Vieja Escuela revisada y sus trece juegos hermanos (Pulp, Salvaje Oeste, Cyberpunk, Zombies, Cosmophobia…), cada uno con su aspecto y sus reglas, 125 compendios y la Forja para crear los tuyos.",
   "authors": [
     {
       "name": "Comunidad Vieja Escuela"
@@ -2482,5 +2482,40 @@
       ]
     }
   },
-  "bugs": "https://github.com/elfonochasis/viejaescuela-foundryvtt/issues"
+  "bugs": "https://github.com/elfonochasis/viejaescuela-foundryvtt/issues",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/oeste.png"
+    },
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/oeste.png"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/oeste.png",
+      "caption": "Salvaje Oeste: hoja de personaje, tarjetas de chat y PNJ"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/selector.png",
+      "caption": "Selector de juego al crear un mundo"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/revisada.png",
+      "caption": "Vieja Escuela"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/japon.png",
+      "caption": "Japón Feudal"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/pulp.png",
+      "caption": "Pulp"
+    }
+  ]
 }
