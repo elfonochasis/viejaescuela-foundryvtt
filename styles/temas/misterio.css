@@ -115,3 +115,14 @@
 .ve-tarjeta.ve-tema-misterio.es-pifia .ve-veredicto { color: var(--ve-acento); animation: ve-vela 1.4s ease-in-out 2; }
 @keyframes ve-vela { 0%, 100% { opacity: 1; } 30% { opacity: .45; } 45% { opacity: .9; } 60% { opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .ve-tarjeta.ve-tema-misterio.es-pifia .ve-veredicto { animation: none; } }
+
+/* ---------- Grabados de imprenta (CC0, icons/grabados/CREDITOS.md) ---------- */
+/* cartela decimonónica dorada alrededor del camafeo, en lugar del doble filete */
+.cab-misterio { gap: 30px !important; padding: 26px 20px 22px 32px !important; }
+.cab-misterio .cab-ms-camafeo { position: relative; box-shadow: 0 0 0 1.5px var(--ve-ms-oro), 0 3px 8px rgba(30,15,20,.35); }
+.cab-misterio .cab-ms-camafeo::before { content: ""; position: absolute; inset: -20px -22px -18px; z-index: 1; pointer-events: none; background: var(--ve-ms-oro);
+  -webkit-mask: url("../../icons/grabados/cartela.svg") center / 100% 100% no-repeat; mask: url("../../icons/grabados/cartela.svg") center / 100% 100% no-repeat; }
+/* florón colgando de la banda berenjena de la tarjeta */
+.ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera { position: relative; margin-bottom: 22px; }
+.ve-tarjeta.ve-tema-misterio .ve-tarjeta-cabecera::after { content: ""; position: absolute; left: 50%; bottom: -17px; width: 36px; height: 22px; translate: -50% 0; background: var(--ve-ms-oro);
+  -webkit-mask: url("../../icons/grabados/colgante.svg") center top / contain no-repeat; mask: url("../../icons/grabados/colgante.svg") center top / contain no-repeat; }

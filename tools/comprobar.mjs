@@ -98,5 +98,22 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
   console.log("✔ perfiles de género");
 }
 
+// Grabados: cada pieza del catálogo existe, tiene crédito y la Forja la acepta (y rechaza una inventada)
+{
+  const { GRABADOS, reglasAspecto } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "aspecto.mjs")));
+  const { validarAmbientacion } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "validar.mjs")));
+  const { AMBIENTACIONES_INTEGRADAS } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "ambientaciones.mjs")));
+  const creditos = fs.readFileSync(path.join(RAIZ, "icons", "grabados", "CREDITOS.md"), "utf8");
+  for (const id of Object.keys(GRABADOS)) {
+    if (!fs.existsSync(path.join(RAIZ, "icons", "grabados", `${id}.svg`))) fallo(`grabado ${id}: falta icons/grabados/${id}.svg`);
+    if (!creditos.includes(`${id}.svg`)) fallo(`grabado ${id}: sin entrada en CREDITOS.md`);
+  }
+  const con = (grabado) => ({ ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-grabado", integrada: false, aspecto: { grabado } });
+  if (validarAmbientacion(con("roseton")).errores?.length) fallo("grabado: la Forja rechaza un grabado válido");
+  if (!validarAmbientacion(con("inventado")).errores?.length) fallo("grabado: la Forja acepta un grabado inexistente");
+  if (!reglasAspecto(con("roseton"), { hoja: ".h", chat: ".c" }).includes("icons/grabados/roseton.svg")) fallo("grabado: reglasAspecto no lo aplica");
+  console.log("✔ grabados");
+}
+
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }
 console.log("\nTodo en orden.");

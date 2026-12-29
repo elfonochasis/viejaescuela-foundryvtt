@@ -27,6 +27,21 @@ export const MARCOS = {
 export const NAVS = { "": "La del tema", oscura: "Oscura", papel: "Del color del papel", acento: "Del color de acento", tinta: "Contorno de tinta" };
 
 /** Ornamentos para los títulos de bloque (vacío = el del tema; «ninguno» lo quita). */
+/**
+ * Grabados de época (icons/grabados/, CC0, ver CREDITOS.md): ornamentos de imprenta del siglo XIX ya en dominio público.
+ * `origen` y `alto` sirven a tools/grabados.mjs para regenerarlos; `proporcion` (ancho/alto) dimensiona la máscara.
+ */
+export const GRABADOS = {
+  cartela: { label: "Cartela ovalada", uso: "marco del retrato en Viejo Misterio", origen: "frames/frame33.svg", alto: 420, proporcion: .96 },
+  voluta: { label: "Cresta de volutas", uso: "bajo el «Se busca» del Oeste", origen: "ornaments/ornament60.svg", alto: 200, proporcion: 1.69 },
+  colgante: { label: "Florón colgante", uso: "tarjetas de chat de Viejo Misterio", origen: "ornaments/ornament61.svg", alto: 160, proporcion: 1.64 },
+  pinjante: { label: "Pinjante", uso: "tarjetas de chat del Oeste", origen: "ornaments/ornament7.svg", alto: 140, proporcion: 2.15 },
+  roseton: { label: "Rosetón", uso: "opción de la Forja", origen: "ornaments/ornament22.svg", alto: 140, proporcion: 1 },
+  palmetas: { label: "Friso de palmetas", uso: "opción de la Forja", origen: "ornaments/ornament26.svg", alto: 140, proporcion: 1.92 },
+  modernista: { label: "Cresta modernista", uso: "tarjetas de chat de Mitos", origen: "ornaments/ornament40.svg", alto: 160, proporcion: 2.16 }
+};
+const urlGrabado = (id) => `url("systems/vieja-escuela/icons/grabados/${id}.svg")`;
+
 export const ORNAMENTOS = ["", "ninguno", "✦", "◆", "❖", "✶", "✠", "☙", "●", "▲", "☽", "⁂", "§", "—", "//", "▶"];
 
 export const ALINEACIONES = { "": "Como el tema", izquierda: "A la izquierda", centro: "Centrados" };
@@ -114,6 +129,14 @@ export function reglasAspecto(a, { hoja, contenido = `${hoja} .window-content`, 
     const o = limpio(s.ornamento).slice(0, 3);
     r.push(`${hoja} .ve-titulo-bloque::before{content:"${o}";color:var(--ve-acento);font-size:.62em;margin-right:.45em}`,
       `${hoja} .ve-titulo-bloque::after{content:${centrado ? `"${o}"` : "none"};color:var(--ve-acento);font-size:.62em;margin-left:.45em}`);
+  }
+  // Grabado: sustituye al ornamento de texto en los títulos y cuelga bajo la cabecera de las tarjetas de chat
+  const g = GRABADOS[s.grabado];
+  if (g) {
+    const mascara = (alto) => `content:"";display:inline-block;flex:none;align-self:center;width:${(alto * g.proporcion).toFixed(2)}em;height:${alto}em;background:var(--ve-acento);-webkit-mask:${urlGrabado(s.grabado)} center/contain no-repeat;mask:${urlGrabado(s.grabado)} center/contain no-repeat`;
+    r.push(`${hoja} .ve-titulo-bloque::before{${mascara(.7)};margin-right:.45em}`,
+      `${hoja} .ve-titulo-bloque::after{${centrado ? mascara(.7) : "content:none"};margin-left:.45em}`);
+    if (selChat) r.push(`${selChat} .ve-tarjeta-cabecera::after{${mascara(1.1)};display:block;position:static;translate:none;margin:4px auto 0;font-size:16px}`);
   }
   // Filtro de retratos e iconos
   if (CSS_FILTROS[s.filtro]) r.push(`${hoja} .cab-retrato, ${hoja} .cab-retrato img, ${hoja} .ve-item-img img, ${hoja} .ve-eje-item img{filter:${CSS_FILTROS[s.filtro]}}`);

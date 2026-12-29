@@ -41,6 +41,8 @@ Material de la comunidad y suplementos oficiales resumido en los compendios «Ex
 
 Iconos de [game-icons.net](https://game-icons.net), con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Se han recoloreado y compuesto sobre un fondo por ambientación. Autores: Lorc, Delapouite, Skoll, Sbed, Willdabeast, Badges, Zeromancer, SeregaCthtuf, John Colburn, DarkZaitzev, Cathelineau, Caro Asercion, Carl Olsen y Aussiesim.
 
+Grabados de época (`icons/grabados/`) de [vintageart](https://github.com/WelshPixie/vintageart), de WelshPixie, con licencia [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): ornamentos de publicaciones de finales del siglo XIX y principios del XX, ya en dominio público y pasados a vectores. Aquí se han revectorizado a tamaño de pantalla; la relación de piezas está en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
+
 ## Tipografías
 
 Todas con licencia SIL Open Font License 1.1, empaquetadas desde Fontsource: IM Fell English, IM Fell DW Pica, EB Garamond, Shippori Mincho, Alfa Slab One, Crimson Pro, Oswald, Rye, Old Standard TT, Saira Stencil One, IBM Plex Mono, Bodoni Moda, Libre Franklin, Cinzel, Cormorant Garamond, Bungee, Courier Prime, Chakra Petch, VT323, Pirata One, Barlow Condensed, Bangers, Comic Neue, Audiowide, Jura, Poiret One y Special Elite.
