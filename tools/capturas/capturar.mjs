@@ -19,7 +19,7 @@ const candidatos = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/chro
 const exe = candidatos.find(p => fs.existsSync(p));
 if (!exe) { console.error("No encuentro Chrome. Indica la ruta con CHROME=…"); process.exit(1); }
 const nav = await chromium.launch({ executablePath: exe, args: ["--allow-file-access-from-files", "--no-sandbox"] });
-const pag = await nav.newPage({ viewport: { width: 1220, height: 900 }, deviceScaleFactor: 1 });
+const pag = await nav.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
 for (const f of fs.readdirSync(path.join(AQUI, "html")).filter(f => f.endsWith(".html") && (process.env.TODO || !f.endsWith("-otros.html")))) {
   await pag.goto(`file://${path.join(AQUI, "html", f)}`);
   await pag.evaluate(() => document.fonts.ready);

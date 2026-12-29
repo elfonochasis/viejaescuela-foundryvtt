@@ -36,7 +36,7 @@
     "styles/temas/conflicto.css",
     "styles/temas/misterio.css",
     "styles/temas/comando.css",
-    "styles/interfaz.css"
+    "styles/interfaz.css", "styles/composiciones.css", "styles/libreto.css"
   ],
   "languages": [
     {
