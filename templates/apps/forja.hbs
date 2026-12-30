@@ -265,7 +265,7 @@
             <label>Carrera <input type="number" name="reglas.carreraDefensa" value="{{R.carreraDefensa}}" placeholder="+2" data-tooltip="DEF extra del estado En carrera, hasta el siguiente turno"></label>
             <label>Disparar sin saber <input type="number" name="reglas.armasFuegoDificultad" value="{{R.armasFuegoDificultad}}" placeholder="sin regla" data-tooltip="Dificultad para usar armas de fuego sin el talento o la competencia"></label>
             <label>Daño mínimo <input type="number" name="reglas.danoMinimo" value="{{R.danoMinimo}}" placeholder="—"></label>
-            <label class="ve-check"><input type="checkbox" name="reglas.dadoMunicion" {{#if R.dadoMunicion}}checked{{/if}}> Dado de munición</label>
+            <label class="ve-check" data-tooltip="Las armas a distancia que lleguen a una hoja sin dado propio empiezan con d6 de munición"><input type="checkbox" name="reglas.dadoMunicion" {{#if R.dadoMunicion}}checked{{/if}}> Dado de munición</label>
             <label class="ve-check"><input type="checkbox" name="reglas.encasquillar" {{#if R.encasquillar}}checked{{/if}}> Encasquillar con un 1</label>
           </div>
           <h4>Salud</h4>

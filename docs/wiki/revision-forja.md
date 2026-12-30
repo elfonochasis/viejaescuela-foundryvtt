@@ -9,46 +9,37 @@ Esta página responde a tres preguntas: si cada campo que se puede tocar en la F
 | Comprobación | Resultado |
 |---|---|
 | Campos de la Forja revisados | 83 |
-| Los aplica el motor o las hojas | 77 |
+| Los aplica el motor o las hojas | 79 |
 | Informativos a propósito (selector, guía, PDF) | 4 |
 | Solo aparecen en la guía o el PDF sin estar marcados como informativos | 0 |
-| Nadie los lee | 2 |
+| Nadie los lee | 0 |
 | Campos del formulario sin catalogar | ninguno |
 | Juegos incluidos sin errores de validación | 14 de 14 |
 | Paquetes de ejemplo que se importan bien | 4 de 4 |
 
 ## Lo que hay que revisar
 
-- **Dado de munición** (`reglas.dadoMunicion`, sección reglas): ❌ Nadie lo lee. Las armas a distancia gastan un dado de uso que baja al disparar.
-- **Abreviatura de la reserva** (`subsistemas.grupo.abbr`, sección firma): ❌ Nadie lo lee. Abreviatura de la reserva del grupo en barras y fichas.
+Ningún campo de la Forja se queda sin efecto.
 
-Reglas que traen los juegos incluidos pero que **no lee nadie** (ni el motor, ni las hojas, ni la guía), y que la Forja tampoco muestra:
+
+Reglas de los juegos incluidos que **solo explica la guía** (el motor no las aplica: las resuelve la mesa):
 
 | Regla | Juegos |
 |---|---|
 | `reglas.dosArmasDesventaja` | Japón Feudal |
 | `reglas.talentosEleccion` | Japón Feudal |
 | `reglas.declaracionInversa` | Pulp! |
-| `reglas.armasFuegoSinCompetencia` | Pulp! |
 | `reglas.cargaNota` | Salvaje Oeste |
 | `reglas.iniciativaVariante` | Zombies |
 | `reglas.letalidad` | Zombies, Péplum |
 | `reglas.localizacion` | Zombies |
 | `reglas.talentosComunesMax` | Zombies |
-| `reglas.selectorFuego` | Vieja Ciudad, Cyberpunk |
-| `reglas.criticoMinimo` | Péplum |
 | `reglas.indefensionLeve` | Péplum |
 | `reglas.acciones` | Péplum |
-| `reglas.coberturaMax` | Péplum |
-| `reglas.descansoHoras` | Último Verano, Viejos Mitos |
-| `reglas.vendasDificultad` | Último Verano, ¡Arrr! |
 | `reglas.piedras` | Último Verano |
 | `reglas.sorpresa` | ¡Arrr! |
 | `reglas.curacionProfesor` | Vieja Máscara |
-| `reglas.danoDesarmado` | Vieja Máscara |
-| `reglas.danoArma` | Vieja Máscara |
 | `reglas.efectosCriticoPifia` | Vieja Máscara |
-| `reglas.primerosAuxilios` | Viejos Mitos |
 | `reglas.esquivar` | Viejos Mitos |
 
 ## Juegos incluidos
@@ -216,7 +207,7 @@ Dónde se lee cada valor. *Motor*: tiradas, combate, hojas de datos, sesión, pr
 | Defensa en carrera | `reglas.carreraDefensa` | ✅ Lo aplica | Motor: dice/ataque.mjs |
 | Disparar sin saber | `reglas.armasFuegoDificultad` | ✅ Lo aplica | Motor: dice/ataque.mjs, sheets/item.mjs |
 | Daño mínimo | `reglas.danoMinimo` | ✅ Lo aplica | Motor: dice/ataque.mjs |
-| Dado de munición | `reglas.dadoMunicion` | ❌ Nadie lo lee | — |
+| Dado de munición | `reglas.dadoMunicion` | ✅ Lo aplica | Motor: documents/item.mjs |
 | Encasquillar | `reglas.encasquillar` | ✅ Lo aplica | Motor: dice/ataque.mjs |
 | PX por sesión | `reglas.pxSesion` | ✅ Lo aplica | Motor: apps/sesion.mjs |
 | Sin niveles | `reglas.sinNiveles` | ✅ Lo aplica | Motor: apps/progresion.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs |
@@ -250,7 +241,7 @@ Dónde se lee cada valor. *Motor*: tiradas, combate, hojas de datos, sesión, pr
 |---|---|---|---|
 | Recurso estrella | `destacado` | ✅ Lo aplica | Motor: sheets/personaje.mjs |
 | Reserva del grupo | `subsistemas.grupo.recurso` | ✅ Lo aplica | Motor: apps/sesion.mjs |
-| Abreviatura de la reserva | `subsistemas.grupo.abbr` | ❌ Nadie lo lee | — |
+| Abreviatura de la reserva | `subsistemas.grupo.abbr` | ✅ Lo aplica | Motor: data/actor.mjs, dice/motor.mjs<br>Hoja: plantillas/actor/cabecera-grupo.hbs |
 | Nombre de la base | `subsistemas.grupo.baseNombre` | ✅ Lo aplica | Motor: sheets/otros.mjs<br>Hoja: plantillas/actor/grupo.hbs |
 | Relleno de la reserva | `subsistemas.grupo.relleno` | ✅ Lo aplica | Motor: apps/sesion.mjs |
 | Preguntas de la biografía | `subsistemas.trasfondosNombrados` | ✅ Lo aplica | Motor: config/ambientaciones.mjs, data/actor.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs, plantillas/actor/cabeceras/mascara.hbs |

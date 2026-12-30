@@ -50,6 +50,10 @@ Si un jugador no tiene permiso sobre el objetivo, el director aplica el cambio p
 
 Algunos juegos dejan repetir una tirada gastando un recurso: Puntos Pulp!, Honor, Alma, Supervivencia, Péplum. La tarjeta muestra el botón cuando te queda alguno. Los Doblones de ¡Arrr! y los Continues de Último Verano se juegan lanzando una moneda.
 
+## Vendas y primeros auxilios
+
+El botón **Vendas** de la hoja cura lo que marque el juego, una vez por combate. En Viejos Mitos, Último Verano y ¡Arrr! antes hay que superar una prueba (INT contra 13, o SAB contra 11); si se falla, las vendas no surten efecto.
+
 ## Agonía
 
 A 0 PV empieza una cuenta atrás de asaltos con avisos en el chat. *Estabilizarse* usa la dificultad del juego, y curar por encima de 0 limpia la agonía. Los talentos salvavidas te dejan a 1 PV si les quedan usos.

@@ -16,7 +16,7 @@ export function defensaDe(objetivo, { arma = null, amb = null } = {}) {
   else def = s.def ?? 10;
   if (arma?.system?.dificultadFija && arma.system.tipo === "dis") def = arma.system.dificultadFija;
   for (const st of objetivo.statuses ?? []) {
-    if (st === "cobertura-parcial") def += amb?.reglas?.coberturaParcial ?? 4;
+    if (st === "cobertura-parcial") def += Math.min(amb?.reglas?.coberturaParcial ?? 4, amb?.reglas?.coberturaMax ?? Infinity);
     if (st === "en-carrera") def += amb?.reglas?.carreraDefensa ?? 2;
   }
   return def;
@@ -26,7 +26,7 @@ export function defensaDe(objetivo, { arma = null, amb = null } = {}) {
 function competente(actor, arma, amb) {
   const fuego = arma?.system?.fuego;
   if (!fuego || actor.type !== "personaje") return true;
-  const requiere = amb.subsistemas?.competenciaArmasFuego || amb.reglas?.armasFuegoDificultad;
+  const requiere = amb.subsistemas?.competenciaArmasFuego || amb.reglas?.armasFuegoDificultad || amb.reglas?.armasFuegoSinCompetencia;
   if (!requiere) return true;
   const talentos = actor.items.filter(i => i.type === "talento");
   if (talentos.some(t => t.system.armasFuego === "todas")) return true;
@@ -105,7 +105,9 @@ export async function atacar(actor, arma, opts = {}) {
   const postTirada = async (r) => {
     r.objetivos = [];
     for (const obj of objetivos) {
-      let def = defensaDe(obj, { arma, amb }) + (r.opciones.cobertura || 0);
+      // la cobertura elegida en el diálogo se suma a la del estado sin pasar del tope del juego
+      const coberturaEstado = obj.statuses?.has?.("cobertura-parcial") ? Math.min(amb.reglas?.coberturaParcial ?? 4, amb.reglas?.coberturaMax ?? Infinity) : 0;
+      let def = defensaDe(obj, { arma, amb }) + Math.min(r.opciones.cobertura || 0, Math.max(0, (amb.reglas?.coberturaMax ?? Infinity) - coberturaEstado));
       const impacta = r.critico || (!r.pifia && r.total >= def);
       r.objetivos.push({ uuid: obj.uuid, nombre: obj.name, def, impacta, img: obj.img });
     }

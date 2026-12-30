@@ -424,6 +424,8 @@
 <p>Si un jugador no tiene permiso sobre el objetivo, el director aplica el cambio por él automáticamente.</p>
 <h2 id="tiradas--recursos-que-repiten-tiradas">Recursos que repiten tiradas</h2>
 <p>Algunos juegos dejan repetir una tirada gastando un recurso: Puntos Pulp!, Honor, Alma, Supervivencia, Péplum. La tarjeta muestra el botón cuando te queda alguno. Los Doblones de ¡Arrr! y los Continues de Último Verano se juegan lanzando una moneda.</p>
+<h2 id="tiradas--vendas-y-primeros-auxilios">Vendas y primeros auxilios</h2>
+<p>El botón <strong>Vendas</strong> de la hoja cura lo que marque el juego, una vez por combate. En Viejos Mitos, Último Verano y ¡Arrr! antes hay que superar una prueba (INT contra 13, o SAB contra 11); si se falla, las vendas no surten efecto.</p>
 <h2 id="tiradas--agonia">Agonía</h2>
 <p>A 0 PV empieza una cuenta atrás de asaltos con avisos en el chat. <em>Estabilizarse</em> usa la dificultad del juego, y curar por encima de 0 limpia la agonía. Los talentos salvavidas te dejan a 1 PV si les quedan usos.</p>
 </article>
@@ -997,8 +999,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 <tr>
 <td><strong>Dado de munición</strong></td>
-<td>Las armas a distancia gastan un dado de uso que baja al disparar.</td>
-<td>Informativo</td>
+<td>Las armas a distancia que llegan a una hoja sin dado propio empiezan con d6 de munición, que baja al disparar hasta agotarse.</td>
+<td>En juego</td>
 </tr>
 <tr>
 <td><strong>Encasquillar</strong></td>
@@ -1122,8 +1124,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 <tr>
 <td><strong>Abreviatura de la reserva</strong></td>
-<td>Abreviatura de la reserva del grupo en barras y fichas.</td>
-<td>Informativo</td>
+<td>Abreviatura de la reserva del grupo: se ve en el botón del chat para gastarla y en el tooltip de la hoja de grupo.</td>
+<td>En juego</td>
 </tr>
 <tr>
 <td><strong>Nombre de la base</strong></td>
@@ -1166,7 +1168,7 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 <tr>
 <td>Los aplica el motor o las hojas</td>
-<td>77</td>
+<td>79</td>
 </tr>
 <tr>
 <td>Informativos a propósito (selector, guía, PDF)</td>
@@ -1178,7 +1180,7 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 <tr>
 <td>Nadie los lee</td>
-<td>2</td>
+<td>0</td>
 </tr>
 <tr>
 <td>Campos del formulario sin catalogar</td>
@@ -1194,11 +1196,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 </tbody></table>
 <h2 id="revision-forja--lo-que-hay-que-revisar">Lo que hay que revisar</h2>
-<ul>
-<li><strong>Dado de munición</strong> (<code>reglas.dadoMunicion</code>, sección reglas): ❌ Nadie lo lee. Las armas a distancia gastan un dado de uso que baja al disparar.</li>
-<li><strong>Abreviatura de la reserva</strong> (<code>subsistemas.grupo.abbr</code>, sección firma): ❌ Nadie lo lee. Abreviatura de la reserva del grupo en barras y fichas.</li>
-</ul>
-<p>Reglas que traen los juegos incluidos pero que <strong>no lee nadie</strong> (ni el motor, ni las hojas, ni la guía), y que la Forja tampoco muestra:</p>
+<p>Ningún campo de la Forja se queda sin efecto.</p>
+<p>Reglas de los juegos incluidos que <strong>solo explica la guía</strong> (el motor no las aplica: las resuelve la mesa):</p>
 <table>
 <thead>
 <tr>
@@ -1216,10 +1215,6 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 </tr>
 <tr>
 <td><code>reglas.declaracionInversa</code></td>
-<td>Pulp!</td>
-</tr>
-<tr>
-<td><code>reglas.armasFuegoSinCompetencia</code></td>
 <td>Pulp!</td>
 </tr>
 <tr>
@@ -1243,32 +1238,12 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 <td>Zombies</td>
 </tr>
 <tr>
-<td><code>reglas.selectorFuego</code></td>
-<td>Vieja Ciudad, Cyberpunk</td>
-</tr>
-<tr>
-<td><code>reglas.criticoMinimo</code></td>
-<td>Péplum</td>
-</tr>
-<tr>
 <td><code>reglas.indefensionLeve</code></td>
 <td>Péplum</td>
 </tr>
 <tr>
 <td><code>reglas.acciones</code></td>
 <td>Péplum</td>
-</tr>
-<tr>
-<td><code>reglas.coberturaMax</code></td>
-<td>Péplum</td>
-</tr>
-<tr>
-<td><code>reglas.descansoHoras</code></td>
-<td>Último Verano, Viejos Mitos</td>
-</tr>
-<tr>
-<td><code>reglas.vendasDificultad</code></td>
-<td>Último Verano, ¡Arrr!</td>
 </tr>
 <tr>
 <td><code>reglas.piedras</code></td>
@@ -1283,20 +1258,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 <td>Vieja Máscara</td>
 </tr>
 <tr>
-<td><code>reglas.danoDesarmado</code></td>
-<td>Vieja Máscara</td>
-</tr>
-<tr>
-<td><code>reglas.danoArma</code></td>
-<td>Vieja Máscara</td>
-</tr>
-<tr>
 <td><code>reglas.efectosCriticoPifia</code></td>
 <td>Vieja Máscara</td>
-</tr>
-<tr>
-<td><code>reglas.primerosAuxilios</code></td>
-<td>Viejos Mitos</td>
 </tr>
 <tr>
 <td><code>reglas.esquivar</code></td>
@@ -1962,8 +1925,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 <tr>
 <td>Dado de munición</td>
 <td><code>reglas.dadoMunicion</code></td>
-<td>❌ Nadie lo lee</td>
-<td>—</td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/item.mjs</td>
 </tr>
 <tr>
 <td>Encasquillar</td>
@@ -2109,8 +2072,8 @@ game.viejaEscuela.elegirJuego();    // abre el selector de juego
 <tr>
 <td>Abreviatura de la reserva</td>
 <td><code>subsistemas.grupo.abbr</code></td>
-<td>❌ Nadie lo lee</td>
-<td>—</td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, dice/motor.mjs<br>Hoja: plantillas/actor/cabecera-grupo.hbs</td>
 </tr>
 <tr>
 <td>Nombre de la base</td>

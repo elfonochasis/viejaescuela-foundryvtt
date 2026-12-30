@@ -7,7 +7,7 @@
     </div>
     <div class="cab-reserva">
       <span>{{system.etiquetaReserva}}</span>
-      <a class="ve-pips grandes" data-action="reserva" data-tooltip="Clic: +1 · Mayús+clic: −1">{{#each pips}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</a>
+      <a class="ve-pips grandes" data-action="reserva" data-tooltip="{{system.abrevReserva}} · Clic: +1 · Mayús+clic: −1">{{#each pips}}<i class="{{#if this}}lleno{{/if}}"></i>{{/each}}</a>
       {{#if system.moneda}}<button type="button" data-action="lanzar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'moneda'}}')"></span> Lanzar</button>{{/if}}
     </div>
   </div>

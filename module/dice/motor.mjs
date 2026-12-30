@@ -275,7 +275,7 @@ export function opcionesRepeticion(actor, amb) {
   }
   const grupo = grupoDe(actor);
   if (grupo?.system.moneda && grupo.system.reserva.valor > 0) {
-    out.push({ accion: "moneda", etiqueta: `${grupo.system.etiquetaReserva} (${grupo.system.reserva.valor})`, datos: { grupo: grupo.uuid }, icono: "moneda" });
+    out.push({ accion: "moneda", etiqueta: `${grupo.system.abrevReserva ?? grupo.system.etiquetaReserva} (${grupo.system.reserva.valor})`, datos: { grupo: grupo.uuid }, icono: "moneda" });
   }
   for (const t of actor.items) {
     if (t.type === "talento" && t.system.repetir && t.system.usos.valor > 0) out.push({ accion: "repetir", etiqueta: `${t.name}`, datos: { item: t.id }, icono: "dado" });

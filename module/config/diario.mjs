@@ -35,6 +35,15 @@ function tabla(cab, filas) {
 }
 
 /** Páginas de reglas generadas: [{ name, html }]. */
+/** Reglas de los juegos que resuelve la mesa a mano; la guía las lista con su valor. */
+const REGLAS_MESA = {
+  acciones: "Acciones por asalto", declaracionInversa: "Declaración inversa (se declara en orden inverso a la iniciativa)",
+  iniciativaVariante: "Iniciativa alternativa", sorpresa: "Sorpresa", dosArmasDesventaja: "Luchar con dos armas da desventaja",
+  esquivar: "Esquivar", indefensionLeve: "Bono contra objetivos medio indefensos", letalidad: "Heridas letales",
+  localizacion: "Localización de impactos", efectosCriticoPifia: "Efectos narrativos de crítico y pifia", piedras: "Daño de una pedrada",
+  curacionProfesor: "Curación del Profesor", cargaNota: "Carga", talentosEleccion: "Talentos a elegir", talentosComunesMax: "Talentos comunes como máximo"
+};
+
 export function paginasReglas(a) {
   const t = { dj: "DJ", pj: "personaje", pjs: "personajes", grupo: "grupo", nivel: "nivel", asalto: "asalto", ...(a.terminos ?? {}) };
   const R = a.reglas ?? {};
@@ -83,7 +92,11 @@ ${R.ins !== false ? "<p><strong>Instintos (INS):</strong> la tabla de progresió
   p.push({ name: "Mente y estados", html: `
 <p><strong>Salud mental:</strong> ${esc(CORDURA[a.cordura?.modo] ?? "según el juego")}${a.cordura?.modo && a.cordura.modo !== "ninguno" ? `; cada golpe resta ${esc(a.cordura?.perdida ?? "1d6")}` : ""}.</p>
 ${estados.length ? `<p><strong>Estados</strong> que aparecen en las fichas: ${estados.map(esc).join(", ")}.</p>` : ""}` });
-  // 7. Dinero y términos
+  // 7. Reglas de mesa: las que el sistema no automatiza (letalidad, sorpresa, dos armas…) se recogen para que nadie las olvide
+  const mesa = Object.entries(REGLAS_MESA).filter(([k]) => R[k] !== undefined && R[k] !== null && R[k] !== false)
+    .map(([k, l]) => [esc(l), esc(R[k] === true ? "sí" : typeof R[k] === "string" && /@|^\d*d\d+/.test(R[k]) ? formulaLegible(R[k]) : R[k])]);
+  if (mesa.length) p.push({ name: "Reglas de mesa", html: `<p>Estas reglas no las automatiza el sistema: las aplica la mesa.</p>${tabla(["Regla", "En este juego"], mesa)}` });
+  // 8. Dinero y términos
   const dn = a.dinero ?? {};
   const glosario = Object.entries({ dj: "Quien dirige", pj: "Personaje", grupo: "El grupo", moneda: "Moneda", nivel: "Nivel" }).filter(([k]) => a.terminos?.[k]).map(([k, l]) => [esc(l), `<strong>${esc(a.terminos[k])}</strong>`]);
   p.push({ name: "Equipo y palabras del juego", html: `

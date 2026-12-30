@@ -19,7 +19,7 @@ AMB = {
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "iniciativa": "des", "critico": 20, "nivelMax": 10,
                "descansoPV": "1d3+@nivel", "curacionProfesor": "1d3", "muerteAsaltos": 0, "muerteNota": "A 0 PV caes inconsciente; una página entera así y quedas fuera de juego.",
-               "danoDesarmado": "1d3", "danoArma": "1d6", "efectosCriticoPifia": True,
+               "desarmado": "1d3", "efectosCriticoPifia": True,
                "notaNiveles": "Nuevo poder a niveles 3, 6 y 9 (puede ser de otra clase: escala como nivel 1)."},
     "recursos": [{"key": "ene", "label": "Energía", "abbr": "ENE", "max": "@prog.ene + 2", "reinicio": "descanso", "uso": "gasto", "barra": True,
                   "nota": "Cada poder activo cuesta 1 de Energía."}],

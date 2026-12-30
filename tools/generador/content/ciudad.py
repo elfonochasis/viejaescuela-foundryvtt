@@ -17,7 +17,7 @@ AMB = {
                               {"key": "fmag", "label": "Fuerza mágica", "abbr": "F.MÁG", "tipo": "dado"}]},
     "reglas": {"pvInicial": "pvBase+con", "pvSubida": "eje", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "7+@nivel", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
-               "descansoPV": "@nivel", "muerteAsaltos": 10, "selectorFuego": True, "encasquillar": 1, "dadoMunicion": True,
+               "descansoPV": "@nivel", "muerteAsaltos": 10, "encasquillar": 1, "dadoMunicion": True,
                "notaNiveles": "Nuevo poder a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10. Aumento de PV de la Máscara a 3, 5, 7 y 9."},
     "recursos": [{"key": "pod", "label": "Poder", "abbr": "POD", "max": "@prog.pod", "reinicio": "nunca", "uso": "gasto", "barra": True,
                   "nota": "Cada Esencia recupera POD a su manera: sangre, tótem, canalización o pactos."}],
