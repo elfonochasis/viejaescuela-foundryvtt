@@ -14,6 +14,11 @@ export class VEItem extends Item {
     if (!this.getFlag(SYSTEM_ID, "ambientacion") && !this.parent) {
       this.updateSource({ [`flags.${SYSTEM_ID}.ambientacion`]: idActiva() });
     }
+    // Regla «Dado de munición»: un arma a distancia que llega a una hoja sin dado propio empieza con d6 (o el que fije el juego)
+    const R = this.parent ? this.amb?.reglas : null;
+    if (this.type === "arma" && R?.dadoMunicion && this.system.tipo === "dis" && !this.system.arrojadiza && !this.system.dadoMunicion) {
+      this.updateSource({ "system.dadoMunicion": typeof R.dadoMunicion === "string" ? R.dadoMunicion : "d6" });
+    }
   }
 
   /** Muestra el objeto en el chat con su descripción. */

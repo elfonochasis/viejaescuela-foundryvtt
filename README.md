@@ -160,6 +160,9 @@ Misterio y Mitos conservan la lista del expediente. Todo está en `styles/compos
 - **Progresión**: *Subir de nivel* tira el dado de aguante con la regla del juego, aplica los hitos de la tabla (talento, trasfondo, atributo, poder, PV extra) y lo anuncia en el chat.
 - **Fin de sesión** (botón en el directorio de actores): reparte PX, restablece los recursos y usos de talentos de sesión y aventura, y rellena las reservas de grupo.
 - **Derrota de PNJ**: a 0 PV reciben el estado de caído y se marcan como derrotados en el registro de combate; si se curan o se deshace el daño, vuelven.
+- **Primeros auxilios**: en los juegos que lo piden, las vendas exigen antes una prueba (INT contra 13 en Viejos Mitos; SAB contra 11 en Último Verano y ¡Arrr!), y el descanso indica sus horas (6 u 8).
+- **Crítico mínimo**: los talentos que amplían el crítico no lo bajan del suelo del juego (18 en Péplum), y la cobertura no pasa del tope que marque (+4 en Péplum).
+- **Dado de munición** (Vieja Ciudad, Conflicto, Comando y quien lo active en la Forja): las armas a distancia que llegan a una hoja sin dado propio empiezan con d6.
 - **Carga**: el estado *Sobrecargado* se aplica y se retira solo al coger o soltar equipo.
 - **Munición agotada**: cuando el dado de munición se acaba, el arma avisa antes de disparar hasta que vuelvas a escribir su dado (Mayús+clic dispara igualmente).
 - **Subida de nivel**: al alcanzar los PX necesarios, sus jugadores reciben un aviso privado (una vez por nivel).

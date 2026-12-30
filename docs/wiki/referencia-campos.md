@@ -102,7 +102,7 @@ Cada sección de la Forja, campo a campo. La columna *Efecto* indica si el valor
 | **Defensa en carrera** | DEF que suma el estado «En carrera» hasta el siguiente turno. | En juego |
 | **Disparar sin saber** | Dificultad para usar armas de fuego sin la competencia. | En juego |
 | **Daño mínimo** | Daño mínimo de cualquier golpe que acierta. | En juego |
-| **Dado de munición** | Las armas a distancia gastan un dado de uso que baja al disparar. | Informativo |
+| **Dado de munición** | Las armas a distancia que llegan a una hoja sin dado propio empiezan con d6 de munición, que baja al disparar hasta agotarse. | En juego |
 | **Encasquillar** | Las armas de fuego se encasquillan al pifiar. | En juego |
 | **PX por sesión** | PX fijos que reparte el fin de sesión (por ejemplo «1-3»). | En juego |
 | **Sin niveles** | El personaje no sube de nivel: avanza por otros medios. | En juego |
@@ -136,7 +136,7 @@ Cada sección de la Forja, campo a campo. La columna *Efecto* indica si el valor
 |---|---|---|
 | **Recurso estrella** | Recurso que se luce sobre el retrato de la cabecera. | En juego |
 | **Reserva del grupo** | Reserva común de la hoja de grupo (Continues, Alianza, Moral…). | En juego |
-| **Abreviatura de la reserva** | Abreviatura de la reserva del grupo en barras y fichas. | Informativo |
+| **Abreviatura de la reserva** | Abreviatura de la reserva del grupo: se ve en el botón del chat para gastarla y en el tooltip de la hoja de grupo. | En juego |
 | **Nombre de la base** | Cómo se llama la base del grupo (refugio, barco, campamento). | En juego |
 | **Relleno de la reserva** | Si la reserva se rellena al terminar cada sesión o solo se gana jugando. | En juego |
 | **Preguntas de la biografía** | Preguntas propias que sustituyen a los trasfondos libres de la hoja. | En juego |

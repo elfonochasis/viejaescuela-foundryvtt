@@ -1263,7 +1263,6 @@ export const AMBIENTACIONES_INTEGRADAS = {
    "nivelMax": 10,
    "descansoPV": "@nivel",
    "muerteAsaltos": 10,
-   "selectorFuego": true,
    "encasquillar": 1,
    "dadoMunicion": true,
    "notaNiveles": "Nuevo poder a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10. Aumento de PV de la Máscara a 3, 5, 7 y 9."
@@ -1908,7 +1907,6 @@ export const AMBIENTACIONES_INTEGRADAS = {
    "nivelMax": 10,
    "descansoPV": "@nivel",
    "muerteAsaltos": 10,
-   "selectorFuego": true,
    "encasquillar": 1,
    "implantesMax": 4,
    "notaNiveles": "Nuevo talento a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10."
@@ -2672,8 +2670,7 @@ export const AMBIENTACIONES_INTEGRADAS = {
    "curacionProfesor": "1d3",
    "muerteAsaltos": 0,
    "muerteNota": "A 0 PV caes inconsciente; una página entera así y quedas fuera de juego.",
-   "danoDesarmado": "1d3",
-   "danoArma": "1d6",
+   "desarmado": "1d3",
    "efectosCriticoPifia": true,
    "notaNiveles": "Nuevo poder a niveles 3, 6 y 9 (puede ser de otra clase: escala como nivel 1)."
   },

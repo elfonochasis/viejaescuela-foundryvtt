@@ -34,7 +34,7 @@ AMB = {
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
                "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
-               "selectorFuego": True, "dadoMunicion": True, "encasquillar": 1, "coberturaParcial": 4, "carreraDefensa": 2, "criticoDano": "maxx2",
+               "dadoMunicion": True, "encasquillar": 1, "coberturaParcial": 4, "carreraDefensa": 2, "criticoDano": "maxx2",
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
     "destacado": "agallas",
     "subsistemas": {"grupo": {"tipo": "peloton", "recurso": "Moral del pelotón", "abbr": "MOR", "baseNombre": "Puesto de mando", "relleno": "manual"}, "trasfondosNombrados": ["Unidad", "Carta de casa", "Lo que me llevo de la guerra"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},

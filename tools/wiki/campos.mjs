@@ -98,7 +98,7 @@ export const CAMPOS = [
   { seccion: "reglas", ruta: "reglas.carreraDefensa", etiqueta: "Defensa en carrera", que: "DEF que suma el estado «En carrera» hasta el siguiente turno." },
   { seccion: "reglas", ruta: "reglas.armasFuegoDificultad", etiqueta: "Disparar sin saber", que: "Dificultad para usar armas de fuego sin la competencia." },
   { seccion: "reglas", ruta: "reglas.danoMinimo", etiqueta: "Daño mínimo", que: "Daño mínimo de cualquier golpe que acierta." },
-  { seccion: "reglas", ruta: "reglas.dadoMunicion", buscar: "(reglas|\\bR)\\??\\.dadoMunicion", etiqueta: "Dado de munición", que: "Las armas a distancia gastan un dado de uso que baja al disparar." },
+  { seccion: "reglas", ruta: "reglas.dadoMunicion", buscar: "(reglas|\\bR)\\??\\.dadoMunicion", etiqueta: "Dado de munición", que: "Las armas a distancia que llegan a una hoja sin dado propio empiezan con d6 de munición, que baja al disparar hasta agotarse." },
   { seccion: "reglas", ruta: "reglas.encasquillar", etiqueta: "Encasquillar", que: "Las armas de fuego se encasquillan al pifiar." },
   { seccion: "reglas", ruta: "reglas.pxSesion", etiqueta: "PX por sesión", que: "PX fijos que reparte el fin de sesión (por ejemplo «1-3»)." },
   { seccion: "reglas", ruta: "reglas.sinNiveles", etiqueta: "Sin niveles", que: "El personaje no sube de nivel: avanza por otros medios." },
@@ -123,7 +123,7 @@ export const CAMPOS = [
   // ---------- Firma ----------
   { seccion: "firma", ruta: "destacado", etiqueta: "Recurso estrella", que: "Recurso que se luce sobre el retrato de la cabecera." },
   { seccion: "firma", ruta: "subsistemas.grupo.recurso", form: "grupoF.recurso", buscar: "grupo\\??\\.recurso", etiqueta: "Reserva del grupo", que: "Reserva común de la hoja de grupo (Continues, Alianza, Moral…)." },
-  { seccion: "firma", ruta: "subsistemas.grupo.abbr", form: "grupoF.abbr", buscar: "grupo\\??\\.abbr", etiqueta: "Abreviatura de la reserva", que: "Abreviatura de la reserva del grupo en barras y fichas." },
+  { seccion: "firma", ruta: "subsistemas.grupo.abbr", form: "grupoF.abbr", buscar: "grupo\\??\\.abbr|abrevReserva", etiqueta: "Abreviatura de la reserva", que: "Abreviatura de la reserva del grupo: se ve en el botón del chat para gastarla y en el tooltip de la hoja de grupo." },
   { seccion: "firma", ruta: "subsistemas.grupo.baseNombre", form: "grupoF.baseNombre", buscar: "baseNombre", etiqueta: "Nombre de la base", que: "Cómo se llama la base del grupo (refugio, barco, campamento)." },
   { seccion: "firma", ruta: "subsistemas.grupo.relleno", form: "grupoF.relleno", buscar: "relleno", etiqueta: "Relleno de la reserva", que: "Si la reserva se rellena al terminar cada sesión o solo se gana jugando." },
   { seccion: "firma", ruta: "subsistemas.trasfondosNombrados", form: "bioF", buscar: "trasfondosNombrados", etiqueta: "Preguntas de la biografía", que: "Preguntas propias que sustituyen a los trasfondos libres de la hoja." },

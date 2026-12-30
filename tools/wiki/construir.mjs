@@ -115,7 +115,9 @@ for (const { a } of integradas) for (const k of Object.keys(a.reglas ?? {})) {
   if (reglasMotor.has(k)) continue;
   const re = new RegExp(`\\.${k}\\b`);
   if (fuentes.some(({ f, s }) => (tipo(f) === "motor" || tipo(f) === "hoja") && re.test(s))) continue;
-  const h = huerfanas.get(k) ?? { juegos: [], guia: fuentes.some(({ f, s }) => tipo(f) === "doc" && re.test(s)) };
+  // la guía puede listarlas en una tabla de claves (REGLAS_MESA en diario.mjs): «clave:» también cuenta
+  const reGuia = new RegExp(`\\.${k}\\b|\\b${k}\\s*:`);
+  const h = huerfanas.get(k) ?? { juegos: [], guia: fuentes.some(({ f, s }) => tipo(f) === "doc" && reGuia.test(s)) };
   h.juegos.push(a.corto ?? a.nombre); huerfanas.set(k, h);
 }
 const huerfMotor = [...huerfanas].filter(([, h]) => !h.guia), huerfGuia = [...huerfanas].filter(([, h]) => h.guia);
@@ -166,7 +168,10 @@ for (const s of SECCIONES_WIKI) {
 }
 fs.writeFileSync(path.join(WIKI, "referencia-campos.md"), ref.join("\n") + "\n");
 
-if (process.env.SOLO_REVISION) { console.log(`revisión: ${cobertura.length} campos, ${cuenta("solo-doc")} solo en guía, ${cuenta("sin-uso")} sin uso, sin catalogar: ${sinCatalogo.join(", ") || "ninguno"}`); process.exit(0); }
+// La revisión es también una comprobación: sale con error si algún campo de la Forja o alguna regla de un juego no la lee nadie
+const fallos = problemas.length + huerfMotor.length + sinCatalogo.length + integradas.filter(x => x.v.errores.length).length + paquetes.filter(p => !p.prueba.ok).length;
+if (fallos) { process.exitCode = 1; console.error(`revisión: ${fallos} problemas; detalle en docs/wiki/revision-forja.md`); }
+if (process.env.SOLO_REVISION) { console.log(`revisión: ${cobertura.length} campos, ${cuenta("solo-doc")} solo en guía, ${cuenta("sin-uso")} sin uso, sin catalogar: ${sinCatalogo.join(", ") || "ninguno"}`); process.exit(); }
 
 // ---------------------------------------------------------------------------
 // 2. La web
