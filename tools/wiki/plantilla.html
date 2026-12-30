@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki de Vieja Escuela</title>
+<style>
+  :root {
+    --papel: #f6f1e6; --papel-2: #ece4d3; --tinta: #2a2520; --suave: #6b6256; --acento: #a8321e; --linea: #d8cdb8;
+    --ok: #2f6b3a; --mal: #a8321e; --aviso: #9a6a10;
+    --titulo: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --texto: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.6 var(--texto); }
+  a { color: var(--acento); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+  .marco { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+  aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 18px 30px; background: #26211c; color: #e9e1d2; font-family: var(--ui); }
+  .marca { display: block; margin: 0 0 4px; font: 700 21px/1.1 var(--titulo); color: #fff; text-decoration: none; }
+  .marca small { display: block; margin-top: 3px; font: 400 12px var(--ui); color: #b6aa96; letter-spacing: .04em; }
+  .buscar { position: relative; margin: 18px 0 8px; }
+  .buscar input { width: 100%; padding: 8px 10px; border: 1px solid #4a4239; border-radius: 4px; background: #332c25; color: #fff; font: 14px var(--ui); }
+  .buscar input::placeholder { color: #a39a8b; }
+  nav .grupo { margin: 18px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a39a8b; }
+  nav a { display: block; padding: 6px 10px; margin: 0 -10px; border-radius: 4px; color: #e9e1d2; text-decoration: none; font-size: 14.5px; }
+  nav a:hover { background: #352e27; }
+  nav a[aria-current="page"] { background: var(--acento); color: #fff; }
+  .pie { margin-top: 28px; font-size: 12px; color: #8f8574; }
+  .pie code { background: #332c25; color: #d8cfbe; font-size: 11.5px; }
+
+  main { padding: 40px clamp(20px, 5vw, 64px) 80px; }
+  .pagina { max-width: 880px; display: none; }
+  .pagina.activa { display: block; }
+  h1 { margin: 0 0 18px; font: 700 clamp(30px, 4vw, 40px)/1.1 var(--titulo); letter-spacing: -.01em; }
+  h1::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 14px; background: var(--acento); }
+  h2 { margin: 42px 0 10px; font: 700 25px/1.2 var(--titulo); padding-bottom: 6px; border-bottom: 1px solid var(--linea); }
+  h3 { margin: 30px 0 8px; font: 700 19px/1.25 var(--titulo); }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin: 3px 0; }
+  blockquote { margin: 0 0 18px; padding: 8px 14px; border-left: 3px solid var(--acento); background: var(--papel-2); color: var(--suave); font-size: 15px; }
+  blockquote p { margin: 0; }
+  code { padding: 1px 5px; border-radius: 3px; background: var(--papel-2); font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  pre { overflow-x: auto; padding: 12px 14px; border-radius: 4px; background: #26211c; color: #f0e8d8; }
+  pre code { padding: 0; background: none; color: inherit; }
+  img { display: block; max-width: 100%; height: auto; margin: 14px 0 22px; border-radius: 4px; box-shadow: 0 2px 0 var(--linea), 0 8px 24px rgba(40, 30, 20, .18); }
+  .tabla { overflow-x: auto; margin: 0 0 18px; }
+  table { width: 100%; border-collapse: collapse; font: 14.5px/1.45 var(--ui); }
+  th { text-align: left; padding: 8px 10px; background: var(--papel-2); border-bottom: 2px solid var(--tinta); font-weight: 700; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  tr:hover td { background: rgba(168, 50, 30, .04); }
+  td code { font-size: 12.5px; }
+
+  .resultados { display: none; max-width: 880px; }
+  .resultados.activa { display: block; }
+  .resultados a { display: block; padding: 12px 0; border-bottom: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+  .resultados a b { color: var(--acento); font-family: var(--titulo); font-size: 18px; }
+  .resultados a span { display: block; color: var(--suave); font: 14px var(--ui); }
+  mark { background: #f3d68a; color: inherit; padding: 0 1px; }
+
+  .menu { display: none; }
+  @media (max-width: 860px) {
+    .marco { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; padding: 14px 16px; }
+    .menu { display: inline-flex; float: right; margin-top: -2px; padding: 6px 10px; border: 1px solid #4a4239; border-radius: 4px; background: none; color: #fff; font: 14px var(--ui); }
+    aside nav, aside .pie { display: none; }
+    aside.abierto nav, aside.abierto .pie { display: block; }
+    main { padding-top: 24px; }
+    body { font-size: 16px; }
+  }
+  @media print { aside { display: none; } .marco { display: block; } .pagina { display: block !important; break-after: page; } }
+</style>
+</head>
+<body>
+<div class="marco">
+  <aside id="lateral">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Índice</button>
+    <a class="marca" href="#inicio">Vieja Escuela<small>Wiki del sistema y de la Forja</small></a>
+    <div class="buscar"><input id="buscar" type="search" placeholder="Buscar en la wiki…" aria-label="Buscar en la wiki"></div>
+    <nav id="nav" aria-label="Páginas"><!--NAV--></nav>
+    <p class="pie">Generada el <!--FECHA--> con <code>node tools/wiki/construir.mjs</code>.</p>
+  </aside>
+  <main id="contenido">
+    <section class="resultados" id="resultados" aria-live="polite"></section>
+<!--PAGINAS-->
+  </main>
+</div>
+<script>
+  const paginas = [...document.querySelectorAll(".pagina")];
+  const enlaces = [...document.querySelectorAll("nav a")];
+  const resultados = document.getElementById("resultados");
+  const buscar = document.getElementById("buscar");
+  // las tablas anchas se desplazan dentro de su caja, no la página
+  for (const t of document.querySelectorAll(".pagina table")) { const c = document.createElement("div"); c.className = "tabla"; t.replaceWith(c); c.append(t); }
+  for (const a of document.querySelectorAll('.pagina a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener"; }
+
+  function mostrar() {
+    const hash = decodeURIComponent(location.hash.slice(1)) || "inicio";
+    const id = hash.split("--")[0];
+    const pag = document.getElementById("pag-" + id) || document.getElementById("pag-inicio");
+    resultados.classList.remove("activa");
+    for (const p of paginas) p.classList.toggle("activa", p === pag);
+    for (const a of enlaces) { if (a.dataset.pagina === pag.id.slice(4)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    document.title = pag.dataset.titulo + " · Wiki de Vieja Escuela";
+    const destino = hash.includes("--") ? document.getElementById(hash) : null;
+    (destino || pag).scrollIntoView({ block: "start" });
+    if (!destino) window.scrollTo(0, 0);
+    document.getElementById("lateral").classList.remove("abierto");
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+
+  const indice = paginas.map(p => ({ id: p.id.slice(4), titulo: p.dataset.titulo, texto: p.innerText }));
+  const escapar = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  buscar.addEventListener("input", () => {
+    const q = normal(buscar.value.trim());
+    if (q.length < 2) { mostrar(); return; }
+    const hits = [];
+    for (const p of indice) {
+      const t = normal(p.texto); let i = t.indexOf(q), n = 0;
+      if (i < 0) continue;
+      const trozo = p.texto.slice(Math.max(0, i - 60), i + q.length + 90).replace(/\s+/g, " ");
+      while (i >= 0) { n++; i = t.indexOf(q, i + 1); }
+      const marcado = escapar(trozo).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), m => `<mark>${m}</mark>`);
+      hits.push({ ...p, n, marcado });
+    }
+    hits.sort((a, b) => b.n - a.n);
+    for (const p of paginas) p.classList.remove("activa");
+    for (const a of enlaces) a.removeAttribute("aria-current");
+    resultados.classList.add("activa");
+    resultados.innerHTML = `<h1>Buscar «${escapar(buscar.value.trim())}»</h1>` + (hits.length
+      ? hits.map(h => `<a href="#${h.id}"><b>${escapar(h.titulo)}</b> <span>${h.n} coincidencia${h.n > 1 ? "s" : ""} · …${h.marcado}…</span></a>`).join("")
+      : "<p>Nada encontrado. Prueba con otra palabra.</p>");
+  });
+  resultados.addEventListener("click", e => { if (e.target.closest("a")) buscar.value = ""; });
+
+  const menu = document.querySelector(".menu");
+  menu.addEventListener("click", () => { const l = document.getElementById("lateral"); l.classList.toggle("abierto"); menu.setAttribute("aria-expanded", l.classList.contains("abierto")); });
+</script>
+</body>
+</html>
