@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki de Vieja Escuela</title>
+<meta name="claude:search" content="Wiki del sistema Vieja Escuela para Foundry VTT: guía para jugar, dirigir y crear ambientaciones con la Forja, y una revisión generada desde el código que comprueba qué campos de la Forja tienen efecto. Índice lateral oscuro, páginas en papel claro con tablas y capturas, y buscador. Es un manual de usuario y una documentación técnica de un sistema de rol.">
+<style>
+  :root {
+    --papel: #f6f1e6; --papel-2: #ece4d3; --tinta: #2a2520; --suave: #6b6256; --acento: #a8321e; --linea: #d8cdb8;
+    --ok: #2f6b3a; --mal: #a8321e; --aviso: #9a6a10;
+    --titulo: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --texto: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 16px; }
+  body { margin: 0; color-scheme: light; background: var(--papel); color: var(--tinta); font: 17px/1.6 var(--texto); }
+  a { color: var(--acento); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+  .marco { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+  aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 18px 30px; background: #26211c; color: #e9e1d2; font-family: var(--ui); }
+  .marca { display: block; margin: 0 0 4px; font: 700 21px/1.1 var(--titulo); color: #fff; text-decoration: none; }
+  .marca small { display: block; margin-top: 3px; font: 400 12px var(--ui); color: #b6aa96; letter-spacing: .04em; }
+  .buscar { position: relative; margin: 18px 0 8px; }
+  .buscar input { width: 100%; padding: 8px 10px; border: 1px solid #4a4239; border-radius: 4px; background: #332c25; color: #fff; font: 14px var(--ui); }
+  .buscar input::placeholder { color: #a39a8b; }
+  nav .grupo { margin: 18px 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a39a8b; }
+  nav a { display: block; padding: 6px 10px; margin: 0 -10px; border-radius: 4px; color: #e9e1d2; text-decoration: none; font-size: 14.5px; }
+  nav a:hover { background: #352e27; }
+  nav a[aria-current="page"] { background: var(--acento); color: #fff; }
+  .pie { margin-top: 28px; font-size: 12px; color: #8f8574; }
+  .pie code { background: #332c25; color: #d8cfbe; font-size: 11.5px; }
+
+  main { padding: 40px clamp(20px, 5vw, 64px) 80px; }
+  .pagina { max-width: 880px; display: none; }
+  .pagina.activa { display: block; }
+  h1 { margin: 0 0 18px; font: 700 clamp(30px, 4vw, 40px)/1.1 var(--titulo); letter-spacing: -.01em; }
+  h1::after { content: ""; display: block; width: 72px; height: 3px; margin-top: 14px; background: var(--acento); }
+  h2 { margin: 42px 0 10px; font: 700 25px/1.2 var(--titulo); padding-bottom: 6px; border-bottom: 1px solid var(--linea); }
+  h3 { margin: 30px 0 8px; font: 700 19px/1.25 var(--titulo); }
+  p, ul, ol { margin: 0 0 14px; }
+  li { margin: 3px 0; }
+  blockquote { margin: 0 0 18px; padding: 8px 14px; border-left: 3px solid var(--acento); background: var(--papel-2); color: var(--suave); font-size: 15px; }
+  blockquote p { margin: 0; }
+  code { padding: 1px 5px; border-radius: 3px; background: var(--papel-2); font: 14px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  pre { overflow-x: auto; padding: 12px 14px; border-radius: 4px; background: #26211c; color: #f0e8d8; }
+  pre code { padding: 0; background: none; color: inherit; }
+  img { display: block; max-width: 100%; height: auto; margin: 14px 0 22px; border-radius: 4px; box-shadow: 0 2px 0 var(--linea), 0 8px 24px rgba(40, 30, 20, .18); }
+  .tabla { overflow-x: auto; margin: 0 0 18px; }
+  table { width: 100%; border-collapse: collapse; font: 14.5px/1.45 var(--ui); }
+  th { text-align: left; padding: 8px 10px; background: var(--papel-2); border-bottom: 2px solid var(--tinta); font-weight: 700; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  tr:hover td { background: rgba(168, 50, 30, .04); }
+  td code { font-size: 12.5px; }
+
+  .resultados { display: none; max-width: 880px; }
+  .resultados.activa { display: block; }
+  .resultados a { display: block; padding: 12px 0; border-bottom: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+  .resultados a b { color: var(--acento); font-family: var(--titulo); font-size: 18px; }
+  .resultados a span { display: block; color: var(--suave); font: 14px var(--ui); }
+  mark { background: #f3d68a; color: inherit; padding: 0 1px; }
+
+  .menu { display: none; }
+  @media (max-width: 860px) {
+    .marco { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; padding: 14px 16px; }
+    .menu { display: inline-flex; float: right; margin-top: -2px; padding: 6px 10px; border: 1px solid #4a4239; border-radius: 4px; background: none; color: #fff; font: 14px var(--ui); }
+    aside nav, aside .pie { display: none; }
+    aside.abierto nav, aside.abierto .pie { display: block; }
+    main { padding-top: 24px; }
+    body { font-size: 16px; }
+  }
+  @media print { aside { display: none; } .marco { display: block; } .pagina { display: block !important; break-after: page; } }
+</style>
+</head>
+<body>
+<div class="marco">
+  <aside id="lateral">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Índice</button>
+    <a class="marca" href="#inicio">Vieja Escuela<small>Wiki del sistema y de la Forja</small></a>
+    <div class="buscar"><input id="buscar" type="search" placeholder="Buscar en la wiki…" aria-label="Buscar en la wiki"></div>
+    <nav id="nav" aria-label="Páginas"><p class="grupo">Jugar</p><a href="#inicio" data-pagina="inicio">Inicio</a><a href="#primeros-pasos" data-pagina="primeros-pasos">Primeros pasos</a><a href="#hoja" data-pagina="hoja">La hoja de personaje</a><a href="#tiradas" data-pagina="tiradas">Tiradas, daño y chat</a><a href="#pnj-grupos" data-pagina="pnj-grupos">PNJ, grupos y vehículos</a><a href="#sesion" data-pagina="sesion">Dirigir una sesión</a><p class="grupo">Crear</p><a href="#forja" data-pagina="forja">La Forja paso a paso</a><a href="#forja-exportar" data-pagina="forja-exportar">Exportar y compartir</a><a href="#referencia-campos" data-pagina="referencia-campos">Referencia de campos</a><p class="grupo">Revisar</p><a href="#revision-forja" data-pagina="revision-forja">Revisión de la Forja</a><a href="#problemas" data-pagina="problemas">Problemas frecuentes</a></nav>
+    <p class="pie">Generada el 2026-12-30 con <code>node tools/wiki/construir.mjs</code>.</p>
+  </aside>
+  <main id="contenido">
+    <section class="resultados" id="resultados" aria-live="polite"></section>
+<article class="pagina" id="pag-inicio" data-titulo="Inicio"><h1 id="inicio">Wiki de Vieja Escuela</h1>
+<p>Vieja Escuela para Foundry VTT reúne en un solo sistema catorce juegos de la familia Vieja Escuela y una herramienta, la <strong>Forja</strong>, para crear juegos nuevos sin programar. Esta wiki tiene tres partes.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Para quién</th>
+<th>Empieza por</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Jugar</strong></td>
+<td>Jugadores y directores de juego</td>
+<td><a href="#primeros-pasos">Primeros pasos</a></td>
+</tr>
+<tr>
+<td><strong>Crear</strong></td>
+<td>Quien quiere hacer su propia ambientación</td>
+<td><a href="#forja">La Forja paso a paso</a></td>
+</tr>
+<tr>
+<td><strong>Revisar</strong></td>
+<td>Quien mantiene el sistema o una ambientación</td>
+<td><a href="#revision-forja">Revisión de la Forja</a></td>
+</tr>
+</tbody></table>
+<h2 id="inicio--en-una-frase">En una frase</h2>
+<p><strong>Un mundo, un juego.</strong> Al crear un mundo, el director elige qué juego se jugará en él. A partir de ahí, todo el mundo usa sus reglas, su vocabulario, sus compendios y su aspecto. Los demás juegos no aparecen ni se mezclan.</p>
+<p><img src="../capturas/selector.png" alt="Selector de juego al crear un mundo"></p>
+<h2 id="inicio--los-juegos">Los juegos</h2>
+<table>
+<thead>
+<tr>
+<th>Juego</th>
+<th>En pocas palabras</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vieja Escuela</td>
+<td>Fantasía clásica: clases, orígenes, conjuros negociados</td>
+</tr>
+<tr>
+<td>Japón Feudal</td>
+<td>Samuráis: Honor y Voluntad, duelo iaijutsu</td>
+</tr>
+<tr>
+<td>Pulp</td>
+<td>Aventura de los años 30 con Puntos Pulp!</td>
+</tr>
+<tr>
+<td>Salvaje Oeste</td>
+<td>Duelos al sol, caballos y revólveres</td>
+</tr>
+<tr>
+<td>Zombies</td>
+<td>Supervivencia, infección y secuelas mentales</td>
+</tr>
+<tr>
+<td>Vieja Ciudad</td>
+<td>Fantasía urbana noir con Esencia tras la Máscara</td>
+</tr>
+<tr>
+<td>Péplum</td>
+<td>Héroes de la Antigüedad y favor de los dioses</td>
+</tr>
+<tr>
+<td>Nuestro Último Verano</td>
+<td>Pandillas juveniles de los 80, sin niveles</td>
+</tr>
+<tr>
+<td>Cyberpunk</td>
+<td>Implantes, Alma y PowerUps</td>
+</tr>
+<tr>
+<td>¡Arrr!</td>
+<td>Piratas, doblones y batalla naval</td>
+</tr>
+<tr>
+<td>Cosmophobia</td>
+<td>Horror espacial: Calma, pánico y trauma</td>
+</tr>
+<tr>
+<td>Vieja Máscara</td>
+<td>Superhéroes de cómic</td>
+</tr>
+<tr>
+<td>Vieja Estrella</td>
+<td>Ópera espacial setentera</td>
+</tr>
+<tr>
+<td>Viejos Mitos</td>
+<td>Investigación y horror de los años 20</td>
+</tr>
+</tbody></table>
+<p>A estos se suman cuatro ambientaciones de ejemplo hechas con la Forja: <strong>Viejo Saurio</strong> (prehistoria), <strong>Viejo Conflicto</strong> (Segunda Guerra Mundial), <strong>Viejo Misterio</strong> (horror folclórico del siglo XIX) y <strong>Viejo Comando</strong> (cine de acción de los 80).</p>
+<h2 id="inicio--como-leer-esta-wiki">Cómo leer esta wiki</h2>
+<ul>
+<li>Las páginas de <strong>Jugar</strong> siguen el orden de una partida: instalar, crear el mundo, hacer un personaje, tirar, dirigir.</li>
+<li><strong>La Forja paso a paso</strong> cuenta cómo crear un juego de principio a fin; la <a href="#referencia-campos">Referencia de campos</a> detalla cada opción.</li>
+<li><strong>Revisión de la Forja</strong> se genera desde el código con <code>node tools/wiki/construir.mjs</code>. Dice qué campos tienen efecto real, qué juegos pasan la validación y qué ambientaciones se importan bien. Si algo falla, aparece ahí.</li>
+</ul>
+</article>
+<article class="pagina" id="pag-primeros-pasos" data-titulo="Primeros pasos"><h1 id="primeros-pasos">Primeros pasos</h1>
+<h2 id="primeros-pasos--instalar-el-sistema">Instalar el sistema</h2>
+<ol>
+<li><p>En Foundry, ve a <strong>Sistemas de juego → Instalar sistema</strong>.</p>
+</li>
+<li><p>Pega esta URL de manifiesto y pulsa <strong>Instalar</strong>:</p>
+<pre><code>https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/system.json
+</code></pre>
+</li>
+<li><p>Foundry avisará cuando haya una versión nueva. Se publica una con cada cambio del repositorio.</p>
+</li>
+</ol>
+<p>Si no tienes conexión desde Foundry, descarga <code>vieja-escuela.zip</code> de la última versión publicada y descomprímelo en <code>Data/systems/vieja-escuela/</code>.</p>
+<h2 id="primeros-pasos--crear-el-mundo-y-elegir-el-juego">Crear el mundo y elegir el juego</h2>
+<ol>
+<li>Crea un mundo con el sistema <strong>Vieja Escuela</strong>.</li>
+<li>La primera vez que entra el director, se abre el <strong>selector de juego</strong>. Elige uno: es el juego de ese mundo.</li>
+<li>Los compendios de los demás juegos quedan ocultos, y el sistema rechaza actores u objetos de otro juego aunque los arrastres desde otro mundo.</li>
+</ol>
+<p>Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existente en <strong>Configurar ajustes → Vieja Escuela → Elegir juego</strong>, pero los actores ya creados conservan los datos del juego anterior.</p>
+<h2 id="primeros-pasos--crear-un-personaje">Crear un personaje</h2>
+<ol>
+<li>Crea un actor de tipo <strong>Personaje</strong>.</li>
+<li>Pulsa <strong>Tirar atributos</strong>. Se usa el método del juego (por ejemplo, 3d6 siete veces descartando la peor) y un diálogo te deja asignar cada resultado a un atributo.</li>
+<li>Arrastra desde el compendio la <strong>clase</strong> y, si el juego la usa, el origen, la bioforma o la máscara. Los PV iniciales, los ejes (Honor, Alma…) y los talentos iniciales se calculan solos.</li>
+<li>Reparte las habilidades, escribe los trasfondos y elige el equipo. Las armas del compendio llegan equipadas.</li>
+</ol>
+<p><img src="../capturas/revisada.png" alt="Hoja de personaje de Vieja Escuela"></p>
+<h2 id="primeros-pasos--lo-primero-que-conviene-saber">Lo primero que conviene saber</h2>
+<ul>
+<li><strong>Clic</strong> en un atributo, habilidad o arma tira. <strong>Mayús+clic</strong> tira sin diálogo, <strong>Ctrl</strong> con ventaja y <strong>Alt</strong> con desventaja.</li>
+<li>Los botones del chat aplican el daño a los tokens seleccionados o, si no hay ninguno, a los marcados como objetivo.</li>
+<li>El botón <strong>Fin de sesión</strong> del directorio de actores reparte PX y restablece los recursos.</li>
+<li>El botón <strong>Forja</strong> del mismo directorio abre el editor de ambientaciones.</li>
+</ul>
+<h2 id="primeros-pasos--ajustes">Ajustes</h2>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Ámbito</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Elegir juego</td>
+<td>Mundo</td>
+<td>Juego del mundo: reglas, términos, hojas, compendios y aspecto</td>
+</tr>
+<tr>
+<td>Vestir la interfaz con el tema</td>
+<td>Cliente</td>
+<td>Aplica la letra y la paleta del juego al chat, la barra lateral y los diálogos</td>
+</tr>
+<tr>
+<td>Abrir diálogo antes de tirar</td>
+<td>Cliente</td>
+<td>Invierte el comportamiento de Mayús</td>
+</tr>
+<tr>
+<td>Guardia abierta automática</td>
+<td>Mundo</td>
+<td>Aplica el estado al pifiar un ataque</td>
+</tr>
+<tr>
+<td>Cuenta atrás de agonía</td>
+<td>Mundo</td>
+<td>Cuenta los asaltos a 0 PV y avisa en el chat</td>
+</tr>
+<tr>
+<td>Talentos salvavidas automáticos</td>
+<td>Mundo</td>
+<td>Dejan al personaje a 1 PV si les quedan usos</td>
+</tr>
+<tr>
+<td>Dado de munición automático</td>
+<td>Mundo</td>
+<td>Lo tira después de cada disparo</td>
+</tr>
+<tr>
+<td>Tirar los PV al colocar PNJ</td>
+<td>Mundo</td>
+<td>Cada ficha sin vincular tira sus PV</td>
+</tr>
+<tr>
+<td>Derrota automática</td>
+<td>Mundo</td>
+<td>El PNJ a 0 PV queda derrotado en el combate</td>
+</tr>
+<tr>
+<td>«Sobrecargado» automático</td>
+<td>Mundo</td>
+<td>Pone o quita el estado según la carga</td>
+</tr>
+</tbody></table>
+</article>
+<article class="pagina" id="pag-hoja" data-titulo="La hoja de personaje"><h1 id="hoja">La hoja de personaje</h1>
+<p>La hoja es un <strong>cuaderno abierto</strong>. Arriba va la portada, que cambia en cada juego: el cartel de recompensa del Oeste, la placa militar de Conflicto, la portada de cómic de Vieja Máscara… Debajo hay dos páginas:</p>
+<ul>
+<li><strong>Página izquierda, quién es:</strong> atributos y trasfondos.</li>
+<li><strong>Página derecha, qué hace:</strong> combate, recursos y habilidades.</li>
+</ul>
+<p>Las pestañas son <strong>cintas de marcapáginas</strong> en el canto derecho. La abierta muestra su nombre; las demás, solo su icono (pasa el ratón para ver el nombre). Si haces la ventana estrecha, el cuaderno se queda en una sola página.</p>
+<p><img src="../capturas/revisada-objetos.png" alt="Talentos y equipo fluyen de una página a otra"></p>
+<h2 id="hoja--la-portada">La portada</h2>
+<ul>
+<li><strong>Retrato</strong>: Mayús+clic lo muestra en grande. Si lo hace el director, lo comparte con todos.</li>
+<li><strong>Nombre</strong>: si es largo, la letra encoge hasta que cabe.</li>
+<li><strong>Puntos de vida</strong>: bajo los PV hay una barra que se acorta y cambia de color al bajar de dos tercios y de un tercio. En el último tercio además engorda.</li>
+<li><strong>Recurso estrella</strong>: algunos juegos lucen su recurso principal sobre el retrato (el Honor, la Adrenalina…).</li>
+</ul>
+<h2 id="hoja--atributos">Atributos</h2>
+<p>Cada juego les da una forma propia: escudos en Vieja Escuela, naipes en el Oeste, chapas de identificación en los juegos militares, monedas en Péplum y ¡Arrr!… La forma cambia; el uso, no.</p>
+<ul>
+<li><strong>Clic</strong> en el nombre del atributo: tirada.</li>
+<li>El número es editable.</li>
+<li>El <strong>modificador</strong> va en verde si suma, en rojo si resta y en gris si es +0.</li>
+<li>Si un atributo ha perdido puntos de forma temporal, se ve una insignia roja en la esquina con lo perdido.</li>
+</ul>
+<h2 id="hoja--combate">Combate</h2>
+<p>Ataque, cuerpo a cuerpo, distancia, instintos, movimiento y crítico en casillas de solo lectura. Debajo, botones con relieve para la iniciativa, el ataque desarmado y las vendas. Los botones se hunden al pulsarlos; las casillas no son pulsables.</p>
+<h2 id="hoja--pestanas">Pestañas</h2>
+<table>
+<thead>
+<tr>
+<th>Cinta</th>
+<th>Qué hay</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ficha</td>
+<td>Atributos, combate, recursos, habilidades, trasfondos</td>
+</tr>
+<tr>
+<td>Talentos y poderes</td>
+<td>Listas plegables: clic en el nombre para leer el detalle</td>
+</tr>
+<tr>
+<td>Equipo</td>
+<td>Armas, protecciones, objetos, carga y dinero</td>
+</tr>
+<tr>
+<td>Implantes</td>
+<td>Solo en Cyberpunk</td>
+</tr>
+<tr>
+<td>Secuelas</td>
+<td>Marcas, cicatrices, fobias… según el juego</td>
+</tr>
+<tr>
+<td>Progresión</td>
+<td>Ejes, PX y tabla de avance de la clase con el nivel actual resaltado</td>
+</tr>
+<tr>
+<td>Historia</td>
+<td>Retrato, notas y biografía</td>
+</tr>
+<tr>
+<td>Efectos</td>
+<td>Efectos activos sobre el personaje</td>
+</tr>
+</tbody></table>
+<p>En las pestañas largas el texto sigue de la página izquierda a la derecha, como en un libro.</p>
+<h2 id="hoja--listas-y-objetos">Listas y objetos</h2>
+<ul>
+<li><strong>Clic en el nombre</strong> de un talento, arma u objeto: lo despliega. La hoja recuerda lo que tenías abierto.</li>
+<li><strong>Icono de bocadillo</strong>: envía el objeto al chat con botones para usarlo.</li>
+<li><strong>Clic derecho</strong>: abre su ficha.</li>
+<li><strong>Arrastrar</strong>: suelta en la hoja cualquier objeto del compendio, de la barra lateral o de otra hoja. Las clases y orígenes sustituyen al anterior (con confirmación).</li>
+<li><strong>Cantidades</strong>: botones − y +; Mayús suma de 5 en 5.</li>
+<li><strong>Filtro</strong>: aparece en las listas de más de seis objetos.</li>
+<li>Si una lista está vacía, el enlace <strong>Elegir del compendio</strong> abre el compendio que toca.</li>
+</ul>
+<h2 id="hoja--subir-de-nivel">Subir de nivel</h2>
+<p>Cuando tienes los PX necesarios, recibes un aviso. En <strong>Progresión</strong>, <em>Subir de nivel</em> tira el dado de aguante con la regla del juego, aplica lo que marque la tabla (talento, trasfondo, atributo, poder, PV extra) y lo anuncia en el chat.</p>
+</article>
+<article class="pagina" id="pag-tiradas" data-titulo="Tiradas, daño y chat"><h1 id="tiradas">Tiradas, daño y chat</h1>
+<h2 id="tiradas--tirar">Tirar</h2>
+<ol>
+<li>Clic en un <strong>atributo</strong>, <strong>habilidad</strong>, <strong>instinto</strong> o <strong>arma</strong>.</li>
+<li>Se abre el diálogo de tirada con:<ul>
+<li>la <strong>escala de dificultad</strong> del juego;</li>
+<li>las <strong>ventajas</strong> de tus talentos que encajan con esa tirada, como casillas (las que no tienen condición ya vienen marcadas);</li>
+<li>los <strong>trasfondos</strong> que apliquen (+2 o ventaja, según el juego);</li>
+<li>los <strong>estados</strong> del personaje, ya aplicados.</li>
+</ul>
+</li>
+<li>Pulsa tirar.</li>
+</ol>
+<p>Atajos: <strong>Mayús</strong> tira sin diálogo, <strong>Ctrl</strong> con ventaja y <strong>Alt</strong> con desventaja.</p>
+<h2 id="tiradas--la-tarjeta-del-chat">La tarjeta del chat</h2>
+<p>La tarjeta dice si es éxito, fallo, crítico o pifia, por cuánto, y desglosa los modificadores. Cada juego le pone su voz: los veredictos pueden llamarse de otra forma («¡Bang!», «Sellado»…).</p>
+<p>El dado natural repite la forma de los atributos de la hoja: escudo, moneda, naipe, chapa… En crítico se pinta de verde y en pifia de rojo.</p>
+<p><img src="../capturas/oeste.png" alt="Tarjetas de chat"></p>
+<h2 id="tiradas--atacar">Atacar</h2>
+<p>Al atacar con objetivos marcados, la tarjeta compara con la defensa de cada uno y marca a quién has dado. El diálogo cubre:</p>
+<ul>
+<li>el selector de fuego (tiro a tiro, ráfaga, automático) y apuntar;</li>
+<li>la cobertura;</li>
+<li>el arma trabada, el encasquillado y el dado de munición.</li>
+</ul>
+<p>Los <strong>críticos</strong> hacen daño máximo +1 o el doble del máximo, según el juego. Las <strong>pifias</strong> dejan al atacante en <em>Guardia abierta</em> hasta su siguiente turno, si el director tiene activado ese ajuste.</p>
+<h2 id="tiradas--aplicar-dano">Aplicar daño</h2>
+<p>En la tarjeta de daño:</p>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>×1</td>
+<td>Daño normal</td>
+</tr>
+<tr>
+<td>½</td>
+<td>Mitad</td>
+</tr>
+<tr>
+<td>×2</td>
+<td>Doble</td>
+</tr>
+<tr>
+<td>Curar</td>
+<td>Lo suma en vez de restarlo</td>
+</tr>
+<tr>
+<td>Debilidad</td>
+<td>En los juegos con resistencias: ignora la resistencia de la criatura</td>
+</tr>
+</tbody></table>
+<p>Se aplica a los tokens seleccionados o, si no hay ninguno, a los marcados como objetivo. El daño respeta armaduras y talentos. Cada tarjeta de daño aplicado tiene <strong>Deshacer</strong>, que devuelve los PV y todo lo que el golpe cambió.</p>
+<p>Si un jugador no tiene permiso sobre el objetivo, el director aplica el cambio por él automáticamente.</p>
+<h2 id="tiradas--recursos-que-repiten-tiradas">Recursos que repiten tiradas</h2>
+<p>Algunos juegos dejan repetir una tirada gastando un recurso: Puntos Pulp!, Honor, Alma, Supervivencia, Péplum. La tarjeta muestra el botón cuando te queda alguno. Los Doblones de ¡Arrr! y los Continues de Último Verano se juegan lanzando una moneda.</p>
+<h2 id="tiradas--agonia">Agonía</h2>
+<p>A 0 PV empieza una cuenta atrás de asaltos con avisos en el chat. <em>Estabilizarse</em> usa la dificultad del juego, y curar por encima de 0 limpia la agonía. Los talentos salvavidas te dejan a 1 PV si les quedan usos.</p>
+</article>
+<article class="pagina" id="pag-pnj-grupos" data-titulo="PNJ, grupos y vehículos"><h1 id="pnj-grupos">PNJ, grupos y vehículos</h1>
+<h2 id="pnj-grupos--pnj-y-criaturas">PNJ y criaturas</h2>
+<ul>
+<li><strong>Ataques editables en línea</strong>: nombre, bono y daño directamente en la hoja.</li>
+<li><strong>Generar por nivel</strong>: calcula ATQ, INS, DEF y PV con las fórmulas del juego.</li>
+<li><strong>Provocar cordura</strong> (o estrés, o miedo, según el juego): publica en el chat la llamada a la prueba con su dificultad y su pérdida.</li>
+<li><strong>PV al colocar</strong>: un token sin vincular tira sus PV al ponerlo en la escena, si el ajuste está activo.</li>
+<li><strong>Derrota</strong>: a 0 PV el PNJ queda caído y derrotado en el combate. Si se cura o se deshace el daño, vuelve.</li>
+<li><strong>Resistencia y debilidad</strong>: en los juegos que la usan, la criatura resistente sufre la mitad del daño, salvo que se aplique su debilidad.</li>
+</ul>
+<p>Los PNJ nacen hostiles y con la barra de PV visible al pasar el ratón.</p>
+<h2 id="pnj-grupos--grupo">Grupo</h2>
+<p>Una hoja para la banda, la tripulación o la pandilla:</p>
+<ul>
+<li>una <strong>reserva común</strong> (Continues, Alianza, Moral, Favores…), que se rellena al terminar la sesión o se gana jugando, según el juego;</li>
+<li>la <strong>base</strong> del grupo, con el nombre que use el juego (refugio, barco, campamento…);</li>
+<li>los <strong>miembros</strong>, que se añaden arrastrándolos, con la barra de PV de cada uno, los PV totales y botones de descanso para todos.</li>
+</ul>
+<h2 id="pnj-grupos--vehiculos-y-naves">Vehículos y naves</h2>
+<p>Aguante, tripulación, potencia de fuego y maniobras. En ¡Arrr! y otros juegos navales, la batalla se juega con un marcador de éxitos y fallos.</p>
+<h2 id="pnj-grupos--barras-de-token">Barras de token</h2>
+<p>Las barras del token se conectan a PV, aguante, tripulación y reservas de grupo. Editarlas desde el HUD respeta reducciones y salvavidas. Los estados del juego aparecen en el HUD con su efecto ya aplicado a las tiradas.</p>
+</article>
+<article class="pagina" id="pag-sesion" data-titulo="Dirigir una sesión"><h1 id="sesion">Dirigir una sesión</h1>
+<h2 id="sesion--antes-de-empezar">Antes de empezar</h2>
+<ul>
+<li>Comprueba que el mundo tiene el juego correcto: el nombre aparece en la cabecera de las hojas.</li>
+<li>Abre el <strong>diario de reglas</strong> del juego (en las ambientaciones de la Forja se crea desde la propia Forja). Es una guía corta de cómo se tira, cómo se crea un personaje y qué significa cada recurso.</li>
+<li>Los compendios del juego están en la carpeta <em>Vieja Escuela</em> de la barra lateral. La subcarpeta <strong>Expandido</strong> guarda el material de suplementos, para que decidas qué admites.</li>
+</ul>
+<h2 id="sesion--durante-la-partida">Durante la partida</h2>
+<ul>
+<li><strong>Iniciativa</strong>: sigue la fórmula del juego. Los PNJ pueden tenerla fija.</li>
+<li><strong>Estados</strong>: ponlos desde el HUD del token. <em>En carrera</em> suma defensa hasta el siguiente turno de quien corre y se quita solo.</li>
+<li><strong>Talentos por escena</strong> y <strong>por combate</strong>: se recargan al terminar el combate.</li>
+<li><strong>Tablas</strong>: <code>game.viejaEscuela.tirarTabla(&quot;Pánico&quot;, actor)</code> tira en la tabla del juego del actor.</li>
+</ul>
+<h2 id="sesion--al-terminar">Al terminar</h2>
+<p>El botón <strong>Fin de sesión</strong> del directorio de actores:</p>
+<ol>
+<li>reparte los PX (fijos o por fórmula, según el juego);</li>
+<li>restablece los recursos y los usos de talentos de sesión y aventura;</li>
+<li>rellena las reservas de grupo que se rellenan por sesión. Las que se ganan jugando (Prestigio, Moral, Favores) se quedan como estén.</li>
+</ol>
+<h2 id="sesion--atajos-para-macros">Atajos para macros</h2>
+<pre><code class="language-js">game.viejaEscuela.finDeSesion();
+game.viejaEscuela.forja();
+game.viejaEscuela.usarObjeto(&quot;Actor.xxx.Item.yyy&quot;);
+game.viejaEscuela.ambientacion();   // juego del mundo
+game.viejaEscuela.elegirJuego();    // abre el selector de juego
+</code></pre>
+<p>Cualquier objeto de una hoja se puede arrastrar a la barra de macros para usarlo desde ahí.</p>
+</article>
+<article class="pagina" id="pag-forja" data-titulo="La Forja paso a paso"><h1 id="forja">La Forja paso a paso</h1>
+<p>La Forja crea juegos nuevos de la familia Vieja Escuela sin programar: reglas, vocabulario, aspecto, compendios y diario. Se abre con el botón <strong>Forja</strong> del directorio de actores o con <code>game.viejaEscuela.forja()</code>. Solo la usa el director.</p>
+<p><img src="../capturas/forja.png" alt="La Forja"></p>
+<h2 id="forja--la-ventana">La ventana</h2>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Biblioteca</strong> (izquierda, oscura)</td>
+<td>Tus ambientaciones y los juegos incluidos. La flecha de arriba la pliega a una tira de emblemas para dar sitio al editor</td>
+</tr>
+<tr>
+<td><strong>Secciones</strong></td>
+<td>Agrupadas en <em>Mundo</em>, <em>Aspecto</em>, <em>Reglas</em> y <em>Avanzado</em>. Un punto marca las que has cambiado; una insignia, los errores</td>
+</tr>
+<tr>
+<td><strong>Editor</strong></td>
+<td>Los campos de la sección abierta</td>
+</tr>
+<tr>
+<td><strong>Vista previa</strong> (derecha)</td>
+<td>La hoja, una tarjeta de chat y la tarjeta del selector, tal como saldrán</td>
+</tr>
+<tr>
+<td><strong>Barra inferior</strong></td>
+<td>Guardar, descartar, deshacer y rehacer, y cuántos cambios llevas respecto al juego base</td>
+</tr>
+</tbody></table>
+<p><img src="../capturas/forja-plegada.png" alt="La biblioteca plegada"></p>
+<p>Los juegos incluidos no se editan: se <strong>clonan</strong>. Al clonar, la ambientación nueva comparte los compendios del juego base hasta que decidas copiarlos.</p>
+<h2 id="forja--crear-una-ambientacion-en-ocho-pasos">Crear una ambientación en ocho pasos</h2>
+<h3 id="forja--1-parte-de-algo">1. Parte de algo</h3>
+<p>Pulsa <strong>Nueva</strong> y elige: en blanco, a partir de un juego incluido, o clonando la que tengas seleccionada. Lo más rápido es partir del juego más parecido al tuyo: un western de terror parte del Oeste; uno de naves, de Vieja Estrella.</p>
+<h3 id="forja--2-mundo-identidad">2. Mundo · Identidad</h3>
+<p>Nombre, nombre corto, género, versión, licencia, descripción y emblema. La descripción y el emblema son lo que verá el director en el selector de juego (pestaña <em>Selector</em> de la vista previa).</p>
+<h3 id="forja--3-mundo-terminologia">3. Mundo · Terminología</h3>
+<p>Cómo se llama todo en tu juego: el director, los personajes, el grupo, el nivel, la moneda, el asalto y el turno. Aquí también se dan voz a los cuatro veredictos (éxito, crítico, fallo, pifia). Un vocabulario propio es lo que más se nota en mesa.</p>
+<h3 id="forja--4-aspecto">4. Aspecto</h3>
+<ul>
+<li><strong>Tema base</strong>: uno de los dieciocho. Decide la cabecera, la forma de los atributos (escudos, naipes, chapas…), el cuaderno y las tarjetas de chat.</li>
+<li><strong>Colores y fuentes</strong>: solo se guardan los que marques. La Forja mide el contraste y avisa si algo no se lee bien. Hay paletas listas para aplicar con un clic.</li>
+<li><strong>Diseño</strong>: mezcla piezas de otros temas: la cabecera de otro juego, el fondo, el marco, los títulos con su ornamento o grabado, una trama tenue tras la cabecera, un filtro para retratos e iconos propios para las pestañas.</li>
+</ul>
+<p><img src="../capturas/forja-diseno.png" alt="Diseño en la Forja"></p>
+<h3 id="forja--5-reglas-atributos-y-habilidades">5. Reglas · Atributos y habilidades</h3>
+<ul>
+<li><strong>Método</strong> de generación y <strong>tabla de modificadores</strong>. La Forja dibuja el mapa del 3 al 18 y marca huecos y solapes.</li>
+<li><strong>Escala de dificultad</strong> del diálogo de tirada.</li>
+<li><strong>Habilidades</strong>: lista editable. Las claves no se cambian una vez haya personajes, porque las usan sus fichas.</li>
+</ul>
+<h3 id="forja--6-reglas-reglas-recursos-y-estados">6. Reglas · Reglas, recursos y estados</h3>
+<ul>
+<li><strong>Perfiles de género</strong>: siete paquetes (Clásico, Heroico, Supervivencia, Tiroteos letales, Horror e investigación, Juvenil sin niveles, Superhéroes) que ajustan de golpe las reglas que más cambian la sensación del juego. Se deshacen con Ctrl+Z.</li>
+<li><strong>Reglas</strong>: defensa, crítico, iniciativa, PV, agonía, carga, PX, dinero y generador de PNJ. También el daño del crítico, la cobertura, la carrera, el daño mínimo y el encasquillado.</li>
+<li><strong>Recursos</strong>: tus Puntos Pulp! o tu Honor. Máximo por fórmula, cuándo se recupera y cómo se usa. Se pueden copiar recursos de otros juegos.</li>
+<li><strong>Estados y mente</strong>: el sistema de miedo o cordura y qué estados salen en el HUD.</li>
+</ul>
+<p><img src="../capturas/forja-reglas.png" alt="Reglas y perfiles de género"></p>
+<h3 id="forja--7-reglas-firma">7. Reglas · Firma</h3>
+<p>Diez comprobaciones sacadas de lo que hace únicos a los catorce juegos incluidos: vocabulario propio, un recurso con nombre, algo que comparta el grupo, preguntas propias para la biografía… Cada una enlaza a la sección donde se arregla. Aquí se eligen el <strong>recurso estrella</strong> que va sobre el retrato, la <strong>reserva del grupo</strong> y si las criaturas tienen <strong>resistencia y debilidad</strong>.</p>
+<p><img src="../capturas/forja-firma.png" alt="Firma"></p>
+<h3 id="forja--8-mundo-diario-y-compendios">8. Mundo · Diario y compendios</h3>
+<ul>
+<li><strong>Diario</strong>: páginas propias para los jugadores y, si quieres, una <strong>guía de reglas que se escribe sola</strong> a partir de todo lo anterior. Un botón crea o actualiza el diario en el mundo.</li>
+<li><strong>Compendios</strong>: crea compendios vacíos o copia todo el contenido del juego base para editarlo. La <strong>calculadora de criaturas</strong> da ATQ, PV, DEF, daño y prueba de horror equilibrados para un nivel y un papel (esbirro, normal, élite, jefe), y las crea con un clic.</li>
+</ul>
+<p><img src="../capturas/forja-diario.png" alt="Diario"></p>
+<h2 id="forja--mientras-editas">Mientras editas</h2>
+<ul>
+<li><strong>Ctrl+Z</strong> y <strong>Ctrl+Mayús+Z</strong>: deshacer y rehacer, durante toda la edición. <strong>Ctrl+S</strong>: guardar.</li>
+<li><strong>Copiar de…</strong>: cada sección puede tomarse entera de otro juego.</li>
+<li><strong>Volver al original</strong>: el botón de cada sección la devuelve a los valores del juego base.</li>
+<li><strong>Cambios</strong> (en <em>Avanzado</em>): lista cada valor modificado, antes y ahora, y deja revertirlos uno a uno.</li>
+<li><strong>JSON</strong> (en <em>Avanzado</em>): la definición completa, para quien quiera tocarla a mano.</li>
+<li><strong>Comprobación continua</strong>: la Forja no deja guardar con errores. Cada aviso dice en qué sección está y enlaza a ella.</li>
+</ul>
+<p><img src="../capturas/forja-cambios.png" alt="Cambios respecto al juego base"></p>
+<p>Cuando termines, pulsa <strong>Usar</strong> para que el mundo juegue con tu ambientación, o pasa a <a href="#forja-exportar">Exportar y compartir</a>.</p>
+</article>
+<article class="pagina" id="pag-forja-exportar" data-titulo="Exportar y compartir"><h1 id="forja-exportar">Exportar y compartir</h1>
+<p>El botón <strong>Exportar</strong> de la Forja ofrece cuatro formatos.</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Lleva</th>
+<th>Sirve para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Definición (.json)</strong></td>
+<td>Reglas, términos y aspecto</td>
+<td>Pasar la ambientación a la Forja de otro mundo</td>
+</tr>
+<tr>
+<td><strong>Paquete con compendios (.json)</strong></td>
+<td>Lo anterior más todo el contenido de sus compendios de mundo</td>
+<td>Mover la ambientación completa. Al importarlo se recrean los compendios</td>
+</tr>
+<tr>
+<td><strong>Módulo de Foundry (.zip)</strong></td>
+<td>Un módulo instalable</td>
+<td>Compartirla con otras mesas: se descomprime en <code>Data/modules</code>, se activa y aparece en el selector de juego</td>
+</tr>
+<tr>
+<td><strong>Libro en PDF</strong></td>
+<td>Toda la ambientación maquetada en A5</td>
+<td>Leer o imprimir</td>
+</tr>
+</tbody></table>
+<h2 id="forja-exportar--importar">Importar</h2>
+<p>En la Forja, <strong>Importar</strong> acepta una definición o un paquete, desde un archivo o desde el portapapeles. Sube el número de versión (en <em>Identidad</em>) cada vez que compartas cambios: es la versión del módulo exportado, y Foundry la usa para avisar de las actualizaciones.</p>
+<p>Las cuatro ambientaciones de ejemplo están en <code>ambientaciones-forja/</code>, cada una como paquete (<code>.json</code>), módulo (<code>.zip</code>) y libro (<code>.pdf</code>).</p>
+<h2 id="forja-exportar--el-libro-en-pdf">El libro en PDF</h2>
+<p>Maqueta todo el juego en un librito A5, el formato de los libros de Vieja Escuela:</p>
+<ul>
+<li>portada con el emblema, índice con enlaces y marcadores;</li>
+<li>la guía de reglas generada y tus páginas del diario;</li>
+<li>clases con sus tablas de progresión, talentos agrupados por clase, poderes;</li>
+<li>armas, protecciones y objetos en tablas;</li>
+<li>bestiario en fichas y tablas aleatorias.</li>
+</ul>
+<p>Usa los colores del tema adaptados a papel blanco.</p>
+<p><strong>Solo está disponible para ambientaciones hechas con la Forja.</strong> Los juegos incluidos vienen de libros publicados y no se exportan. En un clon, se omite el contenido copiado del juego base: el libro solo lleva lo que es tuyo.</p>
+<h2 id="forja-exportar--antes-de-compartir">Antes de compartir</h2>
+<ol>
+<li>Abre <strong>Firma</strong> y revisa que la ambientación tenga identidad propia.</li>
+<li>Comprueba que la barra de secciones no marca errores.</li>
+<li>Si cambiaste las claves de habilidades o recursos, avisa: los personajes ya creados con la versión anterior las pierden.</li>
+<li>Rellena <strong>Licencia y créditos</strong> si usas material de otros.</li>
+</ol>
+</article>
+<article class="pagina" id="pag-referencia-campos" data-titulo="Referencia de campos"><h1 id="referencia-campos">Referencia de campos de la Forja</h1>
+<blockquote>
+<p>Página generada por <code>tools/wiki/construir.mjs</code> desde <code>tools/wiki/campos.mjs</code>.</p>
+</blockquote>
+<p>Cada sección de la Forja, campo a campo. La columna <em>Efecto</em> indica si el valor cambia el juego en las hojas y tiradas o si solo informa (selector, guía, PDF).</p>
+<h2 id="referencia-campos--mundo-identidad">Mundo · Identidad</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nombre</strong></td>
+<td>Nombre completo del juego. Sale en el selector, en la cabecera de las hojas, en el diario y en la portada del PDF.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Nombre corto</strong></td>
+<td>Versión breve para sitios estrechos: listas, avisos y tarjetas.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Género</strong></td>
+<td>Una etiqueta («Weird west», «Horror folclórico») que se muestra en el selector y en la guía.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Licencia y créditos</strong></td>
+<td>Texto legal del contenido. Viaja con el paquete, el módulo y el PDF.</td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>Descripción</strong></td>
+<td>Presentación de dos o tres líneas para el selector de juego y el módulo exportado.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Versión</strong></td>
+<td>Número de versión. Es la versión del módulo exportado, la que Foundry usa para avisar de que hay una actualización.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Emblema</strong></td>
+<td>Imagen o SVG que representa al juego en el selector, la Forja y la portada del PDF; vacío, el del juego base.</td>
+<td>Informativo</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--mundo-terminologia">Mundo · Terminología</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Términos</strong></td>
+<td>Cómo se llaman el DJ, los personajes, el grupo, el nivel, la moneda, el asalto y el turno, los rótulos de algunas cabeceras y los cuatro veredictos (éxito, crítico, fallo, pifia). Sustituyen a los genéricos en hojas, chat y diario.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--mundo-diario">Mundo · Diario</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Título del diario</strong></td>
+<td>Nombre del diario de reglas que se crea en el mundo.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Guía de reglas automática</strong></td>
+<td>Si está marcado, el diario incluye una guía que se escribe sola a partir de la definición: tiradas, creación, combate, recursos, mente y vocabulario.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Páginas propias</strong></td>
+<td>Páginas escritas a mano (HTML sencillo) que se añaden al diario: ambientación, consejos para el DJ, aventuras de inicio.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--aspecto-aspecto">Aspecto · Aspecto</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tema base</strong></td>
+<td>Uno de los dieciocho temas: fija paleta, fuentes, cabecera, forma de los atributos, cuaderno y tarjetas de chat. El resto del aspecto lo matiza.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Colores</strong></td>
+<td>Papel, tinta, tinta suave, acentos y líneas. Solo se guardan los que marques; los demás vienen del tema. La Forja mide el contraste y avisa si baja del mínimo legible.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Fuentes</strong></td>
+<td>Letra de títulos, rótulos, texto y números, elegida entre las familias incluidas en el sistema.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Bordes</strong></td>
+<td>Redondeo de casillas y botones, en píxeles.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Mayúsculas</strong></td>
+<td>Fuerza o quita las mayúsculas de títulos y rótulos; «como el tema» lo deja como venga.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Cabecera de la hoja</strong></td>
+<td>Toma la cabecera de cualquiera de los dieciocho temas (el cartel del Oeste, la placa militar…) con tus colores.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Fondo</strong></td>
+<td>Textura del papel: pergamino, piedra, cuero, lino, cuadrícula, líneas de pantalla o liso.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Marco</strong></td>
+<td>Borde de los bloques: filete fino o doble, borde grueso, esquinas o remaches.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Barra lateral</strong></td>
+<td>Estilo de la barra de pestañas de los PNJ y demás hojas que no son el cuaderno: oscura, papel, acento o contorno.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Títulos</strong></td>
+<td>Títulos de bloque centrados o a la izquierda.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Ornamento</strong></td>
+<td>Signo tipográfico que flanquea los títulos (✦ ◆ ❖ ✠ ☙ …).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Grabado</strong></td>
+<td>Ornamento de imprenta en dominio público, o un galeón o una mira, que sustituye al ornamento en los títulos y adorna las tarjetas de chat.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Trama</strong></td>
+<td>Patrón muy tenue tras la cabecera: olas, circuito, ladrillo, curvas de nivel o panal.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Retratos e iconos</strong></td>
+<td>Filtro de color para retratos e iconos: sepia, blanco y negro, contraste, cálido o frío.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Iconos de las pestañas</strong></td>
+<td>Un SVG o imagen propios para cada pestaña de la hoja; vacío, el del sistema.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-atributos">Reglas · Atributos</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Método de generación</strong></td>
+<td>Fórmula con la que se tiran los atributos al crear el personaje (3d6, 4d6 quitando el menor…).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Tabla de modificadores</strong></td>
+<td>Qué modificador da cada puntuación. La Forja dibuja el mapa del 3 al 18 y marca huecos y solapes.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Dificultad base</strong></td>
+<td>Dificultad por defecto de las tiradas (11 en la mayoría de juegos).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Escala de dificultad</strong></td>
+<td>Nombres y valores que ofrece el diálogo de tirada (Fácil, Normal, Difícil…).</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-habilidades">Reglas · Habilidades</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lista de habilidades</strong></td>
+<td>Clave, nombre y pista de cada habilidad. Las claves no se cambian una vez haya personajes: las usan sus fichas.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Rango máximo</strong></td>
+<td>Puntos máximos en una habilidad.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Puntos por nivel</strong></td>
+<td>Puntos de habilidad que se ganan al subir de nivel.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Puntos iniciales</strong></td>
+<td>Puntos para repartir al crear el personaje. Se explica en la guía; el reparto lo hace el jugador.</td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>Máximo al crear</strong></td>
+<td>Rango máximo de una habilidad al crear el personaje. Se explica en la guía.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-ejes-y-avance">Reglas · Ejes y avance</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ejes</strong></td>
+<td>Valores que crecen con el personaje además del nivel (Honor, Alma, Fervor…). Uno puede marcarse como principal.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Columnas de la tabla de avance</strong></td>
+<td>Columnas de la tabla de progresión de las clases (talento, trasfondo, poder…), con su tipo.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-reglas">Reglas · Reglas</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cálculo de la defensa</strong></td>
+<td>Cómo se obtiene la DEF: base más modificador de DES, base fija o la propia DES.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Defensa base</strong></td>
+<td>Valor del que parte la defensa (10 en la mayoría de juegos).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Contra qué se ataca</strong></td>
+<td>Si los ataques se comparan con la DEF del objetivo o con su DES.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Usa ATQ</strong></td>
+<td>Si el juego tiene bonificador de ataque por nivel.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Usa INS</strong></td>
+<td>Si el juego tiene bonificador de instinto.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Ventaja extrema</strong></td>
+<td>Permite tirar con tres dados y quedarse el mejor o el peor.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Movimiento</strong></td>
+<td>Movimiento por turno, como número o fórmula.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>PX por nivel</strong></td>
+<td>Fórmula de los PX necesarios para el siguiente nivel.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Iniciativa</strong></td>
+<td>Fórmula de iniciativa (DES fija, 1d20+DES, con nivel…).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Crítico</strong></td>
+<td>Resultado natural a partir del cual una tirada es crítica.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Nivel máximo</strong></td>
+<td>Último nivel que puede alcanzar un personaje.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>PV iniciales</strong></td>
+<td>Fórmula de los PV del nivel 1.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>PV al subir</strong></td>
+<td>Fórmula de los PV que se ganan en cada nivel.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>PV al descansar</strong></td>
+<td>Fórmula de lo que se recupera con un descanso.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Vendas</strong></td>
+<td>Curación de las vendas o primeros auxilios, si el juego las tiene.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Asaltos de agonía</strong></td>
+<td>Asaltos que aguanta un personaje a 0 PV antes de morir.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Carga</strong></td>
+<td>Fórmula de la capacidad de carga en bultos.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Daño del crítico</strong></td>
+<td>Daño máximo +1, o doble del máximo, al sacar crítico.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Cobertura</strong></td>
+<td>DEF que suma la cobertura parcial.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Defensa en carrera</strong></td>
+<td>DEF que suma el estado «En carrera» hasta el siguiente turno.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Disparar sin saber</strong></td>
+<td>Dificultad para usar armas de fuego sin la competencia.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Daño mínimo</strong></td>
+<td>Daño mínimo de cualquier golpe que acierta.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Dado de munición</strong></td>
+<td>Las armas a distancia gastan un dado de uso que baja al disparar.</td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>Encasquillar</strong></td>
+<td>Las armas de fuego se encasquillan al pifiar.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>PX por sesión</strong></td>
+<td>PX fijos que reparte el fin de sesión (por ejemplo «1-3»).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Sin niveles</strong></td>
+<td>El personaje no sube de nivel: avanza por otros medios.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Moneda</strong></td>
+<td>Nombre de la moneda en la hoja y el diario.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Dinero inicial</strong></td>
+<td>Fórmula del dinero con el que se empieza.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Modelo de dinero</strong></td>
+<td>Contado, nivel de vida o sin dinero.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Divisas</strong></td>
+<td>Equivalencias entre monedas («1 mo = 10 mp»). Solo se imprime en el PDF.</td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>Generador de PNJ: PV</strong></td>
+<td>Fórmula de PV del botón «Generar por nivel» de los PNJ.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Generador de PNJ: DEF</strong></td>
+<td>Fórmula de defensa de los PNJ generados.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Generador de PNJ: ATQ</strong></td>
+<td>Fórmula de ataque de los PNJ generados.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Generador de PNJ: INS</strong></td>
+<td>Fórmula de instinto de los PNJ generados.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-recursos">Reglas · Recursos</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Recursos</strong></td>
+<td>Puntos Pulp!, Honor, Calma… Para cada uno: clave, nombre, abreviatura, máximo (número o fórmula), cuándo se recupera (sesión, aventura, nunca), si se gasta o se pierde, y si se muestra como barra.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-estados-y-mente">Reglas · Estados y mente</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Salud mental</strong></td>
+<td>Sistema de miedo y cordura: pérdida de SAB, Calma, estados mentales o ninguno.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Pérdida por defecto</strong></td>
+<td>Pérdida que se propone al provocar una prueba de cordura.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Pérdida permanente</strong></td>
+<td>Si la pérdida de cordura es permanente o se recupera.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Estados en el HUD</strong></td>
+<td>Qué estados aparecen en el HUD de los tokens. Cada uno aplica su efecto mecánico a las tiradas.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+<h2 id="referencia-campos--reglas-firma">Reglas · Firma</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué hace</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Recurso estrella</strong></td>
+<td>Recurso que se luce sobre el retrato de la cabecera.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Reserva del grupo</strong></td>
+<td>Reserva común de la hoja de grupo (Continues, Alianza, Moral…).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Abreviatura de la reserva</strong></td>
+<td>Abreviatura de la reserva del grupo en barras y fichas.</td>
+<td>Informativo</td>
+</tr>
+<tr>
+<td><strong>Nombre de la base</strong></td>
+<td>Cómo se llama la base del grupo (refugio, barco, campamento).</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Relleno de la reserva</strong></td>
+<td>Si la reserva se rellena al terminar cada sesión o solo se gana jugando.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Preguntas de la biografía</strong></td>
+<td>Preguntas propias que sustituyen a los trasfondos libres de la hoja.</td>
+<td>En juego</td>
+</tr>
+<tr>
+<td><strong>Resistencia y debilidad</strong></td>
+<td>Las criaturas pueden ser resistentes (mitad de daño) y tener una debilidad que deshace la resistencia.</td>
+<td>En juego</td>
+</tr>
+</tbody></table>
+</article>
+<article class="pagina" id="pag-revision-forja" data-titulo="Revisión de la Forja"><h1 id="revision-forja">Revisión de la Forja</h1>
+<blockquote>
+<p>Página generada por <code>tools/wiki/construir.mjs</code> el 2026-12-30 a partir del código. No la edites a mano: vuelve a generarla.</p>
+</blockquote>
+<p>Esta página responde a tres preguntas: si cada campo que se puede tocar en la Forja tiene efecto de verdad, si los juegos incluidos pasan la misma validación que la Forja, y si las ambientaciones de ejemplo se importan bien con el código real.</p>
+<h2 id="revision-forja--resumen">Resumen</h2>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Campos de la Forja revisados</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Los aplica el motor o las hojas</td>
+<td>77</td>
+</tr>
+<tr>
+<td>Informativos a propósito (selector, guía, PDF)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Solo aparecen en la guía o el PDF sin estar marcados como informativos</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nadie los lee</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Campos del formulario sin catalogar</td>
+<td>ninguno</td>
+</tr>
+<tr>
+<td>Juegos incluidos sin errores de validación</td>
+<td>14 de 14</td>
+</tr>
+<tr>
+<td>Paquetes de ejemplo que se importan bien</td>
+<td>4 de 4</td>
+</tr>
+</tbody></table>
+<h2 id="revision-forja--lo-que-hay-que-revisar">Lo que hay que revisar</h2>
+<ul>
+<li><strong>Dado de munición</strong> (<code>reglas.dadoMunicion</code>, sección reglas): ❌ Nadie lo lee. Las armas a distancia gastan un dado de uso que baja al disparar.</li>
+<li><strong>Abreviatura de la reserva</strong> (<code>subsistemas.grupo.abbr</code>, sección firma): ❌ Nadie lo lee. Abreviatura de la reserva del grupo en barras y fichas.</li>
+</ul>
+<p>Reglas que traen los juegos incluidos pero que <strong>no lee nadie</strong> (ni el motor, ni las hojas, ni la guía), y que la Forja tampoco muestra:</p>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Juegos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>reglas.dosArmasDesventaja</code></td>
+<td>Japón Feudal</td>
+</tr>
+<tr>
+<td><code>reglas.talentosEleccion</code></td>
+<td>Japón Feudal</td>
+</tr>
+<tr>
+<td><code>reglas.declaracionInversa</code></td>
+<td>Pulp!</td>
+</tr>
+<tr>
+<td><code>reglas.armasFuegoSinCompetencia</code></td>
+<td>Pulp!</td>
+</tr>
+<tr>
+<td><code>reglas.cargaNota</code></td>
+<td>Salvaje Oeste</td>
+</tr>
+<tr>
+<td><code>reglas.iniciativaVariante</code></td>
+<td>Zombies</td>
+</tr>
+<tr>
+<td><code>reglas.letalidad</code></td>
+<td>Zombies, Péplum</td>
+</tr>
+<tr>
+<td><code>reglas.localizacion</code></td>
+<td>Zombies</td>
+</tr>
+<tr>
+<td><code>reglas.talentosComunesMax</code></td>
+<td>Zombies</td>
+</tr>
+<tr>
+<td><code>reglas.selectorFuego</code></td>
+<td>Vieja Ciudad, Cyberpunk</td>
+</tr>
+<tr>
+<td><code>reglas.criticoMinimo</code></td>
+<td>Péplum</td>
+</tr>
+<tr>
+<td><code>reglas.indefensionLeve</code></td>
+<td>Péplum</td>
+</tr>
+<tr>
+<td><code>reglas.acciones</code></td>
+<td>Péplum</td>
+</tr>
+<tr>
+<td><code>reglas.coberturaMax</code></td>
+<td>Péplum</td>
+</tr>
+<tr>
+<td><code>reglas.descansoHoras</code></td>
+<td>Último Verano, Viejos Mitos</td>
+</tr>
+<tr>
+<td><code>reglas.vendasDificultad</code></td>
+<td>Último Verano, ¡Arrr!</td>
+</tr>
+<tr>
+<td><code>reglas.piedras</code></td>
+<td>Último Verano</td>
+</tr>
+<tr>
+<td><code>reglas.sorpresa</code></td>
+<td>¡Arrr!</td>
+</tr>
+<tr>
+<td><code>reglas.curacionProfesor</code></td>
+<td>Vieja Máscara</td>
+</tr>
+<tr>
+<td><code>reglas.danoDesarmado</code></td>
+<td>Vieja Máscara</td>
+</tr>
+<tr>
+<td><code>reglas.danoArma</code></td>
+<td>Vieja Máscara</td>
+</tr>
+<tr>
+<td><code>reglas.efectosCriticoPifia</code></td>
+<td>Vieja Máscara</td>
+</tr>
+<tr>
+<td><code>reglas.primerosAuxilios</code></td>
+<td>Viejos Mitos</td>
+</tr>
+<tr>
+<td><code>reglas.esquivar</code></td>
+<td>Viejos Mitos</td>
+</tr>
+</tbody></table>
+<h2 id="revision-forja--juegos-incluidos">Juegos incluidos</h2>
+<p>La misma validación que hace la Forja antes de dejar guardar.</p>
+<table>
+<thead>
+<tr>
+<th>Juego</th>
+<th>Tema</th>
+<th>Errores</th>
+<th>Avisos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vieja Escuela: el juego de rol (Edición revisada)</td>
+<td>revisada</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela: Japón Feudal</td>
+<td>japon</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela Pulp!</td>
+<td>pulp</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela: Salvaje Oeste</td>
+<td>oeste</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela: Zombies — Guía de supervivencia</td>
+<td>zombies</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Ciudad</td>
+<td>ciudad</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela Péplum</td>
+<td>peplum</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Nuestro Último Verano</td>
+<td>verano</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Escuela: Cyberpunk</td>
+<td>cyber</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>¡Arrr! Vieja Escuela · Piratas</td>
+<td>arrr</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cosmophobia</td>
+<td>cosmo</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Máscara</td>
+<td>mascara</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Vieja Estrella</td>
+<td>estrella</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Viejos Mitos</td>
+<td>mitos</td>
+<td>✅ 0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2 id="revision-forja--ambientaciones-de-ejemplo-hechas-con-la-forja">Ambientaciones de ejemplo hechas con la Forja</h2>
+<h3 id="revision-forja--viejo-comando">Viejo Comando</h3>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archivo</td>
+<td><code>ambientaciones-forja/viejo-comando/viejo-comando.json</code></td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>✅ sin errores</td>
+</tr>
+<tr>
+<td>Importación con el código real (<code>probar_paquete.mjs</code>)</td>
+<td>✅ ✔ módulo en mundo limpio: registra «comando» en init y crea sus compendios al abrir el mundo</td>
+</tr>
+<tr>
+<td>Compendios en el paquete</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Firma (identidad propia)</td>
+<td>10 de 10</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--viejo-conflicto">Viejo Conflicto</h3>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archivo</td>
+<td><code>ambientaciones-forja/viejo-conflicto/viejo-conflicto.json</code></td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>✅ sin errores</td>
+</tr>
+<tr>
+<td>Importación con el código real (<code>probar_paquete.mjs</code>)</td>
+<td>✅ ✔ módulo en mundo limpio: registra «conflicto» en init y crea sus compendios al abrir el mundo</td>
+</tr>
+<tr>
+<td>Compendios en el paquete</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Firma (identidad propia)</td>
+<td>10 de 10</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--viejo-misterio">Viejo Misterio</h3>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archivo</td>
+<td><code>ambientaciones-forja/viejo-misterio/viejo-misterio.json</code></td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>✅ sin errores</td>
+</tr>
+<tr>
+<td>Importación con el código real (<code>probar_paquete.mjs</code>)</td>
+<td>✅ ✔ módulo en mundo limpio: registra «misterio» en init y crea sus compendios al abrir el mundo</td>
+</tr>
+<tr>
+<td>Compendios en el paquete</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Firma (identidad propia)</td>
+<td>10 de 10</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--viejo-saurio">Viejo Saurio</h3>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Archivo</td>
+<td><code>ambientaciones-forja/viejo-saurio/viejo-saurio.json</code></td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>✅ sin errores</td>
+</tr>
+<tr>
+<td>Importación con el código real (<code>probar_paquete.mjs</code>)</td>
+<td>✅ ✔ módulo en mundo limpio: registra «saurio» en init y crea sus compendios al abrir el mundo</td>
+</tr>
+<tr>
+<td>Compendios en el paquete</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Firma (identidad propia)</td>
+<td>10 de 10</td>
+</tr>
+</tbody></table>
+<h2 id="revision-forja--campo-por-campo">Campo por campo</h2>
+<p>Dónde se lee cada valor. <em>Motor</em>: tiradas, combate, hojas de datos, sesión, progresión. <em>Hoja</em>: plantillas. <em>Guía</em>: diario de reglas y PDF. <em>Selector</em>: selector de juego y paquete.</p>
+<h3 id="revision-forja--mundo-identidad">Mundo · Identidad</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nombre</td>
+<td><code>nombre</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: chat.mjs, ve.mjs, apps/duelo.mjs, apps/zip.mjs y 1 más<br>Hoja: plantillas/actor/grupo.hbs, plantillas/actor/personaje.hbs, plantillas/actor/pnj.hbs, plantillas/apps/selector.hbs y 1 más<br>Guía: config/diario.mjs, config/pdf.mjs<br>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+<tr>
+<td>Nombre corto</td>
+<td><code>corto</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, apps/sesion.mjs, sheets/otros.mjs<br>Hoja: plantillas/item/objeto.hbs, plantillas/actor/cabeceras/comando.hbs, plantillas/actor/cabeceras/conflicto.hbs, plantillas/actor/cabeceras/misterio.hbs y 2 más<br>Guía: config/diario.mjs, config/pdf.mjs<br>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+<tr>
+<td>Género</td>
+<td><code>genero</code></td>
+<td>✅ Lo aplica</td>
+<td>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs<br>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+<tr>
+<td>Licencia y créditos</td>
+<td><code>licencia</code></td>
+<td>ℹ️ Informativo</td>
+<td>Guía: config/pdf.mjs<br>Selector: apps/paquete.mjs</td>
+</tr>
+<tr>
+<td>Descripción</td>
+<td><code>descripcion</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/item.mjs, sheets/actor-base.mjs, sheets/item.mjs<br>Hoja: plantillas/actor/grupo.hbs, plantillas/item/objeto.hbs<br>Guía: config/diario.mjs, config/pdf.mjs<br>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+<tr>
+<td>Versión</td>
+<td><code>version</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: soporte.mjs, ve.mjs<br>Guía: config/pdf.mjs<br>Selector: apps/paquete.mjs</td>
+</tr>
+<tr>
+<td>Emblema</td>
+<td><code>emblema</code></td>
+<td>ℹ️ Informativo</td>
+<td>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--mundo-terminologia">Mundo · Terminología</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Términos</td>
+<td><code>terminos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: chat.mjs, ve.mjs, apps/progresion.mjs, apps/sesion.mjs y 5 más<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--mundo-diario">Mundo · Diario</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Título del diario</td>
+<td><code>diario.titulo</code></td>
+<td>✅ Lo aplica</td>
+<td>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Guía de reglas automática</td>
+<td><code>diario.reglas</code></td>
+<td>✅ Lo aplica</td>
+<td>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Páginas propias</td>
+<td><code>diario.paginas</code></td>
+<td>✅ Lo aplica</td>
+<td>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--aspecto-aspecto">Aspecto · Aspecto</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tema base</td>
+<td><code>tema</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, apps/duelo.mjs, apps/progresion.mjs, apps/sesion.mjs y 9 más<br>Selector: apps/paquete.mjs, apps/selector.mjs</td>
+</tr>
+<tr>
+<td>Colores</td>
+<td><code>colores</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs<br>Guía: config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Fuentes</td>
+<td><code>fuentes</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Bordes</td>
+<td><code>aspecto.radio</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Mayúsculas</td>
+<td><code>aspecto.mayusculas</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Cabecera de la hoja</td>
+<td><code>aspecto.cabecera</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Fondo</td>
+<td><code>aspecto.textura</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Marco</td>
+<td><code>aspecto.marco</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Barra lateral</td>
+<td><code>aspecto.nav</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Títulos</td>
+<td><code>aspecto.titulos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Ornamento</td>
+<td><code>aspecto.ornamento</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Grabado</td>
+<td><code>aspecto.grabado</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Trama</td>
+<td><code>aspecto.trama</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+<tr>
+<td>Retratos e iconos</td>
+<td><code>aspecto.filtro</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs, sheets/actor-base.mjs</td>
+</tr>
+<tr>
+<td>Iconos de las pestañas</td>
+<td><code>aspecto.iconos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/aspecto.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-atributos">Reglas · Atributos</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Método de generación</td>
+<td><code>atributos.metodo</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Tabla de modificadores</td>
+<td><code>atributos.tabla</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: helpers.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Dificultad base</td>
+<td><code>dificultad.base</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/registry.mjs, data/actor.mjs, dice/cordura.mjs, dice/motor.mjs y 1 más<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Escala de dificultad</td>
+<td><code>dificultad.escala</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/ambientaciones.mjs, config/registry.mjs, data/item.mjs, dice/motor.mjs y 2 más<br>Hoja: plantillas/dialogos/tirada.hbs<br>Guía: config/diario.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-habilidades">Reglas · Habilidades</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lista de habilidades</td>
+<td><code>habilidades.lista</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/actor.mjs, sheets/item.mjs, sheets/personaje.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Rango máximo</td>
+<td><code>habilidades.max</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, data/actor.mjs, documents/actor.mjs, sheets/otros.mjs y 1 más<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Puntos por nivel</td>
+<td><code>habilidades.porNivel</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Puntos iniciales</td>
+<td><code>habilidades.puntos</code></td>
+<td>ℹ️ Informativo</td>
+<td>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Máximo al crear</td>
+<td><code>habilidades.maxCreacion</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/ambientaciones.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-ejes-y-avance">Reglas · Ejes y avance</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ejes</td>
+<td><code>ejes</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, data/actor.mjs, documents/actor.mjs, sheets/item.mjs y 1 más<br>Hoja: plantillas/actor/cabeceras/ciudad.hbs, plantillas/actor/cabeceras/estrella.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Columnas de la tabla de avance</td>
+<td><code>progresion.campos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, data/actor.mjs, sheets/item.mjs, sheets/personaje.mjs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-reglas">Reglas · Reglas</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cálculo de la defensa</td>
+<td><code>reglas.defensa.modo</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, sheets/personaje.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Defensa base</td>
+<td><code>reglas.defensa.base</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Contra qué se ataca</td>
+<td><code>reglas.objetivoAtaque</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, dice/ataque.mjs, sheets/otros.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Usa ATQ</td>
+<td><code>reglas.atq</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/duelo.mjs, data/actor.mjs, dice/ataque.mjs, documents/item.mjs y 2 más<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Usa INS</td>
+<td><code>reglas.ins</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, documents/actor.mjs, sheets/otros.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Ventaja extrema</td>
+<td><code>reglas.ventajaExtrema</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/motor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Movimiento</td>
+<td><code>reglas.mov</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>PX por nivel</td>
+<td><code>reglas.px</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, apps/progresion.mjs, apps/sesion.mjs, data/actor.mjs y 1 más<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Iniciativa</td>
+<td><code>reglas.iniciativa</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, sheets/otros.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Crítico</td>
+<td><code>reglas.critico</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, dice/ataque.mjs, dice/motor.mjs, documents/item.mjs y 1 más<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Nivel máximo</td>
+<td><code>reglas.nivelMax</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, data/actor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>PV iniciales</td>
+<td><code>reglas.pvInicial</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, sheets/item.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>PV al subir</td>
+<td><code>reglas.pvSubida</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, sheets/item.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>PV al descansar</td>
+<td><code>reglas.descansoPV</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/actor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Vendas</td>
+<td><code>reglas.vendas</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/actor.mjs<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Asaltos de agonía</td>
+<td><code>reglas.muerteAsaltos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: documents/actor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td><code>reglas.carga</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, data/actor.mjs, sheets/personaje.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+<tr>
+<td>Daño del crítico</td>
+<td><code>reglas.criticoDano</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td><code>reglas.coberturaParcial</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs</td>
+</tr>
+<tr>
+<td>Defensa en carrera</td>
+<td><code>reglas.carreraDefensa</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs</td>
+</tr>
+<tr>
+<td>Disparar sin saber</td>
+<td><code>reglas.armasFuegoDificultad</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs, sheets/item.mjs</td>
+</tr>
+<tr>
+<td>Daño mínimo</td>
+<td><code>reglas.danoMinimo</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs</td>
+</tr>
+<tr>
+<td>Dado de munición</td>
+<td><code>reglas.dadoMunicion</code></td>
+<td>❌ Nadie lo lee</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Encasquillar</td>
+<td><code>reglas.encasquillar</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/ataque.mjs</td>
+</tr>
+<tr>
+<td>PX por sesión</td>
+<td><code>reglas.pxSesion</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/sesion.mjs</td>
+</tr>
+<tr>
+<td>Sin niveles</td>
+<td><code>reglas.sinNiveles</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/progresion.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs</td>
+</tr>
+<tr>
+<td>Moneda</td>
+<td><code>dinero.moneda</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Dinero inicial</td>
+<td><code>dinero.formula</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/personaje.mjs</td>
+</tr>
+<tr>
+<td>Modelo de dinero</td>
+<td><code>dinero.modo</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: data/actor.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Divisas</td>
+<td><code>dinero.divisas</code></td>
+<td>ℹ️ Informativo</td>
+<td>Guía: config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Generador de PNJ: PV</td>
+<td><code>pnj.generador.pv</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/otros.mjs</td>
+</tr>
+<tr>
+<td>Generador de PNJ: DEF</td>
+<td><code>pnj.generador.def</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/otros.mjs</td>
+</tr>
+<tr>
+<td>Generador de PNJ: ATQ</td>
+<td><code>pnj.generador.atq</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/otros.mjs</td>
+</tr>
+<tr>
+<td>Generador de PNJ: INS</td>
+<td><code>pnj.generador.ins</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/otros.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-recursos">Reglas · Recursos</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recursos</td>
+<td><code>recursos</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, apps/duelo.mjs, apps/progresion.mjs, apps/sesion.mjs y 7 más<br>Hoja: plantillas/actor/cabeceras/comando.hbs, plantillas/actor/cabeceras/conflicto.hbs, plantillas/actor/cabeceras/japon.hbs, plantillas/actor/cabeceras/misterio.hbs y 2 más<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-estados-y-mente">Reglas · Estados y mente</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Salud mental</td>
+<td><code>cordura.modo</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: chat.mjs, data/actor.mjs, dice/cordura.mjs, dice/motor.mjs y 2 más<br>Hoja: plantillas/actor/personaje.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Pérdida por defecto</td>
+<td><code>cordura.perdida</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: chat.mjs, dice/cordura.mjs, documents/item.mjs, sheets/otros.mjs<br>Hoja: plantillas/actor/pnj.hbs, plantillas/item/objeto.hbs<br>Guía: config/diario.mjs, config/pdf.mjs</td>
+</tr>
+<tr>
+<td>Pérdida permanente</td>
+<td><code>cordura.permanente</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: dice/cordura.mjs</td>
+</tr>
+<tr>
+<td>Estados en el HUD</td>
+<td><code>estados</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: ve.mjs, data/actor.mjs, documents/actor.mjs<br>Guía: config/diario.mjs</td>
+</tr>
+</tbody></table>
+<h3 id="revision-forja--reglas-firma">Reglas · Firma</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ruta</th>
+<th>Veredicto</th>
+<th>Lo leen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recurso estrella</td>
+<td><code>destacado</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/personaje.mjs</td>
+</tr>
+<tr>
+<td>Reserva del grupo</td>
+<td><code>subsistemas.grupo.recurso</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/sesion.mjs</td>
+</tr>
+<tr>
+<td>Abreviatura de la reserva</td>
+<td><code>subsistemas.grupo.abbr</code></td>
+<td>❌ Nadie lo lee</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Nombre de la base</td>
+<td><code>subsistemas.grupo.baseNombre</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: sheets/otros.mjs<br>Hoja: plantillas/actor/grupo.hbs</td>
+</tr>
+<tr>
+<td>Relleno de la reserva</td>
+<td><code>subsistemas.grupo.relleno</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: apps/sesion.mjs</td>
+</tr>
+<tr>
+<td>Preguntas de la biografía</td>
+<td><code>subsistemas.trasfondosNombrados</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/ambientaciones.mjs, data/actor.mjs, sheets/personaje.mjs<br>Hoja: plantillas/actor/personaje.hbs, plantillas/actor/cabeceras/mascara.hbs</td>
+</tr>
+<tr>
+<td>Resistencia y debilidad</td>
+<td><code>subsistemas.debilidades</code></td>
+<td>✅ Lo aplica</td>
+<td>Motor: config/ambientaciones.mjs, data/actor.mjs, dice/ataque.mjs, documents/actor.mjs y 1 más<br>Hoja: plantillas/actor/personaje.hbs, plantillas/actor/pnj.hbs, plantillas/chat/dano.hbs, plantillas/item/objeto.hbs</td>
+</tr>
+</tbody></table>
+<h2 id="revision-forja--como-repetir-esta-revision">Cómo repetir esta revisión</h2>
+<pre><code class="language-bash">node tools/wiki/construir.mjs      # regenera esta página y la web
+node tools/comprobar.mjs           # coherencia de datos, compendios y créditos
+node tools/capturas/auditar.mjs    # cifras y desbordes en las hojas
+</code></pre>
+<p>Un campo «solo en guía o PDF» no es necesariamente un error: puede ser una ayuda para el jugador. Si lo es a propósito, márcalo con <code>info: true</code> en <code>tools/wiki/campos.mjs</code>; si no, el motor debería aplicarlo.</p>
+</article>
+<article class="pagina" id="pag-problemas" data-titulo="Problemas frecuentes"><h1 id="problemas">Problemas frecuentes</h1>
+<p><strong>No veo los compendios de otro juego.</strong>
+Es a propósito: un mundo, un juego. Crea otro mundo para jugar a otro juego.</p>
+<p><strong>He arrastrado un actor de otro mundo y el sistema lo rechaza.</strong>
+Está marcado como de otro juego. Solo se admiten actores y objetos del juego del mundo.</p>
+<p><strong>Cambié el juego del mundo y mis personajes se ven raros.</strong>
+Los actores conservan los datos del juego anterior. Lo seguro es crear los personajes de nuevo en el juego actual.</p>
+<p><strong>La Forja no me deja guardar.</strong>
+Hay errores. La barra de secciones muestra una insignia en la sección que los tiene, y el panel de comprobación de la derecha enlaza a cada uno.</p>
+<p><strong>He cambiado una regla en la Forja y no noto el cambio.</strong>
+Mira la <a href="#revision-forja">Revisión de la Forja</a>: dice qué campos aplica el motor y cuáles solo aparecen en la guía o el PDF. Si el campo aparece como «Nadie lo lee», es un fallo del sistema: abre una incidencia.</p>
+<p><strong>El PDF no aparece en Exportar.</strong>
+Solo se genera para ambientaciones de la Forja, nunca para los juegos incluidos.</p>
+<p><strong>La hoja se ve en una sola página.</strong>
+La ventana es estrecha. Ensánchala por encima de unos 700 px y vuelve el cuaderno de dos páginas.</p>
+<p><strong>Un nombre largo se corta en la cabecera.</strong>
+La letra encoge hasta un 55 %. Si aun así no cabe, acorta el nombre o usa un apodo.</p>
+<p><strong>Un jugador no puede aplicar daño a un enemigo.</strong>
+Hace falta un director conectado: es quien aplica el cambio por los jugadores sin permiso sobre ese token.</p>
+<h2 id="problemas--para-quien-mantiene-el-sistema">Para quien mantiene el sistema</h2>
+<pre><code class="language-bash">node tools/wiki/construir.mjs      # revisión de la Forja y esta wiki
+node tools/comprobar.mjs           # coherencia de datos, compendios y créditos
+node tools/capturas/auditar.mjs    # cifras y desbordes en las hojas
+npm run capturas --prefix tools    # capturas de todas las hojas y de la Forja
+</code></pre>
+</article>
+  </main>
+</div>
+<script>
+  const paginas = [...document.querySelectorAll(".pagina")];
+  const enlaces = [...document.querySelectorAll("nav a")];
+  const resultados = document.getElementById("resultados");
+  const buscar = document.getElementById("buscar");
+  // las tablas anchas se desplazan dentro de su caja, no la página
+  for (const t of document.querySelectorAll(".pagina table")) { const c = document.createElement("div"); c.className = "tabla"; t.replaceWith(c); c.append(t); }
+  for (const a of document.querySelectorAll('.pagina a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener"; }
+
+  function mostrar() {
+    const hash = decodeURIComponent(location.hash.slice(1)) || "inicio";
+    const id = hash.split("--")[0];
+    const pag = document.getElementById("pag-" + id) || document.getElementById("pag-inicio");
+    resultados.classList.remove("activa");
+    for (const p of paginas) p.classList.toggle("activa", p === pag);
+    for (const a of enlaces) { if (a.dataset.pagina === pag.id.slice(4)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    document.title = pag.dataset.titulo + " · Wiki de Vieja Escuela";
+    const destino = hash.includes("--") ? document.getElementById(hash) : null;
+    (destino || pag).scrollIntoView({ block: "start" });
+    if (!destino) window.scrollTo(0, 0);
+    document.getElementById("lateral").classList.remove("abierto");
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+
+  const indice = paginas.map(p => ({ id: p.id.slice(4), titulo: p.dataset.titulo, texto: p.innerText }));
+  const escapar = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  buscar.addEventListener("input", () => {
+    const q = normal(buscar.value.trim());
+    if (q.length < 2) { mostrar(); return; }
+    const hits = [];
+    for (const p of indice) {
+      const t = normal(p.texto); let i = t.indexOf(q), n = 0;
+      if (i < 0) continue;
+      const trozo = p.texto.slice(Math.max(0, i - 60), i + q.length + 90).replace(/\s+/g, " ");
+      while (i >= 0) { n++; i = t.indexOf(q, i + 1); }
+      const marcado = escapar(trozo).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), m => `<mark>${m}</mark>`);
+      hits.push({ ...p, n, marcado });
+    }
+    hits.sort((a, b) => b.n - a.n);
+    for (const p of paginas) p.classList.remove("activa");
+    for (const a of enlaces) a.removeAttribute("aria-current");
+    resultados.classList.add("activa");
+    resultados.innerHTML = `<h1>Buscar «${escapar(buscar.value.trim())}»</h1>` + (hits.length
+      ? hits.map(h => `<a href="#${h.id}"><b>${escapar(h.titulo)}</b> <span>${h.n} coincidencia${h.n > 1 ? "s" : ""} · …${h.marcado}…</span></a>`).join("")
+      : "<p>Nada encontrado. Prueba con otra palabra.</p>");
+  });
+  resultados.addEventListener("click", e => { if (e.target.closest("a")) buscar.value = ""; });
+
+  const menu = document.querySelector(".menu");
+  menu.addEventListener("click", () => { const l = document.getElementById("lateral"); l.classList.toggle("abierto"); menu.setAttribute("aria-expanded", l.classList.contains("abierto")); });
+</script>
+</body>
+</html>

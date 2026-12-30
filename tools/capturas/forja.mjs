@@ -66,7 +66,7 @@ for (const [archivo, nombre] of capturas) {
   // Desplaza el formulario hasta un apartado (h4) para enseñarlo
   const bajar = capturas.find(c => c[0] === archivo)?.[2];
   if (bajar) await pag.evaluate((t) => { const h = [...document.querySelectorAll(".ve-forja-campos h4")].find(x => x.textContent.trim().startsWith(t)); h?.scrollIntoView({ block: "start" }); }, bajar);
-  const destino = ["forja", "forja-diseno", "forja-diario", "forja-criaturas", "forja-firma", "forja-reglas"].includes(nombre) ? path.join(SYS, "docs", "capturas", `${nombre}.png`) : path.join(OUT, `${nombre}.png`);
+  const destino = ["forja", "forja-diseno", "forja-diario", "forja-criaturas", "forja-firma", "forja-reglas", "forja-plegada", "forja-cambios", "forja-recursos"].includes(nombre) ? path.join(SYS, "docs", "capturas", `${nombre}.png`) : path.join(OUT, `${nombre}.png`);
   await pag.screenshot({ path: destino }); console.log("captura:", path.relative(SYS, destino));
 }
 await nav.close();

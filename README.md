@@ -10,6 +10,8 @@ Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edic
 
 ![Salvaje Oeste: hoja de personaje, tarjetas de chat y PNJ](docs/capturas/oeste.png)
 
+> **Wiki**: guía de uso para jugadores, directores y creadores, y revisión automática de la Forja en [docs/wiki](docs/wiki/inicio.md). Ábrela como web en `docs/wiki/index.html` o regenérala con `node tools/wiki/construir.mjs`.
+
 ## Índice
 
 - [Instalación](#instalación)
