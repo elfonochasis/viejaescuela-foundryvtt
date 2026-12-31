@@ -212,7 +212,7 @@ export class HojaGrupo extends HojaActorVE {
     l.add(actor.uuid);
     await this.document.update({ "system.miembros": [...l], "system.reserva.max": Math.max(this.document.system.reserva.max, l.size) });
   }
-  static async #abrir(event, target) { (await fromUuid(target.dataset.uuid))?.sheet.render(true); }
+  static async #abrir(event, target) { (await fromUuid(target.dataset.uuid))?.sheet.render({ force: true }); }
   static async #quitar(event, target) {
     await this.document.update({ "system.miembros": this.document.system.miembros.filter(u => u !== target.dataset.uuid) });
   }

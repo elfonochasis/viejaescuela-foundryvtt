@@ -73,7 +73,7 @@
   background: color-mix(in srgb, var(--ve-papel) 72%, white 28%); border: 2px solid var(--ve-tinta); border-radius: 50% 46% 54% 44% / 56% 50% 48% 52%; }
 .cab-rupestre .cab-r-piedra:nth-child(2) { border-radius: 44% 56% 46% 54% / 50% 58% 42% 50%; }
 .cab-rupestre .cab-r-piedra:nth-child(3) { border-radius: 56% 44% 50% 50% / 46% 52% 48% 54%; border-color: var(--ve-acento); }
-.cab-rupestre .cab-r-piedra > span { font-family: var(--ve-fuente-rotulo); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ve-tinta-suave); }
+.cab-rupestre .cab-r-piedra > span { font-family: var(--ve-fuente-rotulo); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ve-tinta-suave); }
 .cab-rupestre .cab-r-piedra input { width: 38px; height: 24px; padding: 0; border: none; background: transparent; text-align: center; font-family: var(--ve-fuente-num); font-size: 21px; }
 .cab-rupestre .cab-r-piedra input:focus { outline: 2px solid var(--ve-acento); outline-offset: 1px; }
 .cab-rupestre .cab-r-piedra b { font-family: var(--ve-fuente-num); font-size: 21px; font-weight: normal; line-height: 24px; }

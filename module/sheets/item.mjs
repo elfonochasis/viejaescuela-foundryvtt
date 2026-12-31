@@ -161,7 +161,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     await this.document.update({ [`system.${campo}`]: l });
   }
   static async #cambiarImagen() {
-    new foundry.applications.apps.FilePicker.implementation({ type: "image", current: this.document.img, callback: (p) => this.document.update({ img: p }) }).render(true);
+    new foundry.applications.apps.FilePicker.implementation({ type: "image", current: this.document.img, callback: (p) => this.document.update({ img: p }) }).render({ force: true });
   }
   static async #usar(event) { return this.document.usar?.(event); }
 }
