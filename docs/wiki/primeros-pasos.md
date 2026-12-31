@@ -18,6 +18,7 @@ Si no tienes conexión desde Foundry, descarga `vieja-escuela.zip` de la última
 1. Crea un mundo con el sistema **Vieja Escuela**.
 2. La primera vez que entra el director, se abre el **selector de juego**. Elige uno: es el juego de ese mundo.
 3. Los compendios de los demás juegos quedan ocultos, y el sistema rechaza actores u objetos de otro juego aunque los arrastres desde otro mundo.
+4. El bestiario de cada juego solo lo ve el director; los jugadores tienen a mano las clases, los talentos, el equipo, las tablas y las reglas. Para enseñarlo, cambia sus permisos con clic derecho sobre el compendio.
 
 Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existente en **Configurar ajustes → Vieja Escuela → Elegir juego**, pero los actores ya creados conservan los datos del juego anterior.
 

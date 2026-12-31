@@ -105,7 +105,7 @@
 .cab-destacado-comando { right: -20px; bottom: -14px; width: 62px; height: 62px; padding-top: 2px; color: var(--ve-cm-negro); transform: rotate(-12deg);
   background: radial-gradient(circle, var(--ve-cm-amarillo) 0 55%, var(--ve-acento) 56%);
   clip-path: polygon(50% 0, 61% 18%, 82% 10%, 79% 32%, 100% 38%, 84% 54%, 96% 74%, 74% 76%, 70% 98%, 52% 84%, 33% 100%, 28% 78%, 6% 80%, 16% 59%, 0 42%, 20% 32%, 16% 10%, 38% 18%); }
-.cab-destacado-comando > span { font-size: 7px; letter-spacing: .04em; }
+.cab-destacado-comando > span { font-size: 11px; letter-spacing: .06em; } /* la estrella recorta los extremos: va la abreviatura (el nombre, en el tooltip) */
 .cab-destacado-comando input { font-family: var(--ve-fuente-titulo); font-size: 21px; }
 
 /* Crítico: explosión detrás del veredicto; pifia: la cinta pierde el tracking */

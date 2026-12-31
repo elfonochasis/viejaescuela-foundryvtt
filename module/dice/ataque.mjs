@@ -1,4 +1,4 @@
-import { SYSTEM_ID, RUTA, escapar, degradarDado } from "../helpers.mjs";
+import { SYSTEM_ID, RUTA, escapar, degradarDado, esAtaqueDistancia } from "../helpers.mjs";
 import { deActor } from "../config/registry.mjs";
 import { ajuste } from "../config/settings.mjs";
 import { tirarPrueba } from "./motor.mjs";
@@ -49,7 +49,7 @@ export async function atacar(actor, arma, opts = {}) {
   let nombre, dano, tipo, bono = 0, critico = S.critico ?? 20, modos = {};
   if (esPnj && !arma) {
     const at = S.ataques?.[opts.indice ?? 0] ?? { nombre: "Ataque", dano: "1d6" };
-    nombre = at.nombre; dano = at.dano; tipo = /arco|pistol|rifle|fusil|rev[oó]lver|escopeta|ballesta|honda|dispar|rayo|l[aá]ser|ca[nñ][oó]n/i.test(at.nombre) ? "dis" : "cac";
+    nombre = at.nombre; dano = at.dano; tipo = esAtaqueDistancia(at.nombre) ? "dis" : "cac";
     bono = at.bono ?? S.atq;
   } else {
     nombre = arma.name; dano = arma.system.dano; tipo = arma.system.tipo || "cac";
