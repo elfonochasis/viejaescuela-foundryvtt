@@ -90,8 +90,9 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     super._onRender?.(context, options);
     // Un nombre largo encoge hasta caber en la cabecera (como mucho al 55 %) en lugar de cortarse
     this._ajustarNombre();
-    if (!this._nombreObservado) {
-      this._nombreObservado = true;
+    // al cerrar y reabrir la hoja el elemento es otro: hay que volver a engancharlo
+    if (this._nombreObservado !== this.element) {
+      this._nombreObservado = this.element;
       this.element.addEventListener("input", ev => { if (ev.target.matches(".cab-nombre")) this._ajustarNombre(); });
       if (typeof ResizeObserver === "function") new ResizeObserver(() => this._ajustarNombre()).observe(this.element);
     }
@@ -103,8 +104,8 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
       });
     }
     // Resaltar la hoja mientras se arrastra algo encima
-    if (this.isEditable && !this._dropListo) {
-      this._dropListo = true;
+    if (this.isEditable && this._dropListo !== this.element) {
+      this._dropListo = this.element;
       const el = this.element;
       let n = 0;
       el.addEventListener("dragenter", () => { n++; el.classList.add("ve-soltando"); });

@@ -88,6 +88,10 @@ export function escapar(s) {
 /** Ruta usable en `url()` de una variable CSS: si es relativa, la resolvería la hoja de estilos (styles/…), no la página. */
 export const urlCss = (p) => !p || /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) || !globalThis.foundry?.utils?.getRoute ? p : foundry.utils.getRoute(p);
 
+/** Ataque de PNJ a distancia, deducido de su nombre (los PNJ no guardan el tipo de sus ataques). */
+const RE_DISTANCIA = /arco|pistol|rifle|fusil|rev[oó]lver|escopeta|ballesta|honda|dispar|rayo|l[aá]ser|ca[nñ][oó]n|ametrall|carabina|colt|arrojadiz|lanzad[ao]|\blanzar\b|cohete|granada|lanzallamas|mortero|dardo|pilum|shuriken|kunai|yumi|plasma|aliento|\bred\b/i;
+export const esAtaqueDistancia = (nombre) => RE_DISTANCIA.test(String(nombre ?? ""));
+
 export function icono(nombre) {
   return urlCss(`${RUTA}/icons/ui/${nombre}.svg`);
 }

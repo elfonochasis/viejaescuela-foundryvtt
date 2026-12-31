@@ -36,7 +36,9 @@
     "styles/temas/conflicto.css",
     "styles/temas/misterio.css",
     "styles/temas/comando.css",
-    "styles/interfaz.css", "styles/composiciones.css", "styles/libreto.css"
+    "styles/interfaz.css",
+    "styles/composiciones.css",
+    "styles/libreto.css"
   ],
   "languages": [
     {
@@ -179,7 +181,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -262,7 +264,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -395,7 +397,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -491,7 +493,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -571,7 +573,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -637,7 +639,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -736,7 +738,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -848,7 +850,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -931,7 +933,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1080,7 +1082,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1262,7 +1264,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1374,7 +1376,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1474,7 +1476,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1623,7 +1625,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1655,7 +1657,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1754,7 +1756,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1850,7 +1852,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -1946,7 +1948,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
@@ -2109,7 +2111,7 @@
       "type": "Actor",
       "system": "vieja-escuela",
       "ownership": {
-        "PLAYER": "OBSERVER",
+        "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {

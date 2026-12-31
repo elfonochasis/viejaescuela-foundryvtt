@@ -38,6 +38,10 @@ for (const [e, s] of [["systems/x/a.svg", "/pre/systems/x/a.svg"], ["/systems/x/
   if (H.urlCss(e) !== s) throw new Error(`urlCss(${e}) = ${H.urlCss(e)}, se esperaba ${s}`);
 delete globalThis.foundry.utils.getRoute;
 console.log("✔ rutas de iconos");
+for (const [n, d] of [["Colt 45 Government", true], ["Yumi", true], ["Ametralladora (ráfaga)", true], ["Estrellas arrojadizas", true], ["Piedra lanzada", true], ["Red", true],
+  ["Revólver", true], ["Garras", false], ["Espada corta", false], ["Redoble", false], ["Arco corto", true], ["Mordisco", false], ["Puños o porra", false]])
+  if (H.esAtaqueDistancia(n) !== d) throw new Error(`esAtaqueDistancia(${n}) debería ser ${d}`);
+console.log("✔ ataques a distancia de PNJ");
 const tpl = path.join(RAIZ, "templates");
 for (const f of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) Handlebars.registerPartial(`ve-cab-${f.replace(".hbs", "")}`, fs.readFileSync(path.join(tpl, "actor", "cabeceras", f), "utf8"));
 for (const [k, f] of [["ve-lista-objetos", "lista-objetos"], ["ve-efectos", "efectos"], ["ve-recursos", "recursos"]]) Handlebars.registerPartial(k, fs.readFileSync(path.join(tpl, "actor", "parciales", `${f}.hbs`), "utf8"));

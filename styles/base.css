@@ -33,8 +33,12 @@
 }
 
 /* ---------- Estructura de las hojas ---------- */
-/* con la interfaz oscura el núcleo aclara titulares y `dd`; en nuestro papel mandan la tinta y las reglas de cada tema (van después) */
-:is(.vieja-escuela, .ve-tarjeta, .ve-dialogo, #ve-forja) :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
+/* con la interfaz oscura el núcleo aclara titulares y `dd` y oscurece las cabeceras de tabla (:where: sin especificidad, la capa del sistema ya gana al núcleo); en nuestro papel mandan la tinta y las reglas de cada tema (van después) */
+:where(.vieja-escuela, .ve-tarjeta, .ve-dialogo, #ve-forja) :where(h1, h2, h3, h4, h5, h6) { color: inherit; }
+:where(.vieja-escuela, .ve-tarjeta, .ve-dialogo, #ve-forja) :where(thead, tbody tr) { background: none; }
+/* donde el segundo acento es de relleno y no llega a 4,5:1 como letra, su versión para texto tira hacia la tinta */
+:is(.ve-tema-ciudad, .ve-tema-peplum, .ve-tema-verano, .ve-tema-arrr, .ve-tema-mascara, .ve-tema-estrella, .ve-tema-rupestre) { --ve-acento-2-texto: color-mix(in oklab, var(--ve-acento-2) 50%, var(--ve-tinta)); }
+:is(.ve-tema-verano, .ve-tema-estrella, .ve-tema-comando) { --ve-acento-texto: color-mix(in oklab, var(--ve-acento) 55%, var(--ve-tinta)); }
 
 .vieja-escuela.ve-hoja {
   color: var(--ve-tinta);
@@ -104,7 +108,7 @@
 .ve-cabecera .cab-datos label { display: flex; align-items: center; gap: 4px; font-size: 12px; }
 .ve-cabecera .cab-datos label > span { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); color: var(--ve-tinta-suave); }
 .ve-cabecera .cab-datos input { width: 44px; height: 26px; font-size: 16px; }
-.ve-cabecera .cab-datos b { font-weight: normal; color: var(--ve-tinta-suave); }
+.ve-cabecera .cab-datos b { font-weight: normal; color: inherit; opacity: .75; } /* hereda de su etiqueta: hay cabeceras claras y oscuras */
 .ve-cabecera .cab-valor { font-family: var(--ve-fuente-num); font-size: 18px; color: var(--ve-tinta) !important; min-width: 28px; text-align: center; }
 .ve-cabecera-pnj .cab-retrato, .ve-cabecera-vehiculo .cab-retrato, .ve-cabecera-grupo .cab-retrato { width: 72px; height: 72px; }
 .ve-cabecera-pnj .cab-nombre, .ve-cabecera-vehiculo .cab-nombre, .ve-cabecera-grupo .cab-nombre { font-size: 24px; }
@@ -122,7 +126,7 @@
 .ve-titulo-bloque .hint { font-family: var(--ve-fuente-texto); text-transform: none; letter-spacing: 0; }
 .ve-acciones-titulo { margin-left: auto; display: flex; gap: 10px; font-size: 13px; }
 .ve-acciones-titulo a { color: var(--ve-tinta-suave); }
-.ve-subtitulo { font-family: var(--ve-fuente-titulo); font-size: 14px; font-weight: normal; margin: 10px 0 6px; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); color: var(--ve-acento-2); }
+.ve-subtitulo { font-family: var(--ve-fuente-titulo); font-size: 14px; font-weight: normal; margin: 10px 0 6px; text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); color: var(--ve-acento-2-texto, var(--ve-acento-2)); }
 .ve-rejilla-ficha { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(260px, 1.1fr); gap: 4px 22px; }
 .ve-rejilla-ficha .ve-trasfondos { grid-column: 1 / -1; }
 
@@ -143,7 +147,7 @@
 .ve-botonera.vertical { flex-direction: column; }
 .ve-chip { padding: 2px 8px !important; min-height: 24px !important; font-size: 12px; }
 .ve-instintos { display: flex; gap: 4px; flex-wrap: wrap; }
-.ve-mas, .ve-menos { cursor: pointer; font-family: var(--ve-fuente-num); color: var(--ve-acento); padding: 0 4px; font-size: 16px; }
+.ve-mas, .ve-menos { cursor: pointer; font-family: var(--ve-fuente-num); color: var(--ve-acento-texto, var(--ve-acento)); padding: 0 4px; font-size: 16px; }
 
 /* ---------- Atributos ---------- */
 /* los campos miden lo que dicen medir, con su relleno y su borde dentro: nada se sale de su celda */
@@ -159,7 +163,7 @@
 .ve-atributo-nombre abbr { font-family: var(--ve-fuente-titulo); font-size: 18px; min-width: 38px; text-decoration: none; letter-spacing: 0.04em; }
 .ve-atributo-nombre span { font-size: 12px; color: var(--ve-tinta-suave); }
 .ve-atributo input { width: 48px; height: 28px; font-size: 18px; }
-.ve-mod { font-family: var(--ve-fuente-num); font-size: 18px; text-align: center; color: var(--ve-acento); }
+.ve-mod { font-family: var(--ve-fuente-num); font-size: 18px; text-align: center; color: var(--ve-acento-texto, var(--ve-acento)); }
 .ve-atributo.danado .ve-mod { text-decoration: underline wavy var(--ve-fallo); }
 /* signo con color: lo que suma, lo que resta y lo neutro se distinguen de un vistazo */
 .vieja-escuela .ve-mod[data-signo="1"] { color: var(--ve-exito); }
@@ -177,14 +181,14 @@
 .ve-stat dt { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-stat dd { margin: 0; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 1.1; }
 /* el núcleo tiñe `dl dd` con el texto de su tema (crema en el oscuro): aquí manda la tinta del papel */
-.vieja-escuela dl dd, .ve-tarjeta dl dd, .ve-dialogo dl dd { color: inherit; }
+:where(.vieja-escuela, .ve-tarjeta, .ve-dialogo) dl :where(dt, dd) { color: inherit; }
 .ve-stat-def { border-color: var(--ve-tinta); border-width: 2px; }
 .ve-agonia { color: var(--ve-fallo); border: 1px dashed var(--ve-fallo); padding: 4px 8px; }
 
 /* ---------- Recursos ---------- */
 .ve-recursos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ve-recurso { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--ve-linea-suave); }
-.ve-recurso-nombre abbr { font-family: var(--ve-fuente-titulo); text-decoration: none; color: var(--ve-acento); margin-right: 4px; }
+.ve-recurso-nombre abbr { font-family: var(--ve-fuente-titulo); text-decoration: none; color: var(--ve-acento-texto, var(--ve-acento)); margin-right: 4px; }
 .ve-recurso-valores { display: flex; align-items: center; gap: 4px; }
 .ve-recurso-valores input { width: 46px; height: 26px; font-size: 16px; }
 .ve-max { font-family: var(--ve-fuente-num); font-size: 16px; min-width: 22px; }
@@ -223,9 +227,9 @@
 .ve-fila-nombre { flex: 1; cursor: pointer; font-size: 14px; }
 .ve-fila.apagado { opacity: 0.5; }
 .ve-celda { font-family: var(--ve-fuente-num); min-width: 36px; text-align: center; }
-.ve-celda-atq { color: var(--ve-acento); }
+.ve-celda-atq { color: var(--ve-acento-texto, var(--ve-acento)); }
 .ve-celda-extra { font-family: var(--ve-fuente-texto); font-size: 12px; color: var(--ve-tinta-suave); min-width: 0; }
-span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 0 5px; border: 1.5px solid var(--ve-acento-2); color: var(--ve-acento-2); border-radius: 3px; }
+span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 0 5px; border: 1.5px solid var(--ve-acento-2); color: var(--ve-acento-2-texto, var(--ve-acento-2)); border-radius: 3px; }
 .ve-equipo-cabecera { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 10px; }
 .ve-carga { display: flex; align-items: center; gap: 8px; min-width: 240px; }
 .ve-barra { flex: 1; height: 8px; border: 1px solid var(--ve-tinta); position: relative; min-width: 80px; }
@@ -254,7 +258,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-tabla-avance th, .ve-editor-tabla th, .ve-tabla th { font-family: var(--ve-fuente-titulo); font-weight: normal; border-bottom: 1.5px solid var(--ve-tinta); padding: 3px; background: transparent; color: var(--ve-tinta); text-shadow: none; }
 .ve-tabla-avance td, .ve-editor-tabla td, .ve-tabla td { text-align: center; padding: 2px; border-bottom: 1px solid var(--ve-linea-suave); }
 .ve-tabla-avance tr.actual td { background: color-mix(in srgb, var(--ve-acento) 18%, transparent); font-weight: bold; }
-.ve-hitos { font-family: var(--ve-fuente-texto); font-size: 11px; color: var(--ve-acento-2); text-align: left !important; }
+.ve-hitos { font-family: var(--ve-fuente-texto); font-size: 11px; color: var(--ve-acento-2-texto, var(--ve-acento-2)); text-align: left !important; }
 .ve-editor-tabla input { width: 46px; height: 24px; font-size: 13px; }
 .ve-editor-tabla input.ve-dado { width: 58px; }
 
@@ -324,7 +328,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .es-fallo .ve-veredicto, .ve-veredicto.fallo { color: var(--ve-fallo); }
 .ve-tarjeta.es-critico .ve-natural { background: var(--ve-exito) !important; color: var(--ve-papel) !important; border-color: var(--ve-exito) !important; }
 .ve-tarjeta.es-pifia .ve-natural { background: var(--ve-fallo) !important; color: #fff !important; border-color: var(--ve-fallo) !important; }
-.ve-veredicto.aviso { color: var(--ve-acento-2); }
+.ve-veredicto.aviso { color: var(--ve-acento-2-texto, var(--ve-acento-2)); }
 .ve-grado { margin: 4px 0 0; font-style: italic; font-size: 12.5px; }
 .ve-partes { list-style: none; margin: 6px 0 0; padding: 4px 0 0; border-top: 1px dotted var(--ve-linea); display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; }
 .ve-partes li { display: flex; gap: 4px; } .ve-partes b { font-family: var(--ve-fuente-num); font-weight: normal; }
@@ -874,7 +878,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 /* Recurso estrella de la ambientación sobre el retrato (aspecto «destacado»; cada tema le da su objeto) */
 .cab-con-destacado { position: relative; }
 .cab-destacado { position: absolute; right: -16px; bottom: -12px; z-index: 3; display: grid; place-items: center; align-content: center; width: 56px; height: 56px; margin: 0; cursor: text; }
-.cab-destacado > span { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ve-fuente-rotulo); font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1; }
+.cab-destacado > span { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ve-fuente-rotulo); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 .cab-destacado input { width: 40px; height: 24px; padding: 0; border: none !important; background: transparent !important; text-align: center; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 24px; color: inherit; box-shadow: none; }
 .cab-destacado input:focus { outline: 1px dashed currentColor; outline-offset: 1px; }
 

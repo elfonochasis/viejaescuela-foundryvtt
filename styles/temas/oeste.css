@@ -10,7 +10,7 @@
 .ve-tema-oeste .ve-titulo-bloque::before, .ve-tema-oeste .ve-titulo-bloque::after { content: "✦"; color: var(--ve-acento); font-size: 11px; }
 .ve-tema-oeste .ve-titulo-bloque .ve-acciones-titulo { position: absolute; right: 0; }
 .ve-tema-oeste .ve-nav { background: #3b2616 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='300'><filter id='m'><feTurbulence baseFrequency='.02 .6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 0 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"); border-right: 3px solid #1a0f07; }
-.ve-tema-oeste .ve-nav-item { color: #d8c39a; font-size: 10px; }
+.ve-tema-oeste .ve-nav-item { color: #d8c39a; font-size: 11px; }
 .ve-tema-oeste .ve-nav-item.active { background: var(--ve-papel); color: var(--ve-acento); }
 .ve-tema-oeste .ve-nav-item.active::after { display: none; }
 .ve-tema-oeste .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 0; }

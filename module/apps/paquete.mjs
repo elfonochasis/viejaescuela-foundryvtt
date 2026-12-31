@@ -208,7 +208,8 @@ export async function crearCompendios(id, compendios, { reemplazar = false } = {
     if (pack && reemplazar) { await pack.deleteCompendium(); pack = null; }
     if (!pack) {
       const label = String(c.label ?? c.sufijo).replace(/^[^·]+·\s*/, "");
-      pack = await CC().createCompendium({ name, label: `${a.corto} · ${label}`, type: c.type, flags: { [SYSTEM_ID]: { ambientacion: id } } });
+      pack = await CC().createCompendium({ name, label: `${a.corto} · ${label}`, type: c.type, flags: { [SYSTEM_ID]: { ambientacion: id } },
+        ...(c.type === "Actor" ? { ownership: { PLAYER: "NONE", ASSISTANT: "OWNER" } } : {}) }); // bestiario: solo el director
       packsN++;
     }
     const Cls = CONFIG[c.type]?.documentClass;

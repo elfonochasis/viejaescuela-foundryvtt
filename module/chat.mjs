@@ -24,6 +24,11 @@ export function registrarSocket() {
   game.socket.on(SOCKET, async (data) => {
     if (!game.users.activeGM?.isSelf) return;
     if (data.accion === "aplicar") {
+      // lo pide otro cliente: solo los modos y cifras que pueden salir de una tarjeta
+      const cantidad = Number(data.cantidad);
+      if (!["dano", "curar", "debilidad"].includes(data.modo) || !Number.isInteger(cantidad) || cantidad < 0 || cantidad > 999) return;
+      if (typeof data.uuid !== "string") return;
+      data.cantidad = cantidad;
       const actor = await fromUuid(data.uuid);
       if (actor) await ejecutarAplicacion(actor, data.cantidad, data.modo);
     }

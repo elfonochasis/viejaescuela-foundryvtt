@@ -1,6 +1,6 @@
 /* ZOMBIES — ficha de refugio militar: plantilla estarcida, cinta de peligro y sangre seca. */
 .ve-tema-zombies, body.ve-ui[data-ve-tema="zombies"] {
-  --ve-papel: #d9d4c0; --ve-papel-2: #c8c1a6; --ve-tinta: #1e2016; --ve-tinta-suave: #555841;
+  --ve-papel: #d9d4c0; --ve-exito: #24562c; --ve-papel-2: #c8c1a6; --ve-tinta: #1e2016; --ve-tinta-suave: #555841;
   --ve-acento: #7a0c0c; --ve-acento-2: #4b5320; --ve-peligro: #f2c200;
   --ve-fuente-titulo: "Saira Stencil One", sans-serif; --ve-fuente-texto: "IBM Plex Mono", monospace; --ve-fuente-num: "Saira Stencil One", sans-serif;
   --ve-mayus-titulo: uppercase; --ve-tracking-titulo: .08em; --ve-radio: 0;
@@ -28,7 +28,7 @@
 .ve-tarjeta.ve-tema-zombies { border: 2px solid var(--ve-tinta); padding-top: 14px; position: relative; }
 .ve-tarjeta.ve-tema-zombies::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(-45deg, var(--ve-peligro) 0 6px, #111 6px 12px); }
 .ve-tarjeta.ve-tema-zombies .ve-natural { clip-path: none; border: 2px dashed var(--ve-tinta); }
-.ve-tema-zombies .ve-nav-texto { font-size: 9.5px; }
+.ve-tema-zombies .ve-nav-texto { font-size: 11px; }
 
 /* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
 .cab-zombies { isolation: isolate; }
