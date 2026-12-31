@@ -36,7 +36,7 @@ export class HojaPersonaje extends HojaActorVE {
   static PARTS = {
     cabecera: { template: `${RUTA}/templates/actor/cabecera.hbs` },
     nav: { template: `${RUTA}/templates/actor/nav.hbs` },
-    cuerpo: { template: `${RUTA}/templates/actor/personaje.hbs`, scrollable: [".ve-contenido"] }
+    cuerpo: { template: `${RUTA}/templates/actor/personaje.hbs`, scrollable: [""] }
   };
 
   _pestanas() {

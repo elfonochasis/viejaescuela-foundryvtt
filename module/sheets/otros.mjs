@@ -19,7 +19,7 @@ export class HojaPnj extends HojaActorVE {
   static PARTS = {
     cabecera: { template: `${RUTA}/templates/actor/cabecera-pnj.hbs` },
     nav: { template: `${RUTA}/templates/actor/nav.hbs` },
-    cuerpo: { template: `${RUTA}/templates/actor/pnj.hbs`, scrollable: [".ve-contenido"] }
+    cuerpo: { template: `${RUTA}/templates/actor/pnj.hbs`, scrollable: [""] }
   };
   _processFormData(event, form, formData) {
     const data = super._processFormData(event, form, formData);
@@ -114,7 +114,7 @@ export class HojaVehiculo extends HojaActorVE {
   static PARTS = {
     cabecera: { template: `${RUTA}/templates/actor/cabecera-vehiculo.hbs` },
     nav: { template: `${RUTA}/templates/actor/nav.hbs` },
-    cuerpo: { template: `${RUTA}/templates/actor/vehiculo.hbs`, scrollable: [".ve-contenido"] }
+    cuerpo: { template: `${RUTA}/templates/actor/vehiculo.hbs`, scrollable: [""] }
   };
   _pestanas() {
     const t = [{ id: "datos", label: "Datos", icono: "barco" }];
@@ -188,7 +188,7 @@ export class HojaGrupo extends HojaActorVE {
   static PARTS = {
     cabecera: { template: `${RUTA}/templates/actor/cabecera-grupo.hbs` },
     nav: { template: `${RUTA}/templates/actor/nav.hbs` },
-    cuerpo: { template: `${RUTA}/templates/actor/grupo.hbs`, scrollable: [".ve-contenido"] }
+    cuerpo: { template: `${RUTA}/templates/actor/grupo.hbs`, scrollable: [""] }
   };
   _pestanas() {
     return [{ id: "miembros", label: "Miembros", icono: "grupo" }, { id: "base", label: this.amb?.subsistemas?.grupo?.baseNombre || "Base", icono: "escudo" }, { id: "notas", label: "Notas", icono: "pluma" }];
