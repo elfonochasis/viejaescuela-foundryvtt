@@ -28,7 +28,7 @@
       <label class="ancho">Equipo inicial <input type="text" name="system.equipoInicial" value="{{system.equipoInicial}}"></label>
     </section>
     {{#if hayOcultos}}
-    <details class="ve-bloque ve-campos-otros">
+    <details data-sync="otros" class="ve-bloque ve-campos-otros">
       <summary>Campos de otros juegos <span class="hint">honor, armas de fuego, sintético…: no los usa {{amb.corto}}</span></summary>
       <div class="ve-fila-campos">
         {{#unless ver.pvBase}}<label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/unless}}

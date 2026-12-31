@@ -152,6 +152,8 @@ export function arreglarArrays(data, doc, rutas) {
 
 /** Aplica el modo de mensaje actual (v14: messageMode; v13: rollMode). */
 export function aplicarModoMensaje(datos) {
+  // El modo pisa los destinatarios: un susurro que ya sabe para quién es se queda como está.
+  if (datos.whisper?.length) return datos;
   if (typeof ChatMessage.applyMode === "function") {
     let modo;
     try { modo = game.settings.get("core", "messageMode"); } catch (e) { modo = undefined; }
