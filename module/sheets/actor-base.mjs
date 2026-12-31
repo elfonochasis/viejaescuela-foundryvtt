@@ -128,7 +128,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
     // Clic derecho sobre un objeto: abrir su hoja
     for (const li of this.element.querySelectorAll("[data-item-id]")) {
-      li.addEventListener("contextmenu", (ev) => { ev.preventDefault(); this.document.items.get(li.dataset.itemId)?.sheet.render(true); });
+      li.addEventListener("contextmenu", (ev) => { ev.preventDefault(); this.document.items.get(li.dataset.itemId)?.sheet.render({ force: true }); });
     }
   }
 
@@ -155,7 +155,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     const paso = Number(target.dataset.paso) * (event.shiftKey ? 5 : 1);
     await item.update({ "system.cantidad": Math.max(0, (Number(item.system.cantidad) || 0) + paso) });
   }
-  static async #editarItem(event, target) { this._itemDe(target)?.sheet.render(true); }
+  static async #editarItem(event, target) { this._itemDe(target)?.sheet.render({ force: true }); }
   static async #chatItem(event, target) { this._itemDe(target)?.mostrar(); }
   static async #usarItem(event, target) { this._itemDe(target)?.usar(event); }
   static async #borrarItem(event, target) {
@@ -169,7 +169,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     const nombres = { talento: "Nuevo talento", arma: "Nueva arma", armadura: "Nueva protección", equipo: "Nuevo objeto", poder: "Nuevo poder", implante: "Nuevo implante", rasgo: "Nueva secuela", clase: "Nueva clase" };
     const system = target.dataset.subtipo ? { tipo: target.dataset.subtipo } : {};
     const [it] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[tipo] ?? "Nuevo", type: tipo, system }]);
-    it?.sheet.render(true);
+    it?.sheet.render({ force: true });
   }
   static async #toggleItem(event, target) {
     const item = this._itemDe(target);
@@ -204,15 +204,15 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
   static async #efectoEditar(event, target) {
     const ef = await fromUuid(target.closest("[data-efecto]").dataset.efecto);
-    ef?.sheet.render(true);
+    ef?.sheet.render({ force: true });
   }
   static async #efectoCrear() {
     const [ef] = await this.document.createEmbeddedDocuments("ActiveEffect", [{ name: "Nuevo efecto", img: "icons/svg/aura.svg" }]);
-    ef?.sheet.render(true);
+    ef?.sheet.render({ force: true });
   }
   static async #abrirCompendio(event, target) {
     const pack = compendio(this.amb, target.dataset.pack);
-    if (pack) pack.render(true);
+    if (pack) pack.render({ force: true });
     else ui.notifications.warn("No hay compendio de esa categoría para esta ambientación.");
   }
   static async #cambiarImagen(event, target) {
@@ -220,14 +220,14 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (event.shiftKey || !this.isEditable) {
       const IP = foundry.applications.apps?.ImagePopout ?? globalThis.ImagePopout;
       const pop = new IP({ src: this.document.img, uuid: this.document.uuid, window: { title: this.document.name } });
-      await pop.render(true);
+      await pop.render({ force: true });
       if (game.user.isGM && event.shiftKey) pop.shareImage?.();
       return;
     }
     const fp = new foundry.applications.apps.FilePicker.implementation({
       type: "image", current: this.document.img, callback: (path) => this.document.update({ img: path })
     });
-    fp.render(true);
+    fp.render({ force: true });
   }
 }
 

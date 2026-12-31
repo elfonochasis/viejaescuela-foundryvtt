@@ -851,7 +851,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         if (inp) { inp.value = ruta; this._sincronizar({ vista: true }); }
       }
     });
-    fp.render(true);
+    fp.render({ force: true });
   }
 
   /** Crea (o actualiza) en el mundo el diario con las páginas propias y la guía de reglas, y lo abre. */
@@ -870,7 +870,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       diario = previo;
     } else diario = await JE.create(datos);
     ui.notifications.info(`Diario «${datos.name}» ${previo ? "actualizado" : "creado"} con ${datos.pages.length} páginas.`);
-    diario.sheet.render(true);
+    diario.sheet.render({ force: true });
   }
 
   static async #elegirIconoPestana(event, target) {
@@ -884,7 +884,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         inp.value = ruta;
         this._sincronizar({ vista: true, validar: true }); this._registrar(); this.render();
       }
-    }).render(true);
+    }).render({ force: true });
   }
 
   /** Opciones de la parte «Diseño» del aspecto y la muestra de cabecera con la plantilla real. */
@@ -975,7 +975,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     if (!(await this._confirmarSalida())) return;
     const sel = new SelectorAmbientacion();
     sel.seleccion = this.seleccion;
-    sel.render(true);
+    sel.render({ force: true });
   }
 
   static async #crearCompendios() {
@@ -1026,7 +1026,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
           notas: `<p>${escapar(PAPELES[c.papel].label)} de nivel ${c.nivel}, creada con la calculadora de la Forja. ${escapar(c.nota)}</p>` }
       }, { pack: pack.collection });
       ui.notifications.info(`«${doc.name}» añadida a ${pack.metadata.label}.`);
-      doc.sheet?.render(true);
+      doc.sheet?.render({ force: true });
     } catch (err) {
       ui.notifications.error(`No se pudo crear la criatura: ${err.message}`);
     }
@@ -1048,7 +1048,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   }
 
   static #abrirPack(event, target) {
-    game.packs.get(target.dataset.pack)?.render(true);
+    game.packs.get(target.dataset.pack)?.render({ force: true });
   }
 
   static #formatearJson() {

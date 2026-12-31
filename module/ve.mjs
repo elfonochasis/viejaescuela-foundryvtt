@@ -77,8 +77,8 @@ Hooks.once("init", async () => {
 
   game.viejaEscuela = {
     ambientacion: activa, obtener, todas, deActor,
-    forja: () => new ForjaAmbientaciones().render(true),
-    elegirJuego: () => new SelectorAmbientacion().render(true),
+    forja: () => new ForjaAmbientaciones().render({ force: true }),
+    elegirJuego: () => new SelectorAmbientacion().render({ force: true }),
     variablesAspecto: (a) => variablesAspecto(a),
     aplicarTema: () => { invalidarCache(); aplicarTema(); },
     importarContenido: async (contenido, opciones) => (await import("./apps/paquete.mjs")).importarContenido(contenido, opciones),
@@ -144,7 +144,7 @@ Hooks.once("ready", async () => {
   if (ocultarPacksAjenos()) ui.compendium?.render();
   // Mundo nuevo: el DJ elige el juego antes de nada
   if (!ambientacionElegida()) {
-    if (game.user.isGM) new SelectorAmbientacion({ primeraVez: true }).render(true);
+    if (game.user.isGM) new SelectorAmbientacion({ primeraVez: true }).render({ force: true });
     else ui.notifications.info("El DJ todavía no ha elegido el juego de este mundo; de momento se usa Vieja Escuela.", { permanent: true });
     return;
   }

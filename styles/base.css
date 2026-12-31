@@ -178,7 +178,7 @@
 /* ---------- Combate ---------- */
 .ve-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 0; }
 .ve-stat { border: 1px solid var(--ve-linea); text-align: center; padding: 4px 2px 3px; border-radius: var(--ve-radio); }
-.ve-stat dt { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
+.ve-stat dt { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 11px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-stat dd { margin: 0; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 1.1; }
 /* el núcleo tiñe `dl dd` con el texto de su tema (crema en el oscuro): aquí manda la tinta del papel */
 :where(.vieja-escuela, .ve-tarjeta, .ve-dialogo) dl :where(dt, dd) { color: inherit; }
@@ -668,13 +668,13 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 /* ---------- Cabecera del PNJ: estadísticas en casillas ---------- */
 .ve-cabecera-pnj .cab .cab-datos { display: grid; grid-template-columns: repeat(auto-fill, 52px); gap: 6px 8px; align-items: start; margin-top: 4px; }
 .ve-cabecera-pnj .cab .cab-datos > label { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1px; margin: 0; line-height: 1.2; }
-.ve-cabecera-pnj .cab-datos > label > span:first-child { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); text-align: center; }
+.ve-cabecera-pnj .cab-datos > label > span:first-child { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 11px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); text-align: center; }
 .ve-cabecera-pnj .cab .cab-datos input { width: 100%; min-width: 0; margin: 0; flex: none; height: 28px; text-align: center; font-family: var(--ve-fuente-num); font-size: 16px; }
 .ve-cabecera-pnj .cab .cab-datos .cab-pv { grid-column: span 2; }
 .ve-cabecera-pnj .cab-par { display: flex; align-items: center; gap: 3px; height: 28px; }
 .ve-cabecera-pnj .cab .cab-par input { flex: 1 1 0; }
 .ve-cabecera-pnj .cab-par b { font-weight: normal; color: var(--ve-tinta-suave); }
-.ve-ataques-pnj .ve-fila-cabecera { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); border-bottom: none; padding-bottom: 0; min-height: 0; }
+.ve-ataques-pnj .ve-fila-cabecera { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 11px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); border-bottom: none; padding-bottom: 0; min-height: 0; }
 .ve-ataques-pnj .ve-fila-cabecera > span:first-child { width: 22px; flex: none; }
 .ve-ataques-pnj .ve-col-bono { flex: 0 0 52px; text-align: center; }
 .ve-ataques-pnj .ve-col-x { width: 14px; flex: none; }
@@ -710,7 +710,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-par b { font-weight: normal; color: var(--ve-tinta-suave); }
 .ve-arrastrable { cursor: grab; } .ve-arrastrable:active { cursor: grabbing; }
 .ve-barra-mini { display: block; height: 14px; margin-top: 3px; min-width: 0; max-width: 220px; }
-.ve-barra-mini b { position: relative; display: block; width: fit-content; margin: 0 auto; padding: 0 5px; background: var(--ve-papel); color: var(--ve-tinta); text-align: center; font-family: var(--ve-fuente-num); font-size: 10.5px; line-height: 12px; font-weight: normal; }
+.ve-barra-mini b { position: relative; display: block; width: fit-content; margin: 0 auto; padding: 0 5px; background: var(--ve-papel); color: var(--ve-tinta); text-align: center; font-family: var(--ve-fuente-num); font-size: 11px; line-height: 12px; font-weight: normal; }
 .ve-barra-mini.caido i { background: var(--ve-fallo); }
 .ve-botonera-grupo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .ve-botonera-grupo button { width: auto; }
@@ -794,7 +794,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-vista .ve-forja-vista-atributos .ve-atributo > input { pointer-events: none; }
 
 /* ---------- Secciones agrupadas ---------- */
-.ve-forja-secciones-grupo { margin: 10px 14px 3px; font-family: var(--f-rotulo, var(--ve-fuente-rotulo, sans-serif)); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--ve-tinta-suave) 80%, transparent); }
+.ve-forja-secciones-grupo { margin: 10px 14px 3px; font-family: var(--f-rotulo, var(--ve-fuente-rotulo, sans-serif)); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--ve-tinta-suave) 80%, transparent); }
 .ve-forja-secciones-grupo:first-child { margin-top: 2px; }
 
 /* ---------- Biblioteca plegable ---------- */
@@ -870,7 +870,7 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-forja-calc-entrada label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
 .ve-forja-calc-salida { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 10px 0 4px; }
 .ve-forja-calc-salida div { padding: 6px 4px; border: 1px solid var(--ve-linea); border-radius: 4px; background: #fff; text-align: center; }
-.ve-forja-calc-salida dt { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ve-tinta-suave); }
+.ve-forja-calc-salida dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ve-tinta-suave); }
 .ve-forja-calc-salida dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ve-forja-calc > .hint { min-height: 2.6em; margin: 4px 0 8px; }
 .ve-forja-fila-botones + h3 { margin-top: 22px; }
