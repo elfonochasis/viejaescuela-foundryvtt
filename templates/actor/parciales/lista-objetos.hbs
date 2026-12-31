@@ -51,7 +51,7 @@
       </div>
     </li>
     {{else}}
-    <li class="ve-vacio">{{#if vacio}}{{vacio}}{{else}}Nada por aquí.{{/if}} <span class="hint">Arrastra objetos desde un compendio o desde la barra lateral.</span></li>
+    <li class="ve-vacio" data-tooltip="O arrástralos desde un compendio o la barra lateral">{{#if pack}}<a data-action="abrirCompendio" data-pack="{{pack}}"><i class="fa-solid fa-book-open"></i> Elegir del compendio</a>{{else}}{{#if vacio}}{{vacio}}{{else}}—{{/if}}{{/if}}</li>
     {{/each}}
   </ol>
 </section>

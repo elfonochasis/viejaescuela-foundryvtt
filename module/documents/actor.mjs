@@ -241,9 +241,19 @@ export class VEActor extends Actor {
   async aplicarVendas() {
     const amb = this.amb;
     if (this.system.estado?.vendasUsadas) return ui.notifications.warn("Ya se aplicaron vendas en este combate.");
-    const f = amb.reglas?.vendas ?? "1d4";
-    const { total } = await tirarSimple({ actor: this, formula: f, titulo: "Vendas / primeros auxilios", subtitulo: `Recupera ${f} PV` });
-    await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
+    const R = amb.reglas ?? {};
+    // Mitos pide INT contra 13; Verano y ¡Arrr!, una prueba contra su dificultad (SAB) antes de curar
+    const prueba = R.primerosAuxilios ?? (R.vendasDificultad ? { dificultad: R.vendasDificultad, atributo: "sab" } : null);
+    const f = prueba?.cura ?? R.vendas ?? "1d4";
+    if (prueba) {
+      const atr = prueba.atributo ?? "sab", mod = this.system.mods?.[atr] ?? 0;
+      const { total: t } = await tirarSimple({ actor: this, formula: "1d20 + @mod", datos: { mod }, titulo: "Primeros auxilios",
+        subtitulo: `${ABREV_ATRIBUTO[atr] ?? atr.toUpperCase()} contra ${prueba.dificultad}` });
+      await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
+      if (t < prueba.dificultad) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<p>Los primeros auxilios no surten efecto (${t} contra ${prueba.dificultad}).</p>` });
+    }
+    const { total } = await tirarSimple({ actor: this, formula: f, titulo: prueba ? "Primeros auxilios" : "Vendas", subtitulo: `Recupera ${f} PV` });
+    if (!prueba) await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
     await this.curar(total, { motivo: "vendas" });
   }
 
@@ -257,6 +267,7 @@ export class VEActor extends Actor {
     const upd = {};
     const notas = [];
     if (tipo === "dia") {
+      if (amb.reglas?.descansoHoras) notas.push(`Tras ${amb.reglas.descansoHoras} horas de descanso.`);
       const formula = this.items.find(i => i.type === "talento" && i.system.descansoPV)?.system.descansoPV ?? amb.reglas?.descansoPV ?? "@nivel";
       const cura = /d\d/.test(formula) ? (await new Roll(formula, S.datosFormula).evaluate()).total : Math.max(0, Math.floor(evaluar(formula, S.datosFormula, S.nivel)));
       const androide = Object.values(S.ejes ?? {}).some(e => e.system.androide) && !this.items.some(i => normalizar(i.name).includes("nano-reparadores"));

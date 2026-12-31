@@ -3,7 +3,7 @@
  * No depende de Foundry.
  */
 import { TEMAS } from "./temas.mjs";
-import { GRABADOS } from "./aspecto.mjs";
+import { GRABADOS, TRAMAS } from "./aspecto.mjs";
 
 export const ATRIBUTOS = ["fue", "des", "con", "int", "sab", "car"];
 export const METODOS = { "3d6x7": "3d6 × 7, quedarse 6", "3d6x6": "3d6 × 6 en orden", "4d6dlx6": "4d6 (−menor) × 6", "4d6dlx7": "4d6 (−menor) × 7, quedarse 6" };
@@ -35,6 +35,7 @@ export function validarAmbientacion(a, { ids = [] } = {}) {
   const s = a.aspecto ?? {};
   if (s.cabecera) req(TEMAS[s.cabecera], `Diseño de cabecera desconocido «${s.cabecera}».`);
   for (const [k, v] of Object.entries(s.iconos ?? {})) req(typeof v === "string" && !/[<>"'()\\]/.test(v), `Icono de la pestaña ${k} no válido.`);
+  if (s.trama) req(TRAMAS[s.trama], `Trama desconocida «${s.trama}».`);
   if (s.grabado) req(GRABADOS[s.grabado], `Grabado desconocido «${s.grabado}».`);
   if (s.ornamento && /["\\;{}<>]/.test(s.ornamento)) err("El ornamento de los títulos no puede llevar comillas, llaves ni barras invertidas.");
   sec = "atributos";

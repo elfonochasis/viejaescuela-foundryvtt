@@ -27,3 +27,9 @@
 .ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera { border-bottom: 3px double var(--ve-tinta); }
 .ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera h3 { font-variant: small-caps; }
 .ve-tarjeta.ve-tema-revisada .ve-tarjeta-cabecera h3::first-letter { color: var(--ve-acento); }
+
+/* ---------- Grabado (vintageart, CC0, icons/grabados/CREDITOS.md): remate de imprenta en el centro del filete ---------- */
+.cab-revisada .cab-filete { position: relative; margin: 10px 0; }
+.cab-revisada .cab-filete::after { content: ""; position: absolute; left: 50%; top: 50%; width: 130px; height: 41px; translate: -50% -50%; pointer-events: none;
+  background: linear-gradient(var(--ve-tinta), var(--ve-tinta)); -webkit-mask: url("../../icons/grabados/remate.svg") center / contain no-repeat; mask: url("../../icons/grabados/remate.svg") center / contain no-repeat; }
+.cab-revisada .cab-filete::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 84px; translate: -50% 0; background: var(--ve-papel); }

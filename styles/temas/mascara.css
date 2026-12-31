@@ -9,7 +9,7 @@
 .ve-tema-mascara .ve-contenido .ve-bloque { background: var(--ve-papel); border: 3px solid var(--ve-tinta); padding: 6px 10px 8px; box-shadow: 4px 4px 0 var(--ve-tinta); }
 .ve-tema-mascara .ve-titulo-bloque { display: inline-flex; background: var(--ve-amarillo); border: 2px solid var(--ve-tinta); padding: 0 8px; margin: -16px 0 6px -16px; font-size: 19px; transform: rotate(-1.5deg); }
 .ve-tema-mascara .ve-nav { background: var(--ve-acento-2); border-right: 3px solid var(--ve-tinta); }
-.ve-tema-mascara .ve-nav-item { color: #fff; font-size: 13px; }
+.ve-tema-mascara .ve-nav-item { color: var(--ve-tinta); font-size: 13px; } /* tinta sobre el cian: el blanco no llegaba a 3:1 */
 .ve-tema-mascara .ve-nav-item.active { background: var(--ve-amarillo); color: var(--ve-tinta); border-top: 3px solid var(--ve-tinta); border-bottom: 3px solid var(--ve-tinta); }
 .ve-tema-mascara .ve-nav-item.active::after { display: none; }
 .ve-tema-mascara .ve-stat { border: 2px solid var(--ve-tinta); border-radius: 50%/40%; background: #fff; }

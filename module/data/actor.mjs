@@ -115,7 +115,8 @@ export class PersonajeData extends ActorBase {
     }
     this.dg = dg;
     this.dgMax = maxDado(dg);
-    this.critico = critico;
+    // el suelo del juego (Péplum: 18) limita cuánto pueden ampliar el crítico los talentos
+    this.critico = Math.max(critico, R.criticoMinimo ?? 1);
 
     // Datos para fórmulas
     const datos = this.datosFormula = {
@@ -335,6 +336,7 @@ export class GrupoData extends ActorBase {
     espejarValores(this);
     const sub = this.amb.subsistemas?.grupo;
     this.etiquetaReserva = this.reserva.etiqueta || sub?.recurso || "Reserva";
+    this.abrevReserva = sub?.abbr || this.etiquetaReserva;
     this.moneda = !!sub?.moneda;
   }
 }

@@ -11,7 +11,7 @@
     <p class="cab-ms-oficio"><b>{{#if principal}}{{principal.name}}{{else}}Sin oficio{{/if}}</b>{{#if system.bio.apodo}}, llamado «{{system.bio.apodo}}»{{/if}} · {{t.pj}} de la {{t.grupo}}</p>
   </div>
   <div class="cab-ms-tarjeta">
-    <label class="cab-ms-dato"><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
+    <label class="cab-ms-dato" {{ve-vida system.pv.valor system.pv.max}}><span>Vida</span><input type="number" name="system.pv.valor" value="{{system.pv.valor}}" aria-label="Vida actual"><i>/</i><input type="number" name="system.pv.max" value="{{system.pv.max}}" aria-label="Vida máxima"></label>
     <div class="cab-ms-dato"><span>Defensa</span><b>{{system.def}}</b></div>
     <label class="cab-ms-dato"><span>Nivel</span><input type="number" name="system.nivel" value="{{system.nivel}}"></label>
     <label class="cab-ms-dato"><span>{{#if t.rotuloPx}}{{t.rotuloPx}}{{else}}PX{{/if}}</span><input type="number" name="system.px" value="{{system.px}}"></label>

@@ -63,6 +63,10 @@ POWER_KW = [("fuego|piro|explos|rayo|elemental", "lorc/fireball"), ("hielo|hidro
 
 USED_ICONS = {}
 
+# los bestiarios son del director: los jugadores no los ven en la barra de compendios
+PROPIEDAD_JUGADOR = {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}
+PROPIEDAD = {"Actor": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}}
+
 def find_icon(name, table, default):
     n = name.lower()
     for pat, ic in table:
@@ -434,7 +438,7 @@ def main():
             for doc in docs:
                 open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
             manifest_packs.append({"name": name, "label": f"{A['corto']} · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
-                                   "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}, "flags": {"vieja-escuela": {"ambientacion": amb}}})
+                                   "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela": {"ambientacion": amb}}})
             folder_packs.append(name)
         sub = []
         try:
@@ -465,7 +469,7 @@ def main():
                     doc = json.loads(raw)
                     open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
                 manifest_packs.append({"name": name, "label": f"{A['corto']} · Expandido · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
-                                       "ownership": {"PLAYER": "OBSERVER", "ASSISTANT": "OWNER"}, "flags": {"vieja-escuela": {"ambientacion": amb, "expandido": True}}})
+                                       "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela": {"ambientacion": amb, "expandido": True}}})
                 ext_names.append(name)
             if ext_names:
                 sub.append({"name": "Expandido", "sorting": "m", "color": ICON_THEME[A["tema"]][1] if len(ICON_THEME[A["tema"]]) > 1 else ICON_THEME[A["tema"]][0], "packs": ext_names})

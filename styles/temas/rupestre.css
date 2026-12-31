@@ -1,7 +1,7 @@
 /* PINTURA RUPESTRE — pared de arenisca a la luz del fuego: ocre rojo, carbón y ocre amarillo,
    manos en negativo, cuentas de muescas y trazos hechos con el dedo. */
 .ve-tema-rupestre, body.ve-ui[data-ve-tema="rupestre"] {
-  --ve-papel: #dcc29a; --ve-papel-2: #c7a676; --ve-tinta: #1f140c; --ve-tinta-suave: #5c412a;
+  --ve-papel: #dcc29a; --ve-exito: #1f4a24; --ve-papel-2: #c7a676; --ve-tinta: #1f140c; --ve-tinta-suave: #5c412a;
   --ve-acento: #9a2a16; --ve-acento-2: #a86d16;
   --ve-linea: color-mix(in srgb, #1f140c 38%, transparent);
   --ve-fuente-titulo: "Rubik Dirt", "Londrina Solid", "Alegreya", sans-serif; --ve-fuente-texto: "Alegreya", serif; --ve-fuente-num: "Londrina Solid", "Alegreya", sans-serif;
@@ -109,3 +109,6 @@
 /* Crítico: huella de mano; pifia: piedra agrietada */
 .ve-tarjeta.ve-tema-rupestre.es-critico .ve-veredicto::before { content: "✋ "; }
 .ve-tarjeta.ve-tema-rupestre.es-pifia .ve-veredicto { color: var(--ve-tinta-suave); letter-spacing: .12em; }
+
+/* barra de vida dentro de la piedra, no colgando entre las piedras */
+.cab-rupestre .cab-r-vida::after { left: 24%; right: 24%; bottom: 7px; }

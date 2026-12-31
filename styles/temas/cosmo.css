@@ -36,3 +36,11 @@
 .ve-tarjeta.ve-tema-cosmo { border: 1px solid var(--ve-tinta); }
 .ve-tarjeta.ve-tema-cosmo .ve-tarjeta-cabecera { border-bottom: none; padding-bottom: 8px; background: repeating-linear-gradient(-45deg, var(--ve-tinta) 0 4px, transparent 4px 8px) bottom / 100% 4px no-repeat; }
 .ve-tarjeta.ve-tema-cosmo .ve-natural { clip-path: none; background: transparent; }
+
+/* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
+.cab-cosmo { isolation: isolate; }
+.cab-cosmo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-acento); opacity: .13;
+  -webkit-mask: url("../../icons/tramas/hexagonos.svg") repeat, linear-gradient(90deg, transparent 25%, #000 80%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/hexagonos.svg") repeat, linear-gradient(90deg, transparent 25%, #000 80%); mask-composite: intersect; }
+
+/* barra de título de la ventana: más oscura que el papel, con la tinta del tema */
+.ve-tema-cosmo { --ve-ventana-fondo: #070604; --ve-ventana-texto: var(--ve-tinta); }

@@ -182,7 +182,6 @@
    "descansoPV": "@nivel",
    "vendas": "1d4",
    "muerteAsaltos": 6,
-   "selectorFuego": true,
    "dadoMunicion": true,
    "coberturaParcial": 4,
    "carreraDefensa": 2,

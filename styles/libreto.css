@@ -1,0 +1,154 @@
+/* =====================================================================
+   LIBRETO A DOBLE PÁGINA (hoja de personaje)
+   La cabecera es la portada en banda; debajo, el cuaderno abierto:
+   izquierda «quién es» (atributos, trasfondos), derecha «qué hace»
+   (combate, recursos, habilidades). Las pestañas son cintas en el canto.
+   Las demás pestañas fluyen de una página a otra, como un libro.
+   Por debajo de ~640 px de contenido vuelve a una sola página.
+   Va después de los temas y composiciones: aquí solo hay estructura;
+   cada familia viste el lomo y las cintas al final del archivo.
+   ===================================================================== */
+
+.vieja-escuela.ve-personaje {
+  --ve-cinta-ancho: 34px;
+  --ve-lomo: 44px;
+  --ve-hoja-papel: var(--ve-papel);
+  --ve-cinta: color-mix(in srgb, var(--ve-acento) 72%, var(--ve-tinta));
+  --ve-cinta-activa: var(--ve-acento);
+  --ve-cinta-texto: var(--ve-papel);
+}
+
+/* ---------- Ventana: cabecera arriba, cuaderno a la izquierda, cintas a la derecha ---------- */
+.vieja-escuela.ve-personaje .window-content { grid-template-columns: minmax(0, 1fr) var(--ve-cinta-ancho); }
+/* la mesa: solo bajo el cuaderno; la cabecera conserva su papel */
+.vieja-escuela.ve-personaje .ve-contenido {
+  grid-column: 1; container-type: inline-size; padding: 14px 4px 18px 14px;
+  background-color: color-mix(in srgb, var(--ve-papel) 78%, var(--ve-tinta) 22%);
+}
+.vieja-escuela.ve-personaje .ve-nav { background-color: color-mix(in srgb, var(--ve-papel) 78%, var(--ve-tinta) 22%) !important; }
+
+/* ---------- Las dos páginas, pintadas tras el contenido (no se mueven al hacer scroll) ---------- */
+.vieja-escuela.ve-personaje .ve-contenido > .ve-tab {
+  position: relative; min-height: 100%; padding: 16px 18px 22px;
+  background:
+    /* sombra del lomo */
+    linear-gradient(90deg, transparent calc(50% - 26px), color-mix(in srgb, var(--ve-tinta) 10%, transparent) calc(50% - 6px),
+      color-mix(in srgb, var(--ve-tinta) 28%, transparent) 50%, color-mix(in srgb, var(--ve-tinta) 10%, transparent) calc(50% + 6px), transparent calc(50% + 26px)),
+    var(--ve-hoja-papel);
+  background-image: linear-gradient(90deg, transparent calc(50% - 26px), color-mix(in srgb, var(--ve-tinta) 10%, transparent) calc(50% - 6px),
+      color-mix(in srgb, var(--ve-tinta) 28%, transparent) 50%, color-mix(in srgb, var(--ve-tinta) 10%, transparent) calc(50% + 6px), transparent calc(50% + 26px)), var(--ve-textura, none);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ve-tinta) 25%, transparent), 0 3px 10px rgba(0, 0, 0, .25);
+  border-radius: 2px;
+}
+
+/* Ficha: cada página es una columna propia */
+.vieja-escuela.ve-personaje .ve-rejilla-ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--ve-lomo); align-items: start; }
+.vieja-escuela.ve-personaje .ve-pagina { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vieja-escuela.ve-personaje .ve-rejilla-ficha .ve-trasfondos { grid-column: auto; }
+
+/* Resto de pestañas: el texto sigue de la página izquierda a la derecha */
+.vieja-escuela.ve-personaje .ve-tab:not([data-tab="ficha"], [data-tab="bio"]) { columns: 2; column-gap: var(--ve-lomo); }
+.vieja-escuela.ve-personaje .ve-tab:not([data-tab="ficha"], [data-tab="bio"]) :is(.ve-titulo-bloque, h3, h4) { break-after: avoid; }
+.vieja-escuela.ve-personaje .ve-tab:not([data-tab="ficha"], [data-tab="bio"]) :is(li, .ve-fila, tr, .ve-carga, .ve-dinero, .ve-aviso, figure) { break-inside: avoid; }
+.vieja-escuela.ve-personaje .ve-tab:not([data-tab="ficha"], [data-tab="bio"]) > :first-child { margin-top: 0; }
+/* Historia: retrato y notas a la izquierda, diario a la derecha si hay varios bloques */
+.vieja-escuela.ve-personaje .ve-tab[data-tab="bio"] { display: none; }
+.vieja-escuela.ve-personaje .ve-tab[data-tab="bio"].active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--ve-lomo); align-content: start; }
+
+/* ---------- Cintas de marcapáginas en el canto derecho ---------- */
+.vieja-escuela.ve-personaje .ve-nav {
+  grid-row: 2; grid-column: 2; gap: 4px; padding: 26px 0 10px; border: 0; background-image: none; box-shadow: none; overflow: visible;
+}
+.vieja-escuela.ve-personaje .ve-nav-item {
+  writing-mode: vertical-rl; flex-direction: row; align-items: center; gap: 7px; margin-left: -6px; padding: 10px 7px;
+  border: 0; border-radius: 0 4px 4px 0; color: var(--ve-cinta-texto); background: var(--ve-cinta);
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, .25); transition: margin .12s, background-color .12s;
+}
+.vieja-escuela.ve-personaje .ve-nav-item .ve-svg { width: 17px; height: 17px; }
+/* solo la cinta abierta enseña su nombre; las demás, el icono (el nombre sigue para lectores de pantalla y en el tooltip) */
+.vieja-escuela.ve-personaje .ve-nav-item:not(.active) .ve-nav-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vieja-escuela.ve-personaje .ve-nav-item .ve-nav-texto { font-size: 11px; letter-spacing: .06em; white-space: nowrap; }
+.vieja-escuela.ve-personaje .ve-nav-item:hover { margin-left: -9px; color: var(--ve-cinta-texto); }
+.vieja-escuela.ve-personaje .ve-nav-item.active { margin-left: -12px; padding-left: 13px; color: var(--ve-cinta-texto-activa, var(--ve-cinta-texto)); background: var(--ve-cinta-activa); }
+.vieja-escuela.ve-personaje .ve-nav-item.active::after { content: none; }
+.vieja-escuela.ve-personaje .ve-nav-item:focus-visible { outline: 2px solid var(--ve-tinta); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .vieja-escuela.ve-personaje .ve-nav-item { transition: none; } }
+
+/* ---------- Ventana estrecha: una sola página ---------- */
+@container (max-width: 640px) {
+  .vieja-escuela.ve-personaje .ve-contenido > .ve-tab { background-image: var(--ve-textura, none); padding: 12px 14px 20px; }
+  .vieja-escuela.ve-personaje .ve-rejilla-ficha, .vieja-escuela.ve-personaje .ve-tab[data-tab="bio"].active { grid-template-columns: minmax(0, 1fr); }
+  .vieja-escuela.ve-personaje .ve-tab:not([data-tab="ficha"], [data-tab="bio"]) { columns: 1; }
+}
+
+/* =====================================================================
+   CADA FAMILIA VISTE EL CUADERNO
+   ===================================================================== */
+
+/* ---------- Ciencia ficción: dos pantallas con un filo luminoso entre ellas ---------- */
+.vieja-escuela.ve-personaje:is(.ve-tema-cyber, .ve-tema-cosmo, .ve-tema-estrella, .ve-tema-ciudad) {
+  --ve-cinta: color-mix(in srgb, var(--ve-acento) 30%, var(--ve-papel));
+  --ve-cinta-activa: var(--ve-acento);
+  --ve-cinta-texto: var(--ve-tinta);
+}
+/* sobre el acento brillante de la cinta abierta, el papel oscuro se lee; la tinta clara no */
+.vieja-escuela.ve-personaje:is(.ve-tema-cyber, .ve-tema-cosmo, .ve-tema-ciudad) { --ve-cinta-texto-activa: var(--ve-papel); }
+.vieja-escuela.ve-personaje.ve-tema-estrella { --ve-cinta-activa: var(--ve-mostaza, var(--ve-acento)); }
+.vieja-escuela.ve-personaje:is(.ve-tema-cyber, .ve-tema-cosmo, .ve-tema-estrella, .ve-tema-ciudad) .ve-contenido > .ve-tab {
+  border-radius: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ve-acento) 45%, transparent), 0 0 18px rgba(0, 0, 0, .5);
+  background-image: linear-gradient(90deg, transparent calc(50% - 1px), color-mix(in srgb, var(--ve-acento) 70%, transparent) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 14px), rgba(0, 0, 0, .35) calc(50% - 14px) calc(50% + 14px), transparent calc(50% + 14px)), var(--ve-textura, none);
+}
+.vieja-escuela.ve-personaje:is(.ve-tema-cyber, .ve-tema-cosmo, .ve-tema-ciudad) .ve-nav-item { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
+.vieja-escuela.ve-personaje.ve-tema-estrella .ve-nav-item { border-radius: 0 14px 14px 0; }
+.vieja-escuela.ve-personaje.ve-tema-estrella .ve-nav-item:nth-child(3n+2):not(.active) { background: color-mix(in srgb, var(--ve-acento-2) 45%, var(--ve-papel)); }
+
+/* ---------- Militares y supervivencia: carpeta de campaña con anillas ---------- */
+.vieja-escuela.ve-personaje:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) {
+  --ve-cinta: color-mix(in srgb, var(--ve-papel) 70%, var(--ve-tinta) 30%);
+  --ve-cinta-activa: var(--ve-papel);
+  --ve-cinta-texto: var(--ve-tinta);
+}
+.vieja-escuela.ve-personaje:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) .ve-contenido > .ve-tab {
+  border-radius: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, #c7cac3 0 3.5px, #55594f 4px 5px, transparent 5.5px),
+    linear-gradient(90deg, transparent calc(50% - 10px), color-mix(in srgb, var(--ve-tinta) 18%, transparent) calc(50% - 10px) calc(50% + 10px), transparent calc(50% + 10px)),
+    var(--ve-textura, none);
+  background-size: 100% 46px, 100% 100%, auto; background-repeat: repeat-y, no-repeat, repeat; background-position: 0 14px, 0 0, 0 0;
+}
+.vieja-escuela.ve-personaje:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) .ve-nav-item { border-radius: 0 3px 3px 0; border: 1px solid color-mix(in srgb, var(--ve-tinta) 45%, transparent); border-left: 0; box-shadow: 1px 1px 0 rgba(0, 0, 0, .25); }
+.vieja-escuela.ve-personaje:is(.ve-tema-conflicto, .ve-tema-comando, .ve-tema-zombies) .ve-nav-item.active { color: color-mix(in srgb, var(--ve-acento) 75%, var(--ve-tinta)); }
+
+/* ---------- Cómic, pulp y libreta: dos viñetas con calle blanca, o espiral ---------- */
+.vieja-escuela.ve-personaje:is(.ve-tema-mascara, .ve-tema-pulp) .ve-contenido > .ve-tab {
+  border: 3px solid #111; border-radius: 0; box-shadow: 6px 6px 0 #111;
+  background-image: linear-gradient(90deg, transparent calc(50% - 9px), #111 calc(50% - 9px) calc(50% - 6px), color-mix(in srgb, var(--ve-papel) 78%, var(--ve-tinta) 22%) calc(50% - 6px) calc(50% + 6px), #111 calc(50% + 6px) calc(50% + 9px), transparent calc(50% + 9px)), var(--ve-textura, none);
+}
+.vieja-escuela.ve-personaje:is(.ve-tema-mascara, .ve-tema-pulp) .ve-nav-item { border: 3px solid #111; border-left: 0; border-radius: 0; box-shadow: 3px 3px 0 #111; color: #111; background: var(--ve-acento-2); }
+.vieja-escuela.ve-personaje.ve-tema-mascara .ve-nav-item:not(.active) { background: #fff; }
+.vieja-escuela.ve-personaje.ve-tema-mascara .ve-nav-item.active { background: #ffe14d; }
+.vieja-escuela.ve-personaje.ve-tema-pulp .ve-nav-item.active { color: #fff; background: var(--ve-acento); }
+
+.vieja-escuela.ve-personaje.ve-tema-verano .ve-contenido > .ve-tab {
+  border-radius: 6px;
+  background-image:
+    radial-gradient(ellipse 9px 5px at 50% 50%, transparent 0 3px, #8b8f99 3.5px 5px, transparent 5.5px),
+    linear-gradient(90deg, transparent calc(50% - 12px), rgba(0, 0, 0, .07) calc(50% - 12px) calc(50% + 12px), transparent calc(50% + 12px)), var(--ve-textura, none);
+  background-size: 100% 18px, 100% 100%, auto; background-repeat: repeat-y, no-repeat, repeat;
+}
+.vieja-escuela.ve-personaje.ve-tema-verano .ve-nav-item { border-radius: 0 10px 10px 0; color: #222; background: color-mix(in srgb, var(--ve-pos, var(--ve-acento)) 45%, #fff); }
+.vieja-escuela.ve-personaje.ve-tema-verano .ve-nav-item:nth-child(3n+2) { --ve-pos: var(--ve-acento-2); }
+.vieja-escuela.ve-personaje.ve-tema-verano .ve-nav-item:nth-child(3n) { --ve-pos: #ffcf33; }
+.vieja-escuela.ve-personaje.ve-tema-verano .ve-nav-item.active { background: color-mix(in srgb, var(--ve-pos, var(--ve-acento)) 80%, #fff); }
+
+/* ---------- Saurio: dos losas de piedra ---------- */
+.vieja-escuela.ve-personaje.ve-tema-rupestre .ve-contenido > .ve-tab {
+  border-radius: 18px;
+  background-image: linear-gradient(90deg, transparent calc(50% - 8px), color-mix(in srgb, var(--ve-papel) 70%, var(--ve-tinta) 30%) calc(50% - 8px) calc(50% + 8px), transparent calc(50% + 8px)), var(--ve-textura, none);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ve-tinta) 35%, transparent), 0 4px 10px rgba(0, 0, 0, .3);
+}
+.vieja-escuela.ve-personaje.ve-tema-rupestre .ve-nav-item { border-radius: 0 50% 50% 0 / 0 22px 22px 0; }
+
+/* en la media página los nombres largos bajan de línea en vez de cortarse */
+.vieja-escuela.ve-personaje .ve-item-nombre > span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }

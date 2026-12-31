@@ -15,7 +15,7 @@ AMB = {
     "progresion": {"campos": [{"key": "atq", "label": "Ataque", "abbr": "ATQ"}, {"key": "ins", "label": "Instintos", "abbr": "INS"}]},
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "pxTaraInexperiencia": 2, "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
-               "descansoPV": "@nivel", "muerteAsaltos": 10, "selectorFuego": True, "encasquillar": 1, "implantesMax": 4,
+               "descansoPV": "@nivel", "muerteAsaltos": 10, "encasquillar": 1, "implantesMax": 4,
                "notaNiveles": "Nuevo talento a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10."},
     "recursos": [
         {"key": "alma", "label": "Alma", "abbr": "ALMA", "max": "4", "reinicio": "nunca", "uso": "contador", "barra": False, "calculado": "alma",

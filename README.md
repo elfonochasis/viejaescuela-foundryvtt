@@ -10,6 +10,8 @@ Sistema para **Foundry VTT v13 y v14** que permite jugar a *Vieja Escuela* (edic
 
 ![Salvaje Oeste: hoja de personaje, tarjetas de chat y PNJ](docs/capturas/oeste.png)
 
+> **Wiki**: guía de uso para jugadores, directores y creadores, y revisión automática de la Forja en [docs/wiki](docs/wiki/inicio.md). Ábrela como web en `docs/wiki/index.html` o regenérala con `node tools/wiki/construir.mjs`.
+
 ## Índice
 
 - [Instalación](#instalación)
@@ -76,6 +78,8 @@ Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existe
 
 Capturas generadas con las plantillas y estilos reales del sistema y con datos de sus compendios (`npm run capturas`). En cada una aparecen la hoja de personaje, tres tarjetas de chat (éxito, pifia y daño) y un PNJ del bestiario.
 
+`node tools/capturas/auditar.mjs` revisa esas mismas páginas y avisa si una cifra no cabe en su campo o no está centrada, si un texto se sale de su caja o si un control sobresale de la ventana.
+
 | | |
 |---|---|
 | **Vieja Escuela** ![Vieja Escuela](docs/capturas/revisada.png) | **Japón Feudal** ![Japón Feudal](docs/capturas/japon.png) |
@@ -110,7 +114,26 @@ Pestañas de Talentos y Equipo con un objeto desplegado. Hay una captura así po
 
 ### La hoja de personaje
 
-La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
+La hoja es un cuaderno abierto. La cabecera va en banda sobre todo el ancho; debajo, la página izquierda reúne quién es el personaje (atributos y trasfondos) y la derecha lo que hace (combate, recursos y habilidades). Las pestañas son cintas de marcapáginas en el canto derecho, y el resto de pestañas fluye de una página a otra; en ventanas estrechas queda una sola página. Cada familia de juegos viste el cuaderno a su manera: libro encuadernado, dos pantallas, carpeta con anillas, viñetas de cómic, libreta de espiral o losas de piedra (detalle en [DESIGN.md](DESIGN.md)). Pestañas: **Ficha** (atributos, combate, recursos, habilidades, trasfondos), **Talentos y poderes**, **Equipo** (armas, protecciones, objetos, carga y dinero), **Implantes** (solo en Cyberpunk), **Secuelas** (Marcas en Viejos Mitos, Cicatrices en ¡Arrr!), **Progresión** (ejes, PX, tabla de avance de la clase con el nivel actual resaltado), **Historia** y **Efectos**. La cabecera cambia en cada juego: el cartel de recompensa del Oeste, el expediente de Cosmophobia, la portada del cómic de Vieja Máscara…
+
+La cifra que más se consulta va primero: bajo los puntos de vida de la cabecera hay una barra que se acorta y cambia de color al bajar de dos tercios y de un tercio. Los modificadores de atributo se leen por el signo y el color (verde suma, rojo resta, gris neutro). Los botones tienen relieve y se hunden al pulsarlos, para no confundirlos con las casillas de solo lectura. La barra de título de cada ventana, diálogos incluidos, lleva la letra y los colores de su juego.
+
+Cada juego da forma propia a los atributos, al marco de la ventana y al dado del chat, a partir de objetos de su género en manuales, películas y videojuegos:
+
+| Forma | Juegos | Referencia |
+|---|---|---|
+| Escudos | Vieja Escuela | Las hojas clásicas de fantasía |
+| Monedas | Péplum (denarios), ¡Arrr! (doblones) | Monedas de época, tesoros piratas |
+| Sellos | Japón Feudal | El hanko rojo de los documentos |
+| Celdas | Cyberpunk (chaflán), Estrella (cápsulas), Vieja Ciudad (neón) | Interfaces de HUD, consolas setenteras, letreros nocturnos |
+| Terminal | Cosmophobia | Terminales ámbar de la ciencia ficción de los setenta |
+| Chapas | Conflicto, Comando, Zombies | Placas de identificación militares |
+| Naipes | Salvaje Oeste | Cartas de póquer de saloon |
+| Viñetas | Máscara, Pulp | Cómic y revistas pulp, con cartela |
+| Pegatinas | Último Verano | Pegatinas troqueladas en la libreta escolar |
+| Piedras | Saurio | Cantos rodados, como los de la cabecera |
+
+Misterio y Mitos conservan la lista del expediente. Todo está en `styles/composiciones.css`; las ambientaciones de la Forja heredan la forma de su tema base.
 
 ### Tiradas
 
@@ -137,6 +160,9 @@ La navegación es vertical, con estas pestañas: **Ficha** (atributos, combate, 
 - **Progresión**: *Subir de nivel* tira el dado de aguante con la regla del juego, aplica los hitos de la tabla (talento, trasfondo, atributo, poder, PV extra) y lo anuncia en el chat.
 - **Fin de sesión** (botón en el directorio de actores): reparte PX, restablece los recursos y usos de talentos de sesión y aventura, y rellena las reservas de grupo.
 - **Derrota de PNJ**: a 0 PV reciben el estado de caído y se marcan como derrotados en el registro de combate; si se curan o se deshace el daño, vuelven.
+- **Primeros auxilios**: en los juegos que lo piden, las vendas exigen antes una prueba (INT contra 13 en Viejos Mitos; SAB contra 11 en Último Verano y ¡Arrr!), y el descanso indica sus horas (6 u 8).
+- **Crítico mínimo**: los talentos que amplían el crítico no lo bajan del suelo del juego (18 en Péplum), y la cobertura no pasa del tope que marque (+4 en Péplum).
+- **Dado de munición** (Vieja Ciudad, Conflicto, Comando y quien lo active en la Forja): las armas a distancia que llegan a una hoja sin dado propio empiezan con d6.
 - **Carga**: el estado *Sobrecargado* se aplica y se retira solo al coger o soltar equipo.
 - **Munición agotada**: cuando el dado de munición se acaba, el arma avisa antes de disparar hasta que vuelvas a escribir su dado (Mayús+clic dispara igualmente).
 - **Subida de nivel**: al alcanzar los PX necesarios, sus jugadores reciben un aviso privado (una vez por nivel).
@@ -222,7 +248,7 @@ Las fichas buscan primero en el compendio básico y después en el expandido: lo
 
 ### Sin programar: la Forja
 
-El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) abre el editor de ambientaciones.
+El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) abre el editor de ambientaciones. Las secciones van agrupadas en Mundo, Aspecto, Reglas y Avanzado; la biblioteca se pliega a una tira de emblemas para ganar sitio, y la vista previa usa el mismo marcado que la hoja, así que la forma de los atributos y las cintas se ven tal como saldrán.
 
 ![La Forja de ambientaciones](docs/capturas/forja.png)
 
@@ -234,7 +260,7 @@ El botón **Forja** del directorio de actores (o `game.viejaEscuela.forja()`) ab
 - **Editor por secciones**:
   - *Identidad*: nombre, género, versión, licencia, descripción y emblema.
   - *Aspecto*: tema base, colores (papel, tinta, acentos, líneas), fuentes de títulos, rótulos, texto y números (46 familias incluidas), bordes y mayúsculas.
-  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciocho diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **grabado** (siete ornamentos de imprenta del siglo XIX en dominio público, desde un rosetón hasta un friso de palmetas, que adornan los títulos y las tarjetas de chat), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
+  - *Diseño* (dentro de Aspecto): combina piezas de cualquier tema con el tuyo: **cabecera de la hoja** (cualquiera de los dieciocho diseños, con muestra en vivo de la plantilla real), **fondo** (papel, piedra, cuero, pergamino, lino, cuadrícula, trama, líneas de pantalla o liso), **marco** (filete fino o doble, borde grueso, esquinas, remaches), **barra lateral** (oscura, papel, acento o contorno), **títulos** centrados o a la izquierda con **ornamento** (✦ ◆ ❖ ✠ ☙ …), **grabado** (ornamentos de imprenta del siglo XIX en dominio público, un galeón de carta náutica o una mira telescópica, que adornan los títulos y las tarjetas de chat), **trama de cabecera** (olas seigaiha, circuito impreso, muro de ladrillo, curvas de nivel o panal hexagonal, muy tenue tras el nombre), **filtro de retratos e iconos** (sepia, blanco y negro, contraste, cálido, frío) e **iconos de cada pestaña** (cualquier SVG o imagen, con selector de archivos).
   - *Terminología*: DJ, personajes, grupo, nivel, moneda, asalto, turno y los rótulos de cabecera de los temas Oeste y Cosmo.
   - *Atributos*: tabla de modificadores con un mapa del 3 al 18 que marca huecos y solapes, plantillas ±1/±2/±3 y escala de dificultad.
   - *Habilidades*, *Ejes y avance*: tablas editables con filas que se añaden, reordenan y quitan.
@@ -344,7 +370,7 @@ GAME_ICONS=/ruta/a/icons python3 tools/generador/gen.py
 cd tools && npm run packs
 ```
 
-- **Grabados**: `icons/grabados/` guarda ornamentos de imprenta del siglo XIX (cartela, volutas, florones, rosetón, palmetas, cresta modernista) que los temas usan como máscaras CSS teñidas con su paleta: la cartela dorada del retrato de Viejo Misterio, las volutas del «Se busca» del Oeste o los florones que cuelgan de las tarjetas de chat. Proceden de [vintageart](https://github.com/WelshPixie/vintageart) (CC0), extraídos de revistas y publicaciones antiguas; ninguno está generado por IA. `tools/grabados.mjs` los vuelve a vectorizar a tamaño de pantalla para que pesen poco (`VINTAGEART=/ruta/al/clon node tools/grabados.mjs`), y `module/config/aspecto.mjs` (`GRABADOS`) los ofrece en la Forja.
+- **Grabados y tramas**: `icons/grabados/` y `icons/tramas/` guardan el material gráfico que los temas usan como máscaras CSS teñidas con su paleta. Ninguna pieza está generada por IA. Los ornamentos de imprenta del siglo XIX vienen de [vintageart](https://github.com/WelshPixie/vintageart) (CC0): la cartela del retrato de Viejo Misterio, las volutas del «Se busca», los florones del chat o el remate del filete de Vieja Escuela. El galeón de ¡Arrr! y la mira de Viejo Comando son de [Kenney](https://kenney.nl) (CC0). Las tramas tenues de las cabeceras de Japón Feudal, Cyberpunk, Vieja Ciudad, Zombies y Cosmophobia son [Hero Patterns](https://heropatterns.com), de Steve Schoger (CC BY 4.0). `tools/grabados.mjs` lo regenera todo a tamaño de pantalla (`VINTAGEART=… KENNEY=… HERO_PATTERNS=… node tools/grabados.mjs`), y `module/config/aspecto.mjs` (`GRABADOS`, `TRAMAS`) lo ofrece en la Forja.
 - **Recarga en caliente**: el manifiesto activa `hotReload` para CSS, plantillas y traducciones.
 
 ## Publicación automática
@@ -384,6 +410,7 @@ tools/equilibrio_*.py  calibración y comprobación de la calculadora de criatur
 - Código: MIT ([LICENSE](LICENSE)).
 - Contenido de juego: Open Game License 1.0a ([LICENSE-OGL.md](LICENSE-OGL.md)) y las licencias que indica cada juego.
 - Iconos de [game-icons.net](https://game-icons.net) (CC BY 3.0) y tipografías con licencia OFL.
-- Grabados de época de [vintageart](https://github.com/WelshPixie/vintageart) (CC0 1.0), detallados en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
+- Grabados de [vintageart](https://github.com/WelshPixie/vintageart) y de [Kenney](https://kenney.nl) (CC0 1.0), detallados en [icons/grabados/CREDITOS.md](icons/grabados/CREDITOS.md).
+- Tramas de [Hero Patterns](https://heropatterns.com), de Steve Schoger (CC BY 4.0), detalladas en [icons/tramas/CREDITOS.md](icons/tramas/CREDITOS.md).
 
 Autores de los juegos, de los suplementos, de los iconos y de las fuentes en [CREDITS.md](CREDITS.md). Los manuales de cada juego son la referencia completa: si te gusta alguno, apoya a sus autores.

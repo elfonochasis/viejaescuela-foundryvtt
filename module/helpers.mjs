@@ -67,6 +67,12 @@ export function firmar(n) {
   return v >= 0 ? `+${v}` : `${v}`;
 }
 
+/** Vida restante para la barra de la cabecera: porcentaje (0-100) y tramo («bajo» por debajo de un tercio). */
+export function vitalidad(valor, max) {
+  const m = Number(max) || 0, pct = m > 0 ? Math.round(Math.min(1, Math.max(0, (Number(valor) || 0) / m)) * 100) : 0;
+  return { pct, tramo: pct <= 33 ? "bajo" : pct <= 66 ? "medio" : "alto" };
+}
+
 export function aRomano(n) {
   const m = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
   let r = "", v = Math.max(0, Math.floor(n));
@@ -79,8 +85,15 @@ export function escapar(s) {
   return foundry.utils.escapeHTML ? foundry.utils.escapeHTML(String(s ?? "")) : String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/** Ruta usable en `url()` de una variable CSS: si es relativa, la resolvería la hoja de estilos (styles/…), no la página. */
+export const urlCss = (p) => !p || /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) || !globalThis.foundry?.utils?.getRoute ? p : foundry.utils.getRoute(p);
+
+/** Ataque de PNJ a distancia, deducido de su nombre (los PNJ no guardan el tipo de sus ataques). */
+const RE_DISTANCIA = /arco|pistol|rifle|fusil|rev[oó]lver|escopeta|ballesta|honda|dispar|rayo|l[aá]ser|ca[nñ][oó]n|ametrall|carabina|colt|arrojadiz|lanzad[ao]|\blanzar\b|cohete|granada|lanzallamas|mortero|dardo|pilum|shuriken|kunai|yumi|plasma|aliento|\bred\b/i;
+export const esAtaqueDistancia = (nombre) => RE_DISTANCIA.test(String(nombre ?? ""));
+
 export function icono(nombre) {
-  return `${RUTA}/icons/ui/${nombre}.svg`;
+  return urlCss(`${RUTA}/icons/ui/${nombre}.svg`);
 }
 
 /** Normaliza texto para comparaciones (sin tildes, minúsculas). */
@@ -91,6 +104,8 @@ export function normalizar(s) {
 export function registrarHelpersHandlebars() {
   const H = Handlebars;
   H.registerHelper("ve-firmar", n => firmar(n));
+  H.registerHelper("ve-signo", n => Math.sign(Number(n) || 0));
+  H.registerHelper("ve-vida", (valor, max) => { const v = vitalidad(valor, max); return new H.SafeString(`data-vida="${v.tramo}" style="--ve-vida:${v.pct}%"`); });
   H.registerHelper("ve-romano", n => aRomano(n));
   H.registerHelper("ve-eq", (a, b) => a === b);
   H.registerHelper("ve-ne", (a, b) => a !== b);

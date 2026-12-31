@@ -13,106 +13,108 @@
     {{/if}}
 
     <div class="ve-rejilla-ficha">
-      <section class="ve-bloque ve-atributos">
-        <h3 class="ve-titulo-bloque">Atributos</h3>
-        <ol class="ve-lista-atributos">
-          {{#each atributos}}
-          <li class="ve-atributo {{#if danado}}danado{{/if}}">
-            <a class="ve-tirable ve-atributo-nombre" data-action="tirarAtributo" data-clave="{{key}}" data-tooltip="Prueba de {{label}}">
-              <abbr>{{abbr}}</abbr><span>{{label}}</span>
-            </a>
-            <input class="ve-num" type="number" name="system.atributos.{{key}}.valor" value="{{valor}}" data-tooltip="Valor">
-            <span class="ve-mod" data-tooltip="Modificador">{{mod}}</span>
-            {{#if (ve-or danado (ve-eq key "sab"))}}
-            <label class="ve-temp" data-tooltip="Pérdida temporal"><span>−</span><input type="number" name="system.atributos.{{key}}.temp" value="{{temp}}" min="0"></label>
-            {{else}}<span class="ve-temp-hueco" aria-hidden="true"></span>
-            {{/if}}
-          </li>
-          {{/each}}
-        </ol>
-        {{#if estadoMental}}<p class="ve-estado-mental" data-tooltip="{{estadoMental.efecto}}">Estado mental: <strong>{{estadoMental.nombre}}</strong></p>{{/if}}
-      </section>
-
-      <section class="ve-bloque ve-combate">
-        <h3 class="ve-titulo-bloque">Combate</h3>
-        <dl class="ve-stats">
-          <div class="ve-stat ve-stat-def"><dt>{{combate.defLabel}}</dt><dd>{{combate.def}}</dd></div>
-          {{#if combate.usaAtq}}
-          <div class="ve-stat"><dt>ATQ</dt><dd>{{combate.atq}}</dd></div>
-          <div class="ve-stat"><dt>CaC</dt><dd>{{combate.atqCac}}</dd></div>
-          <div class="ve-stat"><dt>Dist.</dt><dd>{{combate.atqDis}}</dd></div>
+      {{!-- página izquierda: quién es --}}
+      <div class="ve-pagina ve-pagina-izq">
+        <section class="ve-bloque ve-atributos">
+          <h3 class="ve-titulo-bloque">Atributos</h3>
+          <ol class="ve-lista-atributos">
+            {{#each atributos}}
+            <li class="ve-atributo {{#if danado}}danado{{/if}}" data-abbr="{{abbr}}">
+              <a class="ve-tirable ve-atributo-nombre" data-action="tirarAtributo" data-clave="{{key}}" data-tooltip="Prueba de {{label}}">
+                <abbr>{{abbr}}</abbr><span>{{label}}</span>
+              </a>
+              <input class="ve-num" type="number" name="system.atributos.{{key}}.valor" value="{{valor}}" data-tooltip="Valor">
+              <span class="ve-mod" data-signo="{{ve-signo mod}}" data-tooltip="Modificador">{{mod}}</span>
+              {{#if (ve-or danado (ve-eq key "sab"))}}
+              <label class="ve-temp" data-tooltip="Pérdida temporal"><span>−</span><input type="number" name="system.atributos.{{key}}.temp" value="{{temp}}" min="0"></label>
+              {{else}}<span class="ve-temp-hueco" aria-hidden="true"></span>
+              {{/if}}
+            </li>
+            {{/each}}
+          </ol>
+          {{#if estadoMental}}<p class="ve-estado-mental" data-tooltip="{{estadoMental.efecto}}">Estado mental: <strong>{{estadoMental.nombre}}</strong></p>{{/if}}
+        </section>
+        <section class="ve-bloque ve-trasfondos">
+          <h3 class="ve-titulo-bloque">Trasfondos {{#if editable}}<a class="ve-mas" data-action="trasfondoMas" data-tooltip="Añadir trasfondo" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a>{{/if}}</h3>
+          {{#if trasfondosNombrados.length}}
+          <dl class="ve-trasfondos-nombrados">
+            {{#each trasfondosNombrados}}<dt>{{n}}</dt><dd><input type="text" name="system.trasfondosNombrados.{{n}}" value="{{valor}}"></dd>{{/each}}
+          </dl>
           {{/if}}
-          {{#if combate.usaIns}}<div class="ve-stat"><dt>INS</dt><dd>{{combate.ins}}</dd></div>{{/if}}
-          <div class="ve-stat"><dt>MOV</dt><dd>{{combate.mov}}</dd></div>
-          <div class="ve-stat"><dt>Crít.</dt><dd>{{combate.critico}}</dd></div>
-        </dl>
-        <div class="ve-botonera ve-acciones-combate">
-          <button type="button" data-action="tirarIniciativa"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Iniciativa</button>
-          <button type="button" data-action="ataqueDesarmado"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span> Desarmado</button>
-          {{#if amb.reglas.vendas}}<button type="button" data-action="vendas"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Vendas</button>{{/if}}
-          {{#if sub.duelo}}<button type="button" data-action="duelo"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'duelo'}}')"></span> Duelo</button>{{/if}}
-          {{#if (ve-or sub.conducir amb.reglas.conducir)}}<button type="button" data-action="conducir"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Conducir</button>{{/if}}
-        </div>
-        {{#if agonia}}<p class="ve-agonia">Agonía: <strong>{{agonia}}</strong> {{t.asaltos}} para recibir ayuda. <a data-action="estabilizar">Intentar estabilizar (CON)</a></p>{{/if}}
+          <ul class="ve-lista-trasfondos">
+            {{#each trasfondos}}
+            <li><input type="text" name="system.trasfondos.{{i}}" value="{{t}}" placeholder="A qué se dedicaba antes de la aventura…"><a class="ve-menos" data-action="trasfondoMenos" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
+            {{else}}
+            <li class="hint">Un trasfondo relacionado da +2 a la tirada; muy relacionado, ventaja.</li>
+            {{/each}}
+          </ul>
+          {{#if manoDelMuerto}}<p class="ve-mano">Mano del muerto: {{#each manoDelMuerto}}<span class="ve-dado-guardado">{{this}}</span>{{/each}}</p>{{/if}}
+        </section>
+      </div>
+      {{!-- página derecha: qué hace --}}
+      <div class="ve-pagina ve-pagina-der">
+        <section class="ve-bloque ve-combate">
+          <h3 class="ve-titulo-bloque">Combate</h3>
+          <dl class="ve-stats">
+            <div class="ve-stat ve-stat-def"><dt>{{combate.defLabel}}</dt><dd>{{combate.def}}</dd></div>
+            {{#if combate.usaAtq}}
+            <div class="ve-stat"><dt>ATQ</dt><dd>{{combate.atq}}</dd></div>
+            <div class="ve-stat"><dt>CaC</dt><dd>{{combate.atqCac}}</dd></div>
+            <div class="ve-stat"><dt>Dist.</dt><dd>{{combate.atqDis}}</dd></div>
+            {{/if}}
+            {{#if combate.usaIns}}<div class="ve-stat"><dt>INS</dt><dd>{{combate.ins}}</dd></div>{{/if}}
+            <div class="ve-stat"><dt>MOV</dt><dd>{{combate.mov}}</dd></div>
+            <div class="ve-stat"><dt>Crít.</dt><dd>{{combate.critico}}</dd></div>
+          </dl>
+          <div class="ve-botonera ve-acciones-combate">
+            <button type="button" data-action="tirarIniciativa"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Iniciativa</button>
+            <button type="button" data-action="ataqueDesarmado"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span> Desarmado</button>
+            {{#if amb.reglas.vendas}}<button type="button" data-action="vendas"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Vendas</button>{{/if}}
+            {{#if sub.duelo}}<button type="button" data-action="duelo"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'duelo'}}')"></span> Duelo</button>{{/if}}
+            {{#if (ve-or sub.conducir amb.reglas.conducir)}}<button type="button" data-action="conducir"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'reloj'}}')"></span> Conducir</button>{{/if}}
+          </div>
+          {{#if agonia}}<p class="ve-agonia">Agonía: <strong>{{agonia}}</strong> {{t.asaltos}} para recibir ayuda. <a data-action="estabilizar">Intentar estabilizar (CON)</a></p>{{/if}}
 
-        {{#if combate.usaIns}}
-        <h4 class="ve-subtitulo">Instintos <span class="hint">INS + atributo</span></h4>
-        {{else}}
-        <h4 class="ve-subtitulo">Resistir <span class="hint">prueba de atributo</span></h4>
-        {{/if}}
-        <div class="ve-instintos">
-          {{#each instintosAtributos}}<button type="button" class="ve-chip" data-action="tirarInstintos" data-clave="{{key}}">{{abbr}}</button>{{/each}}
-        </div>
-        <div class="ve-botonera">
-          {{#if (ve-ne amb.cordura.modo "ninguno")}}<button type="button" data-action="cordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'cerebro'}}')"></span> {{#if (ve-eq amb.cordura.modo "calma")}}Estrés{{else}}Salud mental{{/if}}</button>{{/if}}
-          {{#if amb.cordura.moral}}<button type="button" data-action="moral"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Moral</button>{{/if}}
-          <button type="button" data-action="descansar" data-tipo="dia"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'luna'}}')"></span> Descansar</button>
-        </div>
-      </section>
-
-      {{#if recursos.length}}
-      <section class="ve-bloque ve-recursos-bloque">
-        <h3 class="ve-titulo-bloque">Recursos</h3>
-        {{> ve-recursos}}
-      </section>
-      {{/if}}
-
-      {{#if usaHabilidades}}
-      <section class="ve-bloque ve-habilidades">
-        <h3 class="ve-titulo-bloque">Habilidades <span class="hint">{{puntosHabilidad.gastados}} puntos</span></h3>
-        <ol class="ve-lista-habilidades">
-          {{#each habilidades}}
-          <li>
-            <a class="ve-tirable" data-action="tirarHabilidad" data-clave="{{key}}" data-tooltip="{{hint}}">{{label}}</a>
-            <input class="ve-num" type="number" name="system.habilidades.{{key}}" value="{{valor}}" min="0" max="{{../puntosHabilidad.max}}">
-          </li>
-          {{/each}}
-        </ol>
-      </section>
-      {{/if}}
-
-      <section class="ve-bloque ve-trasfondos">
-        <h3 class="ve-titulo-bloque">Trasfondos {{#if editable}}<a class="ve-mas" data-action="trasfondoMas" data-tooltip="Añadir trasfondo" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a>{{/if}}</h3>
-        {{#if trasfondosNombrados.length}}
-        <dl class="ve-trasfondos-nombrados">
-          {{#each trasfondosNombrados}}<dt>{{n}}</dt><dd><input type="text" name="system.trasfondosNombrados.{{n}}" value="{{valor}}"></dd>{{/each}}
-        </dl>
-        {{/if}}
-        <ul class="ve-lista-trasfondos">
-          {{#each trasfondos}}
-          <li><input type="text" name="system.trasfondos.{{i}}" value="{{t}}" placeholder="A qué se dedicaba antes de la aventura…"><a class="ve-menos" data-action="trasfondoMenos" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
+          {{#if combate.usaIns}}
+          <h4 class="ve-subtitulo">Instintos <span class="hint">INS + atributo</span></h4>
           {{else}}
-          <li class="hint">Un trasfondo relacionado da +2 a la tirada; muy relacionado, ventaja.</li>
-          {{/each}}
-        </ul>
-        {{#if manoDelMuerto}}<p class="ve-mano">Mano del muerto: {{#each manoDelMuerto}}<span class="ve-dado-guardado">{{this}}</span>{{/each}}</p>{{/if}}
-      </section>
+          <h4 class="ve-subtitulo">Resistir <span class="hint">prueba de atributo</span></h4>
+          {{/if}}
+          <div class="ve-instintos">
+            {{#each instintosAtributos}}<button type="button" class="ve-chip" data-action="tirarInstintos" data-clave="{{key}}">{{abbr}}</button>{{/each}}
+          </div>
+          <div class="ve-botonera">
+            {{#if (ve-ne amb.cordura.modo "ninguno")}}<button type="button" data-action="cordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'cerebro'}}')"></span> {{#if (ve-eq amb.cordura.modo "calma")}}Estrés{{else}}Salud mental{{/if}}</button>{{/if}}
+            {{#if amb.cordura.moral}}<button type="button" data-action="moral"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Moral</button>{{/if}}
+            <button type="button" data-action="descansar" data-tipo="dia"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'luna'}}')"></span> Descansar</button>
+          </div>
+        </section>
+        {{#if recursos.length}}
+        <section class="ve-bloque ve-recursos-bloque">
+          <h3 class="ve-titulo-bloque">Recursos</h3>
+          {{> ve-recursos}}
+        </section>
+        {{/if}}
+        {{#if usaHabilidades}}
+        <section class="ve-bloque ve-habilidades">
+          <h3 class="ve-titulo-bloque">Habilidades <span class="hint">{{puntosHabilidad.gastados}} puntos</span></h3>
+          <ol class="ve-lista-habilidades">
+            {{#each habilidades}}
+            <li>
+              <a class="ve-tirable" data-action="tirarHabilidad" data-clave="{{key}}" data-tooltip="{{hint}}">{{label}}</a>
+              <input class="ve-num" type="number" name="system.habilidades.{{key}}" value="{{valor}}" min="0" max="{{../puntosHabilidad.max}}">
+            </li>
+            {{/each}}
+          </ol>
+        </section>
+        {{/if}}
+      </div>
     </div>
   </section>
 
   {{!-- ============ TALENTOS ============ --}}
   <section class="tab ve-tab {{tabs.talentos.cssClass}}" data-group="primary" data-tab="talentos">
-    {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true vacio=(ve-concat "Arrastra talentos desde el compendio de " amb.corto ".")}}
+    {{> ve-lista-objetos titulo="Talentos" tipo="talento" lista=objetos.talentos pack="talentos" packExt=extPacks.talentos talentos=true}}
     {{#if mostrarPoderes}}
     {{#if system.prog.fmag}}<p class="ve-fmag">Fuerza mágica: <strong>{{system.prog.fmag}}</strong> por cada POD invertido.</p>{{/if}}
     {{> ve-lista-objetos titulo=(ve-default t.poderes "Poderes y magia") tipo="poder" lista=objetos.poderes pack="poderes" packExt=extPacks.poderes poderes=true vacio="Sin poderes."}}
@@ -162,7 +164,7 @@
       {{#each rasgosPorTipo}}
       {{> ve-lista-objetos titulo=tipo tipo="rasgo" lista=items rasgos=true amb=../amb editable=../editable}}
       {{else}}
-      <p class="ve-vacio">Sin secuelas, fobias, taras ni cicatrices… de momento. <span class="hint">Arrastra rasgos desde el compendio.</span></p>
+      <p class="ve-vacio" data-tooltip="Arrastra rasgos desde el compendio">Sin secuelas, fobias, taras ni cicatrices… de momento.</p>
       {{/each}}
     </section>
   </section>

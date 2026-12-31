@@ -35,7 +35,7 @@ AMB = {
     "reglas": {"pvInicial": "dgMax+con", "pvSubida": "dg+con", "defensa": {"modo": "mod", "base": 10}, "objetivoAtaque": "def",
                "atq": True, "ins": True, "mov": 10, "px": "10", "carga": "@atributos.fue.valor", "iniciativa": "1d20+des", "critico": 20, "nivelMax": 10,
                "ventajaExtrema": True, "descansoPV": "@nivel", "vendas": "1d4", "muerteAsaltos": 6,
-               "selectorFuego": True, "dadoMunicion": True, "coberturaParcial": 4, "carreraDefensa": 2,
+               "dadoMunicion": True, "coberturaParcial": 4, "carreraDefensa": 2,
                "notaNiveles": "+1 a un atributo en los niveles 4 y 8. Talento nuevo en los niveles 3, 6 y 9. Trasfondo nuevo en los niveles 5 y 10."},
     "destacado": "adrenalina",
     "subsistemas": {"grupo": {"tipo": "equipo", "recurso": "Favores", "abbr": "FAV", "baseNombre": "Piso franco", "relleno": "manual"}, "trasfondosNombrados": ["Indicativo", "La misión que salió mal", "A quién le debo", "Lema"], "selectorFuego": True, "dadoMunicion": True, "coberturas": True},

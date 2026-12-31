@@ -32,6 +32,16 @@ globalThis.Handlebars = Handlebars;
 globalThis.foundry = { utils: { escapeHTML: s => String(s), getProperty: (o, p) => p.split(".").reduce((a, k) => a?.[k], o) } };
 const H = await import(pathToFileURL(path.join(RAIZ, "module", "helpers.mjs")));
 H.registrarHelpersHandlebars();
+// urlCss: las rutas relativas se anclan a la raíz (en una variable CSS las resolvería la hoja de estilos)
+globalThis.foundry.utils.getRoute = p => `/pre/${p}`;
+for (const [e, s] of [["systems/x/a.svg", "/pre/systems/x/a.svg"], ["/systems/x/a.svg", "/systems/x/a.svg"], ["https://h/a.svg", "https://h/a.svg"], ["data:image/svg+xml,x", "data:image/svg+xml,x"], ["", ""]])
+  if (H.urlCss(e) !== s) throw new Error(`urlCss(${e}) = ${H.urlCss(e)}, se esperaba ${s}`);
+delete globalThis.foundry.utils.getRoute;
+console.log("✔ rutas de iconos");
+for (const [n, d] of [["Colt 45 Government", true], ["Yumi", true], ["Ametralladora (ráfaga)", true], ["Estrellas arrojadizas", true], ["Piedra lanzada", true], ["Red", true],
+  ["Revólver", true], ["Garras", false], ["Espada corta", false], ["Redoble", false], ["Arco corto", true], ["Mordisco", false], ["Puños o porra", false]])
+  if (H.esAtaqueDistancia(n) !== d) throw new Error(`esAtaqueDistancia(${n}) debería ser ${d}`);
+console.log("✔ ataques a distancia de PNJ");
 const tpl = path.join(RAIZ, "templates");
 for (const f of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) Handlebars.registerPartial(`ve-cab-${f.replace(".hbs", "")}`, fs.readFileSync(path.join(tpl, "actor", "cabeceras", f), "utf8"));
 for (const [k, f] of [["ve-lista-objetos", "lista-objetos"], ["ve-efectos", "efectos"], ["ve-recursos", "recursos"]]) Handlebars.registerPartial(k, fs.readFileSync(path.join(tpl, "actor", "parciales", `${f}.hbs`), "utf8"));
@@ -100,7 +110,7 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
 
 // Grabados: cada pieza del catálogo existe, tiene crédito y la Forja la acepta (y rechaza una inventada)
 {
-  const { GRABADOS, reglasAspecto } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "aspecto.mjs")));
+  const { GRABADOS, TRAMAS, reglasAspecto } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "aspecto.mjs")));
   const { validarAmbientacion } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "validar.mjs")));
   const { AMBIENTACIONES_INTEGRADAS } = await import(pathToFileURL(path.join(RAIZ, "module", "config", "ambientaciones.mjs")));
   const creditos = fs.readFileSync(path.join(RAIZ, "icons", "grabados", "CREDITOS.md"), "utf8");
@@ -108,11 +118,22 @@ catch (e) { fallo(`ambientaciones:\n${e.stdout}`); }
     if (!fs.existsSync(path.join(RAIZ, "icons", "grabados", `${id}.svg`))) fallo(`grabado ${id}: falta icons/grabados/${id}.svg`);
     if (!creditos.includes(`${id}.svg`)) fallo(`grabado ${id}: sin entrada en CREDITOS.md`);
   }
+  const creditosTramas = fs.readFileSync(path.join(RAIZ, "icons", "tramas", "CREDITOS.md"), "utf8");
+  for (const id of Object.keys(TRAMAS)) {
+    if (!fs.existsSync(path.join(RAIZ, "icons", "tramas", `${id}.svg`))) fallo(`trama ${id}: falta icons/tramas/${id}.svg`);
+    if (!creditosTramas.includes(`${id}.svg`)) fallo(`trama ${id}: sin entrada en CREDITOS.md`);
+  }
+  // cada url de icons/grabados o icons/tramas citada en los temas existe
+  for (const f of fs.readdirSync(path.join(RAIZ, "styles", "temas"))) {
+    for (const [, ruta] of fs.readFileSync(path.join(RAIZ, "styles", "temas", f), "utf8").matchAll(/url\("\.\.\/\.\.\/(icons\/(?:grabados|tramas)\/[^"]+)"\)/g))
+      if (!fs.existsSync(path.join(RAIZ, ruta))) fallo(`${f}: no existe ${ruta}`);
+  }
+  if (!validarAmbientacion({ ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-trama", integrada: false, aspecto: { trama: "nada" } }).errores?.length) fallo("trama: la Forja acepta una trama inexistente");
   const con = (grabado) => ({ ...structuredClone(AMBIENTACIONES_INTEGRADAS.revisada), id: "prueba-grabado", integrada: false, aspecto: { grabado } });
   if (validarAmbientacion(con("roseton")).errores?.length) fallo("grabado: la Forja rechaza un grabado válido");
   if (!validarAmbientacion(con("inventado")).errores?.length) fallo("grabado: la Forja acepta un grabado inexistente");
   if (!reglasAspecto(con("roseton"), { hoja: ".h", chat: ".c" }).includes("icons/grabados/roseton.svg")) fallo("grabado: reglasAspecto no lo aplica");
-  console.log("✔ grabados");
+  console.log("✔ grabados y tramas");
 }
 
 if (errores) { console.error(`\n${errores} errores`); process.exit(1); }

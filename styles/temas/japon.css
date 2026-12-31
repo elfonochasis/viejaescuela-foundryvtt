@@ -29,3 +29,9 @@
 .ve-tarjeta.ve-tema-japon .ve-tarjeta-cabecera { border-bottom: none; }
 .ve-tarjeta.ve-tema-japon .ve-natural { clip-path: none; border-radius: 50%; border: 2px solid var(--ve-tinta); }
 .ve-tarjeta.ve-tema-japon.es-exito .ve-veredicto, .ve-tarjeta.ve-tema-japon .ve-veredicto.exito { color: var(--ve-papel); background: var(--ve-acento); padding: 0 8px; transform: rotate(-3deg); }
+
+/* ---------- Trama de la cabecera (Hero Patterns, CC BY 4.0, icons/tramas/CREDITOS.md) ---------- */
+.cab-japon { isolation: isolate; }
+.cab-japon::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--ve-acento); opacity: .09;
+  -webkit-mask: url("../../icons/tramas/seigaiha.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); -webkit-mask-composite: source-in; mask: url("../../icons/tramas/seigaiha.svg") repeat, linear-gradient(90deg, transparent 15%, #000 75%); mask-composite: intersect; }
+/* seigaiha: olas del mar de Seigai, motivo tradicional de telas y papeles */

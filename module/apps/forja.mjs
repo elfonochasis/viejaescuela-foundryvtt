@@ -9,7 +9,7 @@ import { validarAmbientacion, METODOS, REINICIOS, USOS, CORDURA } from "../confi
 import { SelectorAmbientacion, emblema } from "./selector.mjs";
 import { pintarVistaPrevia } from "./forja-vista.mjs";
 import { paginasReglas, documentoDiario } from "../config/diario.mjs";
-import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, GRABADOS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
+import { TEXTURAS, MARCOS, NAVS, ORNAMENTOS, GRABADOS, TRAMAS, ALINEACIONES, FILTROS, PESTANAS_ICONO, cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 export { contraste } from "./forja-vista.mjs";
 import {
   guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, exportarPdf, importarArchivo,
@@ -26,20 +26,20 @@ export const FUENTES = ["Abril Fatface", "Alegreya", "Alfa Slab One", "Archivo",
 
 /** Secciones del editor, en el orden de la barra lateral. */
 const SECCIONES = [
-  { id: "identidad", label: "Identidad", icono: "fa-id-card" },
-  { id: "aspecto", label: "Aspecto", icono: "fa-palette" },
-  { id: "terminos", label: "Terminología", icono: "fa-language" },
-  { id: "atributos", label: "Atributos", icono: "fa-dice-d20" },
-  { id: "habilidades", label: "Habilidades", icono: "fa-list-check" },
-  { id: "ejes", label: "Ejes y avance", icono: "fa-stairs" },
-  { id: "reglas", label: "Reglas", icono: "fa-scale-balanced" },
-  { id: "recursos", label: "Recursos", icono: "fa-gem" },
-  { id: "firma", label: "Firma", icono: "fa-fingerprint" },
-  { id: "estados", label: "Estados y mente", icono: "fa-brain" },
-  { id: "diario", label: "Diario", icono: "fa-book-open-reader" },
-  { id: "compendios", label: "Compendios", icono: "fa-book" },
-  { id: "cambios", label: "Cambios", icono: "fa-code-compare" },
-  { id: "json", label: "JSON", icono: "fa-code" }
+  { id: "identidad", label: "Identidad", icono: "fa-id-card", grupo: "Mundo" },
+  { id: "terminos", label: "Terminología", icono: "fa-language", grupo: "Mundo" },
+  { id: "diario", label: "Diario", icono: "fa-book-open-reader", grupo: "Mundo" },
+  { id: "compendios", label: "Compendios", icono: "fa-book", grupo: "Mundo" },
+  { id: "aspecto", label: "Aspecto", icono: "fa-palette", grupo: "Aspecto" },
+  { id: "atributos", label: "Atributos", icono: "fa-dice-d20", grupo: "Reglas" },
+  { id: "habilidades", label: "Habilidades", icono: "fa-list-check", grupo: "Reglas" },
+  { id: "ejes", label: "Ejes y avance", icono: "fa-stairs", grupo: "Reglas" },
+  { id: "reglas", label: "Reglas", icono: "fa-scale-balanced", grupo: "Reglas" },
+  { id: "recursos", label: "Recursos", icono: "fa-gem", grupo: "Reglas" },
+  { id: "estados", label: "Estados y mente", icono: "fa-brain", grupo: "Reglas" },
+  { id: "firma", label: "Firma", icono: "fa-fingerprint", grupo: "Reglas" },
+  { id: "cambios", label: "Cambios", icono: "fa-code-compare", grupo: "Avanzado" },
+  { id: "json", label: "JSON", icono: "fa-code", grupo: "Avanzado" }
 ];
 
 const TERMINOS = [["dj", "Director (corto)", "DJ"], ["djLargo", "Director (largo)", "Director de Juego"], ["pj", "Personaje", "Personaje"], ["pjs", "Personajes", "Personajes"],
@@ -143,7 +143,8 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       revertirRuta: ForjaAmbientaciones.#revertirRuta, copiarSeccion: ForjaAmbientaciones.#copiarSeccion, paleta: ForjaAmbientaciones.#paleta,
       copiarPortapapeles: ForjaAmbientaciones.#copiarPortapapeles, pegarPortapapeles: ForjaAmbientaciones.#pegarPortapapeles,
       vistaTab: ForjaAmbientaciones.#vistaTab, irSeccion: ForjaAmbientaciones.#irSeccion, elegirIconoPestana: ForjaAmbientaciones.#elegirIconoPestana, crearDiario: ForjaAmbientaciones.#crearDiario,
-      crearCriatura: ForjaAmbientaciones.#crearCriatura, aplicarPerfil: ForjaAmbientaciones.#aplicarPerfil
+      crearCriatura: ForjaAmbientaciones.#crearCriatura, aplicarPerfil: ForjaAmbientaciones.#aplicarPerfil,
+      plegarLista: ForjaAmbientaciones.#plegarLista
     }
   };
 
@@ -161,6 +162,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   _ultimo = null;
   /** Pestaña de la vista previa: hoja, chat o selector. */
   vista = "hoja";
+  /** Biblioteca plegada a una tira de emblemas: deja sitio al editor. Se recuerda en este navegador. */
+  listaPlegada = (() => { try { return localStorage.getItem("ve-forja-lista-plegada") === "1"; } catch { return false; } })();
+
+  static #plegarLista() {
+    this.listaPlegada = !this.listaPlegada;
+    try { localStorage.setItem("ve-forja-lista-plegada", this.listaPlegada ? "1" : "0"); } catch { /* sin almacenamiento: dura lo que la ventana */ }
+    this.element.querySelector(".ve-forja-raiz")?.classList.toggle("lista-plegada", this.listaPlegada);
+  }
 
   /* ------------------------------------------------------------------ */
   /*  Contexto                                                           */
@@ -239,8 +248,9 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const recursosDisponibles = [];
     for (const id of ORDEN_AMBIENTACIONES) for (const r of AMBIENTACIONES_INTEGRADAS[id].recursos ?? []) recursosDisponibles.push({ value: `${id}:${r.key}`, label: `${r.label} (${AMBIENTACIONES_INTEGRADAS[id].corto})` });
     return {
-      secciones: SECCIONES.map(s => ({
-        ...s, activa: s.id === this.seccion,
+      listaPlegada: this.listaPlegada,
+      secciones: SECCIONES.map((s, i) => ({
+        ...s, activa: s.id === this.seccion, cabecera: s.grupo !== SECCIONES[i - 1]?.grupo ? s.grupo : null,
         errores: detalles.filter(x => x.seccion === s.id && x.tipo === "error").length,
         avisos: detalles.filter(x => x.seccion === s.id && x.tipo === "aviso").length,
         cambiada: (cambiosPorSeccion[s.id]?.length ?? 0) > 0, n: s.id === "cambios" ? nCambios : 0
@@ -418,7 +428,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       d.aspecto = {
         radio: num(as.radio), mayusculas: as.mayusculas === "si" ? true : as.mayusculas === "no" ? false : null,
         cabecera: as.cabecera || null, textura: as.textura || null, marco: as.marco || null, nav: as.nav || null,
-        titulos: as.titulos || null, ornamento: as.ornamento || null, grabado: as.grabado || null, filtro: as.filtro || null,
+        titulos: as.titulos || null, ornamento: as.ornamento || null, grabado: as.grabado || null, trama: as.trama || null, filtro: as.filtro || null,
         iconos: Object.keys(iconos).length ? iconos : null
       };
     }
@@ -886,6 +896,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       cabeceras: [{ value: "", label: `La del tema (${TEMAS[d.tema] ?? d.tema})`, sel: !s.cabecera }, ...Object.entries(TEMAS).map(([value, label]) => ({ value, label, sel: value === s.cabecera }))],
       texturas: opc(TEXTURAS, s.sinTextura ? "ninguna" : s.textura),
       marcos: opc(MARCOS, s.marco), navs: opc(NAVS, s.nav), alineaciones: opc(ALINEACIONES, s.titulos), filtros: opc(FILTROS, s.filtro),
+      tramas: [{ value: "", label: "Sin trama", sel: !s.trama }, ...Object.entries(TRAMAS).map(([value, t]) => ({ value, label: t.label, sel: value === s.trama }))],
       grabados: [{ value: "", label: "Sin grabado", sel: !s.grabado }, ...Object.entries(GRABADOS).map(([value, g]) => ({ value, label: g.label, sel: value === s.grabado }))],
       ornamentos: ORNAMENTOS.map(o => ({ value: o, label: o === "" ? "El del tema" : o === "ninguno" ? "Sin ornamento" : o, sel: o === (s.ornamento ?? "") })),
       iconosPestana: PESTANAS_ICONO.map(([id, label, def]) => {
