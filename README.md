@@ -2,6 +2,8 @@
 
 # Vieja Escuela para Foundry VTT
 
+> **No oficial.** Sistema hecho por un aficionado, sin relación con la editorial. *Vieja Escuela* y sus textos pertenecen a sus autores y editoriales; para jugar necesitas los manuales originales. El sistema lo recuerda al iniciar un mundo.
+
 [![Última versión](https://img.shields.io/github/v/release/elfonochasis/viejaescuela-foundryvtt?label=versi%C3%B3n)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest)
 ![Foundry v13–v14](https://img.shields.io/badge/Foundry-v13%20%E2%80%93%20v14-orange)
 [![Descargas](https://img.shields.io/github/downloads/elfonochasis/viejaescuela-foundryvtt/total?label=descargas)](https://github.com/elfonochasis/viejaescuela-foundryvtt/releases)
