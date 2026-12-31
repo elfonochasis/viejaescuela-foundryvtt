@@ -33,6 +33,9 @@
 }
 
 /* ---------- Estructura de las hojas ---------- */
+/* con la interfaz oscura el núcleo aclara titulares y `dd`; en nuestro papel mandan la tinta y las reglas de cada tema (van después) */
+:is(.vieja-escuela, .ve-tarjeta, .ve-dialogo, #ve-forja) :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
+
 .vieja-escuela.ve-hoja {
   color: var(--ve-tinta);
   font-family: var(--ve-fuente-texto);
@@ -69,7 +72,7 @@
 
 /* ---------- Navegación vertical ---------- */
 .ve-nav {
-  display: flex; flex-direction: column; gap: 2px;
+  display: flex; flex-direction: column; gap: 2px; justify-content: flex-start; align-items: stretch; /* lleva .tabs (lo exige changeTab en 14.371): sin el reparto del núcleo */
   padding: 10px 0; border-right: 1px solid var(--ve-linea);
   background: color-mix(in srgb, var(--ve-papel-2) 85%, var(--ve-tinta) 4%);
 }
@@ -173,6 +176,8 @@
 .ve-stat { border: 1px solid var(--ve-linea); text-align: center; padding: 4px 2px 3px; border-radius: var(--ve-radio); }
 .ve-stat dt { font-family: var(--ve-fuente-rotulo, var(--ve-fuente-titulo)); font-size: 10.5px; color: var(--ve-tinta-suave); text-transform: var(--ve-mayus-titulo); letter-spacing: var(--ve-tracking-titulo); }
 .ve-stat dd { margin: 0; font-family: var(--ve-fuente-num); font-size: 22px; line-height: 1.1; }
+/* el núcleo tiñe `dl dd` con el texto de su tema (crema en el oscuro): aquí manda la tinta del papel */
+.vieja-escuela dl dd, .ve-tarjeta dl dd, .ve-dialogo dl dd { color: inherit; }
 .ve-stat-def { border-color: var(--ve-tinta); border-width: 2px; }
 .ve-agonia { color: var(--ve-fallo); border: 1px dashed var(--ve-fallo); padding: 4px 8px; }
 
@@ -365,10 +370,10 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 .ve-estados-dialogo p { margin: 2px 0; font-size: 13px; }
 .ve-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: -2px 0 6px; }
 .ve-chips .ve-chip { font-size: 11.5px; padding: 0 6px; border: 1px solid var(--ve-linea); font-style: italic; }
-.ve-asignacion { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.ve-asignacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
 .ve-asignacion label { display: flex; align-items: center; gap: 8px; }
 .ve-asignacion abbr { font-family: var(--ve-fuente-titulo); font-size: 17px; width: 40px; text-decoration: none; }
-.ve-asignacion span { flex: 1; font-size: 12px; } .ve-asignacion select { width: 64px; }
+.ve-asignacion span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; } .ve-asignacion select { width: 64px; }
 .ve-lista-botones { display: flex; flex-direction: column; gap: 4px; }
 .ve-tabla td img { border: none; }
 .ve-check { display: flex; align-items: center; gap: 6px; }
@@ -911,6 +916,10 @@ span.ve-dado-uso { font-family: var(--ve-fuente-num); font-size: 12px; padding: 
 }
 .application.vieja-escuela > .window-header .window-title, .application.ve-dialogo > .window-header .window-title { font-family: inherit; text-transform: var(--ve-mayus-titulo); }
 .application.vieja-escuela > .window-header :is(button, a, .header-control), .application.ve-dialogo > .window-header :is(button, a, .header-control) { color: inherit; }
+/* los botones de la barra son el propio icono: sin la letra ni la caja de los botones de la hoja (`.ve-tema-x button`) */
+.application.vieja-escuela > .window-header button.header-control, .application.ve-dialogo > .window-header button.header-control, #ve-forja > .window-header button.header-control {
+  font-family: var(--font-awesome); letter-spacing: 0; text-transform: none; background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; height: auto; font-size: inherit; color: inherit;
+}
 .application.vieja-escuela > .window-header :is(button, a, .header-control):is(:hover, :focus-visible), .application.ve-dialogo > .window-header :is(button, a, .header-control):is(:hover, :focus-visible) { color: var(--ve-acento); }
 /* la cifra de muestra de la vista previa: sin caja de formulario, como en la hoja */
 .ve-forja-vista .ve-atributo > input { width: 58px; height: 46px; font-size: 24px; text-align: center; font-family: var(--ve-fuente-num); color: inherit; background: transparent; border: 0; }

@@ -1,4 +1,4 @@
-import { SYSTEM_ID, escapar } from "../helpers.mjs";
+import { SYSTEM_ID, escapar, urlCss } from "../helpers.mjs";
 import { lista, obtener } from "../config/registry.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -9,7 +9,7 @@ export const EMBLEMAS = {
   zombies: "zombies/shambling-zombie", ciudad: "ciudad/vampire-dracula", peplum: "peplum/laurel-crown", verano: "verano/skateboard",
   cyber: "cyber/cyber-eye", arrr: "arrr/sailboat", cosmo: "cosmo/alien-skull", mascara: "mascara/fist", estrella: "estrella/spaceship", mitos: "mitos/tentacle-strike"
 };
-export const emblema = (a) => a.emblema ? a.emblema : EMBLEMAS[a.id] || EMBLEMAS[a.base] ? `systems/${SYSTEM_ID}/icons/emblemas/${EMBLEMAS[a.id] ? a.id : a.base}.svg` : `systems/${SYSTEM_ID}/icons/ui/dado.svg`;
+export const emblema = (a) => urlCss(a.emblema ? a.emblema : EMBLEMAS[a.id] || EMBLEMAS[a.base] ? `systems/${SYSTEM_ID}/icons/emblemas/${EMBLEMAS[a.id] ? a.id : a.base}.svg` : `systems/${SYSTEM_ID}/icons/ui/dado.svg`);
 
 /** Ambientación elegida para este mundo (vacío: todavía no se ha elegido). */
 export function ambientacionElegida() {

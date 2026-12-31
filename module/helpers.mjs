@@ -85,8 +85,11 @@ export function escapar(s) {
   return foundry.utils.escapeHTML ? foundry.utils.escapeHTML(String(s ?? "")) : String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/** Ruta usable en `url()` de una variable CSS: si es relativa, la resolvería la hoja de estilos (styles/…), no la página. */
+export const urlCss = (p) => !p || /^([a-z][a-z0-9+.-]*:|\/)/i.test(p) || !globalThis.foundry?.utils?.getRoute ? p : foundry.utils.getRoute(p);
+
 export function icono(nombre) {
-  return `${RUTA}/icons/ui/${nombre}.svg`;
+  return urlCss(`${RUTA}/icons/ui/${nombre}.svg`);
 }
 
 /** Normaliza texto para comparaciones (sin tildes, minúsculas). */

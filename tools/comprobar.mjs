@@ -32,6 +32,12 @@ globalThis.Handlebars = Handlebars;
 globalThis.foundry = { utils: { escapeHTML: s => String(s), getProperty: (o, p) => p.split(".").reduce((a, k) => a?.[k], o) } };
 const H = await import(pathToFileURL(path.join(RAIZ, "module", "helpers.mjs")));
 H.registrarHelpersHandlebars();
+// urlCss: las rutas relativas se anclan a la raíz (en una variable CSS las resolvería la hoja de estilos)
+globalThis.foundry.utils.getRoute = p => `/pre/${p}`;
+for (const [e, s] of [["systems/x/a.svg", "/pre/systems/x/a.svg"], ["/systems/x/a.svg", "/systems/x/a.svg"], ["https://h/a.svg", "https://h/a.svg"], ["data:image/svg+xml,x", "data:image/svg+xml,x"], ["", ""]])
+  if (H.urlCss(e) !== s) throw new Error(`urlCss(${e}) = ${H.urlCss(e)}, se esperaba ${s}`);
+delete globalThis.foundry.utils.getRoute;
+console.log("✔ rutas de iconos");
 const tpl = path.join(RAIZ, "templates");
 for (const f of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) Handlebars.registerPartial(`ve-cab-${f.replace(".hbs", "")}`, fs.readFileSync(path.join(tpl, "actor", "cabeceras", f), "utf8"));
 for (const [k, f] of [["ve-lista-objetos", "lista-objetos"], ["ve-efectos", "efectos"], ["ve-recursos", "recursos"]]) Handlebars.registerPartial(k, fs.readFileSync(path.join(tpl, "actor", "parciales", `${f}.hbs`), "utf8"));

@@ -1,4 +1,4 @@
-import { firmar, icono, aRomano, normalizar } from "../helpers.mjs";
+import { firmar, icono, aRomano, normalizar, urlCss } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 import { emblema } from "../apps/selector.mjs";
@@ -57,7 +57,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     const amb = this.amb;
     const pest = this._pestanas();
     if (!this.tabGroups.primary || !pest.some(p => p.id === this.tabGroups.primary)) this.tabGroups.primary = pest[0]?.id;
-    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: iconoPestana(amb, p.id, icono(p.icono)) }]));
+    const tabs = Object.fromEntries(pest.map(p => [p.id, { ...p, active: this.tabGroups.primary === p.id, cssClass: this.tabGroups.primary === p.id ? "active" : "", iconoUrl: urlCss(iconoPestana(amb, p.id, icono(p.icono))) }]));
     Object.assign(ctx, {
       actor, system: actor.system, amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas: Object.values(tabs),
       editable: this.isEditable, owner: actor.isOwner, gm: game.user.isGM,
