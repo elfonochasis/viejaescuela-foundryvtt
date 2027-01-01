@@ -5,58 +5,58 @@
       <input class="ve-objeto-nombre" type="text" name="name" value="{{item.name}}">
       <p class="ve-objeto-tipo">{{tipo}}{{#each etiquetas}} · {{this}}{{/each}}</p>
     </div>
-    {{#if item.parent}}<button type="button" data-action="usar" class="ve-objeto-usar" data-tooltip="Usar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'dado'}}')"></span></button>{{/if}}
+    {{#if item.parent}}<button type="button" data-action="usar" class="ve-objeto-usar" data-tooltip="{{localize "vieja-escuela.UI.Usar"}}"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'dado'}}')"></span></button>{{/if}}
   </header>
 
   <div class="ve-objeto-cuerpo">
     {{#if (ve-eq tipo "clase")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Eje <select name="system.eje">{{#each ejes}}<option value="{{key}}" {{#if (ve-eq key ../system.eje)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      {{#if ver.pvBase}}<label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/if}}
-      {{#if ver.pvNivel}}<label>PV por hito <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/if}}
-      {{#if ver.rama}}<label>Rama <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/if}}
-      {{#if ver.honor}}<label>Honor inicial <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/if}}
-      {{#if ver.armasFuego}}<label>Armas de fuego <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>Ninguna</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>Pistolas</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>Rifles</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>Todas</option></select></label>{{/if}}
-      {{#if ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> Sintético</label>{{/if}}
-      {{#if ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> Androide</label>{{/if}}
-      <label>Movimiento <input class="ve-num" type="number" name="system.mov" value="{{system.mov}}"></label>
-      <label>Dinero inicial <input type="text" name="system.dinero" value="{{system.dinero}}" placeholder="3d6*10"></label>
-      <label>Cuántos se eligen <input class="ve-num" type="number" name="system.eleccion" value="{{system.eleccion}}"></label>
-      <label class="ancho">Armas y protecciones <input type="text" name="system.armas" value="{{system.armas}}"></label>
-      {{#if ver.debilidad}}<label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/if}}
-      <label class="ancho">Equipo inicial <input type="text" name="system.equipoInicial" value="{{system.equipoInicial}}"></label>
+      <label>{{localize "vieja-escuela.UI.Eje"}} <select name="system.eje">{{#each ejes}}<option value="{{key}}" {{#if (ve-eq key ../system.eje)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.DadoDeAguante"}} <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      {{#if ver.pvBase}}<label>{{localize "vieja-escuela.UI.PvBase"}} <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/if}}
+      {{#if ver.pvNivel}}<label>{{localize "vieja-escuela.UI.PvPorHito"}} <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/if}}
+      {{#if ver.rama}}<label>{{localize "vieja-escuela.UI.Rama"}} <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/if}}
+      {{#if ver.honor}}<label>{{localize "vieja-escuela.UI.HonorInicial"}} <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/if}}
+      {{#if ver.armasFuego}}<label>{{localize "vieja-escuela.UI.ArmasDeFuego"}} <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>{{localize "vieja-escuela.UI.Ninguna"}}</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>{{localize "vieja-escuela.UI.Pistolas"}}</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>{{localize "vieja-escuela.UI.Rifles"}}</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>{{localize "vieja-escuela.UI.Todas"}}</option></select></label>{{/if}}
+      {{#if ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> {{localize "vieja-escuela.UI.Sintetico"}}</label>{{/if}}
+      {{#if ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> {{localize "vieja-escuela.UI.Androide"}}</label>{{/if}}
+      <label>{{localize "vieja-escuela.UI.Movimiento"}} <input class="ve-num" type="number" name="system.mov" value="{{system.mov}}"></label>
+      <label>{{localize "vieja-escuela.UI.DineroInicial"}} <input type="text" name="system.dinero" value="{{system.dinero}}" placeholder="3d6*10"></label>
+      <label>{{localize "vieja-escuela.UI.CuantosSeEligen"}} <input class="ve-num" type="number" name="system.eleccion" value="{{system.eleccion}}"></label>
+      <label class="ancho">{{localize "vieja-escuela.UI.ArmasYProtecciones2"}} <input type="text" name="system.armas" value="{{system.armas}}"></label>
+      {{#if ver.debilidad}}<label class="ancho">{{localize "vieja-escuela.UI.Debilidad2"}} <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/if}}
+      <label class="ancho">{{localize "vieja-escuela.UI.EquipoInicial"}} <input type="text" name="system.equipoInicial" value="{{system.equipoInicial}}"></label>
     </section>
     {{#if hayOcultos}}
     <details data-sync="otros" class="ve-bloque ve-campos-otros">
-      <summary>Campos de otros juegos <span class="hint">honor, armas de fuego, sintético…: no los usa {{amb.corto}}</span></summary>
+      <summary>{{localize "vieja-escuela.UI.CamposDeOtrosJuegos"}} <span class="hint">{{localize "vieja-escuela.UI.HonorArmasDeFuegoSinteticoNo" corto=amb.corto}}</span></summary>
       <div class="ve-fila-campos">
-        {{#unless ver.pvBase}}<label>PV base <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/unless}}
-        {{#unless ver.pvNivel}}<label>PV por hito <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/unless}}
-        {{#unless ver.rama}}<label>Rama <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/unless}}
-        {{#unless ver.honor}}<label>Honor inicial <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/unless}}
-        {{#unless ver.armasFuego}}<label>Armas de fuego <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>Ninguna</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>Pistolas</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>Rifles</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>Todas</option></select></label>{{/unless}}
-        {{#unless ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> Sintético</label>{{/unless}}
-        {{#unless ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> Androide</label>{{/unless}}
-        {{#unless ver.debilidad}}<label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/unless}}
+        {{#unless ver.pvBase}}<label>{{localize "vieja-escuela.UI.PvBase"}} <input class="ve-num" type="number" name="system.pvBase" value="{{system.pvBase}}"></label>{{/unless}}
+        {{#unless ver.pvNivel}}<label>{{localize "vieja-escuela.UI.PvPorHito"}} <input class="ve-num" type="number" name="system.pvNivel" value="{{system.pvNivel}}"></label>{{/unless}}
+        {{#unless ver.rama}}<label>{{localize "vieja-escuela.UI.Rama"}} <input type="text" name="system.rama" value="{{system.rama}}"></label>{{/unless}}
+        {{#unless ver.honor}}<label>{{localize "vieja-escuela.UI.HonorInicial"}} <input class="ve-num" type="number" name="system.honor" value="{{system.honor}}"></label>{{/unless}}
+        {{#unless ver.armasFuego}}<label>{{localize "vieja-escuela.UI.ArmasDeFuego"}} <select name="system.armasFuego"><option value=""></option><option value="ninguna" {{#if (ve-eq system.armasFuego "ninguna")}}selected{{/if}}>{{localize "vieja-escuela.UI.Ninguna"}}</option><option value="pistolas" {{#if (ve-eq system.armasFuego "pistolas")}}selected{{/if}}>{{localize "vieja-escuela.UI.Pistolas"}}</option><option value="rifles" {{#if (ve-eq system.armasFuego "rifles")}}selected{{/if}}>{{localize "vieja-escuela.UI.Rifles"}}</option><option value="todas" {{#if (ve-eq system.armasFuego "todas")}}selected{{/if}}>{{localize "vieja-escuela.UI.Todas"}}</option></select></label>{{/unless}}
+        {{#unless ver.sintetico}}<label class="ve-check"><input type="checkbox" name="system.sintetico" {{#if system.sintetico}}checked{{/if}}> {{localize "vieja-escuela.UI.Sintetico"}}</label>{{/unless}}
+        {{#unless ver.androide}}<label class="ve-check"><input type="checkbox" name="system.androide" {{#if system.androide}}checked{{/if}}> {{localize "vieja-escuela.UI.Androide"}}</label>{{/unless}}
+        {{#unless ver.debilidad}}<label class="ancho">{{localize "vieja-escuela.UI.Debilidad2"}} <input type="text" name="system.debilidad" value="{{system.debilidad}}"></label>{{/unless}}
       </div>
     </details>
     {{/if}}
     <section class="ve-bloque ve-listas-talentos">
       <div>
-        <h4 class="ve-subtitulo">Talentos iniciales <a class="ve-mas" data-action="listaMas" data-campo="talentosIniciales" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
-        {{#each listaIniciales}}<div class="ve-fila-lista"><input type="text" name="system.talentosIniciales.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosIniciales" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
+        <h4 class="ve-subtitulo">{{localize "vieja-escuela.UI.TalentosIniciales"}} <a class="ve-mas" data-action="listaMas" data-campo="talentosIniciales" aria-label="{{localize "vieja-escuela.UI.Anadir"}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
+        {{#each listaIniciales}}<div class="ve-fila-lista"><input type="text" name="system.talentosIniciales.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosIniciales" data-indice="{{i}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
       </div>
       <div>
-        <h4 class="ve-subtitulo">Talentos para elegir <a class="ve-mas" data-action="listaMas" data-campo="talentosLista" aria-label="Añadir"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
-        {{#each listaOpciones}}<div class="ve-fila-lista"><input type="text" name="system.talentosLista.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosLista" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
+        <h4 class="ve-subtitulo">{{localize "vieja-escuela.UI.TalentosParaElegir"}} <a class="ve-mas" data-action="listaMas" data-campo="talentosLista" aria-label="{{localize "vieja-escuela.UI.Anadir"}}"><i class="fa-solid fa-plus" aria-hidden="true"></i></a></h4>
+        {{#each listaOpciones}}<div class="ve-fila-lista"><input type="text" name="system.talentosLista.{{i}}" value="{{t}}"><a class="ve-menos" data-action="listaMenos" data-campo="talentosLista" data-indice="{{i}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></div>{{/each}}
       </div>
     </section>
     <section class="ve-bloque ve-editor-tabla">
-      <h3 class="ve-titulo-bloque">Tabla de avance
-        <span class="ve-acciones-titulo"><a data-action="pegarTabla" data-tooltip="Pegar desde una hoja de cálculo o el PDF"><i class="fa-solid fa-paste"></i></a><a data-action="filaMas" data-tooltip="Añadir nivel"><i class="fa-solid fa-plus"></i></a></span></h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.TablaDeAvance"}}
+        <span class="ve-acciones-titulo"><a data-action="pegarTabla" data-tooltip="{{localize "vieja-escuela.UI.PegarDesdeUnaHojaDeCalculo"}}"><i class="fa-solid fa-paste"></i></a><a data-action="filaMas" data-tooltip="{{localize "vieja-escuela.UI.AnadirNivel"}}"><i class="fa-solid fa-plus"></i></a></span></h3>
       <table>
-        <thead><tr><th>Nv.</th>{{#each campos}}<th data-tooltip="{{label}}">{{abbr}}</th>{{/each}}<th data-tooltip="Nuevo talento">Tal.</th><th data-tooltip="Nuevo trasfondo">Tras.</th><th data-tooltip="+1 atributo">Atr.</th><th data-tooltip="Nuevo poder">Pod.</th><th data-tooltip="PV extra en este nivel">+PV</th><th></th></tr></thead>
+        <thead><tr><th>{{localize "vieja-escuela.UI.Nv"}}</th>{{#each campos}}<th data-tooltip="{{label}}">{{abbr}}</th>{{/each}}<th data-tooltip="{{localize "vieja-escuela.UI.NuevoTalento"}}">{{localize "vieja-escuela.UI.Tal"}}</th><th data-tooltip="{{localize "vieja-escuela.UI.NuevoTrasfondo"}}">{{localize "vieja-escuela.UI.Tras"}}</th><th data-tooltip="{{localize "vieja-escuela.UI.N1Atributo"}}">{{localize "vieja-escuela.UI.Atr"}}</th><th data-tooltip="{{localize "vieja-escuela.UI.NuevoPoder"}}">{{localize "vieja-escuela.UI.Pod"}}</th><th data-tooltip="{{localize "vieja-escuela.UI.PvExtraEnEsteNivel"}}">{{localize "vieja-escuela.UI.Pv2"}}</th><th></th></tr></thead>
         <tbody>
           {{#each filas}}
           <tr>
@@ -67,7 +67,7 @@
             <td><input type="checkbox" name="prog.{{i}}.atributo" {{#if atributo}}checked{{/if}}></td>
             <td><input type="checkbox" name="prog.{{i}}.poder" {{#if poder}}checked{{/if}}></td>
             <td><input class="ve-num" type="text" name="prog.{{i}}.pvExtra" value="{{pvExtra}}"></td>
-            <td><a class="ve-menos" data-action="filaMenos" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></td>
+            <td><a class="ve-menos" data-action="filaMenos" data-indice="{{i}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></td>
           </tr>
           {{/each}}
         </tbody>
@@ -77,122 +77,122 @@
 
     {{#if (ve-eq tipo "talento")}}
     <section class="ve-bloque ve-fila-campos">
-      <label class="ancho" data-tooltip="Quién puede usarlo o de dónde sale">Requisito <input type="text" name="system.restriccion" value="{{system.restriccion}}"></label>
-      <label>Coste <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
-      <label data-tooltip="Quedan y máximo">Usos <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
-      <label>Se recupera <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
-      <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>Defensa base <input class="ve-num" type="number" name="system.defensaBase" value="{{system.defensaBase}}"></label>
-      <label>Reducción de daño <input type="text" name="system.reduccionDano" value="{{system.reduccionDano}}" placeholder="1d10, 2…"></label>
-      <label class="ve-check"><input type="checkbox" name="system.mitadDano" {{#if system.mitadDano}}checked{{/if}}> Daño a la mitad</label>
-      <label class="ve-check"><input type="checkbox" name="system.salvavidas" {{#if system.salvavidas}}checked{{/if}}> Salvavidas (queda a 1 PV)</label>
-      <label class="ve-check"><input type="checkbox" name="system.repetir" {{#if system.repetir}}checked{{/if}}> Permite repetir tiradas</label>
-      <label class="ve-check"><input type="checkbox" name="system.encadenar" {{#if system.encadenar}}checked{{/if}}> Encadena ataques</label>
-      <label class="ve-check"><input type="checkbox" name="system.comun" {{#if system.comun}}checked{{/if}}> Talento común</label>
+      <label class="ancho" data-tooltip="{{localize "vieja-escuela.UI.QuienPuedeUsarloODeDonde"}}">{{localize "vieja-escuela.UI.Requisito"}} <input type="text" name="system.restriccion" value="{{system.restriccion}}"></label>
+      <label>{{localize "vieja-escuela.UI.Coste"}} <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.Cantidad"}} <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
+      <label data-tooltip="{{localize "vieja-escuela.UI.QuedanYMaximo"}}">{{localize "vieja-escuela.UI.Usos"}} <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
+      <label>{{localize "vieja-escuela.UI.SeRecupera"}} <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>{{localize "vieja-escuela.UI.DadoDeAguante"}} <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.DefensaBase"}} <input class="ve-num" type="number" name="system.defensaBase" value="{{system.defensaBase}}"></label>
+      <label>{{localize "vieja-escuela.UI.ReduccionDeDano"}} <input type="text" name="system.reduccionDano" value="{{system.reduccionDano}}" placeholder="1d10, 2…"></label>
+      <label class="ve-check"><input type="checkbox" name="system.mitadDano" {{#if system.mitadDano}}checked{{/if}}> {{localize "vieja-escuela.UI.DanoALaMitad"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.salvavidas" {{#if system.salvavidas}}checked{{/if}}> {{localize "vieja-escuela.UI.SalvavidasQuedaA1Pv"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.repetir" {{#if system.repetir}}checked{{/if}}> {{localize "vieja-escuela.UI.PermiteRepetirTiradas"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.encadenar" {{#if system.encadenar}}checked{{/if}}> {{localize "vieja-escuela.UI.EncadenaAtaques"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.comun" {{#if system.comun}}checked{{/if}}> {{localize "vieja-escuela.UI.TalentoComun"}}</label>
     </section>
     {{/if}}
 
     {{#if (ve-or (ve-eq tipo "talento") (ve-eq tipo "rasgo"))}}
     <section class="ve-bloque ve-ventajas">
-      <h3 class="ve-titulo-bloque" data-tooltip="Salen como casillas en el diálogo de tirada cuando coincide el ámbito; sin condición, ya marcadas. Efecto: ventaja, desventaja, +2, -1 o un dado como +1d6.">Modificadores de tirada <span class="ve-acciones-titulo"><a data-action="ventajaMas"><i class="fa-solid fa-plus"></i></a></span></h3>
+      <h3 class="ve-titulo-bloque" data-tooltip="{{localize "vieja-escuela.UI.SalenComoCasillasEnElDialogo"}}">{{localize "vieja-escuela.UI.ModificadoresDeTirada"}} <span class="ve-acciones-titulo"><a data-action="ventajaMas"><i class="fa-solid fa-plus"></i></a></span></h3>
       {{#each system.ventajas}}
       <div class="ve-fila-lista">
-        <input type="text" list="ve-ambitos" name="system.ventajas.{{@index}}.ambito" value="{{ambito}}" placeholder="habilidad:alerta">
-        <input type="text" name="system.ventajas.{{@index}}.efecto" value="{{efecto}}" placeholder="ventaja" class="ve-corto">
-        <input type="text" name="system.ventajas.{{@index}}.condicion" value="{{condicion}}" placeholder="condición (opcional)">
-        <a class="ve-menos" data-action="ventajaMenos" data-indice="{{@index}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+        <input type="text" list="ve-ambitos" name="system.ventajas.{{@index}}.ambito" value="{{ambito}}" placeholder="{{localize "vieja-escuela.UI.HabilidadAlerta"}}">
+        <input type="text" name="system.ventajas.{{@index}}.efecto" value="{{efecto}}" placeholder="{{localize "vieja-escuela.UI.Ventaja"}}" class="ve-corto">
+        <input type="text" name="system.ventajas.{{@index}}.condicion" value="{{condicion}}" placeholder="{{localize "vieja-escuela.UI.CondicionOpcional"}}">
+        <a class="ve-menos" data-action="ventajaMenos" data-indice="{{@index}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
       </div>
       {{/each}}
       <datalist id="ve-ambitos">{{#each ambitos}}<option value="{{this}}">{{/each}}</datalist>
     </section>
     {{#if (ve-eq tipo "rasgo")}}
-    <section class="ve-bloque ve-fila-campos"><label>Tipo <select name="system.tipo">{{#each tiposRasgo}}<option value="{{@key}}" {{#if (ve-eq @key ../system.tipo)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label></section>
+    <section class="ve-bloque ve-fila-campos"><label>{{localize "vieja-escuela.UI.Tipo"}} <select name="system.tipo">{{#each tiposRasgo}}<option value="{{@key}}" {{#if (ve-eq @key ../system.tipo)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label></section>
     {{/if}}
     {{/if}}
 
     {{#if (ve-eq tipo "poder")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Tipo <input type="text" name="system.tipo" value="{{system.tipo}}"></label>
-      <label class="ve-check"><input type="checkbox" name="system.activo" {{#if system.activo}}checked{{/if}}> Activo (gasta)</label>
-      <label>Coste <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
-      <label data-tooltip="Si marcas «Cura», es lo que cura">Daño <input type="text" name="system.dano" value="{{system.dano}}" placeholder="1d6+@nivel"></label>
-      <label class="ve-check"><input type="checkbox" name="system.curacion" {{#if system.curacion}}checked{{/if}}> Cura</label>
-      <label>Ataque <select name="system.ataque"><option value=""></option><option value="dis" {{#if (ve-eq system.ataque "dis")}}selected{{/if}}>A distancia</option><option value="mental" {{#if (ve-eq system.ataque "mental")}}selected{{/if}}>Mental</option></select></label>
-      <label data-tooltip="Clase de poder o esencias que exige">Clase <input type="text" name="system.clase" value="{{system.clase}}"></label>
-      <label>Cordura: dificultad <input class="ve-num" type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}"></label>
-      <label>Cordura: pérdida <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}"></label>
-      <label>Sintonía <input class="ve-num" type="number" name="system.sintonia" value="{{system.sintonia}}"></label>
+      <label>{{localize "vieja-escuela.UI.Tipo"}} <input type="text" name="system.tipo" value="{{system.tipo}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.activo" {{#if system.activo}}checked{{/if}}> {{localize "vieja-escuela.UI.ActivoGasta"}}</label>
+      <label>{{localize "vieja-escuela.UI.Coste"}} <select name="system.coste.recurso">{{#each recursos}}<option value="{{key}}" {{#if (ve-eq key ../system.coste.recurso)}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.Cantidad"}} <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
+      <label data-tooltip="{{localize "vieja-escuela.UI.SiMarcasCuraEsLoQue"}}">{{localize "vieja-escuela.UI.Dano"}} <input type="text" name="system.dano" value="{{system.dano}}" placeholder="{{localize "vieja-escuela.UI.N1d6Nivel"}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.curacion" {{#if system.curacion}}checked{{/if}}> {{localize "vieja-escuela.UI.Cura"}}</label>
+      <label>{{localize "vieja-escuela.UI.Ataque"}} <select name="system.ataque"><option value=""></option><option value="dis" {{#if (ve-eq system.ataque "dis")}}selected{{/if}}>{{localize "vieja-escuela.UI.ADistancia"}}</option><option value="mental" {{#if (ve-eq system.ataque "mental")}}selected{{/if}}>{{localize "vieja-escuela.UI.Mental"}}</option></select></label>
+      <label data-tooltip="{{localize "vieja-escuela.UI.ClaseDePoderOEsenciasQue"}}">{{localize "vieja-escuela.UI.Clase"}} <input type="text" name="system.clase" value="{{system.clase}}"></label>
+      <label>{{localize "vieja-escuela.UI.CorduraDificultad"}} <input class="ve-num" type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}"></label>
+      <label>{{localize "vieja-escuela.UI.CorduraPerdida"}} <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}"></label>
+      <label>{{localize "vieja-escuela.UI.Sintonia"}} <input class="ve-num" type="number" name="system.sintonia" value="{{system.sintonia}}"></label>
     </section>
     {{/if}}
 
     {{#if (ve-eq tipo "arma")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Tipo <select name="system.tipo"><option value="cac" {{#if (ve-eq system.tipo "cac")}}selected{{/if}}>Cuerpo a cuerpo</option><option value="dis" {{#if (ve-eq system.tipo "dis")}}selected{{/if}}>A distancia</option></select></label>
-      <label>Daño <input type="text" name="system.dano" value="{{system.dano}}"></label>
-      <label>Daño lejano <input type="text" name="system.danoLejano" value="{{system.danoLejano}}"></label>
-      <label>Bono ATQ <input class="ve-num" type="number" name="system.bonoAtq" value="{{system.bonoAtq}}"></label>
-      <label>Bono daño <input type="text" name="system.bonoDano" value="{{system.bonoDano}}"></label>
-      <label>Alcance (m) <input class="ve-num" type="number" name="system.alcance" value="{{system.alcance}}"></label>
-      <label>Disparos/asalto <input class="ve-num" type="number" name="system.cadencia" value="{{system.cadencia}}"></label>
-      <label>Trabado con ≤ <input class="ve-num" type="number" name="system.trabado" value="{{system.trabado}}"></label>
-      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
-      <label>Def. en guardia <input class="ve-num" type="number" name="system.defensaBono" value="{{system.defensaBono}}"></label>
-      <label>Dificultad fija <input class="ve-num" type="number" name="system.dificultadFija" value="{{system.dificultadFija}}" placeholder="—"></label>
-      <label>Dado de munición <select name="system.dadoMunicion">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoMunicion)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>Arma de fuego <select name="system.fuego"><option value=""></option><option value="pistolas" {{#if (ve-eq system.fuego "pistolas")}}selected{{/if}}>Pistola/revólver</option><option value="rifles" {{#if (ve-eq system.fuego "rifles")}}selected{{/if}}>Rifle/escopeta</option><option value="corta" {{#if (ve-eq system.fuego "corta")}}selected{{/if}}>Corta</option><option value="larga" {{#if (ve-eq system.fuego "larga")}}selected{{/if}}>Larga</option></select></label>
-      <label>Categoría <input type="text" name="system.categoria" value="{{system.categoria}}"></label>
-      <label>Precio <input type="text" name="system.precio" value="{{system.precio}}"></label>
-      <label>Bultos <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
-      <label class="ve-check"><input type="checkbox" name="system.equipada" {{#if system.equipada}}checked{{/if}}> Empuñada</label>
-      <label class="ve-check"><input type="checkbox" name="system.arrojadiza" {{#if system.arrojadiza}}checked{{/if}}> Arrojadiza</label>
-      <label class="ve-check"><input type="checkbox" name="system.recarga" {{#if system.recarga}}checked{{/if}}> Recarga lenta</label>
+      <label>{{localize "vieja-escuela.UI.Tipo"}} <select name="system.tipo"><option value="cac" {{#if (ve-eq system.tipo "cac")}}selected{{/if}}>{{localize "vieja-escuela.UI.CuerpoACuerpo"}}</option><option value="dis" {{#if (ve-eq system.tipo "dis")}}selected{{/if}}>{{localize "vieja-escuela.UI.ADistancia"}}</option></select></label>
+      <label>{{localize "vieja-escuela.UI.Dano"}} <input type="text" name="system.dano" value="{{system.dano}}"></label>
+      <label>{{localize "vieja-escuela.UI.DanoLejano"}} <input type="text" name="system.danoLejano" value="{{system.danoLejano}}"></label>
+      <label>{{localize "vieja-escuela.UI.BonoAtq"}} <input class="ve-num" type="number" name="system.bonoAtq" value="{{system.bonoAtq}}"></label>
+      <label>{{localize "vieja-escuela.UI.BonoDano"}} <input type="text" name="system.bonoDano" value="{{system.bonoDano}}"></label>
+      <label>{{localize "vieja-escuela.UI.AlcanceM"}} <input class="ve-num" type="number" name="system.alcance" value="{{system.alcance}}"></label>
+      <label>{{localize "vieja-escuela.UI.DisparosAsalto"}} <input class="ve-num" type="number" name="system.cadencia" value="{{system.cadencia}}"></label>
+      <label>{{localize "vieja-escuela.UI.TrabadoCon"}} <input class="ve-num" type="number" name="system.trabado" value="{{system.trabado}}"></label>
+      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>{{localize "vieja-escuela.UI.DefEnGuardia"}} <input class="ve-num" type="number" name="system.defensaBono" value="{{system.defensaBono}}"></label>
+      <label>{{localize "vieja-escuela.UI.DificultadFija"}} <input class="ve-num" type="number" name="system.dificultadFija" value="{{system.dificultadFija}}" placeholder="—"></label>
+      <label>{{localize "vieja-escuela.UI.DadoDeMunicion"}} <select name="system.dadoMunicion">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoMunicion)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.ArmaDeFuego"}} <select name="system.fuego"><option value=""></option><option value="pistolas" {{#if (ve-eq system.fuego "pistolas")}}selected{{/if}}>{{localize "vieja-escuela.UI.PistolaRevolver"}}</option><option value="rifles" {{#if (ve-eq system.fuego "rifles")}}selected{{/if}}>{{localize "vieja-escuela.UI.RifleEscopeta"}}</option><option value="corta" {{#if (ve-eq system.fuego "corta")}}selected{{/if}}>{{localize "vieja-escuela.UI.Corta"}}</option><option value="larga" {{#if (ve-eq system.fuego "larga")}}selected{{/if}}>{{localize "vieja-escuela.UI.Larga"}}</option></select></label>
+      <label>{{localize "vieja-escuela.UI.Categoria"}} <input type="text" name="system.categoria" value="{{system.categoria}}"></label>
+      <label>{{localize "vieja-escuela.UI.Precio"}} <input type="text" name="system.precio" value="{{system.precio}}"></label>
+      <label>{{localize "vieja-escuela.UI.Bultos"}} <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.equipada" {{#if system.equipada}}checked{{/if}}> {{localize "vieja-escuela.UI.Empunada"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.arrojadiza" {{#if system.arrojadiza}}checked{{/if}}> {{localize "vieja-escuela.UI.Arrojadiza"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.recarga" {{#if system.recarga}}checked{{/if}}> {{localize "vieja-escuela.UI.RecargaLenta"}}</label>
     </section>
     <section class="ve-bloque ve-fila-campos">
-      <h3 class="ve-titulo-bloque">Selector de fuego</h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.SelectorDeFuego"}}</h3>
       {{#each modos}}<label>{{k}} <input type="text" name="modosTxt.{{k}}" value="{{v}}" placeholder="—"></label>{{/each}}
     </section>
     {{/if}}
 
     {{#if (ve-eq tipo "armadura")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Defensa <input class="ve-num" type="number" name="system.def" value="{{system.def}}"></label>
-      <label>Tipo <select name="system.tipo">{{#each tiposArmadura}}<option value="{{@key}}" {{#if (ve-eq @key ../system.tipo)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>MOV máximo <input class="ve-num" type="number" name="system.movMax" value="{{system.movMax}}"></label>
-      <label>Precio <input type="text" name="system.precio" value="{{system.precio}}"></label>
-      <label>Bultos <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
-      <label class="ve-check"><input type="checkbox" name="system.equipada" {{#if system.equipada}}checked{{/if}}> Equipada</label>
-      <label class="ve-check"><input type="checkbox" name="system.sobrecarga" {{#if system.sobrecarga}}checked{{/if}}> Sobrecarga al llevarla</label>
+      <label>{{localize "vieja-escuela.UI.Defensa"}} <input class="ve-num" type="number" name="system.def" value="{{system.def}}"></label>
+      <label>{{localize "vieja-escuela.UI.Tipo"}} <select name="system.tipo">{{#each tiposArmadura}}<option value="{{@key}}" {{#if (ve-eq @key ../system.tipo)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.MovMaximo"}} <input class="ve-num" type="number" name="system.movMax" value="{{system.movMax}}"></label>
+      <label>{{localize "vieja-escuela.UI.Precio"}} <input type="text" name="system.precio" value="{{system.precio}}"></label>
+      <label>{{localize "vieja-escuela.UI.Bultos"}} <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.equipada" {{#if system.equipada}}checked{{/if}}> {{localize "vieja-escuela.UI.Equipada"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.sobrecarga" {{#if system.sobrecarga}}checked{{/if}}> {{localize "vieja-escuela.UI.SobrecargaAlLlevarla"}}</label>
     </section>
     {{/if}}
 
     {{#if (ve-eq tipo "equipo")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Cantidad <input class="ve-num" type="number" name="system.cantidad" value="{{system.cantidad}}"></label>
-      <label>Bultos <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
-      <label>Dado de uso <select name="system.dadoUso">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoUso)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>Cura <input type="text" name="system.cura" value="{{system.cura}}" placeholder="1d4"></label>
-      <label>Maniobrabilidad <input class="ve-num" type="number" name="system.maniobrabilidad" value="{{system.maniobrabilidad}}"></label>
-      <label>Precio <input type="text" name="system.precio" value="{{system.precio}}"></label>
-      <label class="ve-check"><input type="checkbox" name="system.vehiculo" {{#if system.vehiculo}}checked{{/if}}> Vehículo (no cuenta para la carga)</label>
+      <label>{{localize "vieja-escuela.UI.Cantidad"}} <input class="ve-num" type="number" name="system.cantidad" value="{{system.cantidad}}"></label>
+      <label>{{localize "vieja-escuela.UI.Bultos"}} <input class="ve-num" type="number" name="system.bultos" value="{{system.bultos}}"></label>
+      <label>{{localize "vieja-escuela.UI.DadoDeUso"}} <select name="system.dadoUso">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoUso)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+      <label>{{localize "vieja-escuela.UI.Cura"}} <input type="text" name="system.cura" value="{{system.cura}}" placeholder="1d4"></label>
+      <label>{{localize "vieja-escuela.UI.Maniobrabilidad"}} <input class="ve-num" type="number" name="system.maniobrabilidad" value="{{system.maniobrabilidad}}"></label>
+      <label>{{localize "vieja-escuela.UI.Precio"}} <input type="text" name="system.precio" value="{{system.precio}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.vehiculo" {{#if system.vehiculo}}checked{{/if}}> {{localize "vieja-escuela.UI.VehiculoNoCuentaParaLaCarga"}}</label>
     </section>
     {{/if}}
 
     {{#if (ve-eq tipo "implante")}}
     <section class="ve-bloque ve-fila-campos">
-      <label>Coste de Alma <input class="ve-num" type="number" name="system.alma" value="{{system.alma}}"></label>
-      <label>Precio <input type="text" name="system.precio" value="{{system.precio}}"></label>
-      <label>Tara elegida <input type="text" name="system.tara" value="{{system.tara}}"></label>
-      <label>Daño (arma) <input type="text" name="system.dano" value="{{system.dano}}"></label>
-      <label class="ve-check"><input type="checkbox" name="system.averiado" {{#if system.averiado}}checked{{/if}}> Averiado</label>
-      <label class="ve-check"><input type="checkbox" name="system.abandonware" {{#if system.abandonware}}checked{{/if}}> Abandonware (mitad de precio, +2 a reparar)</label>
+      <label>{{localize "vieja-escuela.UI.CosteDeAlma"}} <input class="ve-num" type="number" name="system.alma" value="{{system.alma}}"></label>
+      <label>{{localize "vieja-escuela.UI.Precio"}} <input type="text" name="system.precio" value="{{system.precio}}"></label>
+      <label>{{localize "vieja-escuela.UI.TaraElegida"}} <input type="text" name="system.tara" value="{{system.tara}}"></label>
+      <label>{{localize "vieja-escuela.UI.DanoArma"}} <input type="text" name="system.dano" value="{{system.dano}}"></label>
+      <label class="ve-check"><input type="checkbox" name="system.averiado" {{#if system.averiado}}checked{{/if}}> {{localize "vieja-escuela.UI.Averiado"}}</label>
+      <label class="ve-check"><input type="checkbox" name="system.abandonware" {{#if system.abandonware}}checked{{/if}}> {{localize "vieja-escuela.UI.AbandonwareMitadDePrecio2A"}}</label>
     </section>
     {{/if}}
 
     <section class="ve-bloque ve-descripcion">
-      <h3 class="ve-titulo-bloque">Descripción</h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.Descripcion"}}</h3>
       <prose-mirror name="system.descripcion" button="true" editable="{{editable}}" toggled="false" value="{{system.descripcion}}">{{{descripcion}}}</prose-mirror>
     </section>
   </div>

@@ -7,7 +7,7 @@ La hoja es un **cuaderno abierto**. Arriba va la portada, que cambia en cada jue
 
 Las pestañas son **cintas de marcapáginas** en el canto derecho. La abierta muestra su nombre; las demás, solo su icono (pasa el ratón para ver el nombre). Si haces la ventana estrecha, el cuaderno se queda en una sola página.
 
-![Talentos y equipo fluyen de una página a otra](../capturas/revisada-objetos.png)
+![Talentos y equipo fluyen de una página a otra](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/revisada-objetos.png)
 
 ## La portada
 

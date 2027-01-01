@@ -1,5 +1,6 @@
 import { escapar } from "../helpers.mjs";
 import { ajuste } from "../config/settings.mjs";
+import { t } from "../i18n.mjs";
 
 export class VECombatant extends Combatant {
   /** Cada actor calcula su propia fórmula (orden por DES, d20+DES, DES+nivel, iniciativa fija…). */
@@ -32,8 +33,8 @@ export function registrarGanchosCombate() {
         await a.update({ "system.estado.agonia": resto });
         const amb = a.amb;
         const txt = resto > 0
-          ? `<strong>${escapar(a.name)}</strong> se desangra: le quedan <strong>${resto}</strong> ${amb.terminos?.asaltos ?? "asaltos"} para recibir ayuda.`
-          : `<strong>${escapar(a.name)}</strong> no ha recibido ayuda a tiempo. ${amb.reglas?.muerteNota ?? "Ha muerto."}`;
+          ? `<strong>${escapar(a.name)}</strong> ${t("vieja-escuela.UI.SeDesangraLeQuedan")} <strong>${resto}</strong> ${t("vieja-escuela.UI.PParaRecibirAyuda", { p: amb.terminos?.asaltos ?? "asaltos" })}`
+          : `<strong>${escapar(a.name)}</strong> ${t("vieja-escuela.UI.NoHaRecibidoAyudaATiempo", { p: amb.reglas?.muerteNota ?? t("vieja-escuela.UI.HaMuerto") })}`;
         await ChatMessage.create({ content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini ve-alerta"><p>${txt}</p></div>`, speaker: { alias: amb.terminos?.dj ?? "DJ" } });
         if (resto <= 0) await c.update({ defeated: true }).catch(() => null);
       }

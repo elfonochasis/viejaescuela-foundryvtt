@@ -1,5 +1,5 @@
 <div class="ve-tarjeta ve-tema-{{tema}} ve-duelo">
-  <header class="ve-tarjeta-cabecera"><h3>{{titulo}}</h3><p class="ve-sub">{{a.name}} contra {{b.name}}</p></header>
-  <div class="ve-duelo-retratos"><img src="{{a.img}}" alt=""><span>vs</span><img src="{{b.img}}" alt=""></div>
+  <header class="ve-tarjeta-cabecera"><h3>{{titulo}}</h3><p class="ve-sub">{{localize "vieja-escuela.UI.NameContraName2" name=a.name name2=b.name}}</p></header>
+  <div class="ve-duelo-retratos"><img src="{{a.img}}" alt=""><span>{{localize "vieja-escuela.UI.Vs"}}</span><img src="{{b.img}}" alt=""></div>
   <ol class="ve-duelo-log">{{#each log}}<li>{{{this}}}</li>{{/each}}</ol>
 </div>

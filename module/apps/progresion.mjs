@@ -1,6 +1,7 @@
 import { SYSTEM_ID, RUTA, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, maxDado, firmar, escapar, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { filaProgresion } from "../data/actor.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
@@ -10,12 +11,12 @@ export async function subirNivel(actor, { forzar = false } = {}) {
   const S = actor.system;
   const amb = deActor(actor);
   const R = amb.reglas ?? {};
-  if (R.sinNiveles) return ui.notifications.info("Esta ambientación no usa niveles: el Director concede talentos, habilidades o trasfondos entre episodios.");
+  if (R.sinNiveles) return ui.notifications.info(tr("vieja-escuela.UI.EstaAmbientacionNoUsaNivelesEl"));
   if (!forzar && !S.puedeSubir) {
-    const ok = await DialogV2.confirm({ window: { title: "Subir de nivel" }, content: `<p>${escapar(actor.name)} tiene ${S.px}/${S.pxUmbral ?? "—"} PX. ¿Subir de nivel igualmente?</p>`, rejectClose: false });
+    const ok = await DialogV2.confirm({ window: { title: tr("vieja-escuela.UI.SubirDeNivel") }, content: `<p>${tr("vieja-escuela.UI.NameTienePxPPxSubir", { name: escapar(actor.name), px: S.px, p: S.pxUmbral ?? "—" })}</p>`, rejectClose: false });
     if (!ok) return;
   }
-  if (S.nivel >= (R.nivelMax ?? 99)) return ui.notifications.warn(`Nivel máximo (${R.nivelMax}) alcanzado.`);
+  if (S.nivel >= (R.nivelMax ?? 99)) return ui.notifications.warn(tr("vieja-escuela.UI.NivelMaximoNivelmaxAlcanzado", { nivelMax: R.nivelMax }));
   const nuevoNivel = S.nivel + 1;
   const upd = { "system.nivel": nuevoNivel };
   if (S.pxUmbral && S.px >= S.pxUmbral) upd["system.px"] = S.px - S.pxUmbral;
@@ -45,16 +46,16 @@ export async function subirNivel(actor, { forzar = false } = {}) {
       const calma = (S.recursosCalc ?? []).find(x => x.maxEditable);
       if (calma) {
         const paraPv = await DialogV2.wait({
-          window: { title: `Reparte ${r.total} puntos` },
-          content: `<p>Has sacado <strong>${r.total}</strong> en el Dado de Aguante (${dg}). ¿Cuántos van a Puntos de Vida? El resto irá a ${escapar(calma.label)}.</p><input type="number" name="pv" value="${Math.ceil(r.total / 2)}" min="0" max="${r.total}">`,
+          window: { title: tr("vieja-escuela.UI.ReparteTotalPuntos", { total: r.total }) },
+          content: `<p>${tr("vieja-escuela.UI.HasSacado")} <strong>${r.total}</strong> ${tr("vieja-escuela.UI.EnElDadoDeAguanteDg", { dg, label: escapar(calma.label) })}</p><input type="number" name="pv" value="${Math.ceil(r.total / 2)}" min="0" max="${r.total}">`,
           rejectClose: false,
-          buttons: [{ action: "ok", label: "Repartir", default: true, callback: (e, b) => Math.max(0, Math.min(r.total, Number(b.form.elements.pv.value) || 0)) }]
+          buttons: [{ action: "ok", label: tr("vieja-escuela.UI.Repartir"), default: true, callback: (e, b) => Math.max(0, Math.min(r.total, Number(b.form.elements.pv.value) || 0)) }]
         }) ?? r.total;
         ganancia = paraPv;
         const aCalma = r.total - paraPv;
         upd[`system.recursos.${calma.key}.max`] = (calma.max ?? 0) + aCalma;
         upd[`system.recursos.${calma.key}.valor`] = (calma.valor ?? 0) + aCalma;
-        notas.push(`${calma.abbr} máximos +${aCalma}.`);
+        notas.push(tr("vieja-escuela.UI.AbbrMaximosAcalma", { abbr: calma.abbr, aCalma }));
       } else ganancia = r.total;
       break;
     }
@@ -64,7 +65,7 @@ export async function subirNivel(actor, { forzar = false } = {}) {
   if (ganancia) {
     upd["system.pv.max"] = S.pv.max + ganancia;
     upd["system.pv.valor"] = S.pv.valor + ganancia;
-    notas.push(`PV máximos +${ganancia} (${S.pv.max} → ${S.pv.max + ganancia}).`);
+    notas.push(tr("vieja-escuela.UI.PvMaximosGananciaMaxGanancia2", { ganancia, max: S.pv.max, ganancia2: S.pv.max + ganancia }));
   }
 
   // Recordatorios de la tabla de avance
@@ -79,11 +80,11 @@ export async function subirNivel(actor, { forzar = false } = {}) {
       if (nueva[c.key] !== undefined && vieja?.[c.key] !== nueva[c.key]) cambios.push(`${c.abbr}: ${c.tipo === "dado" ? vieja?.[c.key] ?? "—" : firmar(vieja?.[c.key] ?? 0)} → ${c.tipo === "dado" ? nueva[c.key] : firmar(nueva[c.key])}`);
     }
   }
-  if (marcas.talento) notas.push("¡Nuevo talento! Elígelo de tu lista de clase.");
-  if (marcas.trasfondo) notas.push("¡Nuevo trasfondo! Debe reflejar tu fama y tus andanzas.");
-  if (marcas.atributo) notas.push("+1 permanente a un atributo a tu elección.");
-  if (marcas.poder) notas.push("¡Nuevo poder!");
-  if (amb.habilidades?.porNivel) notas.push(`Reparte ${amb.habilidades.porNivel} punto(s) de habilidad (máx. 1 por habilidad, tope ${amb.habilidades.max}).`);
+  if (marcas.talento) notas.push(tr("vieja-escuela.UI.NuevoTalentoEligeloDeTuLista"));
+  if (marcas.trasfondo) notas.push(tr("vieja-escuela.UI.NuevoTrasfondoDebeReflejarTuFama"));
+  if (marcas.atributo) notas.push(tr("vieja-escuela.UI.N1PermanenteAUnAtributoA"));
+  if (marcas.poder) notas.push(tr("vieja-escuela.UI.NuevoPoder2"));
+  if (amb.habilidades?.porNivel) notas.push(tr("vieja-escuela.UI.RepartePornivelPuntoSDeHabilidad", { porNivel: amb.habilidades.porNivel, max: amb.habilidades.max }));
   await actor.update(upd);
 
   const content = await renderTemplate(`${RUTA}/templates/chat/nivel.hbs`, {
@@ -102,7 +103,7 @@ export async function alSoltarEje(actor, itemData) {
     const suyos = actor.items.filter(i => i.type === "talento" && iniciales.includes(normalizar(i.name)));
     const ok = await DialogV2.confirm({
       window: { title: "Cambiar " + eje },
-      content: `<p>¿Sustituir <strong>${escapar(previo.name)}</strong> por <strong>${escapar(itemData.name)}</strong>?</p>${suyos.length ? `<label class="ve-check"><input type="checkbox" name="talentos" checked> Quitar también sus talentos iniciales (${suyos.map(t => escapar(t.name)).join(", ")})</label>` : ""}`,
+      content: `<p>${tr("vieja-escuela.UI.Sustituir")} <strong>${escapar(previo.name)}</strong> por <strong>${escapar(itemData.name)}</strong>?</p>${suyos.length ? `<label class="ve-check"><input type="checkbox" name="talentos" checked> ${tr("vieja-escuela.UI.QuitarTambienSusTalentosInicialesP", { p: suyos.map(t => escapar(t.name)).join(", ") })}</label>` : ""}`,
       ok: { callback: (e, b) => ({ talentos: !!b.form?.elements?.talentos?.checked }) },
       rejectClose: false
     });
@@ -142,17 +143,17 @@ export async function prepararEje(actor, item) {
   }
   if (item.system.honor !== null && item.system.honor !== undefined && amb.recursos.some(r => r.key === "honor")) {
     upd["system.recursos.honor.valor"] = item.system.honor;
-    notas.push(`Honor inicial: ${item.system.honor}.`);
+    notas.push(tr("vieja-escuela.UI.HonorInicialHonor", { honor: item.system.honor }));
   }
   if (Object.keys(upd).length) await actor.update(upd);
   // Talentos iniciales desde el compendio de la ambientación
   const iniciales = item.system.talentosIniciales ?? [];
   if (iniciales.length) {
     const creados = await anadirTalentosPorNombre(actor, amb, iniciales);
-    if (creados.length) notas.push(`Talentos: ${creados.join(", ")}.`);
+    if (creados.length) notas.push(tr("vieja-escuela.UI.TalentosP", { p: creados.join(", ") }));
   }
   if (item.system.eleccion && item.system.talentosLista?.length) {
-    notas.push(`Elige ${item.system.eleccion} talento(s) entre: ${item.system.talentosLista.join(", ")}. Arrástralos desde el compendio o usa la pestaña Talentos.`);
+    notas.push(tr("vieja-escuela.UI.EligeEleccionTalentoSEntreP", { eleccion: item.system.eleccion, p: item.system.talentosLista.join(", ") }));
   }
   if (notas.length) {
     await ChatMessage.create({
@@ -195,23 +196,23 @@ export async function tirarAtributos(actor) {
   const contenido = await renderTemplate(`${RUTA}/templates/dialogos/atributos.hbs`, {
     tema: amb.tema, valores, usados, descartado: veces > 6 ? valores[6] : null, metodo: formula + " × " + veces,
     atributos: ATRIBUTOS.map((a, i) => ({ key: a, label: NOMBRES_ATRIBUTO[a], abbr: ABREV_ATRIBUTO[a], sugerido: usados[i] })),
-    nota: amb.atributos?.repetirSi ? `Puedes repetir si: ${amb.atributos.repetirSi}.` : ""
+    nota: amb.atributos?.repetirSi ? tr("vieja-escuela.UI.PuedesRepetirSiRepetirsi", { repetirSi: amb.atributos.repetirSi }) : ""
   });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), rolls,
-    content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>Atributos</h3><p class="ve-sub">${formula} × ${veces}</p></header><p class="ve-valores">${valores.map((v, i) => `<span class="${i >= 6 ? "descartado" : ""}">${v}</span>`).join("")}</p></div>`
+    content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>${tr("vieja-escuela.UI.Atributos")}</h3><p class="ve-sub">${formula} × ${veces}</p></header><p class="ve-valores">${valores.map((v, i) => `<span class="${i >= 6 ? "descartado" : ""}">${v}</span>`).join("")}</p></div>`
   });
   const asignacion = await DialogV2.wait({
-    window: { title: "Asignar atributos", icon: "fa-solid fa-dice" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`, `ve-amb-${amb.id}`], position: { width: 480 },
+    window: { title: tr("vieja-escuela.UI.AsignarAtributos"), icon: "fa-solid fa-dice" }, classes: ["ve-dialogo", `ve-tema-${amb.tema}`, `ve-amb-${amb.id}`], position: { width: 480 },
     content: contenido, rejectClose: false,
-    buttons: [{ action: "ok", label: "Aplicar", default: true, callback: (e, b) => new foundry.applications.ux.FormDataExtended(b.form).object }, { action: "no", label: "Cancelar" }]
+    buttons: [{ action: "ok", label: tr("vieja-escuela.UI.Aplicar"), default: true, callback: (e, b) => new foundry.applications.ux.FormDataExtended(b.form).object }, { action: "no", label: tr("vieja-escuela.UI.Cancelar") }]
   });
   if (!asignacion || asignacion === "no") return;
   const elegidos = ATRIBUTOS.map(a => Number(asignacion[a]));
   const pool = [...usados];
   for (const v of elegidos) {
     const i = pool.indexOf(v);
-    if (i < 0) return ui.notifications.error("La asignación no coincide con las tiradas: cada valor solo puede usarse una vez.");
+    if (i < 0) return ui.notifications.error(tr("vieja-escuela.UI.LaAsignacionNoCoincideConLas"));
     pool.splice(i, 1);
   }
   const upd = {};

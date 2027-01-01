@@ -1,5 +1,6 @@
 /** Sin dependencias de Foundry: lo usan ve.mjs, la Forja y el banco de capturas. */
 import { TEMAS } from "./temas.mjs";
+import { registraDatos } from "../i18n.mjs";
 
 const svg = (cuerpo, w = 200, h = 200) => `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${cuerpo}</svg>")`;
 const ruido = (freq, oct, rgb, alfa, extra = "") => svg(`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${oct}' stitchTiles='stitch'${extra}/><feColorMatrix values='0 0 0 0 ${rgb[0]} 0 0 0 0 ${rgb[1]} 0 0 0 0 ${rgb[2]} 0 0 0 ${alfa} 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/>`);
@@ -174,3 +175,5 @@ export const iconoPestana = (a, id, porDefecto) => {
   const x = a?.aspecto?.iconos?.[id];
   return typeof x === "string" && x.trim() ? x.trim() : porDefecto;
 };
+
+registraDatos({ TEXTURAS, MARCOS, NAVS, GRABADOS, TRAMAS, ALINEACIONES, FILTROS, PESTANAS_ICONO });

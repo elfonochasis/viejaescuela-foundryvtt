@@ -1,6 +1,7 @@
 import { SYSTEM_ID, RUTA, escapar, degradarDado, ABREV_ATRIBUTO } from "../helpers.mjs";
 import { deItem, idActiva } from "../config/registry.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
 
@@ -28,11 +29,11 @@ export class VEItem extends Item {
     const botones = [];
     if (this.parent) {
       const uuid = this.uuid;
-      if (this.type === "arma") botones.push({ accion: "usarObjeto", etiqueta: "Atacar", datos: { uuid }, icono: "espadas" });
-      if (this.type === "poder") botones.push({ accion: "usarObjeto", etiqueta: this.system.curacion ? "Curar" : "Usar", datos: { uuid }, icono: "chispa" });
-      if (this.type === "equipo" && this.system.dadoUso) botones.push({ accion: "usarObjeto", etiqueta: `Dado de uso ${this.system.dadoUso}`, datos: { uuid, modo: "dadoUso" }, icono: "dado" });
-      if (this.type === "equipo" && this.system.cura) botones.push({ accion: "usarObjeto", etiqueta: `Usar (cura ${this.system.cura})`, datos: { uuid }, icono: "corazon" });
-      if (this.type === "talento" && (this.system.usos?.max > 0 || this.system.coste?.recurso)) botones.push({ accion: "usarObjeto", etiqueta: "Usar", datos: { uuid }, icono: "chispa" });
+      if (this.type === "arma") botones.push({ accion: "usarObjeto", etiqueta: tr("vieja-escuela.UI.Atacar"), datos: { uuid }, icono: "espadas" });
+      if (this.type === "poder") botones.push({ accion: "usarObjeto", etiqueta: this.system.curacion ? tr("vieja-escuela.UI.Curar") : tr("vieja-escuela.UI.Usar"), datos: { uuid }, icono: "chispa" });
+      if (this.type === "equipo" && this.system.dadoUso) botones.push({ accion: "usarObjeto", etiqueta: tr("vieja-escuela.UI.DadoDeUsoDadouso", { dadoUso: this.system.dadoUso }), datos: { uuid, modo: "dadoUso" }, icono: "dado" });
+      if (this.type === "equipo" && this.system.cura) botones.push({ accion: "usarObjeto", etiqueta: tr("vieja-escuela.UI.UsarCuraCura", { cura: this.system.cura }), datos: { uuid }, icono: "corazon" });
+      if (this.type === "talento" && (this.system.usos?.max > 0 || this.system.coste?.recurso)) botones.push({ accion: "usarObjeto", etiqueta: tr("vieja-escuela.UI.Usar"), datos: { uuid }, icono: "chispa" });
     }
     const content = await renderTemplate(`${RUTA}/templates/chat/objeto.hbs`, { tema: amb.tema, item: this, descripcion, etiquetas: this.etiquetas(), botones });
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.parent }), content, flags: { [SYSTEM_ID]: { tipo: "objeto" } } });
@@ -43,31 +44,31 @@ export class VEItem extends Item {
     const t = [];
     switch (this.type) {
       case "arma":
-        t.push(s.tipo === "dis" ? "Distancia" : "Cuerpo a cuerpo", `Daño ${s.dano}`);
+        t.push(s.tipo === "dis" ? "Distancia" : tr("vieja-escuela.UI.CuerpoACuerpo"), tr("vieja-escuela.UI.DanoDano", { dano: s.dano }));
         if (s.alcance) t.push(`${s.alcance} m`);
-        if (s.trabado) t.push(`Trabado ${s.trabado === 1 ? "1" : "1-" + s.trabado}`);
-        if (s.defensaBono) t.push(`Def. +${s.defensaBono}`);
+        if (s.trabado) t.push(tr("vieja-escuela.UI.TrabadoTrabado", { trabado: s.trabado === 1 ? "1" : "1-" + s.trabado }));
+        if (s.defensaBono) t.push(tr("vieja-escuela.UI.DefDefensabono", { defensaBono: s.defensaBono }));
         if (s.categoria) t.push(s.categoria);
         break;
-      case "armadura": t.push(`Def. +${s.def}`, s.tipo); break;
+      case "armadura": t.push(tr("vieja-escuela.UI.DefDef2", { def: s.def }), s.tipo); break;
       case "talento":
         if (s.restriccion) t.push(s.restriccion);
-        if (s.coste?.recurso) t.push(`Coste ${s.coste.cantidad} ${s.coste.recurso.toUpperCase()}`);
-        if (s.usos?.max) t.push(`${s.usos.valor}/${s.usos.max} por ${s.usos.reinicio || "uso"}`);
-        if (s.critico) t.push(`Crítico ${s.critico}-20`);
+        if (s.coste?.recurso) t.push(tr("vieja-escuela.UI.CosteCantidadP", { cantidad: s.coste.cantidad, p: s.coste.recurso.toUpperCase() }));
+        if (s.usos?.max) t.push(tr("vieja-escuela.UI.ValorMaxPorP", { valor: s.usos.valor, max: s.usos.max, p: s.usos.reinicio || "uso" }));
+        if (s.critico) t.push(tr("vieja-escuela.UI.CriticoCritico20", { critico: s.critico }));
         break;
       case "poder":
         if (s.coste?.cantidad) t.push(`${s.coste.cantidad} ${s.coste.recurso.toUpperCase()}`);
-        if (s.dano) t.push(`${s.curacion ? "Cura" : "Daño"} ${s.dano}`);
+        if (s.dano) t.push(`${s.curacion ? "Cura" : tr("vieja-escuela.UI.Dano")} ${s.dano}`);
         if (s.clase) t.push(s.clase);
-        if (s.cordura?.dificultad) t.push(`Cordura ${s.cordura.dificultad}+ (${s.cordura.perdida})`);
+        if (s.cordura?.dificultad) t.push(tr("vieja-escuela.UI.CorduraDificultadPerdida", { dificultad: s.cordura.dificultad, perdida: s.cordura.perdida }));
         break;
       case "equipo":
-        if (s.dadoUso) t.push(`Dado de uso ${s.dadoUso}`);
-        if (s.cura) t.push(`Cura ${s.cura}`);
+        if (s.dadoUso) t.push(tr("vieja-escuela.UI.DadoDeUsoDadouso", { dadoUso: s.dadoUso }));
+        if (s.cura) t.push(tr("vieja-escuela.UI.CuraCura", { cura: s.cura }));
         if (s.precio) t.push(s.precio);
         break;
-      case "implante": t.push(s.alma ? `−${s.alma} Alma` : "Sin coste de Alma"); if (s.averiado) t.push("Averiado"); break;
+      case "implante": t.push(s.alma ? `−${s.alma} Alma` : tr("vieja-escuela.UI.SinCosteDeAlma")); if (s.averiado) t.push("Averiado"); break;
     }
     return t.filter(Boolean);
   }
@@ -83,8 +84,8 @@ export class VEItem extends Item {
       case "equipo":
         if (this.system.dadoUso) return this.tirarDadoUso();
         if (this.system.cura && actor) {
-          if (this.system.cantidad <= 0) return ui.notifications.warn(`${this.name}: no te queda ninguno.`);
-          const { total } = await tirarSimple({ actor, formula: this.system.cura, titulo: this.name, subtitulo: "Curación" });
+          if (this.system.cantidad <= 0) return ui.notifications.warn(tr("vieja-escuela.UI.NameNoTeQuedaNinguno", { name: this.name }));
+          const { total } = await tirarSimple({ actor, formula: this.system.cura, titulo: this.name, subtitulo: tr("vieja-escuela.UI.Curacion") });
           await actor.curar(total, { motivo: this.name });
           if (this.system.cantidad > 0) await this.update({ "system.cantidad": this.system.cantidad - 1 });
           return;
@@ -100,7 +101,7 @@ export class VEItem extends Item {
     const actor = this.parent;
     const s = this.system;
     if (s.accion === "transferirEsencia") return actor.transferirEsencia();
-    if (s.usos?.max > 0 && s.usos.valor <= 0) return ui.notifications.warn(`${this.name}: no quedan usos.`);
+    if (s.usos?.max > 0 && s.usos.valor <= 0) return ui.notifications.warn(tr("vieja-escuela.UI.NameNoQuedanUsos", { name: this.name }));
     // Primero el coste: si no se puede pagar, no se gasta el uso
     if (s.coste?.recurso && s.coste.cantidad && actor) {
       const ok = await actor.gastarRecurso(s.coste.recurso, s.coste.cantidad);
@@ -116,8 +117,8 @@ export class VEItem extends Item {
       return;
     }
     if (yaMostrado) {
-      const usos = s.usos?.max > 0 ? ` Le quedan ${this.system.usos.valor}/${s.usos.max}.` : "";
-      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>Usa <strong>${escapar(this.name)}</strong>.${usos}</p></div>` });
+      const usos = s.usos?.max > 0 ? tr("vieja-escuela.UI.LeQuedanValorMax", { valor: this.system.usos.valor, max: s.usos.max }) : "";
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>${tr("vieja-escuela.UI.Usa")} <strong>${escapar(this.name)}</strong>.${usos}</p></div>` });
     }
     return this.mostrar();
   }
@@ -132,13 +133,13 @@ export class VEItem extends Item {
     }
     const datos = actor?.getRollData?.() ?? {};
     const notas = [];
-    if (s.escala === "fmag" && actor?.system?.prog?.fmag) notas.push(`Fuerza mágica: ${actor.system.prog.fmag} por cada POD invertido.`);
-    if (amb.reglas?.salvacionConjuro) notas.push(`Salvación de los objetivos: Instintos contra ${10 + (actor?.system?.nivel ?? 1)}.`);
+    if (s.escala === "fmag" && actor?.system?.prog?.fmag) notas.push(tr("vieja-escuela.UI.FuerzaMagicaFmagPorCadaPod", { fmag: actor.system.prog.fmag }));
+    if (amb.reglas?.salvacionConjuro) notas.push(tr("vieja-escuela.UI.SalvacionDeLosObjetivosInstintosContra", { p: 10 + (actor?.system?.nivel ?? 1) }));
     // Prueba de poder (Vieja Estrella) o ataque mental (Vieja Máscara)
     if (s.tipo === "mistico" && actor) {
       const at = s.atributo || "sab";
       await tirarPrueba({
-        actor, tipo: "poder", titulo: this.name, subtitulo: "Prueba de Poder", event, notas,
+        actor, tipo: "poder", titulo: this.name, subtitulo: tr("vieja-escuela.UI.PruebaDePoder"), event, notas,
         partes: [{ etiqueta: "POD", valor: Number(actor.system.prog?.pod) || 0, siempre: true }, { etiqueta: ABREV_ATRIBUTO[at], valor: actor.system.mods[at], siempre: true }],
         ambitos: ["poder"]
       });
@@ -146,21 +147,21 @@ export class VEItem extends Item {
       const objetivo = [...game.user.targets][0]?.actor;
       const dc = objetivo ? 10 + (objetivo.system.mods?.sab ?? 0) : null;
       const r = await tirarPrueba({
-        actor, tipo: "poder", titulo: this.name, subtitulo: "Ataque mental", event, dificultad: dc, notas,
+        actor, tipo: "poder", titulo: this.name, subtitulo: tr("vieja-escuela.UI.AtaqueMental"), event, dificultad: dc, notas,
         partes: [{ etiqueta: "ATQ", valor: actor.system.atq, siempre: true }, { etiqueta: "INT", valor: actor.system.mods.int, siempre: true }],
-        botones: s.dano ? [{ accion: "danoFormula", etiqueta: "Daño mental", datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "cerebro" }] : []
+        botones: s.dano ? [{ accion: "danoFormula", etiqueta: tr("vieja-escuela.UI.DanoMental"), datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "cerebro" }] : []
       });
     } else if (s.ataque === "dis" && actor && s.dano) {
       await tirarPrueba({
-        actor, tipo: "ataque", titulo: this.name, subtitulo: "Poder a distancia", event,
+        actor, tipo: "ataque", titulo: this.name, subtitulo: tr("vieja-escuela.UI.PoderADistancia"), event,
         dificultad: [...game.user.targets][0]?.actor?.system?.def ?? null,
         partes: [{ etiqueta: "ATQ", valor: actor.system.atqDis, siempre: true }], ambitos: ["ataque:dis"],
-        botones: [{ accion: "danoFormula", etiqueta: "Daño", datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "fuego" }]
+        botones: [{ accion: "danoFormula", etiqueta: tr("vieja-escuela.UI.Dano"), datos: { formula: s.dano, actorUuid: actor.uuid, nombre: this.name }, icono: "fuego" }]
       });
     } else if (s.dano && actor) {
       const formula = String(s.dano).replace(/@nivel/g, actor.system.nivel ?? 1);
-      const { total } = await tirarSimple({ actor, formula, datos, titulo: this.name, subtitulo: s.curacion ? "Curación" : "Daño", notas,
-        botones: s.curacion ? [] : [{ accion: "aplicarDanoTotal", etiqueta: "Aplicar a objetivos", datos: {}, icono: "espadas" }] });
+      const { total } = await tirarSimple({ actor, formula, datos, titulo: this.name, subtitulo: s.curacion ? tr("vieja-escuela.UI.Curacion") : tr("vieja-escuela.UI.Dano"), notas,
+        botones: s.curacion ? [] : [{ accion: "aplicarDanoTotal", etiqueta: tr("vieja-escuela.UI.AplicarAObjetivos"), datos: {}, icono: "espadas" }] });
       if (s.curacion) await actor.curar(total, { motivo: this.name });
     } else {
       await this.mostrar();
@@ -174,16 +175,16 @@ export class VEItem extends Item {
     const dado = this.system.dadoUso;
     if (!dado) return;
     const roll = await new Roll(`1${dado}`).evaluate();
-    let texto = `Sigue en ${dado}.`;
+    let texto = tr("vieja-escuela.UI.SigueEnDado", { dado });
     let agotado = false;
     if (roll.total <= 2) {
       const nuevo = degradarDado(dado);
-      if (nuevo) texto = `Baja a ${nuevo}.`;
-      else { texto = "¡Agotado!"; agotado = true; }
+      if (nuevo) texto = tr("vieja-escuela.UI.BajaANuevo", { nuevo });
+      else { texto = tr("vieja-escuela.UI.Agotado"); agotado = true; }
       await this.update({ "system.dadoUso": nuevo });
     }
     const amb = this.amb;
-    const content = `<div class="ve-tarjeta ve-tema-${amb.tema} ve-dado-uso"><header class="ve-tarjeta-cabecera"><h3>${escapar(this.name)}</h3><p class="ve-sub">Dado de uso ${dado}</p></header>${await roll.render()}<p class="ve-veredicto ${agotado ? "fallo" : roll.total <= 2 ? "aviso" : "exito"}">${texto}</p></div>`;
+    const content = `<div class="ve-tarjeta ve-tema-${amb.tema} ve-dado-uso"><header class="ve-tarjeta-cabecera"><h3>${escapar(this.name)}</h3><p class="ve-sub">${tr("vieja-escuela.UI.DadoDeUsoDado", { dado })}</p></header>${await roll.render()}<p class="ve-veredicto ${agotado ? "fallo" : roll.total <= 2 ? "aviso" : "exito"}">${texto}</p></div>`;
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.parent }), content, rolls: [roll] });
   }
 }

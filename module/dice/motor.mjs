@@ -2,6 +2,7 @@ import { SYSTEM_ID, RUTA, firmar, ATRIBUTOS, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, n
 import { deActor } from "../config/registry.mjs";
 import { ESTADOS } from "../config/ambientaciones.mjs";
 import { ajuste } from "../config/settings.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
@@ -108,10 +109,10 @@ export async function tirarPrueba(cfg) {
   let neto = Number(opciones.modo) || 0;
   const notas = [];
   const tf = opciones.trasfondo;
-  if (tf === "+2") partes.push({ etiqueta: "Trasfondo", valor: 2 });
-  if (tf === "-2") partes.push({ etiqueta: "Trasfondo", valor: -2 });
-  if (tf === "ventaja") { neto += 1; notas.push("Trasfondo: ventaja"); }
-  if (tf === "desventaja") { neto -= 1; notas.push("Trasfondo: desventaja"); }
+  if (tf === "+2") partes.push({ etiqueta: tr("vieja-escuela.UI.Trasfondo"), valor: 2 });
+  if (tf === "-2") partes.push({ etiqueta: tr("vieja-escuela.UI.Trasfondo"), valor: -2 });
+  if (tf === "ventaja") { neto += 1; notas.push(tr("vieja-escuela.UI.TrasfondoVentaja")); }
+  if (tf === "desventaja") { neto -= 1; notas.push(tr("vieja-escuela.UI.TrasfondoDesventaja")); }
   const elegidas = new Set([].concat(opciones.sugeridas ?? []));
   for (const s of sug) {
     if (!elegidas.has(s.id)) continue;
@@ -129,14 +130,14 @@ export async function tirarPrueba(cfg) {
     }
   }
   for (const v of cfg.ventajasExtra ?? []) { neto += v.valor; notas.push(v.etiqueta); }
-  if (Number(opciones.mod)) partes.push({ etiqueta: "Situación", valor: Number(opciones.mod) });
+  if (Number(opciones.mod)) partes.push({ etiqueta: tr("vieja-escuela.UI.Situacion"), valor: Number(opciones.mod) });
   if (opciones.atributo && actor?.system?.mods) {
     partes.push({ etiqueta: ABREV_ATRIBUTO[opciones.atributo], valor: actor.system.mods[opciones.atributo] ?? 0, siempre: true });
   }
   if (cfg.preTirada) await cfg.preTirada(opciones, partes, notas, (d) => { neto += d; });
 
   const { dados, extra } = resolverVentaja(neto, amb);
-  if (extra) partes.push({ etiqueta: extra > 0 ? "Ventaja extrema" : "Desventaja extrema", valor: extra });
+  if (extra) partes.push({ etiqueta: extra > 0 ? tr("vieja-escuela.UI.VentajaExtrema") : tr("vieja-escuela.UI.DesventajaExtrema"), valor: extra });
   const suma = partes.reduce((s, p) => s + (Number(p.valor) || 0), 0);
 
   // ---- La tirada ----
@@ -148,7 +149,7 @@ export async function tirarPrueba(cfg) {
     const resto = [...mano];
     resto.splice(resto.indexOf(usoMano), 1);
     await actor.update({ "system.estado.manoDelMuerto": resto });
-    notas.push(`Mano del muerto: ${usoMano}`);
+    notas.push(tr("vieja-escuela.UI.ManoDelMuertoUsomano", { usoMano }));
   }
   const roll = await new Roll(`${formulaDado} ${suma >= 0 ? "+" : "-"} ${Math.abs(suma)}`).evaluate();
   const natural = usoMano ?? (roll.dice[0]?.total ?? roll.total);
@@ -170,9 +171,9 @@ export async function tirarPrueba(cfg) {
 function gradoResultado({ amb, exito, total, dificultad }) {
   if (exito === null) return "";
   const d = amb?.dificultad ?? {};
-  if (exito && d.exitoParcial) return total >= dificultad + 3 ? "Éxito completo" : "Éxito parcial (con un coste)";
-  if (exito && d.categoriaExtra && total >= dificultad + 3) return "Resultado superior: beneficio adicional";
-  if (!exito && d.exitoConCoste) return "Fallo… o éxito a cambio de una complicación";
+  if (exito && d.exitoParcial) return total >= dificultad + 3 ? tr("vieja-escuela.UI.ExitoCompleto") : tr("vieja-escuela.UI.ExitoParcialConUnCoste");
+  if (exito && d.categoriaExtra && total >= dificultad + 3) return tr("vieja-escuela.UI.ResultadoSuperiorBeneficioAdicional");
+  if (!exito && d.exitoConCoste) return tr("vieja-escuela.UI.FalloOExitoACambioDe");
   return "";
 }
 
@@ -189,7 +190,7 @@ async function dialogoPrueba({ cfg, amb, sug, estados, trasfondos, mano, opcione
   };
   const content = await renderTemplate(`${RUTA}/templates/dialogos/tirada.hbs`, contexto);
   return DialogV2.wait({
-    window: { title: cfg.titulo ?? "Tirada", icon: "fa-solid fa-dice-d20" },
+    window: { title: cfg.titulo ?? tr("vieja-escuela.UI.Tirada"), icon: "fa-solid fa-dice-d20" },
     classes: ["ve-dialogo", `ve-tema-${contexto.tema}`],
     position: { width: 460 },
     content,
@@ -200,9 +201,9 @@ async function dialogoPrueba({ cfg, amb, sug, estados, trasfondos, mano, opcione
       sel?.addEventListener("change", () => { if (sel.value) raiz.querySelector("[name=dificultad]").value = sel.value; });
     },
     buttons: [
-      { action: "desventaja", label: "Desventaja", icon: "fa-solid fa-angles-down", callback: (e, b) => leerFormulario(b.form, -1) },
-      { action: "normal", label: "Tirar", icon: "fa-solid fa-dice-d20", default: true, callback: (e, b) => leerFormulario(b.form, null) },
-      { action: "ventaja", label: "Ventaja", icon: "fa-solid fa-angles-up", callback: (e, b) => leerFormulario(b.form, 1) }
+      { action: "desventaja", label: tr("vieja-escuela.UI.Desventaja"), icon: "fa-solid fa-angles-down", callback: (e, b) => leerFormulario(b.form, -1) },
+      { action: "normal", label: tr("vieja-escuela.UI.Tirar"), icon: "fa-solid fa-dice-d20", default: true, callback: (e, b) => leerFormulario(b.form, null) },
+      { action: "ventaja", label: tr("vieja-escuela.UI.Ventaja2"), icon: "fa-solid fa-angles-up", callback: (e, b) => leerFormulario(b.form, 1) }
     ]
   });
 }
@@ -233,7 +234,7 @@ export async function publicarPrueba(cfg, r) {
   if (r.exito === false && actor && !cfg.sinRepeticion) botones.push(...opcionesRepeticion(actor, amb));
   // La ambientación puede dar voz propia a los cuatro veredictos (Forja → Términos)
   const t = amb?.terminos ?? {};
-  const veredicto = r.exito === null ? "" : r.exito ? (r.critico ? t.critico || "¡Crítico!" : t.exito || "Éxito") : (r.pifia ? t.pifia || "Pifia" : t.fallo || "Fallo");
+  const veredicto = r.exito === null ? "" : r.exito ? (r.critico ? t.critico || tr("vieja-escuela.UI.Critico") : t.exito || tr("vieja-escuela.UI.Exito")) : (r.pifia ? t.pifia || "Pifia" : t.fallo || "Fallo");
   const contexto = {
     tema: amb?.tema ?? "revisada",
     titulo: cfg.titulo, subtitulo: cfg.subtitulo ?? "", icono: cfg.icono ?? null,
@@ -271,7 +272,7 @@ function serializarCfg(cfg) {
 export function opcionesRepeticion(actor, amb) {
   const out = [];
   for (const r of actor.system.recursosCalc ?? []) {
-    if (r.uso === "moneda" && (r.valor ?? 0) > 0) out.push({ accion: "moneda", etiqueta: `Lanzar ${r.label.replace(/es$/, "").replace(/s$/, "")} (${r.valor})`, datos: { recurso: r.key }, icono: "moneda" });
+    if (r.uso === "moneda" && (r.valor ?? 0) > 0) out.push({ accion: "moneda", etiqueta: tr("vieja-escuela.UI.LanzarPValor", { p: r.label.replace(/es$/, "").replace(/s$/, ""), valor: r.valor }), datos: { recurso: r.key }, icono: "moneda" });
   }
   const grupo = grupoDe(actor);
   if (grupo?.system.moneda && grupo.system.reserva.valor > 0) {
@@ -294,19 +295,19 @@ export async function lanzarMoneda({ actor, recurso, grupoUuid, mensajeOrigen })
   let nombre = "Moneda";
   if (recurso) {
     const r = actor.system.recursosCalc.find(x => x.key === recurso);
-    if (!r || r.valor <= 0) return ui.notifications.warn("No te quedan.");
+    if (!r || r.valor <= 0) return ui.notifications.warn(tr("vieja-escuela.UI.NoTeQuedan"));
     nombre = r.label;
     await actor.update({ [`system.recursos.${recurso}.valor`]: r.valor - 1 });
   } else if (grupoUuid) {
     const g = await fromUuid(grupoUuid);
-    if (!g || g.system.reserva.valor <= 0) return ui.notifications.warn("La reserva está vacía.");
+    if (!g || g.system.reserva.valor <= 0) return ui.notifications.warn(tr("vieja-escuela.UI.LaReservaEstaVacia"));
     nombre = g.system.etiquetaReserva;
     await g.update({ "system.reserva.valor": g.system.reserva.valor - 1 });
   }
   const roll = await new Roll("1dc").evaluate();
   const cara = roll.total === 1;
-  const textoCara = amb.id === "arrr" ? "¡Calavera! Éxito automático… con una complicación inesperada." : "¡Cara! Éxito automático.";
-  const textoCruz = amb.id === "arrr" ? "Tibias cruzadas: vuelve a tirar." : "Cruz: vuelve a tirar.";
+  const textoCara = amb.id === "arrr" ? tr("vieja-escuela.UI.CalaveraExitoAutomaticoConUnaComplicacio") : tr("vieja-escuela.UI.CaraExitoAutomatico");
+  const textoCruz = amb.id === "arrr" ? tr("vieja-escuela.UI.TibiasCruzadasVuelveATirar") : tr("vieja-escuela.UI.CruzVuelveATirar");
   const content = await renderTemplate(`${RUTA}/templates/chat/moneda.hbs`, {
     tema: amb.tema, nombre, cara, texto: cara ? textoCara : textoCruz, grito: grupoUuid ? (await fromUuid(grupoUuid))?.system?.grito : ""
   });
@@ -327,7 +328,7 @@ export async function repetirDesdeMensaje(message, extra = {}) {
     const arma = fl.itemId ? actor.items.get(fl.itemId) : null;
     return atacar(actor, arma, { indice: fl.ataque, sinDialogo: true, ...extra });
   }
-  return tirarPrueba({ ...fl, actor, sinDialogo: true, subtitulo: `${fl.subtitulo ? fl.subtitulo + " · " : ""}repetición`, ...extra });
+  return tirarPrueba({ ...fl, actor, sinDialogo: true, subtitulo: tr("vieja-escuela.UI.PRepeticion", { p: fl.subtitulo ? fl.subtitulo + " · " : "" }), ...extra });
 }
 
 /** Tirada de dados simple (daño, curación, pérdida de cordura) con tarjeta temática. */

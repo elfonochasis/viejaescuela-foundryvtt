@@ -8,6 +8,7 @@
  */
 import { ANCHOS } from "./pdf-metricas.mjs";
 import { paginasDiario } from "./diario.mjs";
+import { t as trI18n } from "../i18n.mjs";
 
 // ------------------------------------------------------------------ Texto y codificación
 const CP1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x0192: 0x83, 0x201E: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87, 0x02C6: 0x88, 0x2030: 0x89, 0x0160: 0x8A,
@@ -178,7 +179,7 @@ class Libro {
   /** Texto con espaciado entre letras (tr) y entre palabras (tw) opcionales. */
   texto(t, x, y, f = "R", tam = this.cuerpo, c = this.c.tinta, { tr = 0, tw = 0 } = {}) {
     // Tc y Tw persisten en el estado gráfico tras ET: se fijan siempre
-    if (t) this.ops.push(`BT /${f} ${n(tam)} Tf ${this.color(c)} ${n(tr)} Tc ${n(tw)} Tw ${n(x)} ${n(y)} Td ${hex(t)} Tj ET`);
+    if (t) this.ops.push(trI18n("vieja-escuela.UI.BtFTamTfCTr", { f, tam: n(tam), c: this.color(c), tr: n(tr), tw: n(tw), x: n(x), y: n(y), t: hex(t) }));
   }
   versal(t, x, y, tam, c, { f = "HB", tr = tam * 0.12, alinear = "izq" } = {}) {
     const s = normalizar(t).toUpperCase(), w = anchoTr(s, f, tam, tr);
@@ -239,7 +240,7 @@ class Libro {
     const num = String(this.capitulos.length);
     this.texto(num, PAG[0] - this.mx - anchoTexto(num, "B", 92) + 4, PAG[1] - 122, "B", 92, mezcla(this.c.acento, [1, 1, 1], 0.86));
     let y = PAG[1] - 78;
-    this.versal(`Capítulo ${num}`, this.mx, y, 7, this.c.acento, { tr: 1.6 });
+    this.versal(trI18n("vieja-escuela.UI.CapituloNum", { num }), this.mx, y, 7, this.c.acento, { tr: 1.6 });
     y -= 30;
     for (const l of this.partir([{ t: titulo, f: "B" }], this.ancho - 40, 24)) { this.pintarLinea(l, this.mx, y, 24, this.c.tinta); y -= 27; }
     y += 15;
@@ -337,7 +338,7 @@ class Libro {
     this.linea(this.mx, this.y, this.mx + this.ancho, this.y, this.c.acento2, 0.9);
     this.y -= 13;
     this.texto(normalizar(nombre), this.mx, this.y, "B", 11, this.c.tinta);
-    if (nivel !== "") this.versal(`Nivel ${nivel}`, this.mx + this.ancho, this.y + 0.5, 6.8, this.c.acento, { tr: 0.8, alinear: "der" });
+    if (nivel !== "") this.versal(trI18n("vieja-escuela.UI.NivelNivel2", { nivel }), this.mx + this.ancho, this.y + 0.5, 6.8, this.c.acento, { tr: 0.8, alinear: "der" });
     this.y -= 6;
     this.rect(this.mx, this.y - 13, this.ancho, 13, this.c.claro);
     let x = this.mx + 5;
@@ -376,28 +377,28 @@ class Libro {
       const pg = this.paginas[i];
       const txt = pg.ops.join("\n");
       const z = await deflate(txt);
-      const flujo = z ? [enc.encode(`<< /Length ${z.length} /Filter /FlateDecode >>\nstream\n`), z, enc.encode("\nendstream")] : [enc.encode(`<< /Length ${enc.encode(txt).length} >>\nstream\n${txt}\nendstream`)];
+      const flujo = z ? [enc.encode(trI18n("vieja-escuela.UI.LengthLengthFilterFlatedecodeStream", { length: z.length })), z, enc.encode("\nendstream")] : [enc.encode(trI18n("vieja-escuela.UI.LengthLengthStreamTxtEndstream", { length: enc.encode(txt).length, txt }))];
       const cont = nuevo(flujo);
       const annots = pg.enlaces.map(e => nuevo(`<< /Type /Annot /Subtype /Link /Rect [${e.rect.map(n).join(" ")}] /Border [0 0 0] /Dest [${idsPag[e.pagina]} 0 R /XYZ 0 ${n(PAG[1])} null] >>`));
-      objs[idsPag[i] - 1] = `<< /Type /Page /Parent ${paginasId} 0 R /MediaBox [0 0 ${n(PAG[0])} ${n(PAG[1])}] /Resources ${recursos} /Contents ${cont} 0 R${annots.length ? ` /Annots [${annots.map(a => `${a} 0 R`).join(" ")}]` : ""} >>`;
+      objs[idsPag[i] - 1] = trI18n("vieja-escuela.UI.TypePageParentPaginasid0R", { paginasId, p: n(PAG[0]), p2: n(PAG[1]), recursos, cont, p3: annots.length ? ` /Annots [${annots.map(a => `${a} 0 R`).join(" ")}]` : "" });
     }
-    objs[paginasId - 1] = `<< /Type /Pages /Kids [${idsPag.map(i => `${i} 0 R`).join(" ")}] /Count ${idsPag.length} >>`;
+    objs[paginasId - 1] = trI18n("vieja-escuela.UI.TypePagesKidsPCountLength", { p: idsPag.map(i => `${i} 0 R`).join(" "), length: idsPag.length });
     // Marcadores (índice lateral del lector)
     const ids = this.capitulos.map(() => nuevo(null));
     this.capitulos.forEach((c, i) => {
-      objs[ids[i] - 1] = `<< /Title ${hexUtf16(c.titulo)} /Parent ${contornos} 0 R${i ? ` /Prev ${ids[i - 1]} 0 R` : ""}${i < ids.length - 1 ? ` /Next ${ids[i + 1]} 0 R` : ""} /Dest [${idsPag[c.pagina]} 0 R /XYZ 0 ${n(PAG[1])} null] >>`;
+      objs[ids[i] - 1] = trI18n("vieja-escuela.UI.TitleTituloParentContornos0R", { titulo: hexUtf16(c.titulo), contornos, p: i ? ` /Prev ${ids[i - 1]} 0 R` : "", p2: i < ids.length - 1 ? ` /Next ${ids[i + 1]} 0 R` : "", pagina: idsPag[c.pagina], p3: n(PAG[1]) });
     });
-    objs[contornos - 1] = ids.length ? `<< /Type /Outlines /First ${ids[0]} 0 R /Last ${ids.at(-1)} 0 R /Count ${ids.length} >>` : "<< /Type /Outlines /Count 0 >>";
-    objs[catalogo - 1] = `<< /Type /Catalog /Pages ${paginasId} 0 R /Outlines ${contornos} 0 R /PageMode /UseOutlines /Lang (es-ES) >>`;
-    const info = nuevo(`<< /Title ${hexUtf16(this.titulo)} /Producer (Vieja Escuela para Foundry VTT - Forja) /Creator (Forja de ambientaciones) >>`);
+    objs[contornos - 1] = ids.length ? trI18n("vieja-escuela.UI.TypeOutlinesFirstP0R", { p: ids[0], p2: ids.at(-1), length: ids.length }) : "<< /Type /Outlines /Count 0 >>";
+    objs[catalogo - 1] = trI18n("vieja-escuela.UI.TypeCatalogPagesPaginasid0R", { paginasId, contornos });
+    const info = nuevo(trI18n("vieja-escuela.UI.TitleTituloProducerViejaEscuelaPara", { titulo: hexUtf16(this.titulo) }));
     // Serializar con tabla de referencias cruzadas
-    const partes = [enc.encode("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")]; let pos = partes[0].length; const offsets = [];
+    const partes = [enc.encode(trI18n("vieja-escuela.UI.Pdf14Aaio"))]; let pos = partes[0].length; const offsets = [];
     objs.forEach((o, i) => {
       offsets.push(pos);
       const trozos = [enc.encode(`${i + 1} 0 obj\n`), ...(Array.isArray(o) ? o : [enc.encode(o)]), enc.encode("\nendobj\n")];
       for (const t of trozos) { partes.push(t); pos += t.length; }
     });
-    const xref = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offsets.map(o => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}trailer\n<< /Size ${objs.length + 1} /Root ${catalogo} 0 R /Info ${info} 0 R >>\nstartxref\n${pos}\n%%EOF\n`;
+    const xref = trI18n("vieja-escuela.UI.Xref0P000000000065535F", { p: objs.length + 1, p2: offsets.map(o => `${String(o).padStart(10, "0")} 00000 n \n`).join(""), p3: objs.length + 1, catalogo, info, pos });
     partes.push(enc.encode(xref));
     const total = partes.reduce((s, p) => s + p.length, 0), out = new Uint8Array(total);
     let k = 0; for (const p of partes) { out.set(p, k); k += p.length; }
@@ -428,7 +429,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   const W = PAG[0], H = PAG[1], claroP = mezcla(L.c.papel, L.c.acento2, 0.25);
   L.rect(0, 0, W, H, L.c.acento2);
   L.ops.push(`${L.color(mezcla(L.c.papel, L.c.acento2, 0.55), true)} 0.6 w 16 16 ${n(W - 32)} ${n(H - 32)} re S`);
-  L.versal("Una ambientación para Vieja Escuela", W / 2, H - 58, 6.6, claroP, { alinear: "centro", tr: 1.6 });
+  L.versal(trI18n("vieja-escuela.UI.UnaAmbientacionParaViejaEscuela"), W / 2, H - 58, 6.6, claroP, { alinear: "centro", tr: 1.6 });
   if (emblemaSvg) { const op = svgAPdf(emblemaSvg, W / 2 - 52, H - 210, 104); if (op) L.ops.push(`q ${L.color(L.c.papel)} ${op} Q`); }
   let yt = H - 262;
   for (const l of L.partir([R(a.nombre.toUpperCase(), "B")], W - 100, 28)) {
@@ -443,7 +444,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
     let yd = 70 + ls.length * 12.5;
     for (const l of ls) { L.pintarLinea(l, W / 2, yd, 9.4, claroP, { alinear: "centro" }); yd -= 12.5; }
   }
-  const pie = a.version ? `Versión ${a.version}` : "";
+  const pie = a.version ? trI18n("vieja-escuela.UI.VersionVersion", { version: a.version }) : "";
   if (pie) L.versal(pie, W / 2, 34, 5.6, mezcla(L.c.papel, L.c.acento2, 0.45), { alinear: "centro", tr: 0.6, f: "H" });
 
   // Índice (se rellena al final)
@@ -452,7 +453,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   // 1. Guía del juego: páginas propias del diario y guía de reglas generada
   const guia = paginasDiario(a);
   if (guia.length) {
-    L.capitulo(a.diario?.titulo || "Guía del juego", "Lo que hay que saber para jugar");
+    L.capitulo(a.diario?.titulo || trI18n("vieja-escuela.UI.GuiaDelJuego"), trI18n("vieja-escuela.UI.LoQueHayQueSaberPara"));
     guia.forEach((pg, i) => { if (i) L.y -= 6; L.titulo2(pg.name); L.html(pg.html); });
   }
 
@@ -461,7 +462,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   if (clases.length) {
     let leyenda = false;
     L.capitulo("Personajes", (a.ejes ?? []).map(e => e.label).join(" · "));
-    for (const eje of a.ejes ?? [{ key: "clase", label: "Clase" }]) {
+    for (const eje of a.ejes ?? [{ key: "clase", label: trI18n("vieja-escuela.UI.Clase") }]) {
       const deEje = clases.filter(c => (c.system?.eje || "clase") === eje.key);
       if (!deEje.length) continue;
       L.titulo2(eje.label);
@@ -469,10 +470,10 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
         const s = c.system ?? {};
         const estimado = 110 + L.partir([R(sinHtml(s.descripcion))], L.ancho, L.cuerpo).length * L.inter + 5 * L.inter;
         if (estimado < (L.arriba - L.abajo) * 0.7) L.sitio(estimado);
-        L.titulo3(c.name, s.dg ? `Dado de golpe ${s.dg}` : "");
+        L.titulo3(c.name, s.dg ? trI18n("vieja-escuela.UI.DadoDeGolpeDg", { dg: s.dg }) : "");
         L.html(s.descripcion);
-        const datos = [["Armas y protecciones", s.armas], ["Talentos iniciales", (s.talentosIniciales ?? []).join(", ")],
-          ["Talentos a elegir", (s.talentosLista ?? []).length ? `${s.eleccion || 1} de: ${(s.talentosLista ?? []).join(", ")}` : ""], ["Equipo inicial", s.equipoInicial], ["Dinero inicial", s.dinero]].filter(([, v]) => v);
+        const datos = [[trI18n("vieja-escuela.UI.ArmasYProtecciones2"), s.armas], [trI18n("vieja-escuela.UI.TalentosIniciales"), (s.talentosIniciales ?? []).join(", ")],
+          [trI18n("vieja-escuela.UI.TalentosAElegir"), (s.talentosLista ?? []).length ? trI18n("vieja-escuela.UI.PDeP2", { p: s.eleccion || 1, p2: (s.talentosLista ?? []).join(", ") }) : ""], [trI18n("vieja-escuela.UI.EquipoInicial"), s.equipoInicial], [trI18n("vieja-escuela.UI.DineroInicial"), s.dinero]].filter(([, v]) => v);
         for (const [k, v] of datos) L.parrafo([R(`${k}: `, "B"), R(v)], { despues: 1.5 });
         const campos = (a.progresion?.campos ?? []).filter(cp => (s.progresion ?? []).some(f => f[cp.key] !== undefined && f[cp.key] !== null && f[cp.key] !== 0 && f[cp.key] !== ""));
         if (s.progresion?.length) {
@@ -481,7 +482,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
           const fila = (et, fn) => [[R(et, "B")], ...niv.map(fn)];
           L.tabla([["Nivel", ...niv.map(f => String(f.nivel))], ...campos.map(cp => fila(cp.abbr || cp.label, f => String(f[cp.key] ?? ""))),
             fila("Avance", f => [f.talento && "Tal", f.atributo && "Atr", f.trasfondo && "Tras"].filter(Boolean).join("\n"))], { tam: 7.4, anchos: [0.13, ...niv.map(() => cols)], centrar: true });
-          if (!leyenda) { leyenda = true; L.parrafo([R("Avance: ", "B"), R("Tal, talento nuevo · Atr, +1 a un atributo · Tras, trasfondo nuevo.", "I")], { tam: 7.4, inter: 9.4, color: L.c.suave, alinear: "izq", despues: 8 }); }
+          if (!leyenda) { leyenda = true; L.parrafo([R("Avance: ", "B"), R(trI18n("vieja-escuela.UI.TalTalentoNuevoAtr1A"), "I")], { tam: 7.4, inter: 9.4, color: L.c.suave, alinear: "izq", despues: 8 }); }
         } else L.y -= 6;
       }
     }
@@ -496,7 +497,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
     for (const [g, lista] of grupos) {
       L.titulo2(g);
       for (const tl of lista) {
-        const usos = tl.system?.usos?.max ? ` (${tl.system.usos.max} uso${tl.system.usos.max > 1 ? "s" : ""}${tl.system.usos.reinicio ? ` por ${({ sesion: "sesión", dia: "día", descanso: "descanso", aventura: "aventura" })[tl.system.usos.reinicio] ?? tl.system.usos.reinicio}` : ""})` : "";
+        const usos = tl.system?.usos?.max ? ` (${tl.system.usos.max} uso${tl.system.usos.max > 1 ? "s" : ""}${tl.system.usos.reinicio ? trI18n("vieja-escuela.UI.PorReinicio", { reinicio: ({ sesion: trI18n("vieja-escuela.UI.Sesion"), dia: trI18n("vieja-escuela.UI.Dia"), descanso: "descanso", aventura: "aventura" })[tl.system.usos.reinicio] ?? tl.system.usos.reinicio }) : ""})` : "";
         L.parrafo([R(tl.name + usos + ". ", "B"), R(sinHtml(tl.system?.descripcion))], { despues: 4 });
       }
     }
@@ -509,7 +510,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
     L.capitulo("Poderes", `${poderes.length} ${poderes.length === 1 ? "poder" : "poderes"}`);
     for (const p of poderes) {
       const coste = p.system?.coste?.cantidad ? `${p.system.coste.cantidad} ${rec[p.system.coste.recurso] ?? p.system.coste.recurso ?? ""}`.trim() : "";
-      const efecto = p.system?.dano ? ` (${p.system.curacion ? "cura" : "daño"} ${p.system.dano})` : "";
+      const efecto = p.system?.dano ? ` (${p.system.curacion ? "cura" : trI18n("vieja-escuela.UI.Dano2")} ${p.system.dano})` : "";
       L.parrafo([R(p.name, "B"), R(coste ? ` · ${coste}` : "", "I"), R(". " + sinHtml(p.system?.descripcion) + efecto)], { despues: 4 });
     }
   }
@@ -517,25 +518,25 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   // 5. Equipo
   const armas = porTipo("arma"), prot = porTipo("armadura"), objetos = porTipo("equipo");
   if (armas.length || prot.length || objetos.length) {
-    L.capitulo("Equipo", a.dinero?.moneda ? `Precios en ${a.dinero.moneda}` : "");
+    L.capitulo("Equipo", a.dinero?.moneda ? trI18n("vieja-escuela.UI.PreciosEnMoneda", { moneda: a.dinero.moneda }) : "");
     if (a.dinero?.divisas) L.parrafo([R(a.dinero.divisas, "I")]);
     if (armas.length) {
       L.titulo2("Armas");
-      L.tabla([["Arma", "Daño", "Alcance", "Munición", "Precio"], ...armas.map(x => {
+      L.tabla([[trI18n("vieja-escuela.UI.Arma"), trI18n("vieja-escuela.UI.Dano"), trI18n("vieja-escuela.UI.Alcance"), trI18n("vieja-escuela.UI.Municion"), trI18n("vieja-escuela.UI.Precio")], ...armas.map(x => {
         const s2 = x.system ?? {}; const modos = Object.entries(s2.modos ?? {}).filter(([, v]) => v);
         return { c: [[R(x.name, "B")], modos.length > 1 ? modos.map(([k, v]) => `${k} ${v}`).join("\n") : s2.dano, s2.alcance ? `${s2.alcance} m` : (s2.tipo === "dis" ? "—" : "CaC"),
           [s2.cargador?.max ? `${s2.cargador.max}` : "", s2.dadoMunicion].filter(Boolean).join(" · ") || "—", s2.precio || "—"], nota: sinHtml(s2.descripcion) ? [R(sinHtml(s2.descripcion), "I")] : null };
       })], { anchos: [0.34, 0.22, 0.14, 0.16, 0.14] });
-      L.parrafo([R("CaC", "B"), R(": cuerpo a cuerpo. TT, RF y FA: tiro a tiro, ráfaga y automático. Munición: balas del cargador y dado de munición.", "I")], { tam: 7.6, inter: 9.6, color: L.c.suave, alinear: "izq" });
+      L.parrafo([R("CaC", "B"), R(trI18n("vieja-escuela.UI.CuerpoACuerpoTtRfY"), "I")], { tam: 7.6, inter: 9.6, color: L.c.suave, alinear: "izq" });
     }
     if (prot.length) {
       L.titulo2("Protecciones");
-      L.tabla([["Protección", "DEF", "Tipo", "Precio"], ...prot.map(x => { const s2 = x.system ?? {}; const nota = [s2.movMax ? `Movimiento máximo ${s2.movMax}` : "", s2.sobrecarga ? "sobrecarga" : "", sinHtml(s2.descripcion)].filter(Boolean).join("; ");
+      L.tabla([[trI18n("vieja-escuela.UI.Proteccion"), "DEF", "Tipo", "Precio"], ...prot.map(x => { const s2 = x.system ?? {}; const nota = [s2.movMax ? trI18n("vieja-escuela.UI.MovimientoMaximoMovmax", { movMax: s2.movMax }) : "", s2.sobrecarga ? "sobrecarga" : "", sinHtml(s2.descripcion)].filter(Boolean).join("; ");
         return { c: [[R(x.name, "B")], `+${s2.def}`, s2.tipo ?? "", s2.precio || "—"], nota: nota ? [R(nota, "I")] : null }; })], { anchos: [0.52, 0.14, 0.2, 0.14] });
     }
     if (objetos.length) {
       L.titulo2("Objetos");
-      L.tabla([["Objeto", "Precio", "Uso"], ...objetos.map(x => { const s2 = x.system ?? {};
+      L.tabla([[trI18n("vieja-escuela.UI.Objeto"), trI18n("vieja-escuela.UI.Precio"), trI18n("vieja-escuela.UI.Uso")], ...objetos.map(x => { const s2 = x.system ?? {};
         return { c: [[R(x.name, "B")], s2.precio || "—", [s2.dadoUso ? `dado ${s2.dadoUso}` : "", s2.usos?.max ? `${s2.usos.max} uso${s2.usos.max === 1 ? "" : "s"}` : "", s2.cura ? `cura ${s2.cura}` : ""].filter(Boolean).join(" · ") || "—"],
           nota: sinHtml(s2.descripcion) ? [R(sinHtml(s2.descripcion), "I")] : null }; })], { anchos: [0.5, 0.14, 0.36] });
     }
@@ -544,16 +545,16 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   // 6. Bestiario
   const actores = comp("bestiario").concat(paquete.compendios.filter(c => c.type === "Actor" && c.sufijo !== "bestiario").flatMap(c => c.documentos));
   if (actores.length) {
-    L.capitulo("Bestiario", `${actores.length} fichas, por nivel`);
+    L.capitulo("Bestiario", trI18n("vieja-escuela.UI.LengthFichasPorNivel", { length: actores.length }));
     const aliado = (x) => /^(aliad|compañer)/i.test(x.name);
     const orden = [...actores].sort((p, q) => (aliado(p) - aliado(q)) || ((p.system?.nivel ?? 0) - (q.system?.nivel ?? 0)));
     let enAliados = false;
     for (const x of orden) {
-      if (aliado(x) && !enAliados) { enAliados = true; L.sitio(150); L.titulo2("Aliados y compañeros"); }
+      if (aliado(x) && !enAliados) { enAliados = true; L.sitio(150); L.titulo2(trI18n("vieja-escuela.UI.AliadosYCompaneros")); }
       const s = x.system ?? {};
       const cuerpo = [];
       if (s.ataques?.length) cuerpo.push({ tipo: "p", runs: [R("Ataques: ", "B"), R(s.ataques.map(at => `${at.nombre} ${at.dano}${at.bono !== null && at.bono !== undefined && at.bono !== "" ? ` (+${at.bono})` : ""}${at.notas ? ` — ${at.notas}` : ""}`).join("; "))] });
-      if (s.cordura?.dificultad) cuerpo.push({ tipo: "p", runs: [R(`${a.cordura?.modo === "zombi" ? "Estrés" : "Horror"}: `, "B"), R(`SAB contra ${s.cordura.dificultad}, pierde ${s.cordura.perdida || "1d6"}`)] });
+      if (s.cordura?.dificultad) cuerpo.push({ tipo: "p", runs: [R(`${a.cordura?.modo === "zombi" ? trI18n("vieja-escuela.UI.Estres") : "Horror"}: `, "B"), R(`SAB contra ${s.cordura.dificultad}, pierde ${s.cordura.perdida || "1d6"}`)] });
       cuerpo.push(...htmlABloques(s.notas));
       L.ficha(enAliados ? x.name.replace(/^(aliad[oa]|compañer[oa]):\s*/i, "").replace(/^./, (c) => c.toUpperCase()) : x.name, s.nivel ?? "", [["PV", s.pv?.max ?? "—"], ["DEF", s.def ?? "—"], ["ATQ", s.atq !== undefined ? `+${s.atq}` : "—"], ["INS", s.ins ?? "—"], ["MOV", s.mov ?? "—"]], cuerpo);
     }
@@ -566,9 +567,9 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
     for (const tb of tablas) {
       const alto = 40 + (tb.results?.length ?? 0) * 17;
       if (alto < (L.arriba - L.abajo) * 0.6) L.sitio(alto);
-      L.titulo3(tb.name, tb.formula ? `Tira ${tb.formula}` : "");
+      L.titulo3(tb.name, tb.formula ? trI18n("vieja-escuela.UI.TiraFormula", { formula: tb.formula }) : "");
       if (tb.description) L.html(tb.description);
-      L.tabla([["Tirada", "Resultado"], ...(tb.results ?? []).map(r => [r.range?.[0] === r.range?.[1] ? String(r.range?.[0]) : `${r.range?.[0]}–${r.range?.[1]}`, sinHtml(r.description || r.text || r.name)])], { anchos: [0.13, 0.87] });
+      L.tabla([[trI18n("vieja-escuela.UI.Tirada"), trI18n("vieja-escuela.UI.Resultado")], ...(tb.results ?? []).map(r => [r.range?.[0] === r.range?.[1] ? String(r.range?.[0]) : `${r.range?.[0]}–${r.range?.[1]}`, sinHtml(r.description || r.text || r.name)])], { anchos: [0.13, 0.87] });
     }
   }
 
@@ -577,7 +578,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   const diarios = paquete.compendios.filter(c => c.type === "JournalEntry").flatMap(c => c.documentos)
     .filter(j => !j.flags?.["vieja-escuela"]?.diario && !(a.diario?.reglas !== false && /^Referencia:/.test(j.name)));
   if (diarios.length) {
-    L.capitulo("Referencia de reglas", diarios.map(j => j.name.replace(/^.*·\s*/, "")).join(" · "));
+    L.capitulo(trI18n("vieja-escuela.UI.ReferenciaDeReglas"), diarios.map(j => j.name.replace(/^.*·\s*/, "")).join(" · "));
     for (const j of diarios) {
       L.titulo2(j.name.replace(/^[^·]*·\s*/, ""));
       for (const pg of [...(j.pages ?? [])].sort((p, q) => (p.sort ?? 0) - (q.sort ?? 0))) { L.titulo3(pg.name); L.html(String(pg.text?.content ?? "").replace(/<p class="ve-fuente">[\s\S]*?<\/p>/g, "")); }
@@ -585,16 +586,16 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   }
 
   // 9. Créditos
-  L.capitulo("Créditos y licencia");
-  L.parrafo([R(a.nombre, "B"), R(a.version ? `, versión ${a.version}.` : ".")]);
+  L.capitulo(trI18n("vieja-escuela.UI.CreditosYLicencia"));
+  L.parrafo([R(a.nombre, "B"), R(a.version ? trI18n("vieja-escuela.UI.VersionVersion2", { version: a.version }) : ".")]);
   if (a.licencia) L.parrafo([R(a.licencia)]);
-  L.parrafo([R("Creada con la Forja de ambientaciones del sistema Vieja Escuela para Foundry VTT. Iconos de game-icons.net (CC BY 3.0). Reglas base de Vieja Escuela bajo OGL 1.0a.")]);
+  L.parrafo([R(trI18n("vieja-escuela.UI.CreadaConLaForjaDeAmbientaciones"))]);
 
   // Índice con enlaces: número de capítulo, título, puntos guía y página
   const pg = L.paginas[pagIndice];
   const push = (x) => pg.ops.push(x);
-  const tx = (t2, x, y, f, tam, c, tr = 0) => push(`BT /${f} ${n(tam)} Tf ${L.color(c)} ${n(tr)} Tc 0 Tw ${n(x)} ${n(y)} Td ${hex(normalizar(t2))} Tj ET`);
-  tx("ÍNDICE", L.mx, PAG[1] - 108, "B", 24, L.c.tinta, 1);
+  const tx = (t2, x, y, f, tam, c, tr = 0) => push(trI18n("vieja-escuela.UI.BtFTamTfCTr2", { f, tam: n(tam), c: L.color(c), tr: n(tr), x: n(x), y: n(y), p: hex(normalizar(t2)) }));
+  tx(trI18n("vieja-escuela.UI.Indice"), L.mx, PAG[1] - 108, "B", 24, L.c.tinta, 1);
   push(`${L.color(L.c.acento2, true)} 1.4 w ${n(L.mx)} ${n(PAG[1] - 121)} m ${n(L.mx + L.ancho)} ${n(PAG[1] - 121)} l S 0.4 w ${n(L.mx)} ${n(PAG[1] - 124)} m ${n(L.mx + L.ancho)} ${n(PAG[1] - 124)} l S`);
   let y = PAG[1] - 160;
   L.capitulos.forEach((c, i) => {
@@ -612,11 +613,11 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
     if (p.tipo === "portada") return;
     const num = String(i + 1), par = (i + 1) % 2 === 0;
     const xNum = par ? L.mx : L.mx + L.ancho - anchoTexto(num, "B", 8.5);
-    p.ops.push(`BT /B 8.5 Tf ${L.color(L.c.acento)} 0 Tc 0 Tw ${n(xNum)} 26 Td ${hex(num)} Tj ET`);
+    p.ops.push(trI18n("vieja-escuela.UI.BtB85TfAcento", { acento: L.color(L.c.acento), xNum: n(xNum), num: hex(num) }));
     if (p.tipo) return;
     const tit = normalizar(par ? (a.corto || a.nombre) : (p.capitulo || a.corto || a.nombre)).toUpperCase();
     const tw = anchoTr(tit, "H", 6, 0.9);
-    p.ops.push(`BT /H 6 Tf ${L.color(L.c.suave)} 0.9 Tc 0 Tw ${n(par ? L.mx : L.mx + L.ancho - tw)} ${n(PAG[1] - 32)} Td ${hex(tit)} Tj ET 0 Tc`);
+    p.ops.push(trI18n("vieja-escuela.UI.BtH6TfSuave0", { suave: L.color(L.c.suave), tw: n(par ? L.mx : L.mx + L.ancho - tw), p: n(PAG[1] - 32), tit: hex(tit) }));
     p.ops.push(`${L.color(L.c.filete, true)} 0.4 w ${n(L.mx)} ${n(PAG[1] - 38)} m ${n(L.mx + L.ancho)} ${n(PAG[1] - 38)} l S`);
   });
   return L.bytes({ comprimir });

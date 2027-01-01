@@ -2,6 +2,7 @@ import { RUTA, NOMBRES_ATRIBUTO, ABREV_ATRIBUTO, evaluar, escapar, normalizar } 
 import { deActor, idActiva } from "../config/registry.mjs";
 import { ajuste } from "../config/settings.mjs";
 import { tirarPrueba, tirarSimple } from "../dice/motor.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
 
@@ -58,7 +59,7 @@ export class VEActor extends Actor {
     const fisico = ["fue", "des", "con"].includes(clave);
     return tirarPrueba({
       actor: this, tipo: "atributo", subtipo: clave, clave, event, icono: "dado",
-      titulo: NOMBRES_ATRIBUTO[clave], subtitulo: "Prueba de atributo",
+      titulo: NOMBRES_ATRIBUTO[clave], subtitulo: tr("vieja-escuela.UI.PruebaDeAtributo2"),
       partes: [{ etiqueta: ABREV_ATRIBUTO[clave], valor: S.mods?.[clave] ?? 0, siempre: true }],
       ambitos: [`atributo:${clave}`, ...(fisico ? ["fisico"] : [])]
     });
@@ -71,7 +72,7 @@ export class VEActor extends Actor {
     const mixta = amb.dificultad?.resolucionMixta || amb.habilidades?.atributoMasHabilidad;
     return tirarPrueba({
       actor: this, tipo: "habilidad", subtipo: clave, clave, event,
-      titulo: h?.label ?? clave, subtitulo: h?.hint ?? "Prueba de habilidad",
+      titulo: h?.label ?? clave, subtitulo: h?.hint ?? tr("vieja-escuela.UI.PruebaDeHabilidad"),
       partes: [{ etiqueta: h?.label ?? clave, valor: val, siempre: true }],
       ambitos: [`habilidad:${clave}`], permitirAtributo: true, atributoExtra: mixta ? "" : ""
     });
@@ -86,8 +87,8 @@ export class VEActor extends Actor {
     partes.push({ etiqueta: ABREV_ATRIBUTO[atributo], valor: S.mods?.[atributo] ?? 0, siempre: true });
     return tirarPrueba({
       actor: this, tipo: "instintos", subtipo: atributo, clave: atributo, event,
-      titulo: sinIns ? `Prueba de ${NOMBRES_ATRIBUTO[atributo]}` : `Instintos · ${ABREV_ATRIBUTO[atributo]}`,
-      subtitulo: extra.subtitulo ?? "Evitar o resistir un peligro",
+      titulo: sinIns ? tr("vieja-escuela.UI.PruebaDeAtributo3", { atributo: NOMBRES_ATRIBUTO[atributo] }) : tr("vieja-escuela.UI.InstintosAtributo", { atributo: ABREV_ATRIBUTO[atributo] }),
+      subtitulo: extra.subtitulo ?? tr("vieja-escuela.UI.EvitarOResistirUnPeligro"),
       partes, ambitos: [`instintos:${atributo}`, "instintos:*"], dificultad: extra.dificultad, ...extra
     });
   }
@@ -99,7 +100,7 @@ export class VEActor extends Actor {
       if (c) return combate.rollInitiative([c.id]);
     }
     const roll = await new Roll(this.system.iniciativaFormula || "1d20").evaluate();
-    return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this }), flavor: "Iniciativa" });
+    return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this }), flavor: tr("vieja-escuela.UI.Iniciativa") });
   }
 
   /* ---------------- Daño y curación ---------------- */
@@ -121,12 +122,12 @@ export class VEActor extends Actor {
     }
     if (this.type === "pnj" && S.resistente && !debilidad && dano > 0 && deActor(this).subsistemas?.debilidades) {
       dano = Math.floor(dano / 2);
-      notas.push(`Resistencia: mitad del daño${S.debilidad ? ` (su debilidad: ${escapar(S.debilidad)})` : ""}`);
+      notas.push(tr("vieja-escuela.UI.ResistenciaMitadDelDanoP", { p: S.debilidad ? tr("vieja-escuela.UI.SuDebilidadDebilidad", { debilidad: escapar(S.debilidad) }) : "" }));
     }
     if (!ignorarReducciones && this.type === "personaje") {
       for (const it of this.items) {
         const s = it.system;
-        if (it.type === "talento" && s.mitadDano && dano > 0) { dano = Math.ceil(dano / 2); notas.push(`${it.name}: daño a la mitad`); }
+        if (it.type === "talento" && s.mitadDano && dano > 0) { dano = Math.ceil(dano / 2); notas.push(tr("vieja-escuela.UI.NameDanoALaMitad", { name: it.name })); }
         const red = s.reduccionDano;
         if (red && dano > 0 && ["talento", "poder"].includes(it.type)) {
           const r = /d\d/.test(red) ? (await new Roll(red).evaluate()).total : evaluar(red, S.datosFormula, 0);
@@ -147,14 +148,14 @@ export class VEActor extends Actor {
         nuevo = 1;
         previo.salvavidas = { id: sv.id, usos: sv.system.usos.valor };
         await sv.update({ "system.usos.valor": sv.system.usos.valor - 1 });
-        notas.push(`${sv.name}: se queda con 1 PV.`);
+        notas.push(tr("vieja-escuela.UI.NameSeQuedaCon1Pv", { name: sv.name }));
       }
     }
     const upd = { "system.pv.valor": nuevo };
     const amb = this.amb;
     if (nuevo <= 0 && actual > 0) {
       upd["system.estado.agonia"] = amb.reglas?.muerteAsaltos ?? 10;
-      if (this.type === "personaje" && amb.reglas?.muerteAsaltos) notas.push(`Incapacitado: tiene ${amb.reglas.muerteAsaltos} ${amb.terminos?.asaltos ?? "asaltos"} antes de morir.`);
+      if (this.type === "personaje" && amb.reglas?.muerteAsaltos) notas.push(tr("vieja-escuela.UI.IncapacitadoTieneMuerteasaltosPAntesDe", { muerteAsaltos: amb.reglas.muerteAsaltos, p: amb.terminos?.asaltos ?? "asaltos" }));
       else if (amb.reglas?.muerteNota) notas.push(amb.reglas.muerteNota);
     }
     if (this.type === "pnj") { delete upd["system.estado.agonia"]; delete previo["system.estado.agonia"]; }
@@ -170,14 +171,14 @@ export class VEActor extends Actor {
         previo[`system.recursos.${calma.key}.valor`] = calma.valor;
         const v = Math.max(0, calma.valor - calma.perderAlDano);
         await this.update({ [`system.recursos.${calma.key}.valor`]: v });
-        notas.push(`Pierde ${calma.perderAlDano} ${calma.abbr}.`);
-        if (v === 0 && calma.panicoACero) notas.push("¡Calma a 0: tirada de Pánico!");
+        notas.push(tr("vieja-escuela.UI.PierdePerderaldanoAbbr", { perderAlDano: calma.perderAlDano, abbr: calma.abbr }));
+        if (v === 0 && calma.panicoACero) notas.push(tr("vieja-escuela.UI.CalmaA0TiradaDePanico"));
       }
     }
     if (!silencioso) await this._notaDano(dano, notas, nuevo, S.pv.max, "PV", previo);
     if (notas.some(n => n.startsWith("¡Calma a 0"))) {
       const { tirarTablaAmb } = await import("../dice/cordura.mjs");
-      await tirarTablaAmb(amb, "Pánico", { actor: this });
+      await tirarTablaAmb(amb, tr("vieja-escuela.UI.Panico"), { actor: this });
     }
     return { final: dano, notas };
   }
@@ -197,7 +198,7 @@ export class VEActor extends Actor {
       if (antes <= 0) await this._marcarDerrota(false);
     }
     if (silencioso) return;
-    const texto = ganado ? `recupera <strong>${ganado}</strong> PV` : "no recupera PV (ya estaba al máximo)";
+    const texto = ganado ? `recupera <strong>${ganado}</strong> PV` : tr("vieja-escuela.UI.NoRecuperaPvYaEstabaAl");
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this }),
       content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p><strong>${escapar(this.name)}</strong> ${texto}${motivo ? ` (${escapar(motivo)})` : ""}: ${nuevo}/${S.pv.max}.</p></div>`
@@ -240,19 +241,19 @@ export class VEActor extends Actor {
 
   async aplicarVendas() {
     const amb = this.amb;
-    if (this.system.estado?.vendasUsadas) return ui.notifications.warn("Ya se aplicaron vendas en este combate.");
+    if (this.system.estado?.vendasUsadas) return ui.notifications.warn(tr("vieja-escuela.UI.YaSeAplicaronVendasEnEste"));
     const R = amb.reglas ?? {};
     // Mitos pide INT contra 13; Verano y ¡Arrr!, una prueba contra su dificultad (SAB) antes de curar
     const prueba = R.primerosAuxilios ?? (R.vendasDificultad ? { dificultad: R.vendasDificultad, atributo: "sab" } : null);
     const f = prueba?.cura ?? R.vendas ?? "1d4";
     if (prueba) {
       const atr = prueba.atributo ?? "sab", mod = this.system.mods?.[atr] ?? 0;
-      const { total: t } = await tirarSimple({ actor: this, formula: "1d20 + @mod", datos: { mod }, titulo: "Primeros auxilios",
+      const { total: t } = await tirarSimple({ actor: this, formula: "1d20 + @mod", datos: { mod }, titulo: tr("vieja-escuela.UI.PrimerosAuxilios"),
         subtitulo: `${ABREV_ATRIBUTO[atr] ?? atr.toUpperCase()} contra ${prueba.dificultad}` });
       await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
-      if (t < prueba.dificultad) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<p>Los primeros auxilios no surten efecto (${t} contra ${prueba.dificultad}).</p>` });
+      if (t < prueba.dificultad) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<p>${tr("vieja-escuela.UI.LosPrimerosAuxiliosNoSurtenEfecto", { t, dificultad: prueba.dificultad })}</p>` });
     }
-    const { total } = await tirarSimple({ actor: this, formula: f, titulo: prueba ? "Primeros auxilios" : "Vendas", subtitulo: `Recupera ${f} PV` });
+    const { total } = await tirarSimple({ actor: this, formula: f, titulo: prueba ? tr("vieja-escuela.UI.PrimerosAuxilios") : tr("vieja-escuela.UI.Vendas"), subtitulo: tr("vieja-escuela.UI.RecuperaFPv", { f }) });
     if (!prueba) await this.update({ "system.estado.vendasUsadas": !!game.combat?.started });
     await this.curar(total, { motivo: "vendas" });
   }
@@ -267,19 +268,19 @@ export class VEActor extends Actor {
     const upd = {};
     const notas = [];
     if (tipo === "dia") {
-      if (amb.reglas?.descansoHoras) notas.push(`Tras ${amb.reglas.descansoHoras} horas de descanso.`);
+      if (amb.reglas?.descansoHoras) notas.push(tr("vieja-escuela.UI.TrasDescansohorasHorasDeDescanso", { descansoHoras: amb.reglas.descansoHoras }));
       const formula = this.items.find(i => i.type === "talento" && i.system.descansoPV)?.system.descansoPV ?? amb.reglas?.descansoPV ?? "@nivel";
       const cura = /d\d/.test(formula) ? (await new Roll(formula, S.datosFormula).evaluate()).total : Math.max(0, Math.floor(evaluar(formula, S.datosFormula, S.nivel)));
       const androide = Object.values(S.ejes ?? {}).some(e => e.system.androide) && !this.items.some(i => normalizar(i.name).includes("nano-reparadores"));
       if (!androide) {
         upd["system.pv.valor"] = Math.min(S.pv.max, S.pv.valor + cura);
-        notas.push(`Recupera ${cura} PV.`);
-      } else notas.push("Androide: los PV deben repararse.");
+        notas.push(tr("vieja-escuela.UI.RecuperaCuraPv", { cura }));
+      } else notas.push(tr("vieja-escuela.UI.AndroideLosPvDebenRepararse"));
       const temp = S.atributos.sab.temp;
       if (temp > 0) {
         const tasa = this.items.some(i => normalizar(i.name) === "meditacion") ? 6 : 1;
         upd["system.atributos.sab.temp"] = Math.max(0, temp - tasa);
-        notas.push(`Recupera ${Math.min(temp, tasa)} SAB temporal.`);
+        notas.push(tr("vieja-escuela.UI.RecuperaTasaSabTemporal", { tasa: Math.min(temp, tasa) }));
       }
       upd["system.estado.agonia"] = null;
     }
@@ -291,7 +292,7 @@ export class VEActor extends Actor {
         notas.push(`${r.abbr} +${n}.`);
       } else if (reinicia && r.max !== null) {
         upd[`system.recursos.${r.key}.valor`] = r.max;
-        notas.push(`${r.abbr} al máximo.`);
+        notas.push(tr("vieja-escuela.UI.AbbrAlMaximo", { abbr: r.abbr }));
       }
     }
     await this.update(upd);
@@ -305,9 +306,9 @@ export class VEActor extends Actor {
       const r = await new Roll("2d20").evaluate();
       const valores = r.dice[0].results.map(x => x.result);
       await this.update({ "system.estado.manoDelMuerto": valores });
-      notas.push(`La mano del muerto: ${valores.join(" y ")}.`);
+      notas.push(tr("vieja-escuela.UI.LaManoDelMuertoP", { p: valores.join(" y ") }));
     }
-    const content = `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>${tipo === "dia" ? "Descanso de un día" : "Descanso breve"}</h3></header><ul class="ve-notas">${notas.map(n => `<li>${escapar(n)}</li>`).join("") || "<li>Sin cambios.</li>"}</ul></div>`;
+    const content = `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>${tipo === "dia" ? tr("vieja-escuela.UI.DescansoDeUnDia") : tr("vieja-escuela.UI.DescansoBreve")}</h3></header><ul class="ve-notas">${notas.map(n => `<li>${escapar(n)}</li>`).join("") || `<li>${tr("vieja-escuela.UI.SinCambios")}</li>`}</ul></div>`;
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content });
   }
 
@@ -317,7 +318,7 @@ export class VEActor extends Actor {
     const r = (this.system.recursosCalc ?? []).find(x => x.key === clave);
     if (!r) return false;
     if ((r.valor ?? 0) < cantidad) {
-      ui.notifications.warn(`No te quedan suficientes ${r.label}.`);
+      ui.notifications.warn(tr("vieja-escuela.UI.NoTeQuedanSuficientesLabel", { label: r.label }));
       return false;
     }
     await this.update({ [`system.recursos.${clave}.valor`]: r.valor - cantidad });
@@ -327,10 +328,10 @@ export class VEActor extends Actor {
   async transferirEsencia() {
     const S = this.system;
     const pod = (S.recursosCalc ?? []).find(r => r.key === "pod");
-    if (!pod) return ui.notifications.warn("Este personaje no usa Poder.");
-    if (S.pv.valor <= 3) return ui.notifications.warn("No tienes PV suficientes.");
+    if (!pod) return ui.notifications.warn(tr("vieja-escuela.UI.EstePersonajeNoUsaPoder"));
+    if (S.pv.valor <= 3) return ui.notifications.warn(tr("vieja-escuela.UI.NoTienesPvSuficientes"));
     await this.update({ "system.pv.valor": S.pv.valor - 3, "system.recursos.pod.valor": Math.min((pod.max ?? 99), pod.valor + 1) });
-    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>Transfiere esencia: −3 PV, +1 POD.</p></div>` });
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this }), content: `<div class="ve-tarjeta ve-tema-${this.amb.tema} ve-mini"><p>${tr("vieja-escuela.UI.TransfiereEsencia3Pv1Pod")}</p></div>` });
   }
 
   /* ---------------- Cordura ---------------- */

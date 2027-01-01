@@ -4,6 +4,7 @@
  */
 import { ESTADOS } from "./ambientaciones.mjs";
 import { CORDURA, REINICIOS, USOS, METODOS } from "./validar.mjs";
+import { t as tr, registraDatos } from "../i18n.mjs";
 
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const firmar = (n) => (Number(n) > 0 ? `+${n}` : String(n));
@@ -15,7 +16,7 @@ export function formulaLegible(f) {
   let s = String(f);
   s = s.replace(/@mods\.(\w+)/g, (_, a) => `mod. ${ABREV[a] ?? a.toUpperCase()}`)
     .replace(/@atributos\.(\w+)(\.valor)?/g, (_, a) => ABREV[a] ?? a.toUpperCase())
-    .replace(/@prog\.(\w+)/g, (_, k) => `${k.toUpperCase()} de la tabla`)
+    .replace(/@prog\.(\w+)/g, (_, k) => tr("vieja-escuela.UI.PDeLaTabla", { p: k.toUpperCase() }))
     .replace(/@nivel/g, "nivel").replace(/@n\b/g, "nivel")
     .replace(/floor\(([^()]+)\)/g, "$1 (hacia abajo)").replace(/ceil\(([^()]+)\)/g, "$1 (hacia arriba)")
     .replace(/max\(([^,()]+),([^()]+)\)/g, "el mayor entre $1 y $2")
@@ -50,58 +51,58 @@ export function paginasReglas(a) {
   const p = [];
   const dif = a.dificultad ?? { base: 11, escala: [] };
   // 1. Cómo se juega
-  p.push({ name: "Cómo se juega", html: `
+  p.push({ name: tr("vieja-escuela.UI.ComoSeJuega"), html: `
 <p><strong>${esc(a.nombre)}</strong>${a.genero ? ` — ${esc(a.genero)}` : ""}. ${esc(a.descripcion ?? "")}</p>
-<h2>La tirada</h2>
-<p>Cuando el resultado de una acción es incierto y fallar tiene consecuencias, el ${esc(t.dj)} pide una prueba: se tira <strong>1d20</strong>, se suma el modificador del atributo que corresponda (y la habilidad, si la hay) y hay que <strong>igualar o superar la dificultad</strong>. Si nadie dice otra cosa, la dificultad es <strong>${esc(dif.base)}</strong>.</p>
-${dif.escala?.length ? tabla(["Situación", "Dificultad"], dif.escala.map(([n, v]) => [esc(n), esc(v)])) : ""}
-<p><strong>Ventaja y desventaja:</strong> se tiran dos d20 y se queda el mejor o el peor.${R.ventajaExtrema ? " Pueden acumularse: con ventaja extrema se tiran tres." : ""} Un <strong>${esc(R.critico ?? 20)}</strong> natural${(R.critico ?? 20) < 20 ? " o más" : ""} es un crítico; un 1 natural, una pifia.</p>` });
+<h2>${tr("vieja-escuela.UI.LaTirada")}</h2>
+<p>${tr("vieja-escuela.UI.CuandoElResultadoDeUnaAccion", { dj: esc(t.dj) })} <strong>1d20</strong>${tr("vieja-escuela.UI.SeSumaElModificadorDelAtributo")} <strong>${tr("vieja-escuela.UI.IgualarOSuperarLaDificultad")}</strong>${tr("vieja-escuela.UI.SiNadieDiceOtraCosaLa")} <strong>${esc(dif.base)}</strong>.</p>
+${dif.escala?.length ? tabla([tr("vieja-escuela.UI.Situacion"), tr("vieja-escuela.UI.Dificultad")], dif.escala.map(([n, v]) => [esc(n), esc(v)])) : ""}
+<p><strong>${tr("vieja-escuela.UI.VentajaYDesventaja")}</strong> ${tr("vieja-escuela.UI.SeTiranDosD20YSe", { p: R.ventajaExtrema ? tr("vieja-escuela.UI.PuedenAcumularseConVentajaExtremaSe") : "" })} <strong>${esc(R.critico ?? 20)}</strong> ${tr("vieja-escuela.UI.NaturalPEsUnCriticoUn", { p: (R.critico ?? 20) < 20 ? tr("vieja-escuela.UI.OMas") : "" })}</p>` });
   // 2. Personajes
   const tablaMods = a.atributos?.tabla ?? [];
-  const ejes = (a.ejes ?? []).map(e => `<strong>${esc(e.label)}</strong>${e.principal ? " (principal: marca el dado de golpe y la tabla de progresión)" : ""}`);
+  const ejes = (a.ejes ?? []).map(e => `<strong>${esc(e.label)}</strong>${e.principal ? tr("vieja-escuela.UI.PrincipalMarcaElDadoDeGolpe") : ""}`);
   const campos = (a.progresion?.campos ?? []).map(c => `${esc(c.label)}${c.abbr ? ` (${esc(c.abbr)})` : ""}`);
-  p.push({ name: `Crear un ${t.pj}`, html: `
-<h2>Atributos</h2>
-<p>Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con <strong>${esc(METODOS[a.atributos?.metodo] ?? a.atributos?.metodo ?? "3d6")}</strong>. Cada valor da un modificador:</p>
-${tablaMods.length ? tabla(["Valor", "Modificador"], tablaMods.map(([mi, ma, m]) => [mi === ma ? esc(mi) : `${esc(mi)}–${esc(ma)}`, esc(firmar(m))])) : ""}
-${ejes.length ? `<h2>Quién es</h2><p>Cada ${esc(t.pj)} se define por: ${ejes.join(", ")}.</p>` : ""}
-${campos.length ? `<p>Su tabla de progresión marca, nivel a nivel: ${campos.join(", ")}.</p>` : ""}
-<h2>Puntos de vida</h2>
-<p>Al empezar, un ${esc(t.pj)} tiene ${esc(PV_INICIAL[R.pvInicial] ?? formulaLegible(R.pvInicial))}. Al subir de ${esc(t.nivel)}, ${esc(PV_SUBIDA[R.pvSubida ?? ""] ?? formulaLegible(R.pvSubida))}.</p>
-<p>El ${esc(t.nivel)} máximo es <strong>${esc(R.nivelMax ?? 10)}</strong>${R.px ? `; para subir hacen falta ${esc(formulaLegible(R.px))} PX por ${esc(t.nivel)}` : ""}.</p>` });
+  p.push({ name: tr("vieja-escuela.UI.CrearUnPj", { pj: t.pj }), html: `
+<h2>${tr("vieja-escuela.UI.Atributos")}</h2>
+<p>${tr("vieja-escuela.UI.FuerzaDestrezaConstitucionInteligenciaSa")} <strong>${esc(METODOS[a.atributos?.metodo] ?? a.atributos?.metodo ?? "3d6")}</strong>${tr("vieja-escuela.UI.CadaValorDaUnModificador")}</p>
+${tablaMods.length ? tabla([tr("vieja-escuela.UI.Valor"), tr("vieja-escuela.UI.Modificador")], tablaMods.map(([mi, ma, m]) => [mi === ma ? esc(mi) : `${esc(mi)}–${esc(ma)}`, esc(firmar(m))])) : ""}
+${ejes.length ? `<h2>${tr("vieja-escuela.UI.QuienEs")}</h2><p>${tr("vieja-escuela.UI.CadaPjSeDefinePorP", { pj: esc(t.pj), p: ejes.join(", ") })}</p>` : ""}
+${campos.length ? `<p>${tr("vieja-escuela.UI.SuTablaDeProgresionMarcaNivel", { p: campos.join(", ") })}</p>` : ""}
+<h2>${tr("vieja-escuela.UI.PuntosDeVida")}</h2>
+<p>${tr("vieja-escuela.UI.AlEmpezarUnPjTieneP", { pj: esc(t.pj), p: esc(PV_INICIAL[R.pvInicial] ?? formulaLegible(R.pvInicial)), nivel: esc(t.nivel), p2: esc(PV_SUBIDA[R.pvSubida ?? ""] ?? formulaLegible(R.pvSubida)) })}</p>
+<p>${tr("vieja-escuela.UI.ElNivelMaximoEs", { nivel: esc(t.nivel) })} <strong>${esc(R.nivelMax ?? 10)}</strong>${R.px ? tr("vieja-escuela.UI.ParaSubirHacenFaltaPPx", { p: esc(formulaLegible(R.px)), nivel: esc(t.nivel) }) : ""}.</p>` });
   // 3. Habilidades
   if (a.habilidades?.lista?.length) {
     const h = a.habilidades;
-    p.push({ name: "Habilidades", html: `
-<p>Las habilidades suman a la tirada cuando la acción encaja en su ámbito. Al crear el ${esc(t.pj)} se reparten <strong>${esc(formulaLegible(h.puntos))}</strong> puntos (máximo ${esc(h.maxCreacion ?? 1)} por habilidad)${h.porNivel ? `; se ganan ${esc(h.porNivel)} por ${esc(t.nivel)}` : ""} y ninguna puede pasar de ${esc(h.max ?? 10)}.</p>
-${tabla(["Habilidad", "Cubre"], h.lista.map(x => [`<strong>${esc(x.label)}</strong>`, esc(x.hint ?? "")]))}` });
+    p.push({ name: tr("vieja-escuela.UI.Habilidades"), html: `
+<p>${tr("vieja-escuela.UI.LasHabilidadesSumanALaTirada", { pj: esc(t.pj) })} <strong>${esc(formulaLegible(h.puntos))}</strong> ${tr("vieja-escuela.UI.PuntosMaximoPPorHabilidadP2", { p: esc(h.maxCreacion ?? 1), p2: h.porNivel ? tr("vieja-escuela.UI.SeGananPornivelPorNivel", { porNivel: esc(h.porNivel), nivel: esc(t.nivel) }) : "", p3: esc(h.max ?? 10) })}</p>
+${tabla([tr("vieja-escuela.UI.Habilidad"), tr("vieja-escuela.UI.Cubre")], h.lista.map(x => [`<strong>${esc(x.label)}</strong>`, esc(x.hint ?? "")]))}` });
   }
   // 4. Combate
-  const def = R.defensa?.modo === "valor" ? "la DES del objetivo" : `una Defensa de ${esc(R.defensa?.base ?? 10)} + mod. DES + protección`;
-  p.push({ name: "Combate", html: `
-<p>El combate se cuenta en ${esc(t.asaltos ?? "asaltos")} de unos segundos. <strong>Iniciativa:</strong> ${esc(INICIATIVA[R.iniciativa] ?? formulaLegible(R.iniciativa))}. En su ${esc(t.turno ?? "turno")}, cada cual puede moverse hasta <strong>${esc(R.mov ?? 10)}</strong> metros y hacer una acción.</p>
-<p><strong>Atacar:</strong> 1d20${R.atq !== false ? " + ATQ de la tabla de progresión" : ""} + mod. de FUE (cuerpo a cuerpo) o DES (a distancia) contra ${R.objetivoAtaque === "des" ? "la Destreza del objetivo" : def}. Si impacta, se tira el daño del arma; un crítico hace el daño máximo.</p>
-${R.ins !== false ? "<p><strong>Instintos (INS):</strong> la tabla de progresión también da un bono para reaccionar ante peligros, emboscadas y efectos que se esquivan o se resisten.</p>" : ""}
-<h2>Heridas</h2>
-<p>A 0 PV se cae.${R.muerteAsaltos ? ` Quien cae agoniza: si no lo atienden en ${esc(R.muerteAsaltos)} ${esc(t.asaltos ?? "asaltos")}, muere.` : ""}${R.vendas ? ` Unas vendas curan ${esc(formulaLegible(R.vendas))} PV.` : ""}${R.descansoPV ? ` Un buen descanso devuelve ${R.descansoPV === "@nivel" ? "1 PV por nivel" : `${esc(formulaLegible(R.descansoPV))} PV`}.` : ""}${R.carga ? ` Se pueden llevar ${esc(formulaLegible(R.carga))} bultos sin ir sobrecargado.` : ""}</p>` });
+  const def = R.defensa?.modo === "valor" ? tr("vieja-escuela.UI.LaDesDelObjetivo") : tr("vieja-escuela.UI.UnaDefensaDePModDes", { p: esc(R.defensa?.base ?? 10) });
+  p.push({ name: tr("vieja-escuela.UI.Combate"), html: `
+<p>${tr("vieja-escuela.UI.ElCombateSeCuentaEnP", { p: esc(t.asaltos ?? "asaltos") })} <strong>${tr("vieja-escuela.UI.Iniciativa2")}</strong> ${tr("vieja-escuela.UI.PEnSuP2CadaCual", { p: esc(INICIATIVA[R.iniciativa] ?? formulaLegible(R.iniciativa)), p2: esc(t.turno ?? "turno") })} <strong>${esc(R.mov ?? 10)}</strong> ${tr("vieja-escuela.UI.MetrosYHacerUnaAccion")}</p>
+<p><strong>${tr("vieja-escuela.UI.Atacar2")}</strong> ${tr("vieja-escuela.UI.N1d20PModDeFueCuerpo", { p: R.atq !== false ? tr("vieja-escuela.UI.AtqDeLaTablaDeProgresion") : "", def: R.objetivoAtaque === "des" ? tr("vieja-escuela.UI.LaDestrezaDelObjetivo") : def })}</p>
+${R.ins !== false ? `<p><strong>${tr("vieja-escuela.UI.InstintosIns2")}</strong> ${tr("vieja-escuela.UI.LaTablaDeProgresionTambienDa")}</p>` : ""}
+<h2>${tr("vieja-escuela.UI.Heridas")}</h2>
+<p>${tr("vieja-escuela.UI.A0PvSeCaeP", { p: R.muerteAsaltos ? tr("vieja-escuela.UI.QuienCaeAgonizaSiNoLo", { muerteAsaltos: esc(R.muerteAsaltos), p: esc(t.asaltos ?? "asaltos") }) : "", p2: R.vendas ? tr("vieja-escuela.UI.UnasVendasCuranPPv", { p: esc(formulaLegible(R.vendas)) }) : "", p3: R.descansoPV ? tr("vieja-escuela.UI.UnBuenDescansoDevuelveP", { p: R.descansoPV === "@nivel" ? tr("vieja-escuela.UI.N1PvPorNivel") : `${esc(formulaLegible(R.descansoPV))} PV` }) : "", p4: R.carga ? tr("vieja-escuela.UI.SePuedenLlevarPBultosSin", { p: esc(formulaLegible(R.carga)) }) : "" })}</p>` });
   // 5. Recursos
-  if (a.recursos?.length) p.push({ name: "Recursos", html: tabla(["Recurso", "Máximo", "Se recupera", "Uso"], a.recursos.map(r => [
+  if (a.recursos?.length) p.push({ name: tr("vieja-escuela.UI.Recursos"), html: tabla([tr("vieja-escuela.UI.Recurso"), tr("vieja-escuela.UI.Maximo"), tr("vieja-escuela.UI.SeRecupera"), tr("vieja-escuela.UI.Uso")], a.recursos.map(r => [
     `<strong>${esc(r.label)}</strong>${r.abbr ? ` (${esc(r.abbr)})` : ""}`, esc(formulaLegible(r.max)), esc(REINICIOS[r.reinicio] ?? r.reinicio ?? "—"), esc(USOS[r.uso] ?? r.uso ?? "—")])) });
   // 6. Mente y estados
   const estados = (a.estados ?? []).map(k => ESTADOS[k]?.label ?? k);
-  p.push({ name: "Mente y estados", html: `
-<p><strong>Salud mental:</strong> ${esc(CORDURA[a.cordura?.modo] ?? "según el juego")}${a.cordura?.modo && a.cordura.modo !== "ninguno" ? `; cada golpe resta ${esc(a.cordura?.perdida ?? "1d6")}` : ""}.</p>
-${estados.length ? `<p><strong>Estados</strong> que aparecen en las fichas: ${estados.map(esc).join(", ")}.</p>` : ""}` });
+  p.push({ name: tr("vieja-escuela.UI.MenteYEstados"), html: `
+<p><strong>${tr("vieja-escuela.UI.SaludMental2")}</strong> ${esc(CORDURA[a.cordura?.modo] ?? tr("vieja-escuela.UI.SegunElJuego"))}${a.cordura?.modo && a.cordura.modo !== "ninguno" ? `; cada golpe resta ${esc(a.cordura?.perdida ?? "1d6")}` : ""}.</p>
+${estados.length ? `<p><strong>${tr("vieja-escuela.UI.Estados")}</strong> ${tr("vieja-escuela.UI.QueAparecenEnLasFichasP", { p: estados.map(esc).join(", ") })}</p>` : ""}` });
   // 7. Reglas de mesa: las que el sistema no automatiza (letalidad, sorpresa, dos armas…) se recogen para que nadie las olvide
   const mesa = Object.entries(REGLAS_MESA).filter(([k]) => R[k] !== undefined && R[k] !== null && R[k] !== false)
-    .map(([k, l]) => [esc(l), esc(R[k] === true ? "sí" : typeof R[k] === "string" && /@|^\d*d\d+/.test(R[k]) ? formulaLegible(R[k]) : R[k])]);
-  if (mesa.length) p.push({ name: "Reglas de mesa", html: `<p>Estas reglas no las automatiza el sistema: las aplica la mesa.</p>${tabla(["Regla", "En este juego"], mesa)}` });
+    .map(([k, l]) => [esc(l), esc(R[k] === true ? tr("vieja-escuela.UI.Si2") : typeof R[k] === "string" && /@|^\d*d\d+/.test(R[k]) ? formulaLegible(R[k]) : R[k])]);
+  if (mesa.length) p.push({ name: tr("vieja-escuela.UI.ReglasDeMesa"), html: `<p>${tr("vieja-escuela.UI.EstasReglasNoLasAutomatizaEl")}</p>${tabla([tr("vieja-escuela.UI.Regla"), tr("vieja-escuela.UI.EnEsteJuego")], mesa)}` });
   // 8. Dinero y términos
   const dn = a.dinero ?? {};
-  const glosario = Object.entries({ dj: "Quien dirige", pj: "Personaje", grupo: "El grupo", moneda: "Moneda", nivel: "Nivel" }).filter(([k]) => a.terminos?.[k]).map(([k, l]) => [esc(l), `<strong>${esc(a.terminos[k])}</strong>`]);
-  p.push({ name: "Equipo y palabras del juego", html: `
-<p><strong>Dinero:</strong> ${esc(DINERO[dn.modo] ?? "según el juego")}${dn.moneda ? ` (${esc(dn.moneda)})` : ""}${dn.formula ? `; al empezar, ${esc(formulaLegible(dn.formula))}` : ""}.</p>
-${glosario.length ? `<h2>Palabras del juego</h2>${tabla(["En el sistema", "Aquí se dice"], glosario)}` : ""}` });
+  const glosario = Object.entries({ dj: tr("vieja-escuela.UI.QuienDirige"), pj: tr("vieja-escuela.UI.Personaje"), grupo: tr("vieja-escuela.UI.ElGrupo"), moneda: tr("vieja-escuela.UI.Moneda"), nivel: tr("vieja-escuela.UI.Nivel") }).filter(([k]) => a.terminos?.[k]).map(([k, l]) => [esc(l), `<strong>${esc(a.terminos[k])}</strong>`]);
+  p.push({ name: tr("vieja-escuela.UI.EquipoYPalabrasDelJuego"), html: `
+<p><strong>${tr("vieja-escuela.UI.Dinero2")}</strong> ${esc(DINERO[dn.modo] ?? tr("vieja-escuela.UI.SegunElJuego"))}${dn.moneda ? ` (${esc(dn.moneda)})` : ""}${dn.formula ? tr("vieja-escuela.UI.AlEmpezarP", { p: esc(formulaLegible(dn.formula)) }) : ""}.</p>
+${glosario.length ? `<h2>${tr("vieja-escuela.UI.PalabrasDelJuego")}</h2>${tabla([tr("vieja-escuela.UI.EnElSistema"), tr("vieja-escuela.UI.AquiSeDice")], glosario)}` : ""}` });
   return p.map(x => ({ ...x, html: x.html.trim() }));
 }
 
@@ -116,8 +117,10 @@ export function paginasDiario(a) {
 export function documentoDiario(a, { id } = {}) {
   return {
     ...(id ? { _id: id } : {}),
-    name: `${a.corto || a.nombre} · ${a.diario?.titulo || "Guía del juego"}`,
+    name: `${a.corto || a.nombre} · ${a.diario?.titulo || tr("vieja-escuela.UI.GuiaDelJuego")}`,
     pages: paginasDiario(a).map((pg, i) => ({ name: pg.name, type: "text", sort: (i + 1) * 100000, text: { format: 1, content: pg.html } })),
     flags: { "vieja-escuela": { ambientacion: a.id, diario: true } }
   };
 }
+
+registraDatos({ PV_INICIAL, PV_SUBIDA, INICIATIVA, DINERO, REGLAS_MESA });

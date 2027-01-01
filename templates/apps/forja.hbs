@@ -1,33 +1,33 @@
 {{#*inline "ve-forja-item"}}
 <li class="{{#if sel}}sel{{/if}} ve-tema-{{tema}} ve-amb-{{id}}" data-action="elegir" data-id="{{id}}" data-busqueda="{{ve-minus (ve-concat nombre ' ' genero ' ' id)}}" {{#if oculto}}hidden{{/if}} tabindex="0">
   <span class="ve-forja-muestra" style="--ve-svg:url('{{emblema}}')"></span>
-  <div><strong>{{nombre}}</strong><span class="hint">{{#if base}}basada en {{base}}{{else}}{{genero}}{{/if}}</span></div>
-  {{#if sucia}}<i class="fa-solid fa-circle ve-forja-punto" data-tooltip="Cambios sin guardar"></i>{{/if}}
-  {{#if activa}}<i class="fa-solid fa-star" data-tooltip="Juego de este mundo"></i>{{/if}}
+  <div><strong>{{nombre}}</strong><span class="hint">{{#if base}}{{localize "vieja-escuela.UI.BasadaEnBase" base=base}}{{else}}{{genero}}{{/if}}</span></div>
+  {{#if sucia}}<i class="fa-solid fa-circle ve-forja-punto" data-tooltip="{{localize "vieja-escuela.UI.CambiosSinGuardar"}}"></i>{{/if}}
+  {{#if activa}}<i class="fa-solid fa-star" data-tooltip="{{localize "vieja-escuela.UI.JuegoDeEsteMundo"}}"></i>{{/if}}
 </li>
 {{/inline}}
 {{#*inline "ve-forja-restablecer"}}
 {{#if @root.editable}}<span class="ve-forja-herramientas">
-  <select name="copiarDe" aria-label="Copiar esta sección de otro juego"><option value="">Copiar de…</option>{{#each @root.otrosJuegos}}<option value="{{id}}">{{nombre}}</option>{{/each}}</select>
-  <a data-action="copiarSeccion" data-tooltip="Sustituir esta sección por la del juego elegido"><i class="fa-solid fa-file-import"></i></a>
-  {{#if @root.sel.base}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="Volver a los valores de {{@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
+  <select name="copiarDe" aria-label="{{localize "vieja-escuela.UI.CopiarEstaSeccionDeOtroJuego"}}"><option value="">{{localize "vieja-escuela.UI.CopiarDe"}}</option>{{#each @root.otrosJuegos}}<option value="{{id}}">{{nombre}}</option>{{/each}}</select>
+  <a data-action="copiarSeccion" data-tooltip="{{localize "vieja-escuela.UI.SustituirEstaSeccionPorLaDel"}}"><i class="fa-solid fa-file-import"></i></a>
+  {{#if @root.sel.base}}<a class="ve-forja-restablecer" data-action="restablecer" data-ruta="{{ruta}}" data-tooltip="{{localize "vieja-escuela.UI.VolverALosValoresDeBasenombre" baseNombre=@root.baseNombre}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
 </span>{{/if}}
 {{/inline}}
 <div class="ve-forja-raiz {{#if listaPlegada}}lista-plegada{{/if}}">
   {{!-- Lista de ambientaciones --}}
   <aside class="ve-forja-lista">
-    <button type="button" class="ve-forja-plegar" data-action="plegarLista" data-tooltip="Plegar o desplegar la lista" aria-label="Plegar o desplegar la lista"><i class="fa-solid fa-angles-left"></i></button>
-    <label class="ve-forja-busqueda"><i class="fa-solid fa-magnifying-glass"></i><input class="ve-forja-buscar" type="search" name="filtro" value="{{filtro}}" placeholder="Buscar…" aria-label="Buscar ambientación"></label>
+    <button type="button" class="ve-forja-plegar" data-action="plegarLista" data-tooltip="{{localize "vieja-escuela.UI.PlegarODesplegarLaLista"}}" aria-label="{{localize "vieja-escuela.UI.PlegarODesplegarLaLista"}}"><i class="fa-solid fa-angles-left"></i></button>
+    <label class="ve-forja-busqueda"><i class="fa-solid fa-magnifying-glass"></i><input class="ve-forja-buscar" type="search" name="filtro" value="{{filtro}}" placeholder="{{localize "vieja-escuela.UI.Buscar"}}" aria-label="{{localize "vieja-escuela.UI.BuscarAmbientacion"}}"></label>
     <ul>
-      {{#if personalizadas.length}}<li class="ve-forja-grupo">Tus ambientaciones</li>{{#each personalizadas}}{{> ve-forja-item}}{{/each}}{{/if}}
-      {{#if externas.length}}<li class="ve-forja-grupo">De módulos</li>{{#each externas}}{{> ve-forja-item}}{{/each}}{{/if}}
-      <li class="ve-forja-grupo">Juegos incluidos</li>
+      {{#if personalizadas.length}}<li class="ve-forja-grupo">{{localize "vieja-escuela.UI.TusAmbientaciones"}}</li>{{#each personalizadas}}{{> ve-forja-item}}{{/each}}{{/if}}
+      {{#if externas.length}}<li class="ve-forja-grupo">{{localize "vieja-escuela.UI.DeModulos"}}</li>{{#each externas}}{{> ve-forja-item}}{{/each}}{{/if}}
+      <li class="ve-forja-grupo">{{localize "vieja-escuela.UI.JuegosIncluidos"}}</li>
       {{#each integradas}}{{> ve-forja-item}}{{/each}}
     </ul>
     <div class="ve-forja-lista-botones">
-      <button type="button" data-action="nueva"><i class="fa-solid fa-plus"></i> Nueva</button>
-      <button type="button" data-action="importar" data-tooltip="Definición (.json) o paquete con compendios"><i class="fa-solid fa-file-import"></i> Importar</button>
-      <button type="button" class="ve-forja-icono" data-action="pegarPortapapeles" data-tooltip="Importar desde el portapapeles"><i class="fa-solid fa-paste"></i></button>
+      <button type="button" data-action="nueva"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.Nueva"}}</button>
+      <button type="button" data-action="importar" data-tooltip="{{localize "vieja-escuela.UI.DefinicionJsonOPaqueteConCompendios"}}"><i class="fa-solid fa-file-import"></i> {{localize "vieja-escuela.UI.Importar"}}</button>
+      <button type="button" class="ve-forja-icono" data-action="pegarPortapapeles" data-tooltip="{{localize "vieja-escuela.UI.ImportarDesdeElPortapapeles"}}"><i class="fa-solid fa-paste"></i></button>
     </div>
   </aside>
 
@@ -37,35 +37,35 @@
       <span class="ve-forja-emblema" style="--ve-svg:url('{{emblema}}')"></span>
       <div class="ve-forja-titulo">
         <h2>{{d.nombre}}</h2>
-        <p class="hint">{{origen}}{{#if baseNombre}} · basada en {{baseNombre}}{{/if}} · <code>{{d.id}}</code>{{#if d.version}} · v{{d.version}}{{/if}}{{#if modificada}} · guardada {{modificada}}{{/if}}</p>
+        <p class="hint">{{origen}}{{#if baseNombre}} {{localize "vieja-escuela.UI.BasadaEnBasenombre" baseNombre=baseNombre}}{{/if}} · <code>{{d.id}}</code>{{#if d.version}} · v{{d.version}}{{/if}}{{#if modificada}} {{localize "vieja-escuela.UI.GuardadaModificada" modificada=modificada}}{{/if}}</p>
       </div>
       <div class="ve-forja-acciones">
-        <button type="button" data-action="clonar" data-tooltip="Crear una variante editable"><i class="fa-solid fa-clone"></i> Clonar</button>
+        <button type="button" data-action="clonar" data-tooltip="{{localize "vieja-escuela.UI.CrearUnaVarianteEditable"}}"><i class="fa-solid fa-clone"></i> {{localize "vieja-escuela.UI.Clonar"}}</button>
         <div class="ve-forja-menu">
-          <button type="button" class="ve-forja-menu-boton" data-tooltip="Exportar"><i class="fa-solid fa-file-export"></i> Exportar <i class="fa-solid fa-caret-down"></i></button>
+          <button type="button" class="ve-forja-menu-boton" data-tooltip="{{localize "vieja-escuela.UI.Exportar"}}"><i class="fa-solid fa-file-export"></i> {{localize "vieja-escuela.UI.Exportar"}} <i class="fa-solid fa-caret-down"></i></button>
           <div class="ve-forja-menu-lista">
-            <a data-action="copiarPortapapeles"><i class="fa-solid fa-copy"></i><span><strong>Copiar al portapapeles</strong><small>La definición en JSON, para pegarla en otro mundo o compartirla.</small></span></a>
-            <a data-action="exportarJson"><i class="fa-solid fa-file-code"></i><span><strong>Definición (.json)</strong><small>Reglas, términos y aspecto. Se importa en la Forja de otro mundo.</small></span></a>
-            <a data-action="exportarPaquete"><i class="fa-solid fa-box-archive"></i><span><strong>Paquete con compendios (.json)</strong><small>La definición y todo el contenido de sus compendios de mundo.</small></span></a>
-            {{#if puedePdf}}<a data-action="exportarPdf"><i class="fa-solid fa-file-pdf"></i><span><strong>Libro en PDF</strong><small>Librito A5 con todo el contenido propio: guía, personajes, talentos, poderes, equipo, bestiario, tablas y reglas. Solo para ambientaciones de la Forja.</small></span></a>{{/if}}
-            <a data-action="exportarModulo"><i class="fa-solid fa-puzzle-piece"></i><span><strong>Módulo de Foundry (.zip)</strong><small>Instalable en cualquier mundo; crea sus compendios al activarlo.</small></span></a>
+            <a data-action="copiarPortapapeles"><i class="fa-solid fa-copy"></i><span><strong>{{localize "vieja-escuela.UI.CopiarAlPortapapeles"}}</strong><small>{{localize "vieja-escuela.UI.LaDefinicionEnJsonParaPegarla"}}</small></span></a>
+            <a data-action="exportarJson"><i class="fa-solid fa-file-code"></i><span><strong>{{localize "vieja-escuela.UI.DefinicionJson"}}</strong><small>{{localize "vieja-escuela.UI.ReglasTerminosYAspectoSeImporta"}}</small></span></a>
+            <a data-action="exportarPaquete"><i class="fa-solid fa-box-archive"></i><span><strong>{{localize "vieja-escuela.UI.PaqueteConCompendiosJson"}}</strong><small>{{localize "vieja-escuela.UI.LaDefinicionYTodoElContenido"}}</small></span></a>
+            {{#if puedePdf}}<a data-action="exportarPdf"><i class="fa-solid fa-file-pdf"></i><span><strong>{{localize "vieja-escuela.UI.LibroEnPdf"}}</strong><small>{{localize "vieja-escuela.UI.LibritoA5ConTodoElContenido"}}</small></span></a>{{/if}}
+            <a data-action="exportarModulo"><i class="fa-solid fa-puzzle-piece"></i><span><strong>{{localize "vieja-escuela.UI.ModuloDeFoundryZip"}}</strong><small>{{localize "vieja-escuela.UI.InstalableEnCualquierMundoCreaSus"}}</small></span></a>
           </div>
         </div>
-        <button type="button" data-action="activar" {{#if esActiva}}disabled{{/if}} data-tooltip="Usar como juego de este mundo"><i class="fa-solid fa-star"></i> Usar</button>
-        {{#if editable}}<button type="button" class="ve-forja-peligro" data-action="eliminar" data-tooltip="Eliminar"><i class="fa-solid fa-trash"></i></button>{{/if}}
+        <button type="button" data-action="activar" {{#if esActiva}}disabled{{/if}} data-tooltip="{{localize "vieja-escuela.UI.UsarComoJuegoDeEsteMundo"}}"><i class="fa-solid fa-star"></i> {{localize "vieja-escuela.UI.Usar"}}</button>
+        {{#if editable}}<button type="button" class="ve-forja-peligro" data-action="eliminar" data-tooltip="{{localize "vieja-escuela.UI.Eliminar"}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
       </div>
     </header>
 
     {{#unless editable}}
-    <p class="ve-forja-aviso"><i class="fa-solid fa-lock"></i> {{#if sel.externa}}Esta ambientación viene de un módulo{{else}}Los juegos incluidos no se editan{{/if}}. Pulsa <strong>Clonar</strong> para crear una variante que puedas modificar.</p>
+    <p class="ve-forja-aviso"><i class="fa-solid fa-lock"></i> {{#if sel.externa}}{{localize "vieja-escuela.UI.EstaAmbientacionVieneDeUnModulo"}}{{else}}{{localize "vieja-escuela.UI.LosJuegosIncluidosNoSeEditan"}}{{/if}}{{localize "vieja-escuela.UI.Pulsa"}} <strong>{{localize "vieja-escuela.UI.Clonar"}}</strong> {{localize "vieja-escuela.UI.ParaCrearUnaVarianteQuePuedas"}}</p>
     {{/unless}}
 
     <div class="ve-forja-cuerpo">
-      <nav class="ve-forja-secciones" aria-label="Secciones">
+      <nav class="ve-forja-secciones" aria-label="{{localize "vieja-escuela.UI.Secciones"}}">
         {{#each secciones}}
         {{#if cabecera}}<span class="ve-forja-secciones-grupo">{{cabecera}}</span>{{/if}}
         <a class="{{#if activa}}activa{{/if}} {{#if cambiada}}cambiada{{/if}}" data-action="seccion" data-seccion="{{id}}"><i class="fa-solid {{icono}}"></i><span>{{label}}</span>
-          {{#if errores}}<b class="ve-forja-insignia" data-tooltip="{{errores}} error(es)">{{errores}}</b>{{else if avisos}}<b class="ve-forja-insignia aviso" data-tooltip="{{avisos}} aviso(s)">{{avisos}}</b>{{else if n}}<b class="ve-forja-insignia neutra">{{n}}</b>{{else if cambiada}}<i class="ve-forja-cambio" data-tooltip="Distinta de {{@root.refNombre}}"></i>{{/if}}</a>
+          {{#if errores}}<b class="ve-forja-insignia" data-tooltip="{{localize "vieja-escuela.UI.ErroresErrorEs" errores=errores}}">{{errores}}</b>{{else if avisos}}<b class="ve-forja-insignia aviso" data-tooltip="{{localize "vieja-escuela.UI.AvisosAvisoS" avisos=avisos}}">{{avisos}}</b>{{else if n}}<b class="ve-forja-insignia neutra">{{n}}</b>{{else if cambiada}}<i class="ve-forja-cambio" data-tooltip="{{localize "vieja-escuela.UI.DistintaDeRefnombre" refNombre=@root.refNombre}}"></i>{{/if}}</a>
         {{/each}}
       </nav>
 
@@ -73,60 +73,60 @@
         <fieldset {{#unless editable}}disabled{{/unless}}>
 
         {{#if s_identidad}}
-          <h3>Identidad {{> ve-forja-restablecer ruta="genero,licencia,descripcion,emblema"}}</h3>
+          <h3>{{localize "vieja-escuela.UI.Identidad"}} {{> ve-forja-restablecer ruta="genero,licencia,descripcion,emblema"}}</h3>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Nombre <input type="text" name="nombre" value="{{d.nombre}}" required></label>
-            <label>Nombre corto <input type="text" name="corto" value="{{d.corto}}" placeholder="{{d.nombre}}"></label>
-            <label>Versión <input type="text" name="version" value="{{d.version}}" placeholder="1.0.0"></label>
-            <label class="col-2">Género <input type="text" name="genero" value="{{d.genero}}" placeholder="Espada y brujería, western, ciencia ficción…"></label>
-            <label class="col-2">Licencia y créditos <input type="text" name="licencia" value="{{d.licencia}}" placeholder="OGL 1.0a · autores del juego original"></label>
-            <label class="col-4">Descripción <span class="hint">se muestra en el selector de juego y en el módulo exportado</span>
+            <label class="col-2">{{localize "vieja-escuela.UI.Nombre"}} <input type="text" name="nombre" value="{{d.nombre}}" required></label>
+            <label>{{localize "vieja-escuela.UI.NombreCorto"}} <input type="text" name="corto" value="{{d.corto}}" placeholder="{{d.nombre}}"></label>
+            <label>{{localize "vieja-escuela.UI.Version"}} <input type="text" name="version" value="{{d.version}}" placeholder="1.0.0"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Genero"}} <input type="text" name="genero" value="{{d.genero}}" placeholder="{{localize "vieja-escuela.UI.EspadaYBrujeriaWesternCienciaFiccion"}}"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.LicenciaYCreditos"}} <input type="text" name="licencia" value="{{d.licencia}}" placeholder="{{localize "vieja-escuela.UI.Ogl10aAutoresDelJuego"}}"></label>
+            <label class="col-4">{{localize "vieja-escuela.UI.Descripcion"}} <span class="hint">{{localize "vieja-escuela.UI.SeMuestraEnElSelectorDe"}}</span>
               <textarea name="descripcion" rows="4">{{d.descripcion}}</textarea></label>
-            <label class="col-3">Emblema <span class="hint">imagen o icono SVG; vacío = el del juego base</span>
-              <span class="ve-forja-con-boton"><input type="text" name="emblema" value="{{d.emblema}}" placeholder="{{emblema}}"><button type="button" data-action="elegirEmblema" data-tooltip="Elegir archivo"><i class="fa-solid fa-folder-open"></i></button></span></label>
+            <label class="col-3">{{localize "vieja-escuela.UI.Emblema"}} <span class="hint">{{localize "vieja-escuela.UI.ImagenOIconoSvgVacioEl"}}</span>
+              <span class="ve-forja-con-boton"><input type="text" name="emblema" value="{{d.emblema}}" placeholder="{{emblema}}"><button type="button" data-action="elegirEmblema" data-tooltip="{{localize "vieja-escuela.UI.ElegirArchivo"}}"><i class="fa-solid fa-folder-open"></i></button></span></label>
           </div>
         {{/if}}
 
         {{#if s_aspecto}}
-          <h3>Aspecto {{> ve-forja-restablecer ruta="tema,colores,fuentes,aspecto"}}</h3>
-          <p class="hint">Parte de uno de los temas, ajusta colores y fuentes y combina su diseño con piezas de otros. La vista previa se actualiza al momento.</p>
+          <h3>{{localize "vieja-escuela.UI.Aspecto"}} {{> ve-forja-restablecer ruta="tema,colores,fuentes,aspecto"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.ParteDeUnoDeLosTemas"}}</p>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Tema base <select name="tema">{{#each temas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Bordes (px) <input type="number" name="aspecto.radio" value="{{d.aspecto.radio}}" min="0" max="16" placeholder="del tema"></label>
-            <label>Mayúsculas <select name="aspecto.mayusculas">
-              <option value="" {{#unless (ve-or (ve-eq d.aspecto.mayusculas true) (ve-eq d.aspecto.mayusculas false))}}selected{{/unless}}>Como el tema</option>
-              <option value="si" {{#if (ve-eq d.aspecto.mayusculas true)}}selected{{/if}}>Sí</option>
-              <option value="no" {{#if (ve-eq d.aspecto.mayusculas false)}}selected{{/if}}>No</option></select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.TemaBase"}} <select name="tema">{{#each temas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.BordesPx"}} <input type="number" name="aspecto.radio" value="{{d.aspecto.radio}}" min="0" max="16" placeholder="{{localize "vieja-escuela.UI.DelTema"}}"></label>
+            <label>{{localize "vieja-escuela.UI.Mayusculas"}} <select name="aspecto.mayusculas">
+              <option value="" {{#unless (ve-or (ve-eq d.aspecto.mayusculas true) (ve-eq d.aspecto.mayusculas false))}}selected{{/unless}}>{{localize "vieja-escuela.UI.ComoElTema"}}</option>
+              <option value="si" {{#if (ve-eq d.aspecto.mayusculas true)}}selected{{/if}}>{{localize "vieja-escuela.UI.Si"}}</option>
+              <option value="no" {{#if (ve-eq d.aspecto.mayusculas false)}}selected{{/if}}>{{localize "vieja-escuela.UI.No"}}</option></select></label>
           </div>
-          <h4>Diseño <span class="hint">combina piezas de cualquier tema; vacío = lo del tema base</span></h4>
+          <h4>{{localize "vieja-escuela.UI.Diseno"}} <span class="hint">{{localize "vieja-escuela.UI.CombinaPiezasDeCualquierTemaVacio"}}</span></h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Cabecera de la hoja <select name="aspecto.cabecera">{{#each cabeceras}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label class="col-2">Fondo <select name="aspecto.textura">{{#each texturas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Marco <select name="aspecto.marco">{{#each marcos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Barra lateral <select name="aspecto.nav">{{#each navs}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Títulos <select name="aspecto.titulos">{{#each alineaciones}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Ornamento <select name="aspecto.ornamento">{{#each ornamentos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label data-tooltip="Ornamento de imprenta del siglo XIX, en dominio público. Sustituye al ornamento de los títulos y adorna las tarjetas de chat.">Grabado <select name="aspecto.grabado">{{#each grabados}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label data-tooltip="Patrón muy tenue tras la cabecera de la hoja (Hero Patterns, CC BY 4.0).">Trama <select name="aspecto.trama">{{#each tramas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label class="col-2">Retratos e iconos <select name="aspecto.filtro">{{#each filtros}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.CabeceraDeLaHoja"}} <select name="aspecto.cabecera">{{#each cabeceras}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Fondo"}} <select name="aspecto.textura">{{#each texturas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.Marco"}} <select name="aspecto.marco">{{#each marcos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.BarraLateral"}} <select name="aspecto.nav">{{#each navs}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.Titulos"}} <select name="aspecto.titulos">{{#each alineaciones}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.Ornamento"}} <select name="aspecto.ornamento">{{#each ornamentos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label data-tooltip="{{localize "vieja-escuela.UI.OrnamentoDeImprentaDelSigloXix"}}">{{localize "vieja-escuela.UI.Grabado"}} <select name="aspecto.grabado">{{#each grabados}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label data-tooltip="{{localize "vieja-escuela.UI.PatronMuyTenueTrasLaCabecera"}}">{{localize "vieja-escuela.UI.Trama"}} <select name="aspecto.trama">{{#each tramas}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.RetratosEIconos"}} <select name="aspecto.filtro">{{#each filtros}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
           </div>
-          <div class="ve-forja-muestra-cabecera vieja-escuela ve-hoja ve-tema-{{d.tema}} ve-forja-aspecto-vivo" inert aria-label="Muestra de la cabecera">
+          <div class="ve-forja-muestra-cabecera vieja-escuela ve-hoja ve-tema-{{d.tema}} ve-forja-aspecto-vivo" inert aria-label="{{localize "vieja-escuela.UI.MuestraDeLaCabecera"}}">
             <div class="ve-cabecera">{{> (lookup @root "parcialMuestra") muestraCabecera}}</div>
           </div>
-          <h4>Iconos de las pestañas <span class="hint">cualquier SVG o imagen; vacío = el del sistema</span></h4>
+          <h4>{{localize "vieja-escuela.UI.IconosDeLasPestanas"}} <span class="hint">{{localize "vieja-escuela.UI.CualquierSvgOImagenVacioEl"}}</span></h4>
           <div class="ve-forja-iconos">
             {{#each iconosPestana}}
             <label class="ve-forja-icono-pestana">
               <span class="ve-svg" style="--ve-svg:url('{{actual}}')"></span><span class="ve-forja-icono-nombre">{{label}}</span>
-              <span class="ve-forja-con-boton"><input type="text" name="aspecto.iconos.{{id}}" value="{{valor}}" placeholder="del sistema"><button type="button" data-action="elegirIconoPestana" data-id="{{id}}" data-tooltip="Elegir archivo" aria-label="Elegir icono para {{label}}"><i class="fa-solid fa-folder-open"></i></button></span>
+              <span class="ve-forja-con-boton"><input type="text" name="aspecto.iconos.{{id}}" value="{{valor}}" placeholder="{{localize "vieja-escuela.UI.DelSistema"}}"><button type="button" data-action="elegirIconoPestana" data-id="{{id}}" data-tooltip="{{localize "vieja-escuela.UI.ElegirArchivo"}}" aria-label="{{localize "vieja-escuela.UI.ElegirIconoParaLabel" label=label}}"><i class="fa-solid fa-folder-open"></i></button></span>
             </label>
             {{/each}}
           </div>
-          <h4>Paletas</h4>
+          <h4>{{localize "vieja-escuela.UI.Paletas"}}</h4>
           <div class="ve-forja-paletas">
             {{#each paletas}}<button type="button" class="ve-forja-paleta" data-action="paleta" data-i="{{i}}" data-tooltip="{{nombre}}">{{#each c}}<i style="background:{{this}}"></i>{{/each}}</button>{{/each}}
           </div>
-          <h4>Colores <span class="hint">marca los que quieras cambiar; el resto, los del tema</span></h4>
+          <h4>{{localize "vieja-escuela.UI.Colores"}} <span class="hint">{{localize "vieja-escuela.UI.MarcaLosQueQuierasCambiarEl"}}</span></h4>
           <div class="ve-forja-colores">
             {{#each colores}}
             <label class="ve-forja-color {{#unless valor}}inactivo{{/unless}}">
@@ -136,228 +136,228 @@
             </label>
             {{/each}}
           </div>
-          <h4>Legibilidad</h4>
+          <h4>{{localize "vieja-escuela.UI.Legibilidad"}}</h4>
           <ul class="ve-forja-contraste" aria-live="polite"></ul>
-          <h4>Fuentes</h4>
+          <h4>{{localize "vieja-escuela.UI.Fuentes"}}</h4>
           <div class="ve-forja-rejilla">
             {{#each fuentes}}
-            <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">Del tema</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select>
-              <span class="ve-forja-muestra-fuente ve-forja-mf-{{k}}">{{#if (ve-eq k "numeros")}}0123456789 +2 −1{{else if (ve-eq k "titulo")}}La espada y la Bruja{{else if (ve-eq k "rotulos")}}DEFENSA · NIVEL · TIRAR{{else}}El veterano tiró los dados.{{/if}}</span></label>
+            <label>{{label}} <select name="fuentes.{{k}}" class="ve-forja-fuente"><option value="">{{localize "vieja-escuela.UI.DelTema2"}}</option>{{#each opciones}}<option value="{{value}}" style="font-family:'{{value}}'" {{#if sel}}selected{{/if}}>{{value}}</option>{{/each}}</select>
+              <span class="ve-forja-muestra-fuente ve-forja-mf-{{k}}">{{#if (ve-eq k "numeros")}}0123456789 +2 −1{{else if (ve-eq k "titulo")}}{{localize "vieja-escuela.UI.LaEspadaYLaBruja"}}{{else if (ve-eq k "rotulos")}}{{localize "vieja-escuela.UI.DefensaNivelTirar"}}{{else}}{{localize "vieja-escuela.UI.ElVeteranoTiroLosDados"}}{{/if}}</span></label>
             {{/each}}
           </div>
         {{/if}}
 
         {{#if s_terminos}}
-          <h3>Terminología {{> ve-forja-restablecer ruta="terminos"}}</h3>
-          <p class="hint">Palabras que el sistema usa en hojas, tarjetas y avisos. Vacío = la palabra por defecto (en gris).</p>
+          <h3>{{localize "vieja-escuela.UI.Terminologia"}} {{> ve-forja-restablecer ruta="terminos"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.PalabrasQueElSistemaUsaEn"}}</p>
           <div class="ve-forja-rejilla">
             {{#each terminos}}<label>{{label}} <input type="text" name="terminos.{{k}}" value="{{valor}}" placeholder="{{ph}}"></label>{{/each}}
           </div>
         {{/if}}
 
         {{#if s_atributos}}
-          <h3>Atributos y pruebas {{> ve-forja-restablecer ruta="atributos,dificultad"}}</h3>
+          <h3>{{localize "vieja-escuela.UI.AtributosYPruebas"}} {{> ve-forja-restablecer ruta="atributos,dificultad"}}</h3>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Generación de atributos <select name="atributos.metodo">{{#each metodos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Dificultad base <input type="number" name="dificultad.base" value="{{d.dificultad.base}}"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.GeneracionDeAtributos"}} <select name="atributos.metodo">{{#each metodos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.DificultadBase"}} <input type="number" name="dificultad.base" value="{{d.dificultad.base}}"></label>
           </div>
-          <h4>Modificadores por valor
-            <span class="ve-forja-plantillas">Plantillas:
+          <h4>{{localize "vieja-escuela.UI.ModificadoresPorValor"}}
+            <span class="ve-forja-plantillas">{{localize "vieja-escuela.UI.Plantillas"}}
               <a data-action="plantillaTabla" data-plantilla="clasica">±3</a> · <a data-action="plantillaTabla" data-plantilla="suave">±2</a> · <a data-action="plantillaTabla" data-plantilla="plana">±1</a></span></h4>
-          <ol class="ve-forja-mapa" aria-label="Modificador de cada valor">
-            {{#each mapa}}<li class="{{#if falta}}falta{{/if}} {{#if doble}}doble{{/if}} {{signo}}" data-tooltip="{{#if falta}}Sin fila: vale +0{{else if doble}}En dos filas{{/if}}"><b>{{v}}</b><span>{{mod}}</span></li>{{/each}}
+          <ol class="ve-forja-mapa" aria-label="{{localize "vieja-escuela.UI.ModificadorDeCadaValor"}}">
+            {{#each mapa}}<li class="{{#if falta}}falta{{/if}} {{#if doble}}doble{{/if}} {{signo}}" data-tooltip="{{#if falta}}{{localize "vieja-escuela.UI.SinFilaVale0"}}{{else if doble}}{{localize "vieja-escuela.UI.EnDosFilas"}}{{/if}}"><b>{{v}}</b><span>{{mod}}</span></li>{{/each}}
           </ol>
           <table class="ve-forja-tabla" data-tabla="atributos.tabla">
-            <thead><tr><th>Desde</th><th>Hasta</th><th>Modificador</th><th></th></tr></thead>
+            <thead><tr><th>{{localize "vieja-escuela.UI.Desde"}}</th><th>{{localize "vieja-escuela.UI.Hasta"}}</th><th>{{localize "vieja-escuela.UI.Modificador"}}</th><th></th></tr></thead>
             <tbody>{{#each tablaMods}}<tr>
               <td><input type="number" name="filas.atributos.tabla.{{i}}.min" value="{{min}}"></td>
               <td><input type="number" name="filas.atributos.tabla.{{i}}.max" value="{{max}}"></td>
               <td><input type="number" name="filas.atributos.tabla.{{i}}.mod" value="{{mod}}"></td>
-              <td class="ve-forja-fila-acciones"><a data-action="quitarFila" data-ruta="atributos.tabla" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="quitarFila" data-ruta="atributos.tabla" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
-          <a class="ve-forja-anadir" data-action="fila" data-ruta="atributos.tabla"><i class="fa-solid fa-plus"></i> Añadir fila</a>
-          <h4>Escala de dificultad</h4>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="atributos.tabla"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirFila"}}</a>
+          <h4>{{localize "vieja-escuela.UI.EscalaDeDificultad"}}</h4>
           <table class="ve-forja-tabla" data-tabla="dificultad.escala">
-            <thead><tr><th>Descripción</th><th>Dificultad</th><th></th></tr></thead>
+            <thead><tr><th>{{localize "vieja-escuela.UI.Descripcion"}}</th><th>{{localize "vieja-escuela.UI.Dificultad"}}</th><th></th></tr></thead>
             <tbody>{{#each escala}}<tr>
               <td><input type="text" name="filas.dificultad.escala.{{i}}.nombre" value="{{nombre}}"></td>
               <td><input type="number" name="filas.dificultad.escala.{{i}}.valor" value="{{valor}}"></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="dificultad.escala" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
-          <a class="ve-forja-anadir" data-action="fila" data-ruta="dificultad.escala"><i class="fa-solid fa-plus"></i> Añadir grado</a>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="dificultad.escala"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirGrado"}}</a>
         {{/if}}
 
         {{#if s_habilidades}}
-          <h3>Habilidades {{> ve-forja-restablecer ruta="habilidades"}}</h3>
-          <label class="ve-interruptor-texto"><span class="ve-interruptor"><input type="checkbox" data-action="alternarHabilidades" {{#if usaHabilidades}}checked{{/if}}><i></i></span> Este juego usa habilidades</label>
+          <h3>{{localize "vieja-escuela.UI.Habilidades"}} {{> ve-forja-restablecer ruta="habilidades"}}</h3>
+          <label class="ve-interruptor-texto"><span class="ve-interruptor"><input type="checkbox" data-action="alternarHabilidades" {{#if usaHabilidades}}checked{{/if}}><i></i></span> {{localize "vieja-escuela.UI.EsteJuegoUsaHabilidades"}}</label>
           {{#if usaHabilidades}}
           <div class="ve-forja-rejilla">
-            <label>Puntos al crear <input type="text" name="habilidades.puntos" value="{{d.habilidades.puntos}}" placeholder="4 · 2+@mods.int"></label>
-            <label>Máximo al crear <input type="number" name="habilidades.maxCreacion" value="{{d.habilidades.maxCreacion}}"></label>
-            <label>Máximo <input type="number" name="habilidades.max" value="{{d.habilidades.max}}"></label>
-            <label>Puntos por nivel <input type="number" name="habilidades.porNivel" value="{{d.habilidades.porNivel}}"></label>
+            <label>{{localize "vieja-escuela.UI.PuntosAlCrear"}} <input type="text" name="habilidades.puntos" value="{{d.habilidades.puntos}}" placeholder="{{localize "vieja-escuela.UI.N42ModsInt"}}"></label>
+            <label>{{localize "vieja-escuela.UI.MaximoAlCrear"}} <input type="number" name="habilidades.maxCreacion" value="{{d.habilidades.maxCreacion}}"></label>
+            <label>{{localize "vieja-escuela.UI.Maximo"}} <input type="number" name="habilidades.max" value="{{d.habilidades.max}}"></label>
+            <label>{{localize "vieja-escuela.UI.PuntosPorNivel"}} <input type="number" name="habilidades.porNivel" value="{{d.habilidades.porNivel}}"></label>
           </div>
           <table class="ve-forja-tabla" data-tabla="habilidades.lista">
-            <thead><tr><th>Nombre</th><th>Clave</th><th>Para qué sirve</th><th></th></tr></thead>
+            <thead><tr><th>{{localize "vieja-escuela.UI.Nombre"}}</th><th>{{localize "vieja-escuela.UI.Clave"}}</th><th>{{localize "vieja-escuela.UI.ParaQueSirve"}}</th><th></th></tr></thead>
             <tbody>{{#each habilidades}}<tr>
               <td><input type="text" name="filas.habilidades.lista.{{i}}.label" value="{{label}}"></td>
-              <td class="estrecha"><input type="text" name="filas.habilidades.lista.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td class="estrecha"><input type="text" name="filas.habilidades.lista.{{i}}.key" value="{{key}}" placeholder="{{localize "vieja-escuela.UI.Auto"}}"></td>
               <td><input type="text" name="filas.habilidades.lista.{{i}}.hint" value="{{hint}}"></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="habilidades.lista" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
-          <a class="ve-forja-anadir" data-action="fila" data-ruta="habilidades.lista"><i class="fa-solid fa-plus"></i> Añadir habilidad</a>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="habilidades.lista"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirHabilidad"}}</a>
           {{/if}}
         {{/if}}
 
         {{#if s_ejes}}
-          <h3>Ejes del personaje {{> ve-forja-restablecer ruta="ejes,progresion"}}</h3>
-          <p class="hint">Lo que define a un personaje: clase, raza, origen, máscara… El principal marca su tabla de avance.</p>
+          <h3>{{localize "vieja-escuela.UI.EjesDelPersonaje"}} {{> ve-forja-restablecer ruta="ejes,progresion"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.LoQueDefineAUnPersonaje"}}</p>
           <table class="ve-forja-tabla" data-tabla="ejes">
-            <thead><tr><th>Nombre</th><th>Clave</th><th>Principal</th><th></th></tr></thead>
+            <thead><tr><th>{{localize "vieja-escuela.UI.Nombre"}}</th><th>{{localize "vieja-escuela.UI.Clave"}}</th><th>{{localize "vieja-escuela.UI.Principal"}}</th><th></th></tr></thead>
             <tbody>{{#each ejes}}<tr>
               <td><input type="text" name="filas.ejes.{{i}}.label" value="{{label}}"></td>
-              <td class="estrecha"><input type="text" name="filas.ejes.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td class="estrecha"><input type="text" name="filas.ejes.{{i}}.key" value="{{key}}" placeholder="{{localize "vieja-escuela.UI.Auto"}}"></td>
               <td class="centro"><input type="radio" name="ejePrincipal" value="{{i}}" {{#if principal}}checked{{/if}}></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="ejes" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
-          <a class="ve-forja-anadir" data-action="fila" data-ruta="ejes"><i class="fa-solid fa-plus"></i> Añadir eje</a>
-          <h4>Columnas de la tabla de avance</h4>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="ejes"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirEje"}}</a>
+          <h4>{{localize "vieja-escuela.UI.ColumnasDeLaTablaDeAvance"}}</h4>
           <table class="ve-forja-tabla" data-tabla="progresion.campos">
-            <thead><tr><th>Nombre</th><th>Clave</th><th>Abrev.</th><th>Tipo</th><th></th></tr></thead>
+            <thead><tr><th>{{localize "vieja-escuela.UI.Nombre"}}</th><th>{{localize "vieja-escuela.UI.Clave"}}</th><th>{{localize "vieja-escuela.UI.Abrev"}}</th><th>{{localize "vieja-escuela.UI.Tipo"}}</th><th></th></tr></thead>
             <tbody>{{#each campos}}<tr>
               <td><input type="text" name="filas.progresion.campos.{{i}}.label" value="{{label}}"></td>
-              <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.key" value="{{key}}" placeholder="auto"></td>
+              <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.key" value="{{key}}" placeholder="{{localize "vieja-escuela.UI.Auto"}}"></td>
               <td class="estrecha"><input type="text" name="filas.progresion.campos.{{i}}.abbr" value="{{abbr}}"></td>
-              <td><select name="filas.progresion.campos.{{i}}.tipo"><option value="">Número</option><option value="dado" {{#if (ve-eq tipo "dado")}}selected{{/if}}>Dado</option></select></td>
-              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></td>
+              <td><select name="filas.progresion.campos.{{i}}.tipo"><option value="">{{localize "vieja-escuela.UI.Numero"}}</option><option value="dado" {{#if (ve-eq tipo "dado")}}selected{{/if}}>{{localize "vieja-escuela.UI.Dado"}}</option></select></td>
+              <td class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="progresion.campos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></td>
             </tr>{{/each}}</tbody>
           </table>
-          <a class="ve-forja-anadir" data-action="fila" data-ruta="progresion.campos"><i class="fa-solid fa-plus"></i> Añadir columna</a>
+          <a class="ve-forja-anadir" data-action="fila" data-ruta="progresion.campos"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirColumna"}}</a>
         {{/if}}
 
         {{#if s_reglas}}
-          <h3>Reglas {{> ve-forja-restablecer ruta="reglas,dinero,pnj"}}</h3>
+          <h3>{{localize "vieja-escuela.UI.Reglas"}} {{> ve-forja-restablecer ruta="reglas,dinero,pnj"}}</h3>
           {{#if editable}}
           <div class="ve-forja-perfil">
-            <label>Perfil de género <select name="perfilGenero" data-calc="perfil"><option value="">— elige un punto de partida —</option>{{#each perfiles}}<option value="{{value}}" data-efecto="{{efecto}}">{{label}}</option>{{/each}}</select></label>
-            <button type="button" data-action="aplicarPerfil"><i class="fa-solid fa-wand-magic-sparkles"></i> Aplicar</button>
+            <label>{{localize "vieja-escuela.UI.PerfilDeGenero"}} <select name="perfilGenero" data-calc="perfil"><option value="">{{localize "vieja-escuela.UI.EligeUnPuntoDePartida"}}</option>{{#each perfiles}}<option value="{{value}}" data-efecto="{{efecto}}">{{label}}</option>{{/each}}</select></label>
+            <button type="button" data-action="aplicarPerfil"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "vieja-escuela.UI.Aplicar"}}</button>
             <p class="ve-forja-perfil-efecto" aria-live="polite"></p>
-            <p class="hint">Ajusta de golpe las reglas que más cambian la sensación de un género, igual que hacen los juegos incluidos. Solo toca palancas que el sistema aplica; se deshace con Ctrl+Z.</p>
+            <p class="hint">{{localize "vieja-escuela.UI.AjustaDeGolpeLasReglasQue"}}</p>
           </div>
           {{/if}}
-          <h4>Combate</h4>
+          <h4>{{localize "vieja-escuela.UI.Combate"}}</h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Defensa <select name="reglas.defensaModo"><option value="mod" {{#if (ve-eq defensaModo "mod")}}selected{{/if}}>Base + DES + protección</option><option value="valor" {{#if (ve-eq defensaModo "valor")}}selected{{/if}}>Valor de DES</option></select></label>
-            <label>Base de defensa <input type="number" name="reglas.defensaBase" value="{{defensaBase}}"></label>
-            <label>Se ataca contra <select name="reglas.objetivoAtaque"><option value="def" {{#if (ve-eq R.objetivoAtaque "def")}}selected{{/if}}>Defensa</option><option value="des" {{#if (ve-eq R.objetivoAtaque "des")}}selected{{/if}}>Destreza</option></select></label>
-            <label class="col-2">Iniciativa <select name="reglas.iniciativa">{{#each opcIniciativa}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Crítico con <input type="number" name="reglas.critico" value="{{R.critico}}" min="2" max="20"></label>
-            <label>Movimiento <input type="text" name="reglas.mov" value="{{R.mov}}"></label>
-            <label class="ve-check"><input type="checkbox" name="reglas.atq" {{#if R.atq}}checked{{/if}}> Bono de ataque (ATQ)</label>
-            <label class="ve-check"><input type="checkbox" name="reglas.ins" {{#if R.ins}}checked{{/if}}> Instintos (INS)</label>
-            <label class="ve-check col-2"><input type="checkbox" name="reglas.ventajaExtrema" {{#if R.ventajaExtrema}}checked{{/if}}> Ventaja y desventaja extremas (±2 dados)</label>
-            <label class="col-2">Crítico en el daño <select name="reglas.criticoDano">{{#each opcCriticoDano}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Cobertura parcial <input type="number" name="reglas.coberturaParcial" value="{{R.coberturaParcial}}" placeholder="+4" data-tooltip="DEF extra del estado Cobertura parcial"></label>
-            <label>Carrera <input type="number" name="reglas.carreraDefensa" value="{{R.carreraDefensa}}" placeholder="+2" data-tooltip="DEF extra del estado En carrera, hasta el siguiente turno"></label>
-            <label>Disparar sin saber <input type="number" name="reglas.armasFuegoDificultad" value="{{R.armasFuegoDificultad}}" placeholder="sin regla" data-tooltip="Dificultad para usar armas de fuego sin el talento o la competencia"></label>
-            <label>Daño mínimo <input type="number" name="reglas.danoMinimo" value="{{R.danoMinimo}}" placeholder="—"></label>
-            <label class="ve-check" data-tooltip="Las armas a distancia que lleguen a una hoja sin dado propio empiezan con d6 de munición"><input type="checkbox" name="reglas.dadoMunicion" {{#if R.dadoMunicion}}checked{{/if}}> Dado de munición</label>
-            <label class="ve-check"><input type="checkbox" name="reglas.encasquillar" {{#if R.encasquillar}}checked{{/if}}> Encasquillar con un 1</label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Defensa"}} <select name="reglas.defensaModo"><option value="mod" {{#if (ve-eq defensaModo "mod")}}selected{{/if}}>{{localize "vieja-escuela.UI.BaseDesProteccion"}}</option><option value="valor" {{#if (ve-eq defensaModo "valor")}}selected{{/if}}>{{localize "vieja-escuela.UI.ValorDeDes"}}</option></select></label>
+            <label>{{localize "vieja-escuela.UI.BaseDeDefensa"}} <input type="number" name="reglas.defensaBase" value="{{defensaBase}}"></label>
+            <label>{{localize "vieja-escuela.UI.SeAtacaContra"}} <select name="reglas.objetivoAtaque"><option value="def" {{#if (ve-eq R.objetivoAtaque "def")}}selected{{/if}}>{{localize "vieja-escuela.UI.Defensa"}}</option><option value="des" {{#if (ve-eq R.objetivoAtaque "des")}}selected{{/if}}>{{localize "vieja-escuela.UI.Destreza"}}</option></select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Iniciativa"}} <select name="reglas.iniciativa">{{#each opcIniciativa}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.CriticoCon"}} <input type="number" name="reglas.critico" value="{{R.critico}}" min="2" max="20"></label>
+            <label>{{localize "vieja-escuela.UI.Movimiento"}} <input type="text" name="reglas.mov" value="{{R.mov}}"></label>
+            <label class="ve-check"><input type="checkbox" name="reglas.atq" {{#if R.atq}}checked{{/if}}> {{localize "vieja-escuela.UI.BonoDeAtaqueAtq"}}</label>
+            <label class="ve-check"><input type="checkbox" name="reglas.ins" {{#if R.ins}}checked{{/if}}> {{localize "vieja-escuela.UI.InstintosIns"}}</label>
+            <label class="ve-check col-2"><input type="checkbox" name="reglas.ventajaExtrema" {{#if R.ventajaExtrema}}checked{{/if}}> {{localize "vieja-escuela.UI.VentajaYDesventajaExtremas2Dados"}}</label>
+            <label class="col-2">{{localize "vieja-escuela.UI.CriticoEnElDano"}} <select name="reglas.criticoDano">{{#each opcCriticoDano}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.CoberturaParcial"}} <input type="number" name="reglas.coberturaParcial" value="{{R.coberturaParcial}}" placeholder="+4" data-tooltip="{{localize "vieja-escuela.UI.DefExtraDelEstadoCoberturaParcial"}}"></label>
+            <label>{{localize "vieja-escuela.UI.Carrera"}} <input type="number" name="reglas.carreraDefensa" value="{{R.carreraDefensa}}" placeholder="+2" data-tooltip="{{localize "vieja-escuela.UI.DefExtraDelEstadoEnCarrera"}}"></label>
+            <label>{{localize "vieja-escuela.UI.DispararSinSaber"}} <input type="number" name="reglas.armasFuegoDificultad" value="{{R.armasFuegoDificultad}}" placeholder="{{localize "vieja-escuela.UI.SinRegla"}}" data-tooltip="{{localize "vieja-escuela.UI.DificultadParaUsarArmasDeFuego"}}"></label>
+            <label>{{localize "vieja-escuela.UI.DanoMinimo"}} <input type="number" name="reglas.danoMinimo" value="{{R.danoMinimo}}" placeholder="—"></label>
+            <label class="ve-check" data-tooltip="{{localize "vieja-escuela.UI.LasArmasADistanciaQueLleguen"}}"><input type="checkbox" name="reglas.dadoMunicion" {{#if R.dadoMunicion}}checked{{/if}}> {{localize "vieja-escuela.UI.DadoDeMunicion"}}</label>
+            <label class="ve-check"><input type="checkbox" name="reglas.encasquillar" {{#if R.encasquillar}}checked{{/if}}> {{localize "vieja-escuela.UI.EncasquillarConUn1"}}</label>
           </div>
-          <h4>Salud</h4>
+          <h4>{{localize "vieja-escuela.UI.Salud"}}</h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">PV iniciales <select name="reglas.pvInicial">{{#each opcPvInicial}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label class="col-2">PV al subir <select name="reglas.pvSubida">{{#each opcPvSubida}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Curación al descansar <input type="text" name="reglas.descansoPV" value="{{R.descansoPV}}" placeholder="@nivel"></label>
-            <label>Vendas <input type="text" name="reglas.vendas" value="{{R.vendas}}" placeholder="1d4"></label>
-            <label>Asaltos de agonía <input type="number" name="reglas.muerteAsaltos" value="{{R.muerteAsaltos}}" placeholder="sin agonía"></label>
-            <label>Capacidad de carga <input type="text" name="reglas.carga" value="{{R.carga}}" placeholder="10+@mods.fue"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.PvIniciales"}} <select name="reglas.pvInicial">{{#each opcPvInicial}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.PvAlSubir"}} <select name="reglas.pvSubida">{{#each opcPvSubida}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.CuracionAlDescansar"}} <input type="text" name="reglas.descansoPV" value="{{R.descansoPV}}" placeholder="{{localize "vieja-escuela.UI.Nivel2"}}"></label>
+            <label>{{localize "vieja-escuela.UI.Vendas"}} <input type="text" name="reglas.vendas" value="{{R.vendas}}" placeholder="1d4"></label>
+            <label>{{localize "vieja-escuela.UI.AsaltosDeAgonia"}} <input type="number" name="reglas.muerteAsaltos" value="{{R.muerteAsaltos}}" placeholder="{{localize "vieja-escuela.UI.SinAgonia"}}"></label>
+            <label>{{localize "vieja-escuela.UI.CapacidadDeCarga"}} <input type="text" name="reglas.carga" value="{{R.carga}}" placeholder="{{localize "vieja-escuela.UI.N10ModsFue"}}"></label>
           </div>
-          <h4>Progresión</h4>
+          <h4>{{localize "vieja-escuela.UI.Progresion"}}</h4>
           <div class="ve-forja-rejilla">
-            <label>PX por nivel <input type="text" name="reglas.px" value="{{R.px}}" placeholder="10 · 7+@nivel"></label>
-            <label>Nivel máximo <input type="number" name="reglas.nivelMax" value="{{R.nivelMax}}"></label>
-            <label>PX por sesión <input type="text" name="reglas.pxSesion" value="{{R.pxSesion}}" placeholder="0-3" data-tooltip="Rango que propone el cierre de sesión"></label>
-            <label class="ve-check"><input type="checkbox" name="reglas.sinNiveles" {{#if R.sinNiveles}}checked{{/if}}> Sin niveles</label>
+            <label>{{localize "vieja-escuela.UI.PxPorNivel"}} <input type="text" name="reglas.px" value="{{R.px}}" placeholder="{{localize "vieja-escuela.UI.N107Nivel"}}"></label>
+            <label>{{localize "vieja-escuela.UI.NivelMaximo"}} <input type="number" name="reglas.nivelMax" value="{{R.nivelMax}}"></label>
+            <label>{{localize "vieja-escuela.UI.PxPorSesion"}} <input type="text" name="reglas.pxSesion" value="{{R.pxSesion}}" placeholder="0-3" data-tooltip="{{localize "vieja-escuela.UI.RangoQueProponeElCierreDe"}}"></label>
+            <label class="ve-check"><input type="checkbox" name="reglas.sinNiveles" {{#if R.sinNiveles}}checked{{/if}}> {{localize "vieja-escuela.UI.SinNiveles"}}</label>
           </div>
-          <h4>Dinero</h4>
+          <h4>{{localize "vieja-escuela.UI.Dinero"}}</h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Modelo <select name="dinero.modo">{{#each opcDinero}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Dinero inicial <input type="text" name="dinero.formula" value="{{d.dinero.formula}}" placeholder="3d6*10"></label>
-            <label>Moneda <input type="text" name="dinero.moneda" value="{{d.dinero.moneda}}" placeholder="mo"></label>
-            <label class="col-2">Cambio <input type="text" name="dinero.divisas" value="{{d.dinero.divisas}}" placeholder="1 mo = 10 mp = 100 mc"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Modelo"}} <select name="dinero.modo">{{#each opcDinero}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.DineroInicial"}} <input type="text" name="dinero.formula" value="{{d.dinero.formula}}" placeholder="3d6*10"></label>
+            <label>{{localize "vieja-escuela.UI.Moneda"}} <input type="text" name="dinero.moneda" value="{{d.dinero.moneda}}" placeholder="{{localize "vieja-escuela.UI.Mo"}}"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Cambio"}} <input type="text" name="dinero.divisas" value="{{d.dinero.divisas}}" placeholder="{{localize "vieja-escuela.UI.N1Mo10Mp100Mc"}}"></label>
           </div>
-          <h4>Generador de PNJ <span class="hint">@n = nivel</span></h4>
+          <h4>{{localize "vieja-escuela.UI.GeneradorDePnj"}} <span class="hint">{{localize "vieja-escuela.UI.NNivel"}}</span></h4>
           <div class="ve-forja-rejilla">
-            <label>ATQ <input type="text" name="pnj.generador.atq" value="{{d.pnj.generador.atq}}"></label>
-            <label>INS <input type="text" name="pnj.generador.ins" value="{{d.pnj.generador.ins}}"></label>
-            <label>PV <input type="text" name="pnj.generador.pv" value="{{d.pnj.generador.pv}}"></label>
-            <label>DEF <input type="text" name="pnj.generador.def" value="{{d.pnj.generador.def}}"></label>
+            <label>{{localize "vieja-escuela.UI.Atq"}} <input type="text" name="pnj.generador.atq" value="{{d.pnj.generador.atq}}"></label>
+            <label>{{localize "vieja-escuela.UI.Ins"}} <input type="text" name="pnj.generador.ins" value="{{d.pnj.generador.ins}}"></label>
+            <label>{{localize "vieja-escuela.UI.Pv"}} <input type="text" name="pnj.generador.pv" value="{{d.pnj.generador.pv}}"></label>
+            <label>{{localize "vieja-escuela.UI.Def"}} <input type="text" name="pnj.generador.def" value="{{d.pnj.generador.def}}"></label>
           </div>
         {{/if}}
 
         {{#if s_recursos}}
-          <h3>Recursos {{> ve-forja-restablecer ruta="recursos"}}</h3>
-          <p class="hint">Suerte, puntos de héroe, Calma… Se muestran en la cabecera de la hoja como casillas o barra. El máximo admite fórmulas (<code>@nivel</code>, <code>@mods.car</code>).</p>
+          <h3>{{localize "vieja-escuela.UI.Recursos"}} {{> ve-forja-restablecer ruta="recursos"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.SuertePuntosDeHeroeCalmaSe"}}<code>{{localize "vieja-escuela.UI.Nivel2"}}</code>, <code>{{localize "vieja-escuela.UI.ModsCar"}}</code>).</p>
           <ol class="ve-forja-fichas" data-tabla="recursos">
             {{#each recursos}}
             <li class="ve-forja-ficha" data-fila>
-              <label class="ancho">Nombre <input type="text" name="filas.recursos.{{i}}.label" value="{{label}}"></label>
-              <label>Abrev. <input type="text" name="filas.recursos.{{i}}.abbr" value="{{abbr}}"></label>
-              <label>Clave <input type="text" name="filas.recursos.{{i}}.key" value="{{key}}" placeholder="auto"></label>
-              <label>Máximo <input type="text" name="filas.recursos.{{i}}.max" value="{{max}}" placeholder="3 · @nivel"></label>
-              <label>Se recupera <select name="filas.recursos.{{i}}.reinicio">{{#each reinicios}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-              <label>Uso <select name="filas.recursos.{{i}}.uso">{{#each usos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-              <label class="ve-check"><input type="checkbox" name="filas.recursos.{{i}}.barra" {{#if barra}}checked{{/if}}> Barra</label>
-              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
+              <label class="ancho">{{localize "vieja-escuela.UI.Nombre"}} <input type="text" name="filas.recursos.{{i}}.label" value="{{label}}"></label>
+              <label>{{localize "vieja-escuela.UI.Abrev"}} <input type="text" name="filas.recursos.{{i}}.abbr" value="{{abbr}}"></label>
+              <label>{{localize "vieja-escuela.UI.Clave"}} <input type="text" name="filas.recursos.{{i}}.key" value="{{key}}" placeholder="{{localize "vieja-escuela.UI.Auto"}}"></label>
+              <label>{{localize "vieja-escuela.UI.Maximo"}} <input type="text" name="filas.recursos.{{i}}.max" value="{{max}}" placeholder="{{localize "vieja-escuela.UI.N3Nivel"}}"></label>
+              <label>{{localize "vieja-escuela.UI.SeRecupera"}} <select name="filas.recursos.{{i}}.reinicio">{{#each reinicios}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+              <label>{{localize "vieja-escuela.UI.Uso"}} <select name="filas.recursos.{{i}}.uso">{{#each usos}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+              <label class="ve-check"><input type="checkbox" name="filas.recursos.{{i}}.barra" {{#if barra}}checked{{/if}}> {{localize "vieja-escuela.UI.Barra"}}</label>
+              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="recursos" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></span>
             </li>
-            {{else}}<li class="ve-vacio hint">Sin recursos.</li>{{/each}}
+            {{else}}<li class="ve-vacio hint">{{localize "vieja-escuela.UI.SinRecursos"}}</li>{{/each}}
           </ol>
           <div class="ve-forja-fila-botones">
-            <a class="ve-forja-anadir" data-action="fila" data-ruta="recursos"><i class="fa-solid fa-plus"></i> Añadir recurso</a>
-            <span class="ve-forja-copiar">o copiar uno de otro juego:
+            <a class="ve-forja-anadir" data-action="fila" data-ruta="recursos"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirRecurso"}}</a>
+            <span class="ve-forja-copiar">{{localize "vieja-escuela.UI.OCopiarUnoDeOtroJuego"}}
               <select name="copiarRecursoDe"><option value="">—</option>{{#each recursosDisponibles}}<option value="{{value}}">{{label}}</option>{{/each}}</select>
-              <a data-action="copiarRecurso" data-tooltip="Añadir"><i class="fa-solid fa-plus"></i></a></span>
+              <a data-action="copiarRecurso" data-tooltip="{{localize "vieja-escuela.UI.Anadir"}}"><i class="fa-solid fa-plus"></i></a></span>
           </div>
         {{/if}}
 
         {{#if s_firma}}
-          <h3>Firma <span class="hint">{{firmaOk}} de {{firmaTotal}}</span></h3>
-          <p class="hint">Lo que tienen en común los catorce juegos incluidos para sentirse únicos. Cada punto enlaza con la sección donde se ajusta.</p>
+          <h3>{{localize "vieja-escuela.UI.Firma"}} <span class="hint">{{localize "vieja-escuela.UI.FirmaokDeFirmatotal" firmaOk=firmaOk firmaTotal=firmaTotal}}</span></h3>
+          <p class="hint">{{localize "vieja-escuela.UI.LoQueTienenEnComunLos"}}</p>
           <ul class="ve-forja-firma">
             {{#each firma}}<li class="{{#if ok}}ok{{/if}}"><i class="fa-solid {{#if ok}}fa-circle-check{{else}}fa-circle{{/if}}" aria-hidden="true"></i>
               <div><a data-action="irSeccion" data-seccion="{{seccion}}">{{label}}</a>{{#unless ok}}<span class="hint">{{consejo}}</span>{{/unless}}</div></li>{{/each}}
           </ul>
-          <h4>Recurso estrella</h4>
+          <h4>{{localize "vieja-escuela.UI.RecursoEstrella"}}</h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Se luce sobre el retrato <select name="destacado" {{#unless editable}}disabled{{/unless}}><option value="">— ninguno —</option>{{#each opcDestacado}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <p class="hint col-2">Lo muestran las cabeceras Pintura rupestre, Conflicto, Cuaderno de casos y Carátula de VHS, cada una con su objeto (piedra de ocre, medalla, sello de lacre, pegatina).</p>
+            <label class="col-2">{{localize "vieja-escuela.UI.SeLuceSobreElRetrato"}} <select name="destacado" {{#unless editable}}disabled{{/unless}}><option value="">{{localize "vieja-escuela.UI.Ninguno"}}</option>{{#each opcDestacado}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <p class="hint col-2">{{localize "vieja-escuela.UI.LoMuestranLasCabecerasPinturaRupestre"}}</p>
           </div>
-          <h4>Lo que comparte el grupo <span class="hint">hoja de grupo</span></h4>
+          <h4>{{localize "vieja-escuela.UI.LoQueComparteElGrupo"}} <span class="hint">{{localize "vieja-escuela.UI.HojaDeGrupo"}}</span></h4>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Nombre de la reserva <input type="text" name="grupoF.recurso" value="{{grupoF.recurso}}" placeholder="Prestigio, Favores, Moral…" {{#unless editable}}disabled{{/unless}}></label>
-            <label>Abreviatura <input type="text" name="grupoF.abbr" value="{{grupoF.abbr}}" maxlength="5" {{#unless editable}}disabled{{/unless}}></label>
-            <label class="col-2">Se recupera <select name="grupoF.relleno" {{#unless editable}}disabled{{/unless}}><option value="sesion" {{#unless grupoF.manual}}selected{{/unless}}>Entera al cerrar cada sesión (como los Continues)</option><option value="manual" {{#if grupoF.manual}}selected{{/if}}>Solo jugando: se gana y se pierde (reputación, moral)</option></select></label>
-            <label>Nombre de la base <input type="text" name="grupoF.baseNombre" value="{{grupoF.baseNombre}}" placeholder="Sede, Cueva, Piso franco…" {{#unless editable}}disabled{{/unless}}></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.NombreDeLaReserva"}} <input type="text" name="grupoF.recurso" value="{{grupoF.recurso}}" placeholder="{{localize "vieja-escuela.UI.PrestigioFavoresMoral"}}" {{#unless editable}}disabled{{/unless}}></label>
+            <label>{{localize "vieja-escuela.UI.Abreviatura"}} <input type="text" name="grupoF.abbr" value="{{grupoF.abbr}}" maxlength="5" {{#unless editable}}disabled{{/unless}}></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.SeRecupera"}} <select name="grupoF.relleno" {{#unless editable}}disabled{{/unless}}><option value="sesion" {{#unless grupoF.manual}}selected{{/unless}}>{{localize "vieja-escuela.UI.EnteraAlCerrarCadaSesionComo"}}</option><option value="manual" {{#if grupoF.manual}}selected{{/if}}>{{localize "vieja-escuela.UI.SoloJugandoSeGanaYSe"}}</option></select></label>
+            <label>{{localize "vieja-escuela.UI.NombreDeLaBase"}} <input type="text" name="grupoF.baseNombre" value="{{grupoF.baseNombre}}" placeholder="{{localize "vieja-escuela.UI.SedeCuevaPisoFranco"}}" {{#unless editable}}disabled{{/unless}}></label>
           </div>
-          <h4>Preguntas de la biografía <span class="hint">separadas por comas; aparecen en Trasfondos</span></h4>
-          <h4>Mecánica lista para usar</h4>
-          <div class="ve-forja-rejilla"><label class="ve-check col-4"><input type="checkbox" name="debilidadesF" {{#if debilidadesF}}checked{{/if}} {{#unless editable}}disabled{{/unless}}> Resistencia y debilidad: las criaturas marcadas como resistentes sufren la mitad del daño salvo con el botón «Debilidad» de la tarjeta de daño</label></div>
-          <div class="ve-forja-rejilla"><label class="col-4">Preguntas <input type="text" name="bioF" value="{{bioF}}" placeholder="Lo que vi, Mi secreto, Por qué sigo" {{#unless editable}}disabled{{/unless}}></label></div>
+          <h4>{{localize "vieja-escuela.UI.PreguntasDeLaBiografia"}} <span class="hint">{{localize "vieja-escuela.UI.SeparadasPorComasAparecenEnTrasfondos"}}</span></h4>
+          <h4>{{localize "vieja-escuela.UI.MecanicaListaParaUsar"}}</h4>
+          <div class="ve-forja-rejilla"><label class="ve-check col-4"><input type="checkbox" name="debilidadesF" {{#if debilidadesF}}checked{{/if}} {{#unless editable}}disabled{{/unless}}> {{localize "vieja-escuela.UI.ResistenciaYDebilidadLasCriaturasMarcada"}}</label></div>
+          <div class="ve-forja-rejilla"><label class="col-4">{{localize "vieja-escuela.UI.Preguntas"}} <input type="text" name="bioF" value="{{bioF}}" placeholder="{{localize "vieja-escuela.UI.LoQueViMiSecretoPor"}}" {{#unless editable}}disabled{{/unless}}></label></div>
         {{/if}}
 
         {{#if s_estados}}
-          <h3>Salud mental {{> ve-forja-restablecer ruta="cordura,estados"}}</h3>
+          <h3>{{localize "vieja-escuela.UI.SaludMental"}} {{> ve-forja-restablecer ruta="cordura,estados"}}</h3>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Sistema <select name="cordura.modo">{{#each opcCordura}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-            <label>Pérdida por defecto <input type="text" name="cordura.perdida" value="{{d.cordura.perdida}}" placeholder="1d6"></label>
-            <label>Pérdida permanente con <input type="number" name="cordura.permanente" value="{{d.cordura.permanente}}" placeholder="6"></label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Sistema"}} <select name="cordura.modo">{{#each opcCordura}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            <label>{{localize "vieja-escuela.UI.PerdidaPorDefecto"}} <input type="text" name="cordura.perdida" value="{{d.cordura.perdida}}" placeholder="1d6"></label>
+            <label>{{localize "vieja-escuela.UI.PerdidaPermanenteCon"}} <input type="number" name="cordura.permanente" value="{{d.cordura.permanente}}" placeholder="6"></label>
           </div>
-          <h4>Estados disponibles <span class="hint">aparecen en el HUD de los tokens</span></h4>
+          <h4>{{localize "vieja-escuela.UI.EstadosDisponibles"}} <span class="hint">{{localize "vieja-escuela.UI.AparecenEnElHudDeLos"}}</span></h4>
           <div class="ve-forja-estados">
             {{#each estados}}
             <label class="ve-forja-estado-op {{#if sel}}sel{{/if}}" {{#if hint}}data-tooltip="{{hint}}"{{/if}}><input type="checkbox" name="estado.{{id}}" {{#if sel}}checked{{/if}}><span class="ve-svg" style="--ve-svg:url('{{img}}')"></span>{{label}}</label>
@@ -367,96 +367,96 @@
         </fieldset>
 
         {{#if s_diario}}
-          <h3>Diario {{> ve-forja-restablecer ruta="diario"}}</h3>
-          <p class="hint">Un diario para los jugadores con lo que hace falta saber de este juego. Tus páginas van primero; después, si quieres, una guía de reglas que se escribe sola a partir de la definición (y se actualiza al volver a crearlo).</p>
+          <h3>{{localize "vieja-escuela.UI.Diario"}} {{> ve-forja-restablecer ruta="diario"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.UnDiarioParaLosJugadoresCon"}}</p>
           <div class="ve-forja-rejilla">
-            <label class="col-2">Título <input type="text" name="diario.titulo" value="{{diarioTitulo}}" placeholder="Guía del juego"></label>
-            <label class="ve-check col-2"><input type="checkbox" name="diario.reglas" {{#if diarioReglas}}checked{{/if}}> Incluir la guía de reglas generada</label>
+            <label class="col-2">{{localize "vieja-escuela.UI.Titulo"}} <input type="text" name="diario.titulo" value="{{diarioTitulo}}" placeholder="{{localize "vieja-escuela.UI.GuiaDelJuego"}}"></label>
+            <label class="ve-check col-2"><input type="checkbox" name="diario.reglas" {{#if diarioReglas}}checked{{/if}}> {{localize "vieja-escuela.UI.IncluirLaGuiaDeReglasGenerada"}}</label>
           </div>
-          {{#if diarioReglas}}<p class="hint ve-forja-diario-generado"><i class="fa-solid fa-wand-magic-sparkles"></i> Páginas generadas: {{#each diarioGenerado}}{{this}}{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
-          <h4>Páginas propias <span class="hint">admiten HTML sencillo: &lt;p&gt;, &lt;h2&gt;, &lt;strong&gt;, &lt;ul&gt;, &lt;table&gt;…</span></h4>
+          {{#if diarioReglas}}<p class="hint ve-forja-diario-generado"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "vieja-escuela.UI.PaginasGeneradas"}} {{#each diarioGenerado}}{{this}}{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
+          <h4>{{localize "vieja-escuela.UI.PaginasPropias"}} <span class="hint">{{localize "vieja-escuela.UI.AdmitenHtmlSencilloPH2Strong"}}</span></h4>
           <ol class="ve-forja-fichas ve-forja-paginas" data-tabla="diario.paginas">
             {{#each diarioPaginas}}
             <li class="ve-forja-ficha" data-fila>
-              <label class="ancho">Título <input type="text" name="filas.diario.paginas.{{i}}.titulo" value="{{titulo}}"></label>
-              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Subir"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Bajar"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Duplicar"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="Quitar"><i class="fa-solid fa-xmark"></i></a></span>
-              <label class="completo">Contenido <textarea name="filas.diario.paginas.{{i}}.html" rows="6" spellcheck="true">{{html}}</textarea></label>
+              <label class="ancho">{{localize "vieja-escuela.UI.Titulo"}} <input type="text" name="filas.diario.paginas.{{i}}.titulo" value="{{titulo}}"></label>
+              <span class="ve-forja-fila-acciones"><a data-action="subirFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Subir"}}"><i class="fa-solid fa-arrow-up"></i></a><a data-action="bajarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Bajar"}}"><i class="fa-solid fa-arrow-down"></i></a><a data-action="duplicarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Duplicar"}}"><i class="fa-solid fa-clone"></i></a><a data-action="quitarFila" data-ruta="diario.paginas" data-i="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark"></i></a></span>
+              <label class="completo">{{localize "vieja-escuela.UI.Contenido"}} <textarea name="filas.diario.paginas.{{i}}.html" rows="6" spellcheck="true">{{html}}</textarea></label>
             </li>
-            {{else}}<li class="ve-vacio hint">Sin páginas propias.</li>{{/each}}
+            {{else}}<li class="ve-vacio hint">{{localize "vieja-escuela.UI.SinPaginasPropias"}}</li>{{/each}}
           </ol>
           <div class="ve-forja-fila-botones">
-            <a class="ve-forja-anadir" data-action="fila" data-ruta="diario.paginas"><i class="fa-solid fa-plus"></i> Añadir página</a>
-            <button type="button" data-action="crearDiario" data-tooltip="Crea el diario en el mundo, o lo actualiza si ya existe"><i class="fa-solid fa-book-open-reader"></i> Crear o actualizar el diario</button>
+            <a class="ve-forja-anadir" data-action="fila" data-ruta="diario.paginas"><i class="fa-solid fa-plus"></i> {{localize "vieja-escuela.UI.AnadirPagina"}}</a>
+            <button type="button" data-action="crearDiario" data-tooltip="{{localize "vieja-escuela.UI.CreaElDiarioEnElMundo"}}"><i class="fa-solid fa-book-open-reader"></i> {{localize "vieja-escuela.UI.CrearOActualizarElDiario"}}</button>
           </div>
         {{/if}}
 
         {{#if s_compendios}}
-          <h3>Compendios</h3>
-          <p class="hint">Los compendios de mundo de esta ambientación aparecen en las hojas, se exportan en el paquete y en el módulo, y sustituyen a los del juego base del mismo tipo.</p>
+          <h3>{{localize "vieja-escuela.UI.Compendios"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.LosCompendiosDeMundoDeEsta"}}</p>
           {{#if packs.length}}
           <ul class="ve-forja-packs">
-            {{#each packs}}<li><i class="fa-solid {{#if (ve-eq type 'Actor')}}fa-user{{else if (ve-eq type 'RollTable')}}fa-table-list{{else if (ve-eq type 'JournalEntry')}}fa-book-open{{else}}fa-suitcase{{/if}}"></i><span>{{label}}</span><small>{{n}} documentos</small><a data-action="abrirPack" data-pack="{{collection}}" data-tooltip="Abrir"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{{/each}}
+            {{#each packs}}<li><i class="fa-solid {{#if (ve-eq type 'Actor')}}fa-user{{else if (ve-eq type 'RollTable')}}fa-table-list{{else if (ve-eq type 'JournalEntry')}}fa-book-open{{else}}fa-suitcase{{/if}}"></i><span>{{label}}</span><small>{{localize "vieja-escuela.UI.NDocumentos" n=n}}</small><a data-action="abrirPack" data-pack="{{collection}}" data-tooltip="{{localize "vieja-escuela.UI.Abrir"}}"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>{{/each}}
           </ul>
-          {{else}}<p class="ve-vacio">Todavía no tiene compendios propios{{#if sel.base}}: usa los de {{baseNombre}}{{/if}}.</p>{{/if}}
+          {{else}}<p class="ve-vacio">{{localize "vieja-escuela.UI.TodaviaNoTieneCompendiosPropios"}}{{#if sel.base}}{{localize "vieja-escuela.UI.UsaLosDeBasenombre" baseNombre=baseNombre}}{{/if}}.</p>{{/if}}
           {{#if editable}}
           <div class="ve-forja-fila-botones">
-            <button type="button" data-action="crearCompendios"><i class="fa-solid fa-book-medical"></i> Crear compendios vacíos</button>
-            {{#if puedeCopiarBase}}<button type="button" data-action="copiarBase" data-tooltip="Duplica el material de {{baseNombre}} para editarlo"><i class="fa-solid fa-copy"></i> Copiar el contenido de {{baseNombre}}</button>{{/if}}
+            <button type="button" data-action="crearCompendios"><i class="fa-solid fa-book-medical"></i> {{localize "vieja-escuela.UI.CrearCompendiosVacios"}}</button>
+            {{#if puedeCopiarBase}}<button type="button" data-action="copiarBase" data-tooltip="{{localize "vieja-escuela.UI.DuplicaElMaterialDeBasenombrePara" baseNombre=baseNombre}}"><i class="fa-solid fa-copy"></i> {{localize "vieja-escuela.UI.CopiarElContenidoDeBasenombre" baseNombre=baseNombre}}</button>{{/if}}
           </div>
           {{/if}}
 
-          <h3>Criatura equilibrada</h3>
-          <p class="hint">Valores de partida calibrados con simulaciones de combate: cuatro criaturas normales de nivel N son un combate justo para cuatro personajes de nivel N. Ajusta después lo que haga especial a la criatura.</p>
+          <h3>{{localize "vieja-escuela.UI.CriaturaEquilibrada"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.ValoresDePartidaCalibradosConSimulacione"}}</p>
           <div class="ve-forja-calc">
             <div class="ve-forja-calc-entrada">
-              <label>Nombre <input type="text" data-calc="nombre" placeholder="Criatura sin nombre"></label>
-              <label>Nivel <input type="number" data-calc="nivel" min="0" max="12" step="1" value="{{calcNivel}}"></label>
-              <label>Papel <select data-calc="papel">{{#each papeles}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+              <label>{{localize "vieja-escuela.UI.Nombre"}} <input type="text" data-calc="nombre" placeholder="{{localize "vieja-escuela.UI.CriaturaSinNombre"}}"></label>
+              <label>{{localize "vieja-escuela.UI.Nivel"}} <input type="number" data-calc="nivel" min="0" max="12" step="1" value="{{calcNivel}}"></label>
+              <label>{{localize "vieja-escuela.UI.Papel"}} <select data-calc="papel">{{#each papeles}}<option value="{{value}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
             </div>
             <dl class="ve-forja-calc-salida" aria-live="polite">
-              <div><dt>ATQ</dt><dd data-salida="atq">{{calc.atq}}</dd></div>
-              <div><dt>PV</dt><dd data-salida="pv">{{calc.pv}}</dd></div>
-              <div><dt>DEF</dt><dd data-salida="def">{{calc.def}}</dd></div>
-              <div><dt>Daño</dt><dd data-salida="dano">{{calc.dano}}{{#if (ve-gt calc.ataques 1)}} ×{{calc.ataques}}{{/if}}</dd></div>
-              <div><dt>Horror</dt><dd data-salida="horror">{{calc.cordura.dificultad}} · {{calc.cordura.perdida}}</dd></div>
+              <div><dt>{{localize "vieja-escuela.UI.Atq"}}</dt><dd data-salida="atq">{{calc.atq}}</dd></div>
+              <div><dt>{{localize "vieja-escuela.UI.Pv"}}</dt><dd data-salida="pv">{{calc.pv}}</dd></div>
+              <div><dt>{{localize "vieja-escuela.UI.Def"}}</dt><dd data-salida="def">{{calc.def}}</dd></div>
+              <div><dt>{{localize "vieja-escuela.UI.Dano"}}</dt><dd data-salida="dano">{{calc.dano}}{{#if (ve-gt calc.ataques 1)}} ×{{calc.ataques}}{{/if}}</dd></div>
+              <div><dt>{{localize "vieja-escuela.UI.Horror"}}</dt><dd data-salida="horror">{{calc.cordura.dificultad}} · {{calc.cordura.perdida}}</dd></div>
             </dl>
             <p class="hint" data-salida="nota">{{calc.nota}}</p>
             {{#if editable}}<div class="ve-forja-fila-botones">
-              <button type="button" data-action="crearCriatura" data-pack="{{bestiario}}" {{#unless bestiario}}disabled data-tooltip="Crea antes los compendios de esta ambientación"{{/unless}}><i class="fa-solid fa-dragon"></i> Crear en el bestiario</button>
+              <button type="button" data-action="crearCriatura" data-pack="{{bestiario}}" {{#unless bestiario}}disabled data-tooltip="{{localize "vieja-escuela.UI.CreaAntesLosCompendiosDeEsta"}}"{{/unless}}><i class="fa-solid fa-dragon"></i> {{localize "vieja-escuela.UI.CrearEnElBestiario"}}</button>
             </div>{{/if}}
           </div>
         {{/if}}
 
         {{#if s_cambios}}
-          <h3>Cambios respecto a {{refNombre}}</h3>
+          <h3>{{localize "vieja-escuela.UI.CambiosRespectoARefnombre" refNombre=refNombre}}</h3>
           {{#if editable}}
           {{#if cambios.length}}
-            <p class="hint">{{nCambios}} valores distintos. Pulsa <i class="fa-solid fa-rotate-left"></i> para devolver uno al original.</p>
+            <p class="hint">{{localize "vieja-escuela.UI.NcambiosValoresDistintosPulsa" nCambios=nCambios}} <i class="fa-solid fa-rotate-left"></i> {{localize "vieja-escuela.UI.ParaDevolverUnoAlOriginal"}}</p>
             {{#each cambios}}
             <h4><a data-action="irSeccion" data-seccion="{{seccion}}">{{label}}</a> <span class="hint">{{lista.length}}</span></h4>
             <table class="ve-forja-tabla ve-forja-diff"><tbody>
               {{#each lista}}<tr><td class="ruta" data-tooltip="{{ruta}}">{{etiqueta}}</td><td class="antes">{{#if colorAntes}}<i class="ve-forja-chip" style="background:{{colorAntes}}"></i>{{/if}}{{antes}}</td><td class="flecha">→</td><td class="ahora">{{#if colorAhora}}<i class="ve-forja-chip" style="background:{{colorAhora}}"></i>{{/if}}{{ahora}}</td>
-                <td class="ve-forja-fila-acciones"><a data-action="revertirRuta" data-ruta="{{ruta}}" data-tooltip="Volver al original"><i class="fa-solid fa-rotate-left"></i></a></td></tr>{{/each}}
+                <td class="ve-forja-fila-acciones"><a data-action="revertirRuta" data-ruta="{{ruta}}" data-tooltip="{{localize "vieja-escuela.UI.VolverAlOriginal"}}"><i class="fa-solid fa-rotate-left"></i></a></td></tr>{{/each}}
             </tbody></table>
             {{/each}}
-          {{else}}<p class="ve-vacio">Sin cambios: es idéntica a {{refNombre}}.</p>{{/if}}
-          {{else}}<p class="ve-vacio">Clona la ambientación para ver y editar sus cambios.</p>{{/if}}
+          {{else}}<p class="ve-vacio">{{localize "vieja-escuela.UI.SinCambiosEsIdenticaARefnombre" refNombre=refNombre}}</p>{{/if}}
+          {{else}}<p class="ve-vacio">{{localize "vieja-escuela.UI.ClonaLaAmbientacionParaVerY"}}</p>{{/if}}
         {{/if}}
 
         {{#if s_json}}
-          <h3>JSON completo</h3>
-          <p class="hint">Para cambios avanzados (subsistemas, notas de nivel…). «Aplicar» lo pasa al borrador; después guarda.</p>
+          <h3>{{localize "vieja-escuela.UI.JsonCompleto"}}</h3>
+          <p class="hint">{{localize "vieja-escuela.UI.ParaCambiosAvanzadosSubsistemasNotasDe"}}</p>
           <textarea name="json" class="ve-forja-json" spellcheck="false" {{#unless editable}}readonly{{/unless}}>{{json}}</textarea>
-          {{#if editable}}<div class="ve-forja-fila-botones"><button type="button" data-action="formatearJson"><i class="fa-solid fa-align-left"></i> Formatear</button><button type="button" data-action="aplicarJson"><i class="fa-solid fa-check"></i> Aplicar al borrador</button></div>{{/if}}
+          {{#if editable}}<div class="ve-forja-fila-botones"><button type="button" data-action="formatearJson"><i class="fa-solid fa-align-left"></i> {{localize "vieja-escuela.UI.Formatear"}}</button><button type="button" data-action="aplicarJson"><i class="fa-solid fa-check"></i> {{localize "vieja-escuela.UI.AplicarAlBorrador"}}</button></div>{{/if}}
         {{/if}}
       </div>
 
       {{!-- Vista previa y validación --}}
       <aside class="ve-forja-lateral">
         <div class="ve-forja-vista-tabs" role="tablist">
-          <a class="{{#if vista_hoja}}activa{{/if}}" data-action="vistaTab" data-vista="hoja">Hoja</a>
-          <a class="{{#if vista_chat}}activa{{/if}}" data-action="vistaTab" data-vista="chat">Chat</a>
-          <a class="{{#if vista_selector}}activa{{/if}}" data-action="vistaTab" data-vista="selector">Selector</a>
+          <a class="{{#if vista_hoja}}activa{{/if}}" data-action="vistaTab" data-vista="hoja">{{localize "vieja-escuela.UI.Hoja"}}</a>
+          <a class="{{#if vista_chat}}activa{{/if}}" data-action="vistaTab" data-vista="chat">{{localize "vieja-escuela.UI.Chat"}}</a>
+          <a class="{{#if vista_selector}}activa{{/if}}" data-action="vistaTab" data-vista="selector">{{localize "vieja-escuela.UI.Selector"}}</a>
         </div>
         <div class="ve-forja-vista ve-tema-{{d.tema}}">
           <div data-panel-vista="hoja" class="ve-forja-vista-hoja" {{#unless vista_hoja}}hidden{{/unless}}>
@@ -467,22 +467,22 @@
               <span class="ve-forja-vista-emblema"></span>
               <div><small data-vista="pj"></small><strong data-vista="nombre"></strong><em data-vista="ejes"></em></div>
             </div>
-            <h3 class="ve-titulo-bloque">Atributos</h3>
+            <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.Atributos"}}</h3>
             <ol class="ve-lista-atributos ve-forja-vista-atributos" data-vista="atributos" aria-hidden="true"></ol>
             <dl class="ve-stats">
-              <div class="ve-stat ve-stat-def"><dt>Defensa</dt><dd>13</dd></div>
-              <div class="ve-stat"><dt>PV</dt><dd>9</dd></div>
-              <div class="ve-stat"><dt>MOV</dt><dd>10</dd></div>
+              <div class="ve-stat ve-stat-def"><dt>{{localize "vieja-escuela.UI.Defensa"}}</dt><dd>13</dd></div>
+              <div class="ve-stat"><dt>{{localize "vieja-escuela.UI.Pv"}}</dt><dd>9</dd></div>
+              <div class="ve-stat"><dt>{{localize "vieja-escuela.UI.Mov"}}</dt><dd>10</dd></div>
             </dl>
             <div class="ve-forja-vista-recursos" data-vista="recursos-hoja"></div>
             <p class="hint ve-forja-vista-pie" data-vista="habilidades"></p>
           </div>
           <div data-panel-vista="chat" {{#unless vista_chat}}hidden{{/unless}}>
             <div class="ve-tarjeta ve-forja-vista-tarjeta">
-              <header class="ve-tarjeta-cabecera"><h3>Prueba de FUE</h3><p class="ve-sub" data-vista="dif"></p></header>
-              <div class="ve-tirada"><span class="ve-natural">17</span><span class="ve-total">→ 18</span><span class="ve-resultado es-exito">Éxito</span></div>
+              <header class="ve-tarjeta-cabecera"><h3>{{localize "vieja-escuela.UI.PruebaDeFue"}}</h3><p class="ve-sub" data-vista="dif"></p></header>
+              <div class="ve-tirada"><span class="ve-natural">17</span><span class="ve-total">→ 18</span><span class="ve-resultado es-exito">{{localize "vieja-escuela.UI.Exito"}}</span></div>
               <p class="hint"><span data-vista="asalto"></span> · <span data-vista="critico"></span> · <span data-vista="moneda"></span></p>
-              <footer><button type="button" tabindex="-1">Aplicar daño</button></footer>
+              <footer><button type="button" tabindex="-1">{{localize "vieja-escuela.UI.AplicarDano"}}</button></footer>
             </div>
             <div class="ve-forja-vista-recursos" data-vista="recursos"></div>
           </div>
@@ -496,24 +496,24 @@
             </div>
           </div>
         </div>
-        <h4>Comprobación</h4>
+        <h4>{{localize "vieja-escuela.UI.Comprobacion"}}</h4>
         <ul class="ve-forja-validacion">
           {{#each detalles}}<li class="{{tipo}}"><i class="fa-solid {{#if (ve-eq tipo 'error')}}fa-circle-xmark{{else}}fa-triangle-exclamation{{/if}}"></i><span>{{msg}} <a data-action="irSeccion" data-seccion="{{seccion}}">{{etiqueta}}</a></span></li>
-          {{else}}<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>{{/each}}
+          {{else}}<li class="ok"><i class="fa-solid fa-circle-check"></i> {{localize "vieja-escuela.UI.TodoEnOrden"}}</li>{{/each}}
         </ul>
       </aside>
     </div>
 
     {{#if editable}}
     <footer class="ve-forja-pie">
-      <span class="ve-forja-estado {{#if sucio}}sucio{{/if}}"><i class="fa-solid fa-circle"></i><span class="si">Cambios sin guardar</span><span class="no">Guardado</span></span>
+      <span class="ve-forja-estado {{#if sucio}}sucio{{/if}}"><i class="fa-solid fa-circle"></i><span class="si">{{localize "vieja-escuela.UI.CambiosSinGuardar"}}</span><span class="no">{{localize "vieja-escuela.UI.Guardado"}}</span></span>
       <span class="ve-forja-historial">
-        <button type="button" class="ve-forja-icono" data-action="deshacer" {{#unless puedeDeshacer}}disabled{{/unless}} data-tooltip="Deshacer (Ctrl+Z)"><i class="fa-solid fa-arrow-rotate-left"></i></button>
-        <button type="button" class="ve-forja-icono" data-action="rehacer" {{#unless puedeRehacer}}disabled{{/unless}} data-tooltip="Rehacer (Ctrl+Mayús+Z)"><i class="fa-solid fa-arrow-rotate-right"></i></button>
+        <button type="button" class="ve-forja-icono" data-action="deshacer" {{#unless puedeDeshacer}}disabled{{/unless}} data-tooltip="{{localize "vieja-escuela.UI.DeshacerCtrlZ"}}"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+        <button type="button" class="ve-forja-icono" data-action="rehacer" {{#unless puedeRehacer}}disabled{{/unless}} data-tooltip="{{localize "vieja-escuela.UI.RehacerCtrlMayusZ"}}"><i class="fa-solid fa-arrow-rotate-right"></i></button>
       </span>
-      <span class="hint">{{#if nCambios}}<a data-action="seccion" data-seccion="cambios">{{nCambios}} cambios respecto a {{refNombre}}</a> · {{/if}}Ctrl+S guarda</span>
-      <button type="button" data-action="descartar"><i class="fa-solid fa-rotate-left"></i> Descartar</button>
-      <button type="submit" {{#unless sucio}}disabled{{/unless}} {{#unless valido}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+      <span class="hint">{{#if nCambios}}<a data-action="seccion" data-seccion="cambios">{{localize "vieja-escuela.UI.NcambiosCambiosRespectoARefnombre" nCambios=nCambios refNombre=refNombre}}</a> · {{/if}}{{localize "vieja-escuela.UI.CtrlSGuarda"}}</span>
+      <button type="button" data-action="descartar"><i class="fa-solid fa-rotate-left"></i> {{localize "vieja-escuela.UI.Descartar"}}</button>
+      <button type="submit" {{#unless sucio}}disabled{{/unless}} {{#unless valido}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> {{localize "vieja-escuela.UI.Guardar"}}</button>
     </footer>
     {{/if}}
   </section>

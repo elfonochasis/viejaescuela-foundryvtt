@@ -1,47 +1,47 @@
 <div class="ve-contenido">
   <section class="tab ve-tab {{tabs.perfil.cssClass}}" data-group="primary" data-tab="perfil">
     <section class="ve-bloque ve-bloque-estadisticas">
-      <h3 class="ve-titulo-bloque">Ataques {{#if editable}}<span class="ve-acciones-titulo"><a data-action="addAtaque" data-tooltip="Añadir ataque"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.Ataques"}} {{#if editable}}<span class="ve-acciones-titulo"><a data-action="addAtaque" data-tooltip="{{localize "vieja-escuela.UI.AnadirAtaque"}}"><i class="fa-solid fa-plus"></i></a></span>{{/if}}</h3>
       <ol class="ve-filas ve-ataques-pnj">
-        {{#if ataques.length}}<li class="ve-fila ve-fila-cabecera" aria-hidden="true"><span></span><span class="ve-ataque-nombre">Nombre</span><span class="ve-col-bono">Bono</span><span class="ve-ataque-dano">Daño</span><span class="ve-ataque-notas">Efecto</span><span class="ve-col-x"></span></li>{{/if}}
+        {{#if ataques.length}}<li class="ve-fila ve-fila-cabecera" aria-hidden="true"><span></span><span class="ve-ataque-nombre">{{localize "vieja-escuela.UI.Nombre"}}</span><span class="ve-col-bono">{{localize "vieja-escuela.UI.Bono"}}</span><span class="ve-ataque-dano">{{localize "vieja-escuela.UI.Dano"}}</span><span class="ve-ataque-notas">{{localize "vieja-escuela.UI.Efecto"}}</span><span class="ve-col-x"></span></li>{{/if}}
         {{#each ataques}}
         <li class="ve-fila">
-          <a class="ve-tirable" data-action="atacarPnj" data-indice="{{i}}" data-tooltip="Atacar"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span></a>
+          <a class="ve-tirable" data-action="atacarPnj" data-indice="{{i}}" data-tooltip="{{localize "vieja-escuela.UI.Atacar"}}"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'espadas'}}')"></span></a>
           <input type="text" name="system.ataques.{{i}}.nombre" value="{{nombre}}" class="ve-ataque-nombre">
-          <label data-tooltip="Bono de ataque (vacío: el del PNJ)"><input type="number" name="system.ataques.{{i}}.bono" value="{{bono}}" placeholder="{{../system.atq}}" class="ve-num"></label>
-          <input type="text" name="system.ataques.{{i}}.dano" value="{{dano}}" class="ve-ataque-dano" data-tooltip="Daño">
+          <label data-tooltip="{{localize "vieja-escuela.UI.BonoDeAtaqueVacioElDel"}}"><input type="number" name="system.ataques.{{i}}.bono" value="{{bono}}" placeholder="{{../system.atq}}" class="ve-num"></label>
+          <input type="text" name="system.ataques.{{i}}.dano" value="{{dano}}" class="ve-ataque-dano" data-tooltip="{{localize "vieja-escuela.UI.Dano"}}">
           <input type="text" name="system.ataques.{{i}}.notas" value="{{notas}}" class="ve-ataque-notas" placeholder="—">
-          <a class="ve-menos" data-action="delAtaque" data-indice="{{i}}" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+          <a class="ve-menos" data-action="delAtaque" data-indice="{{i}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
         </li>
-        {{else}}<li class="ve-vacio">Sin ataques.</li>{{/each}}
+        {{else}}<li class="ve-vacio">{{localize "vieja-escuela.UI.SinAtaques"}}</li>{{/each}}
       </ol>
       <div class="ve-botonera">
-        {{#if usaIns}}<button type="button" data-action="instintosPnj" data-clave="des"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> Instintos</button>{{/if}}
+        {{#if usaIns}}<button type="button" data-action="instintosPnj" data-clave="des"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'escudo'}}')"></span> {{localize "vieja-escuela.UI.Instintos"}}</button>{{/if}}
         {{#if debilidades}}
     <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Resistencia y debilidad</h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.ResistenciaYDebilidad"}}</h3>
       <div class="ve-fila-campos">
-        <label class="ve-check ancho"><input type="checkbox" name="system.resistente" {{#if system.resistente}}checked{{/if}}> Resistente: sufre la mitad del daño salvo con su debilidad</label>
-        <label class="ancho">Debilidad <input type="text" name="system.debilidad" value="{{system.debilidad}}" placeholder="Plata, hierro frío, la luz del sol…"></label>
+        <label class="ve-check ancho"><input type="checkbox" name="system.resistente" {{#if system.resistente}}checked{{/if}}> {{localize "vieja-escuela.UI.ResistenteSufreLaMitadDelDano"}}</label>
+        <label class="ancho">{{localize "vieja-escuela.UI.Debilidad2"}} <input type="text" name="system.debilidad" value="{{system.debilidad}}" placeholder="{{localize "vieja-escuela.UI.PlataHierroFrioLaLuzDel"}}"></label>
       </div>
     </section>
     {{/if}}
-    {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> Provocar {{#if estresCordura}}estrés{{else}}prueba de cordura{{/if}}</button>{{/if}}
-        {{#unless sinNivel}}<button type="button" data-action="generar" data-tooltip="Calcula ATQ, INS, DEF y PV a partir del nivel"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'forja'}}')"></span> Generar por nivel</button>{{/unless}}
-        <span class="ve-boton-con-campo"><button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Tirar PV</button><input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="{{#if system.nivel}}{{system.nivel}}d8{{else}}2d8{{/if}}" data-tooltip="Fórmula de PV"></span>
+    {{#if usaCordura}}<button type="button" data-action="provocarCordura"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'tentaculo'}}')"></span> {{localize "vieja-escuela.UI.Provocar"}} {{#if estresCordura}}{{localize "vieja-escuela.UI.Estres2"}}{{else}}{{localize "vieja-escuela.UI.PruebaDeCordura"}}{{/if}}</button>{{/if}}
+        {{#unless sinNivel}}<button type="button" data-action="generar" data-tooltip="{{localize "vieja-escuela.UI.CalculaAtqInsDefYPv"}}"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'forja'}}')"></span> {{localize "vieja-escuela.UI.GenerarPorNivel"}}</button>{{/unless}}
+        <span class="ve-boton-con-campo"><button type="button" data-action="tirarPv"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> {{localize "vieja-escuela.UI.TirarPv"}}</button><input type="text" name="system.pv.formula" value="{{system.pv.formula}}" placeholder="{{#if system.nivel}}{{system.nivel}}d8{{else}}2d8{{/if}}" data-tooltip="{{localize "vieja-escuela.UI.FormulaDePv"}}"></span>
       </div>
     </section>
     {{#if usaCordura}}
     <section class="ve-bloque ve-fila-campos">
-      <h3 class="ve-titulo-bloque">{{#if estresCordura}}Estrés que provoca{{else}}Horror que provoca{{/if}}</h3>
-      <label>Dificultad <input type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}" class="ve-num"></label>
-      <label>Pérdida <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}" placeholder="1d6"></label>
+      <h3 class="ve-titulo-bloque">{{#if estresCordura}}{{localize "vieja-escuela.UI.EstresQueProvoca"}}{{else}}{{localize "vieja-escuela.UI.HorrorQueProvoca"}}{{/if}}</h3>
+      <label>{{localize "vieja-escuela.UI.Dificultad"}} <input type="number" name="system.cordura.dificultad" value="{{system.cordura.dificultad}}" class="ve-num"></label>
+      <label>{{localize "vieja-escuela.UI.Perdida"}} <input type="text" name="system.cordura.perdida" value="{{system.cordura.perdida}}" placeholder="1d6"></label>
     </section>
     {{/if}}
     <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Atributos <span class="hint">opcionales</span></h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.Atributos"}} <span class="hint">{{localize "vieja-escuela.UI.Opcionales"}}</span></h3>
       <div class="ve-atributos-pnj">{{#each atributosPnj}}<label><span>{{abbr}}</span><input type="number" name="system.atributos.{{key}}" value="{{valor}}" class="ve-num"></label>{{/each}}</div>
-      {{#if rangos}}<label class="ve-rango">Rango <select name="system.rango"><option value=""></option>{{#each rangos}}<option value="{{this}}" {{#if (ve-eq this ../system.rango)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>{{/if}}
+      {{#if rangos}}<label class="ve-rango">{{localize "vieja-escuela.UI.Rango"}} <select name="system.rango"><option value=""></option>{{#each rangos}}<option value="{{this}}" {{#if (ve-eq this ../system.rango)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>{{/if}}
     </section>
   </section>
   <section class="tab ve-tab {{tabs.objetos.cssClass}}" data-group="primary" data-tab="objetos">

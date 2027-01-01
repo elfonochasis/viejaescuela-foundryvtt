@@ -21,8 +21,9 @@ import { ForjaAmbientaciones } from "./apps/forja.mjs";
 import { finDeSesion } from "./apps/sesion.mjs";
 import { TEMAS as TEMAS_DISPONIBLES } from "./config/temas.mjs";
 import { registrarSoporte } from "./soporte.mjs";
+import { t as tr, D } from "./i18n.mjs";
 
-registrarSoporte({ id: "vieja-escuela", tipo: "system", titulo: "Vieja Escuela", repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
+registrarSoporte({ id: "vieja-escuela", tipo: "system", titulo: D("vieja-escuela.Datos._.ViejaEscuela", "Vieja Escuela"), repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
 
 const TEMAS = Object.keys(TEMAS_DISPONIBLES);
 
@@ -54,11 +55,11 @@ Hooks.once("init", async () => {
 
   // Hojas
   const DSC = foundry.applications.apps.DocumentSheetConfig;
-  DSC.registerSheet(Actor, SYSTEM_ID, HojaPersonaje, { types: ["personaje"], makeDefault: true, label: "Vieja Escuela: personaje" });
-  DSC.registerSheet(Actor, SYSTEM_ID, HojaPnj, { types: ["pnj"], makeDefault: true, label: "Vieja Escuela: PNJ" });
-  DSC.registerSheet(Actor, SYSTEM_ID, HojaVehiculo, { types: ["vehiculo"], makeDefault: true, label: "Vieja Escuela: vehículo" });
-  DSC.registerSheet(Actor, SYSTEM_ID, HojaGrupo, { types: ["grupo"], makeDefault: true, label: "Vieja Escuela: grupo" });
-  DSC.registerSheet(Item, SYSTEM_ID, HojaObjeto, { makeDefault: true, label: "Vieja Escuela: objeto" });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaPersonaje, { types: ["personaje"], makeDefault: true, label: tr("vieja-escuela.UI.ViejaEscuelaPersonaje") });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaPnj, { types: ["pnj"], makeDefault: true, label: tr("vieja-escuela.UI.ViejaEscuelaPnj") });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaVehiculo, { types: ["vehiculo"], makeDefault: true, label: tr("vieja-escuela.UI.ViejaEscuelaVehiculo") });
+  DSC.registerSheet(Actor, SYSTEM_ID, HojaGrupo, { types: ["grupo"], makeDefault: true, label: tr("vieja-escuela.UI.ViejaEscuelaGrupo") });
+  DSC.registerSheet(Item, SYSTEM_ID, HojaObjeto, { makeDefault: true, label: tr("vieja-escuela.UI.ViejaEscuelaObjeto") });
 
   // Plantillas y parciales
   const parciales = Object.fromEntries(TEMAS.map(t => [`ve-cab-${t}`, `${RUTA}/templates/actor/cabeceras/${t}.hbs`]));
@@ -145,18 +146,18 @@ Hooks.once("ready", async () => {
   // Mundo nuevo: el DJ elige el juego antes de nada
   if (!ambientacionElegida()) {
     if (game.user.isGM) new SelectorAmbientacion({ primeraVez: true }).render({ force: true });
-    else ui.notifications.info("El DJ todavía no ha elegido el juego de este mundo; de momento se usa Vieja Escuela.", { permanent: true });
+    else ui.notifications.info(tr("vieja-escuela.UI.ElDjTodaviaNoHaElegido"), { permanent: true });
     return;
   }
   // Bienvenida para el DJ con accesos directos
   if (game.user.isGM && ajuste("versionBienvenida") !== game.system.version) {
     const amb = activa();
     await ChatMessage.create({
-      whisper: [game.user.id], speaker: { alias: "Vieja Escuela" },
-      content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>Vieja Escuela ${game.system.version}</h3><p class="ve-sub">Ambientación activa: ${escapar(amb.nombre)}</p></header>
-        <ul class="ve-notas"><li>Este mundo usa un único juego; los compendios de los demás quedan ocultos. Para jugar a otro, crea un mundo nuevo (o cámbialo en <em>Configurar ajustes → Vieja Escuela → Elegir juego</em>).</li>
-        <li>Desde el directorio de actores: <strong>Forja</strong> (crear o adaptar ambientaciones) y <strong>Fin de sesión</strong> (PX y recursos).</li>
-        <li>Clic en un atributo, habilidad o arma para tirar · Mayús: sin diálogo · Ctrl: ventaja · Alt: desventaja.</li></ul></div>`
+      whisper: [game.user.id], speaker: { alias: tr("vieja-escuela.Datos._.ViejaEscuela") },
+      content: `<div class="ve-tarjeta ve-tema-${amb.tema}"><header class="ve-tarjeta-cabecera"><h3>${tr("vieja-escuela.UI.ViejaEscuelaVersion", { version: game.system.version })}</h3><p class="ve-sub">${tr("vieja-escuela.UI.AmbientacionActivaNombre", { nombre: escapar(amb.nombre) })}</p></header>
+        <ul class="ve-notas"><li>${tr("vieja-escuela.UI.EsteMundoUsaUnUnicoJuego")} <em>${tr("vieja-escuela.UI.ConfigurarAjustesViejaEscuelaElegirJuego")}</em>).</li>
+        <li>${tr("vieja-escuela.UI.DesdeElDirectorioDeActores")} <strong>${tr("vieja-escuela.UI.Forja")}</strong> ${tr("vieja-escuela.UI.CrearOAdaptarAmbientacionesY")} <strong>${tr("vieja-escuela.UI.FinDeSesion")}</strong> ${tr("vieja-escuela.UI.PxYRecursos")}</li>
+        <li>${tr("vieja-escuela.UI.ClicEnUnAtributoHabilidadO")}</li></ul></div>`
     });
     await game.settings.set(SYSTEM_ID, "versionBienvenida", game.system.version);
   }
@@ -188,7 +189,7 @@ Hooks.on("renderActorDirectory", (app, html) => {
   if (raiz.querySelector(".ve-atajos")) return;
   const barra = document.createElement("div");
   barra.className = "ve-atajos";
-  barra.innerHTML = `<button type="button" data-ve="forja"><i class="fa-solid fa-hammer"></i> Forja</button><button type="button" data-ve="sesion"><i class="fa-solid fa-moon"></i> Fin de sesión</button>`;
+  barra.innerHTML = `<button type="button" data-ve="forja"><i class="fa-solid fa-hammer"></i> ${tr("vieja-escuela.UI.Forja")}</button><button type="button" data-ve="sesion"><i class="fa-solid fa-moon"></i> ${tr("vieja-escuela.UI.FinDeSesion")}</button>`;
   barra.querySelector('[data-ve="forja"]').addEventListener("click", () => game.viejaEscuela.forja());
   barra.querySelector('[data-ve="sesion"]').addEventListener("click", () => finDeSesion());
   const destino = raiz.querySelector(".directory-header") ?? raiz.querySelector("header") ?? raiz;
@@ -215,12 +216,12 @@ function deOtroJuego(doc, data) {
     ?? (doc.documentName === "Actor" ? (data?.system?.ambientacion || doc.system?.ambientacion || null) : null);
   return marca && todas()[marca] && !cadenaActiva().includes(marca) ? obtener(marca) : null;
 }
-for (const tipo of ["Item", "Actor"]) {
+for (const tipo of [D("vieja-escuela.Datos._.Item", "Item"), D("vieja-escuela.Datos._.Actor", "Actor")]) {
   Hooks.on(`preCreate${tipo}`, (doc, data, options, userId) => {
     if (userId !== game.user.id || options.veForzar) return;
     const otro = deOtroJuego(doc, data);
     if (!otro) return;
-    ui.notifications.warn(`«${doc.name}» pertenece a ${otro.corto}, y este mundo juega a ${activa().corto}. No se mezclan elementos de distintos juegos.`);
+    ui.notifications.warn(tr("vieja-escuela.UI.NamePerteneceACortoYEste", { name: doc.name, corto: otro.corto, corto2: activa().corto }));
     return false;
   });
 }
@@ -266,7 +267,7 @@ Hooks.on("updateActor", async (actor, changes, options, userId) => {
   const destinatarios = game.users.filter(u => actor.testUserPermission(u, "OWNER")).map(u => u.id);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), whisper: destinatarios,
-    content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini"><p><strong>${escapar(actor.name)}</strong> tiene ${S.px}/${S.pxUmbral} PX: puede subir a ${escapar(amb.terminos?.nivel ?? "nivel")} ${S.nivel + 1}. Usa <em>Subir de nivel</em> en la pestaña Progresión.</p></div>`
+    content: `<div class="ve-tarjeta ve-tema-${amb.tema} ve-mini"><p><strong>${escapar(actor.name)}</strong> ${tr("vieja-escuela.UI.TienePxPxumbralPxPuedeSubir", { px: S.px, pxUmbral: S.pxUmbral, p: escapar(amb.terminos?.nivel ?? "nivel"), p2: S.nivel + 1 })} <em>${tr("vieja-escuela.UI.SubirDeNivel")}</em> ${tr("vieja-escuela.UI.EnLaPestanaProgresion")}</p></div>`
   });
 });
 

@@ -30,6 +30,9 @@ globalThis.foundry = {
   applications: { api: { ApplicationV2: class {}, HandlebarsApplicationMixin: B => class extends B {}, DialogV2: {} } }
 };
 globalThis.game = { settings: { get: (s, k) => ajustes[k] }, packs: [], system: { version: "1.0.7" }, user: { name: "DJ" } };
+{ const ES = JSON.parse(fs.readFileSync(new URL("../../lang/es.json", import.meta.url), "utf8")); const buscaEs = k => k.split(".").reduce((a, x) => a?.[x], ES);
+  globalThis.game.i18n = { lang: "es", translations: ES, has: k => typeof buscaEs(k) === "string", localize: k => (typeof buscaEs(k) === "string" ? buscaEs(k) : k), format: (k, d = {}) => globalThis.game.i18n.localize(k).replace(/\{(\w+)\}/g, (m, n) => (n in d ? d[n] : m)) };
+  if (globalThis.Handlebars) globalThis.Handlebars.registerHelper("localize", (k, o) => (o?.hash && Object.keys(o.hash).length ? globalThis.game.i18n.format(k, o.hash) : globalThis.game.i18n.localize(k))); }
 const H = await import(pathToFileURL(path.join(SYS, "module", "helpers.mjs")));
 H.registrarHelpersHandlebars();
 const { ForjaAmbientaciones } = await import(pathToFileURL(path.join(SYS, "module", "apps", "forja.mjs")));

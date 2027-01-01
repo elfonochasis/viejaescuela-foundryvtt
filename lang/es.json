@@ -1,11 +1,3268 @@
 {
   "TYPES": {
-    "Actor": { "personaje": "Personaje", "pnj": "PNJ / Criatura", "vehiculo": "Vehículo / Nave", "grupo": "Grupo / Banda" },
-    "Item": { "clase": "Clase u origen", "talento": "Talento", "poder": "Poder / Hechizo", "arma": "Arma", "armadura": "Armadura", "equipo": "Equipo", "implante": "Implante", "rasgo": "Rasgo / Secuela" }
+    "Actor": {
+      "personaje": "Personaje",
+      "pnj": "PNJ / Criatura",
+      "vehiculo": "Vehículo / Nave",
+      "grupo": "Grupo / Banda"
+    },
+    "Item": {
+      "clase": "Clase u origen",
+      "talento": "Talento",
+      "poder": "Poder / Hechizo",
+      "arma": "Arma",
+      "armadura": "Armadura",
+      "equipo": "Equipo",
+      "implante": "Implante",
+      "rasgo": "Rasgo / Secuela"
+    }
   },
   "VE": {
     "Sistema": "Vieja Escuela",
     "Forja": "Forja de ambientaciones",
     "FinSesion": "Fin de sesión"
+  },
+  "vieja-escuela": {
+    "UI": {
+      "ClicCambiarMayusClicMostrarA": "Clic: cambiar · Mayús+clic: mostrar a todos",
+      "NombreDelGrupo": "Nombre del grupo",
+      "GritoDeGuerra": "¡Grito de guerra!",
+      "AbrevreservaClic1MayusClic1": "{abrevReserva} · Clic: +1 · Mayús+clic: −1",
+      "Lanzar": "Lanzar",
+      "Nombre": "Nombre",
+      "Nivel": "Nivel",
+      "Pv": "PV",
+      "Des": "DES",
+      "Def": "DEF",
+      "Atq": "ATQ",
+      "Ins": "INS",
+      "Mov": "MOV",
+      "Inic": "Inic.",
+      "NombreDeLaNave": "Nombre de la nave",
+      "Aguante": "Aguante",
+      "Tripulacion": "Tripulación",
+      "Miembros": "Miembros",
+      "ArrastraPersonajesAqui": "arrastra personajes aquí",
+      "DescansoDeUnDiaParaTodos": "Descanso de un día para todos los miembros que controlas",
+      "DescansoDeTodos": "Descanso de todos",
+      "DescansoBreveParaTodosLosMiembros": "Descanso breve para todos los miembros que controlas",
+      "DescansoBreve": "Descanso breve",
+      "PvDelGrupoValorMax": "PV del grupo: {valor}/{max}",
+      "PvValorMax": "PV {valor}/{max}",
+      "QuitarDelGrupo": "Quitar del grupo",
+      "Quitar": "Quitar",
+      "ArrastraFichasDePersonajeDesdeEl": "Arrastra fichas de personaje desde el directorio.",
+      "Objetivo": "Objetivo",
+      "TrasfondoComun": "Trasfondo común",
+      "Vinculos": "Vínculos",
+      "ReservaMaxima": "Reserva máxima",
+      "NombreDeLaReserva": "Nombre de la reserva",
+      "Base": "Base",
+      "Descripcion": "Descripción",
+      "Caracteristica": "Característica",
+      "BibliotecaEquipoMedicoDefensasArcanas": "Biblioteca, equipo médico, defensas arcanas…",
+      "ReunionEnLaBaseRecuperarPv": "Reunión en la base (recuperar PV)",
+      "SeccionesDeLaHoja": "Secciones de la hoja",
+      "PersonajeNuevo": "Personaje nuevo.",
+      "TiraLosAtributosYArrastraUna": "Tira los atributos y arrastra una",
+      "DesdeElCompendioLosPvEl": "desde el compendio: los PV, el honor y los talentos iniciales se calculan solos.",
+      "TirarAtributos": "Tirar atributos",
+      "AbrirClases": "Abrir clases",
+      "Atributos": "Atributos",
+      "PruebaDeLabel": "Prueba de {label}",
+      "Valor": "Valor",
+      "Modificador": "Modificador",
+      "PerdidaTemporal": "Pérdida temporal",
+      "EstadoMental": "Estado mental:",
+      "Trasfondos": "Trasfondos",
+      "AnadirTrasfondo": "Añadir trasfondo",
+      "Anadir": "Añadir",
+      "AQueSeDedicabaAntesDe": "A qué se dedicaba antes de la aventura…",
+      "UnTrasfondoRelacionadoDa2A": "Un trasfondo relacionado da +2 a la tirada; muy relacionado, ventaja.",
+      "ManoDelMuerto": "Mano del muerto:",
+      "Combate": "Combate",
+      "Cac": "CaC",
+      "Dist": "Dist.",
+      "Crit": "Crít.",
+      "Iniciativa": "Iniciativa",
+      "Desarmado": "Desarmado",
+      "Vendas": "Vendas",
+      "Duelo": "Duelo",
+      "Conducir": "Conducir",
+      "Agonia": "Agonía:",
+      "AsaltosParaRecibirAyuda": "{asaltos} para recibir ayuda.",
+      "IntentarEstabilizarCon": "Intentar estabilizar (CON)",
+      "Instintos": "Instintos",
+      "InsAtributo": "INS + atributo",
+      "Resistir": "Resistir",
+      "PruebaDeAtributo": "prueba de atributo",
+      "Estres": "Estrés",
+      "SaludMental": "Salud mental",
+      "Moral": "Moral",
+      "Descansar": "Descansar",
+      "Recursos": "Recursos",
+      "Habilidades": "Habilidades",
+      "GastadosPuntos": "{gastados} puntos",
+      "FuerzaMagica": "Fuerza mágica:",
+      "PorCadaPodInvertido": "por cada POD invertido.",
+      "SobrecargadoDesventajaEnAtaquesYMovimien": "Sobrecargado: desventaja en ataques y movimiento",
+      "BultosCargados": "Bultos cargados",
+      "Carga": "Carga",
+      "TirarDineroInicial": "Tirar dinero inicial",
+      "NivelAdquisitivo": "Nivel adquisitivo",
+      "TirarNivelAdquisitivo": "Tirar nivel adquisitivo",
+      "ArrastraRasgosDesdeElCompendio": "Arrastra rasgos desde el compendio",
+      "SinSecuelasFobiasTarasNiCicatrices": "Sin secuelas, fobias, taras ni cicatrices… de momento.",
+      "OrigenYClase": "Origen y clase",
+      "DaDg": "DA {dg}",
+      "ArrastraAquiUnaLabel": "Arrastra aquí una {label}",
+      "ArmasYProtecciones": "Armas y protecciones:",
+      "Debilidad": "Debilidad:",
+      "Experiencia": "Experiencia",
+      "Px": "PX",
+      "SubirDeNivel": "Subir de nivel",
+      "TablaDeAvanceNombre": "Tabla de avance · {nombre}",
+      "Nv": "Nv.",
+      "Hitos": "Hitos",
+      "Apodo": "Apodo",
+      "Concepto": "Concepto",
+      "Procedencia": "Procedencia",
+      "Genero": "Género",
+      "Edad": "Edad",
+      "Aspecto": "Aspecto",
+      "AmbicionesYObjetivos": "Ambiciones y objetivos",
+      "Notas": "Notas",
+      "Ataques": "Ataques",
+      "AnadirAtaque": "Añadir ataque",
+      "Bono": "Bono",
+      "Dano": "Daño",
+      "Efecto": "Efecto",
+      "Atacar": "Atacar",
+      "BonoDeAtaqueVacioElDel": "Bono de ataque (vacío: el del PNJ)",
+      "SinAtaques": "Sin ataques.",
+      "ResistenciaYDebilidad": "Resistencia y debilidad",
+      "ResistenteSufreLaMitadDelDano": "Resistente: sufre la mitad del daño salvo con su debilidad",
+      "Debilidad2": "Debilidad",
+      "PlataHierroFrioLaLuzDel": "Plata, hierro frío, la luz del sol…",
+      "Provocar": "Provocar",
+      "Estres2": "estrés",
+      "PruebaDeCordura": "prueba de cordura",
+      "CalculaAtqInsDefYPv": "Calcula ATQ, INS, DEF y PV a partir del nivel",
+      "GenerarPorNivel": "Generar por nivel",
+      "TirarPv": "Tirar PV",
+      "FormulaDePv": "Fórmula de PV",
+      "EstresQueProvoca": "Estrés que provoca",
+      "HorrorQueProvoca": "Horror que provoca",
+      "Dificultad": "Dificultad",
+      "Perdida": "Pérdida",
+      "Opcionales": "opcionales",
+      "Rango": "Rango",
+      "Caracteristicas": "Características",
+      "Tamano": "Tamaño",
+      "Velocidad": "Velocidad",
+      "Maniobrabilidad": "Maniobrabilidad",
+      "PotenciaDeFuego": "Potencia de fuego",
+      "Defensa": "Defensa",
+      "FaltaTripulacion2AVelocidadY": "Falta tripulación: −2 a velocidad y disparos.",
+      "MenosDeLaMitadDeLa": "Menos de la mitad de la tripulación: desventaja.",
+      "Disparar": "Disparar",
+      "Maniobra": "Maniobra",
+      "BatallaNavalNarrativa": "Batalla naval narrativa",
+      "Enemigo": "Enemigo",
+      "TamanoEnemigo": "Tamaño enemigo",
+      "ObjetivoDelCapitan": "Objetivo del capitán",
+      "EscaparAbordarHundirlo": "Escapar, abordar, hundirlo…",
+      "ComenzarBatalla": "Comenzar batalla",
+      "ExitosObjetivoexitos": "Éxitos ({objetivoExitos})",
+      "Clic1MayusClic1": "Clic: +1 · Mayús+clic: −1",
+      "FallosObjetivofallos": "Fallos ({objetivoFallos})",
+      "AQuePuestoAfecta1d6": "¿A qué puesto afecta? (1d6)",
+      "BasadaEnBase": "basada en {base}",
+      "CambiosSinGuardar": "Cambios sin guardar",
+      "JuegoDeEsteMundo": "Juego de este mundo",
+      "CopiarEstaSeccionDeOtroJuego": "Copiar esta sección de otro juego",
+      "CopiarDe": "Copiar de…",
+      "SustituirEstaSeccionPorLaDel": "Sustituir esta sección por la del juego elegido",
+      "VolverALosValoresDeBasenombre": "Volver a los valores de {baseNombre}",
+      "PlegarODesplegarLaLista": "Plegar o desplegar la lista",
+      "Buscar": "Buscar…",
+      "BuscarAmbientacion": "Buscar ambientación",
+      "TusAmbientaciones": "Tus ambientaciones",
+      "DeModulos": "De módulos",
+      "JuegosIncluidos": "Juegos incluidos",
+      "Nueva": "Nueva",
+      "DefinicionJsonOPaqueteConCompendios": "Definición (.json) o paquete con compendios",
+      "Importar": "Importar",
+      "ImportarDesdeElPortapapeles": "Importar desde el portapapeles",
+      "BasadaEnBasenombre": "· basada en {baseNombre}",
+      "GuardadaModificada": "· guardada {modificada}",
+      "CrearUnaVarianteEditable": "Crear una variante editable",
+      "Clonar": "Clonar",
+      "Exportar": "Exportar",
+      "CopiarAlPortapapeles": "Copiar al portapapeles",
+      "LaDefinicionEnJsonParaPegarla": "La definición en JSON, para pegarla en otro mundo o compartirla.",
+      "DefinicionJson": "Definición (.json)",
+      "ReglasTerminosYAspectoSeImporta": "Reglas, términos y aspecto. Se importa en la Forja de otro mundo.",
+      "PaqueteConCompendiosJson": "Paquete con compendios (.json)",
+      "LaDefinicionYTodoElContenido": "La definición y todo el contenido de sus compendios de mundo.",
+      "LibroEnPdf": "Libro en PDF",
+      "LibritoA5ConTodoElContenido": "Librito A5 con todo el contenido propio: guía, personajes, talentos, poderes, equipo, bestiario, tablas y reglas. Solo para ambientaciones de la Forja.",
+      "ModuloDeFoundryZip": "Módulo de Foundry (.zip)",
+      "InstalableEnCualquierMundoCreaSus": "Instalable en cualquier mundo; crea sus compendios al activarlo.",
+      "UsarComoJuegoDeEsteMundo": "Usar como juego de este mundo",
+      "Usar": "Usar",
+      "Eliminar": "Eliminar",
+      "EstaAmbientacionVieneDeUnModulo": "Esta ambientación viene de un módulo",
+      "LosJuegosIncluidosNoSeEditan": "Los juegos incluidos no se editan",
+      "Pulsa": ". Pulsa",
+      "ParaCrearUnaVarianteQuePuedas": "para crear una variante que puedas modificar.",
+      "Secciones": "Secciones",
+      "ErroresErrorEs": "{errores} error(es)",
+      "AvisosAvisoS": "{avisos} aviso(s)",
+      "DistintaDeRefnombre": "Distinta de {refNombre}",
+      "Identidad": "Identidad",
+      "NombreCorto": "Nombre corto",
+      "Version": "Versión",
+      "EspadaYBrujeriaWesternCienciaFiccion": "Espada y brujería, western, ciencia ficción…",
+      "LicenciaYCreditos": "Licencia y créditos",
+      "Ogl10aAutoresDelJuego": "OGL 1.0a · autores del juego original",
+      "SeMuestraEnElSelectorDe": "se muestra en el selector de juego y en el módulo exportado",
+      "Emblema": "Emblema",
+      "ImagenOIconoSvgVacioEl": "imagen o icono SVG; vacío = el del juego base",
+      "ElegirArchivo": "Elegir archivo",
+      "ParteDeUnoDeLosTemas": "Parte de uno de los temas, ajusta colores y fuentes y combina su diseño con piezas de otros. La vista previa se actualiza al momento.",
+      "TemaBase": "Tema base",
+      "BordesPx": "Bordes (px)",
+      "DelTema": "del tema",
+      "Mayusculas": "Mayúsculas",
+      "ComoElTema": "Como el tema",
+      "Si": "Sí",
+      "No": "No",
+      "Diseno": "Diseño",
+      "CombinaPiezasDeCualquierTemaVacio": "combina piezas de cualquier tema; vacío = lo del tema base",
+      "CabeceraDeLaHoja": "Cabecera de la hoja",
+      "Fondo": "Fondo",
+      "Marco": "Marco",
+      "BarraLateral": "Barra lateral",
+      "Titulos": "Títulos",
+      "Ornamento": "Ornamento",
+      "OrnamentoDeImprentaDelSigloXix": "Ornamento de imprenta del siglo XIX, en dominio público. Sustituye al ornamento de los títulos y adorna las tarjetas de chat.",
+      "Grabado": "Grabado",
+      "PatronMuyTenueTrasLaCabecera": "Patrón muy tenue tras la cabecera de la hoja (Hero Patterns, CC BY 4.0).",
+      "Trama": "Trama",
+      "RetratosEIconos": "Retratos e iconos",
+      "MuestraDeLaCabecera": "Muestra de la cabecera",
+      "IconosDeLasPestanas": "Iconos de las pestañas",
+      "CualquierSvgOImagenVacioEl": "cualquier SVG o imagen; vacío = el del sistema",
+      "DelSistema": "del sistema",
+      "ElegirIconoParaLabel": "Elegir icono para {label}",
+      "Paletas": "Paletas",
+      "Colores": "Colores",
+      "MarcaLosQueQuierasCambiarEl": "marca los que quieras cambiar; el resto, los del tema",
+      "Legibilidad": "Legibilidad",
+      "Fuentes": "Fuentes",
+      "DelTema2": "Del tema",
+      "LaEspadaYLaBruja": "La espada y la Bruja",
+      "DefensaNivelTirar": "DEFENSA · NIVEL · TIRAR",
+      "ElVeteranoTiroLosDados": "El veterano tiró los dados.",
+      "Terminologia": "Terminología",
+      "PalabrasQueElSistemaUsaEn": "Palabras que el sistema usa en hojas, tarjetas y avisos. Vacío = la palabra por defecto (en gris).",
+      "AtributosYPruebas": "Atributos y pruebas",
+      "GeneracionDeAtributos": "Generación de atributos",
+      "DificultadBase": "Dificultad base",
+      "ModificadoresPorValor": "Modificadores por valor",
+      "Plantillas": "Plantillas:",
+      "ModificadorDeCadaValor": "Modificador de cada valor",
+      "SinFilaVale0": "Sin fila: vale +0",
+      "EnDosFilas": "En dos filas",
+      "Desde": "Desde",
+      "Hasta": "Hasta",
+      "AnadirFila": "Añadir fila",
+      "EscalaDeDificultad": "Escala de dificultad",
+      "Subir": "Subir",
+      "Bajar": "Bajar",
+      "Duplicar": "Duplicar",
+      "AnadirGrado": "Añadir grado",
+      "EsteJuegoUsaHabilidades": "Este juego usa habilidades",
+      "PuntosAlCrear": "Puntos al crear",
+      "N42ModsInt": "4 · 2+@mods.int",
+      "MaximoAlCrear": "Máximo al crear",
+      "Maximo": "Máximo",
+      "PuntosPorNivel": "Puntos por nivel",
+      "Clave": "Clave",
+      "ParaQueSirve": "Para qué sirve",
+      "Auto": "auto",
+      "AnadirHabilidad": "Añadir habilidad",
+      "EjesDelPersonaje": "Ejes del personaje",
+      "LoQueDefineAUnPersonaje": "Lo que define a un personaje: clase, raza, origen, máscara… El principal marca su tabla de avance.",
+      "Principal": "Principal",
+      "AnadirEje": "Añadir eje",
+      "ColumnasDeLaTablaDeAvance": "Columnas de la tabla de avance",
+      "Abrev": "Abrev.",
+      "Tipo": "Tipo",
+      "Numero": "Número",
+      "Dado": "Dado",
+      "AnadirColumna": "Añadir columna",
+      "Reglas": "Reglas",
+      "PerfilDeGenero": "Perfil de género",
+      "EligeUnPuntoDePartida": "— elige un punto de partida —",
+      "Aplicar": "Aplicar",
+      "AjustaDeGolpeLasReglasQue": "Ajusta de golpe las reglas que más cambian la sensación de un género, igual que hacen los juegos incluidos. Solo toca palancas que el sistema aplica; se deshace con Ctrl+Z.",
+      "BaseDesProteccion": "Base + DES + protección",
+      "ValorDeDes": "Valor de DES",
+      "BaseDeDefensa": "Base de defensa",
+      "SeAtacaContra": "Se ataca contra",
+      "Destreza": "Destreza",
+      "CriticoCon": "Crítico con",
+      "Movimiento": "Movimiento",
+      "BonoDeAtaqueAtq": "Bono de ataque (ATQ)",
+      "InstintosIns": "Instintos (INS)",
+      "VentajaYDesventajaExtremas2Dados": "Ventaja y desventaja extremas (±2 dados)",
+      "CriticoEnElDano": "Crítico en el daño",
+      "CoberturaParcial": "Cobertura parcial",
+      "DefExtraDelEstadoCoberturaParcial": "DEF extra del estado Cobertura parcial",
+      "Carrera": "Carrera",
+      "DefExtraDelEstadoEnCarrera": "DEF extra del estado En carrera, hasta el siguiente turno",
+      "DispararSinSaber": "Disparar sin saber",
+      "SinRegla": "sin regla",
+      "DificultadParaUsarArmasDeFuego": "Dificultad para usar armas de fuego sin el talento o la competencia",
+      "DanoMinimo": "Daño mínimo",
+      "LasArmasADistanciaQueLleguen": "Las armas a distancia que lleguen a una hoja sin dado propio empiezan con d6 de munición",
+      "DadoDeMunicion": "Dado de munición",
+      "EncasquillarConUn1": "Encasquillar con un 1",
+      "Salud": "Salud",
+      "PvIniciales": "PV iniciales",
+      "PvAlSubir": "PV al subir",
+      "CuracionAlDescansar": "Curación al descansar",
+      "Nivel2": "@nivel",
+      "AsaltosDeAgonia": "Asaltos de agonía",
+      "SinAgonia": "sin agonía",
+      "CapacidadDeCarga": "Capacidad de carga",
+      "N10ModsFue": "10+@mods.fue",
+      "Progresion": "Progresión",
+      "PxPorNivel": "PX por nivel",
+      "N107Nivel": "10 · 7+@nivel",
+      "NivelMaximo": "Nivel máximo",
+      "PxPorSesion": "PX por sesión",
+      "RangoQueProponeElCierreDe": "Rango que propone el cierre de sesión",
+      "SinNiveles": "Sin niveles",
+      "Dinero": "Dinero",
+      "Modelo": "Modelo",
+      "DineroInicial": "Dinero inicial",
+      "Moneda": "Moneda",
+      "Mo": "mo",
+      "Cambio": "Cambio",
+      "N1Mo10Mp100Mc": "1 mo = 10 mp = 100 mc",
+      "GeneradorDePnj": "Generador de PNJ",
+      "NNivel": "@n = nivel",
+      "SuertePuntosDeHeroeCalmaSe": "Suerte, puntos de héroe, Calma… Se muestran en la cabecera de la hoja como casillas o barra. El máximo admite fórmulas (",
+      "ModsCar": "@mods.car",
+      "N3Nivel": "3 · @nivel",
+      "SeRecupera": "Se recupera",
+      "Uso": "Uso",
+      "Barra": "Barra",
+      "SinRecursos": "Sin recursos.",
+      "AnadirRecurso": "Añadir recurso",
+      "OCopiarUnoDeOtroJuego": "o copiar uno de otro juego:",
+      "Firma": "Firma",
+      "FirmaokDeFirmatotal": "{firmaOk} de {firmaTotal}",
+      "LoQueTienenEnComunLos": "Lo que tienen en común los catorce juegos incluidos para sentirse únicos. Cada punto enlaza con la sección donde se ajusta.",
+      "RecursoEstrella": "Recurso estrella",
+      "SeLuceSobreElRetrato": "Se luce sobre el retrato",
+      "Ninguno": "— ninguno —",
+      "LoMuestranLasCabecerasPinturaRupestre": "Lo muestran las cabeceras Pintura rupestre, Conflicto, Cuaderno de casos y Carátula de VHS, cada una con su objeto (piedra de ocre, medalla, sello de lacre, pegatina).",
+      "LoQueComparteElGrupo": "Lo que comparte el grupo",
+      "HojaDeGrupo": "hoja de grupo",
+      "PrestigioFavoresMoral": "Prestigio, Favores, Moral…",
+      "Abreviatura": "Abreviatura",
+      "EnteraAlCerrarCadaSesionComo": "Entera al cerrar cada sesión (como los Continues)",
+      "SoloJugandoSeGanaYSe": "Solo jugando: se gana y se pierde (reputación, moral)",
+      "NombreDeLaBase": "Nombre de la base",
+      "SedeCuevaPisoFranco": "Sede, Cueva, Piso franco…",
+      "PreguntasDeLaBiografia": "Preguntas de la biografía",
+      "SeparadasPorComasAparecenEnTrasfondos": "separadas por comas; aparecen en Trasfondos",
+      "MecanicaListaParaUsar": "Mecánica lista para usar",
+      "ResistenciaYDebilidadLasCriaturasMarcada": "Resistencia y debilidad: las criaturas marcadas como resistentes sufren la mitad del daño salvo con el botón «Debilidad» de la tarjeta de daño",
+      "Preguntas": "Preguntas",
+      "LoQueViMiSecretoPor": "Lo que vi, Mi secreto, Por qué sigo",
+      "Sistema": "Sistema",
+      "PerdidaPorDefecto": "Pérdida por defecto",
+      "PerdidaPermanenteCon": "Pérdida permanente con",
+      "EstadosDisponibles": "Estados disponibles",
+      "AparecenEnElHudDeLos": "aparecen en el HUD de los tokens",
+      "Diario": "Diario",
+      "UnDiarioParaLosJugadoresCon": "Un diario para los jugadores con lo que hace falta saber de este juego. Tus páginas van primero; después, si quieres, una guía de reglas que se escribe sola a partir de la definición (y se actualiza al volver a crearlo).",
+      "Titulo": "Título",
+      "GuiaDelJuego": "Guía del juego",
+      "IncluirLaGuiaDeReglasGenerada": "Incluir la guía de reglas generada",
+      "PaginasGeneradas": "Páginas generadas:",
+      "PaginasPropias": "Páginas propias",
+      "AdmitenHtmlSencilloPH2Strong": "admiten HTML sencillo: <p>, <h2>, <strong>, <ul>, <table>…",
+      "Contenido": "Contenido",
+      "SinPaginasPropias": "Sin páginas propias.",
+      "AnadirPagina": "Añadir página",
+      "CreaElDiarioEnElMundo": "Crea el diario en el mundo, o lo actualiza si ya existe",
+      "CrearOActualizarElDiario": "Crear o actualizar el diario",
+      "Compendios": "Compendios",
+      "LosCompendiosDeMundoDeEsta": "Los compendios de mundo de esta ambientación aparecen en las hojas, se exportan en el paquete y en el módulo, y sustituyen a los del juego base del mismo tipo.",
+      "NDocumentos": "{n} documentos",
+      "Abrir": "Abrir",
+      "TodaviaNoTieneCompendiosPropios": "Todavía no tiene compendios propios",
+      "UsaLosDeBasenombre": ": usa los de {baseNombre}",
+      "CrearCompendiosVacios": "Crear compendios vacíos",
+      "DuplicaElMaterialDeBasenombrePara": "Duplica el material de {baseNombre} para editarlo",
+      "CopiarElContenidoDeBasenombre": "Copiar el contenido de {baseNombre}",
+      "CriaturaEquilibrada": "Criatura equilibrada",
+      "ValoresDePartidaCalibradosConSimulacione": "Valores de partida calibrados con simulaciones de combate: cuatro criaturas normales de nivel N son un combate justo para cuatro personajes de nivel N. Ajusta después lo que haga especial a la criatura.",
+      "CriaturaSinNombre": "Criatura sin nombre",
+      "Papel": "Papel",
+      "Horror": "Horror",
+      "CreaAntesLosCompendiosDeEsta": "Crea antes los compendios de esta ambientación",
+      "CrearEnElBestiario": "Crear en el bestiario",
+      "CambiosRespectoARefnombre": "Cambios respecto a {refNombre}",
+      "NcambiosValoresDistintosPulsa": "{nCambios} valores distintos. Pulsa",
+      "ParaDevolverUnoAlOriginal": "para devolver uno al original.",
+      "VolverAlOriginal": "Volver al original",
+      "SinCambiosEsIdenticaARefnombre": "Sin cambios: es idéntica a {refNombre}.",
+      "ClonaLaAmbientacionParaVerY": "Clona la ambientación para ver y editar sus cambios.",
+      "JsonCompleto": "JSON completo",
+      "ParaCambiosAvanzadosSubsistemasNotasDe": "Para cambios avanzados (subsistemas, notas de nivel…). «Aplicar» lo pasa al borrador; después guarda.",
+      "Formatear": "Formatear",
+      "AplicarAlBorrador": "Aplicar al borrador",
+      "Hoja": "Hoja",
+      "Chat": "Chat",
+      "Selector": "Selector",
+      "PruebaDeFue": "Prueba de FUE",
+      "Exito": "Éxito",
+      "AplicarDano": "Aplicar daño",
+      "Comprobacion": "Comprobación",
+      "TodoEnOrden": "Todo en orden.",
+      "Guardado": "Guardado",
+      "DeshacerCtrlZ": "Deshacer (Ctrl+Z)",
+      "RehacerCtrlMayusZ": "Rehacer (Ctrl+Mayús+Z)",
+      "NcambiosCambiosRespectoARefnombre": "{nCambios} cambios respecto a {refNombre}",
+      "CtrlSGuarda": "Ctrl+S guarda",
+      "Descartar": "Descartar",
+      "Guardar": "Guardar",
+      "AQueVaisAJugar": "¿A qué vais a jugar?",
+      "CadaMundoUsaUnUnicoJuego": "Cada mundo usa un único juego de la familia Vieja Escuela: sus reglas, hojas, compendios, tarjetas de chat y aspecto. Los compendios de los demás juegos quedan ocultos para que no se mezclen.",
+      "AhoraMismo": "Ahora mismo:",
+      "EsteMundoYaTieneActoresU": "Este mundo ya tiene actores u objetos: para jugar a otra cosa, lo recomendable es crear un mundo nuevo.",
+      "JuegosDisponibles": "Juegos disponibles",
+      "Personalizada": "Personalizada",
+      "BasadaEnBase2": "· basada en {base}",
+      "EnUso": "En uso",
+      "EligeUnJuego": "Elige un juego.",
+      "Empezar": "Empezar",
+      "CambiarDeJuego": "Cambiar de juego",
+      "Cerrar": "Cerrar",
+      "Pierde": "pierde",
+      "DevuelveLosPvYRecursosAl": "Devuelve los PV y recursos al valor anterior",
+      "Deshacer": "Deshacer",
+      "Tirada": "Tirada",
+      "AplicarALasFichasSeleccionadas": "Aplicar a las fichas seleccionadas",
+      "Mitad": "Mitad",
+      "Doble": "Doble",
+      "DanoCompletoAunqueLaCriaturaSea": "Daño completo aunque la criatura sea resistente: se ha usado su debilidad",
+      "CurarALasSeleccionadas": "Curar a las seleccionadas",
+      "Curar": "Curar",
+      "NameContraName2": "{name} contra {name2}",
+      "Vs": "vs",
+      "ResultadoDelDado": "Resultado del dado",
+      "ContraDificultad": "contra {dificultad}",
+      "DefDef": "DEF {def}",
+      "Impacta": "Impacta",
+      "Falla": "Falla",
+      "HasTirado": "Has tirado",
+      "SeDescartaElDescartado": "(se descarta el {descartado})",
+      "AsignaCadaResultadoAUnAtributo": "Asigna cada resultado a un atributo. Cada valor solo puede usarse una vez.",
+      "Escala": "Escala…",
+      "SumarAtributo": "Sumar atributo",
+      "Trasfondo": "Trasfondo",
+      "NoAplica": "No aplica",
+      "Relacionado2": "Relacionado: +2",
+      "MuyRelacionadoVentaja": "Muy relacionado: ventaja",
+      "LePerjudica2": "Le perjudica: −2",
+      "LePerjudicaMuchoDesventaja": "Le perjudica mucho: desventaja",
+      "TalentosYRasgos": "Talentos y rasgos",
+      "Estados": "Estados",
+      "IgnorarEstados": "Ignorar estados",
+      "ValorGuardado": "Valor guardado",
+      "TirarElDado": "Tirar el dado",
+      "UsarValor": "Usar {valor}",
+      "Eje": "Eje",
+      "DadoDeAguante": "Dado de aguante",
+      "PvBase": "PV base",
+      "PvPorHito": "PV por hito",
+      "Rama": "Rama",
+      "HonorInicial": "Honor inicial",
+      "ArmasDeFuego": "Armas de fuego",
+      "Ninguna": "Ninguna",
+      "Pistolas": "Pistolas",
+      "Rifles": "Rifles",
+      "Todas": "Todas",
+      "Sintetico": "Sintético",
+      "Androide": "Androide",
+      "CuantosSeEligen": "Cuántos se eligen",
+      "ArmasYProtecciones2": "Armas y protecciones",
+      "EquipoInicial": "Equipo inicial",
+      "CamposDeOtrosJuegos": "Campos de otros juegos",
+      "HonorArmasDeFuegoSinteticoNo": "honor, armas de fuego, sintético…: no los usa {corto}",
+      "TalentosIniciales": "Talentos iniciales",
+      "TalentosParaElegir": "Talentos para elegir",
+      "TablaDeAvance": "Tabla de avance",
+      "PegarDesdeUnaHojaDeCalculo": "Pegar desde una hoja de cálculo o el PDF",
+      "AnadirNivel": "Añadir nivel",
+      "NuevoTalento": "Nuevo talento",
+      "Tal": "Tal.",
+      "NuevoTrasfondo": "Nuevo trasfondo",
+      "Tras": "Tras.",
+      "N1Atributo": "+1 atributo",
+      "Atr": "Atr.",
+      "NuevoPoder": "Nuevo poder",
+      "Pod": "Pod.",
+      "PvExtraEnEsteNivel": "PV extra en este nivel",
+      "Pv2": "+PV",
+      "QuienPuedeUsarloODeDonde": "Quién puede usarlo o de dónde sale",
+      "Requisito": "Requisito",
+      "Coste": "Coste",
+      "Cantidad": "Cantidad",
+      "QuedanYMaximo": "Quedan y máximo",
+      "Usos": "Usos",
+      "CriticoDesde": "Crítico desde",
+      "DefensaBase": "Defensa base",
+      "ReduccionDeDano": "Reducción de daño",
+      "DanoALaMitad": "Daño a la mitad",
+      "SalvavidasQuedaA1Pv": "Salvavidas (queda a 1 PV)",
+      "PermiteRepetirTiradas": "Permite repetir tiradas",
+      "EncadenaAtaques": "Encadena ataques",
+      "TalentoComun": "Talento común",
+      "SalenComoCasillasEnElDialogo": "Salen como casillas en el diálogo de tirada cuando coincide el ámbito; sin condición, ya marcadas. Efecto: ventaja, desventaja, +2, -1 o un dado como +1d6.",
+      "ModificadoresDeTirada": "Modificadores de tirada",
+      "HabilidadAlerta": "habilidad:alerta",
+      "Ventaja": "ventaja",
+      "CondicionOpcional": "condición (opcional)",
+      "ActivoGasta": "Activo (gasta)",
+      "SiMarcasCuraEsLoQue": "Si marcas «Cura», es lo que cura",
+      "N1d6Nivel": "1d6+@nivel",
+      "Cura": "Cura",
+      "Ataque": "Ataque",
+      "ADistancia": "A distancia",
+      "Mental": "Mental",
+      "ClaseDePoderOEsenciasQue": "Clase de poder o esencias que exige",
+      "Clase": "Clase",
+      "CorduraDificultad": "Cordura: dificultad",
+      "CorduraPerdida": "Cordura: pérdida",
+      "Sintonia": "Sintonía",
+      "CuerpoACuerpo": "Cuerpo a cuerpo",
+      "DanoLejano": "Daño lejano",
+      "BonoAtq": "Bono ATQ",
+      "BonoDano": "Bono daño",
+      "AlcanceM": "Alcance (m)",
+      "DisparosAsalto": "Disparos/asalto",
+      "TrabadoCon": "Trabado con ≤",
+      "DefEnGuardia": "Def. en guardia",
+      "DificultadFija": "Dificultad fija",
+      "ArmaDeFuego": "Arma de fuego",
+      "PistolaRevolver": "Pistola/revólver",
+      "RifleEscopeta": "Rifle/escopeta",
+      "Corta": "Corta",
+      "Larga": "Larga",
+      "Categoria": "Categoría",
+      "Precio": "Precio",
+      "Bultos": "Bultos",
+      "Empunada": "Empuñada",
+      "Arrojadiza": "Arrojadiza",
+      "RecargaLenta": "Recarga lenta",
+      "SelectorDeFuego": "Selector de fuego",
+      "MovMaximo": "MOV máximo",
+      "Equipada": "Equipada",
+      "SobrecargaAlLlevarla": "Sobrecarga al llevarla",
+      "DadoDeUso": "Dado de uso",
+      "VehiculoNoCuentaParaLaCarga": "Vehículo (no cuenta para la carga)",
+      "CosteDeAlma": "Coste de Alma",
+      "TaraElegida": "Tara elegida",
+      "DanoArma": "Daño (arma)",
+      "Averiado": "Averiado",
+      "AbandonwareMitadDePrecio2A": "Abandonware (mitad de precio, +2 a reparar)",
+      "RolDeLaTripulacion": "Rol de la tripulación ·",
+      "Grumete": "grumete",
+      "Vida": "Vida",
+      "Pe": "PE",
+      "DoblonesTrasFallarLanzaUnoAl": "Doblones: tras fallar, lanza uno al aire",
+      "LoQueEres": "Lo que eres",
+      "Esencia": "Esencia",
+      "TrasLa": "tras la",
+      "QuienFingesSer": "Quién finges ser",
+      "Mascara": "Máscara",
+      "FMag": "F. Mág.",
+      "ValorDeMax": ": {valor} de {max}",
+      "CortoPresenta": "{corto} presenta",
+      "Como": "como",
+      "VidaActual": "Vida actual",
+      "VidaMaxima": "Vida máxima",
+      "SinEspecialidad": "Sin especialidad",
+      "Def2": "Def",
+      "ExpedienteDePersonal": "EXPEDIENTE DE PERSONAL",
+      "RefId": "REF {id}",
+      "ApellidoNombre": "APELLIDO, NOMBRE",
+      "Puesto": "PUESTO:",
+      "SinAsignar": "SIN ASIGNAR",
+      "NivelNivel": "· NIVEL {nivel}",
+      "Nv2": "NV",
+      "PuntosDeCalma": "Puntos de Calma",
+      "Calma": "CALMA",
+      "IdId": "ID://{id} >",
+      "SinClase": "SIN_CLASE",
+      "Handle": "HANDLE",
+      "Lvl": "LVL",
+      "Xp": "XP",
+      "Alma4MenosUnPuntoPor": "Alma: 4 menos un punto por implante",
+      "Alma": "ALMA",
+      "RegistroGalactico": "Registro galáctico ·",
+      "Bioforma": "bioforma",
+      "Clase2": "clase",
+      "Pod2": "POD",
+      "SinClase2": "Sin clase",
+      "Exp": "Exp.",
+      "HonorA0DebesRepararloSeppuku": "Honor: a 0 debes repararlo (seppuku) o hacerte rōnin",
+      "NombreHeroico": "¡NOMBRE HEROICO!",
+      "HeroeDeClaseName": "Héroe de clase {name}",
+      "CualEsTuPoder": "¿Cuál es tu poder?",
+      "Energia": "Energía",
+      "SinOficio": "Sin oficio",
+      "LlamadoApodo": ", llamado «{apodo}»",
+      "PjDeLaGrupo": "· {pj} de la {grupo}",
+      "ExpedienteNId": "Expediente n.º {id} —",
+      "SinClasificar": "sin clasificar",
+      "NombreDelInvestigador": "Nombre del investigador",
+      "PuntosDeVida": "Puntos de vida",
+      "SeBusca": "Se busca",
+      "AliasApodo": "alias «{apodo}» ·",
+      "OficioDesconocido": "oficio desconocido",
+      "Recompensa": "Recompensa",
+      "Heros": "Heros",
+      "Nomen": "NOMEN",
+      "Vita": "Vita",
+      "GradusNivelromano": "Gradus {nivelRomano}",
+      "AventurasPulp": "¡Aventuras Pulp!",
+      "ElHeroe": "¡El héroe!",
+      "EligeUnaClase": "Elige una clase",
+      "Def3": "Def.",
+      "Pp": "¡pP!",
+      "VeDeNivelNivelromano": "{ve} de nivel {nivelRomano}",
+      "SinSenda": "sin senda",
+      "Apodo2": "apodo",
+      "NombreYApellido": "Nombre y apellido",
+      "QueTipoDeChavalEres": "¿Qué tipo de chaval eres?",
+      "FichaDeSuperviviente": "Ficha de superviviente ·",
+      "SinArquetipo": "sin arquetipo",
+      "Nombre2": "NOMBRE",
+      "Ps": "PS",
+      "Caido": "CAÍDO",
+      "Vivo": "VIVO",
+      "LasBonificacionesFijasDeTalentosY": "Las bonificaciones fijas de talentos y poderes se aplican aquí",
+      "EfectosActivos": "Efectos activos",
+      "SinEfectos": "Sin efectos.",
+      "Filtrar": "Filtrar…",
+      "FiltrarTitulo": "Filtrar {titulo}",
+      "DesplegarOPlegarTodo": "Desplegar o plegar todo",
+      "CompendioDeCorto": "Compendio de {corto}",
+      "CompendioExpandido": "Compendio expandido",
+      "CrearNuevo": "Crear nuevo",
+      "TirarDadoDeUso": "Tirar dado de uso",
+      "UsarElPoder": "Usar el poder",
+      "UsarOMostrar": "Usar o mostrar",
+      "TrabTrabado": "· trab. {trabado}",
+      "Clic1MayusClic12": "Clic: −1 · Mayús+clic: +1",
+      "UnoMenos": "Uno menos",
+      "UnoMas": "Uno más",
+      "AveriadoPierdeSusBeneficios": "Averiado: pierde sus beneficios",
+      "ClicGastarMayusClicRecuperar": "Clic: gastar · Mayús+clic: recuperar",
+      "EnviarAlChat": "Enviar al chat",
+      "Editar": "Editar",
+      "Borrar": "Borrar",
+      "SinDescripcion": "Sin descripción.",
+      "OArrastralosDesdeUnCompendioO": "O arrástralos desde un compendio o la barra lateral",
+      "ElegirDelCompendio": "Elegir del compendio",
+      "NoHayNingunDjConectadoPara": "No hay ningún DJ conectado para aplicar el daño.",
+      "PeticionEnviadaAlP": "Petición enviada al {p}.",
+      "SoloQuienControlaAlAtacantePuede": "Solo quien controla al atacante puede tirar su daño.",
+      "AplicarAObjetivos": "Aplicar a objetivos",
+      "SeleccionaOMarcaFichasEnEl": "Selecciona o marca fichas en el lienzo, o usa los botones por objetivo.",
+      "MarcaObjetivosOSeleccionaFichas": "Marca objetivos o selecciona fichas.",
+      "NoControlasAEstePersonaje": "No controlas a este personaje.",
+      "NoQuedanUsos": "No quedan usos.",
+      "NameRepeticion": "{name}: repetición",
+      "SeleccionaTuFichaOAsignaUn": "Selecciona tu ficha o asigna un personaje a tu usuario.",
+      "SeleccionaTuFicha": "Selecciona tu ficha.",
+      "SoloElDjOQuienControla": "Solo el DJ o quien controla la ficha puede deshacer el daño.",
+      "ElObjetoYaNoExiste": "El objeto ya no existe.",
+      "NoControlasEsteObjeto": "No controlas este objeto.",
+      "ViejaEscuelaMessage": "Vieja Escuela: {message}",
+      "ArrastraloAUnaHojaParaAnadirlo": "Arrástralo a una hoja para añadirlo",
+      "ViejaEscuelaPersonaje": "Vieja Escuela: personaje",
+      "ViejaEscuelaPnj": "Vieja Escuela: PNJ",
+      "ViejaEscuelaVehiculo": "Vieja Escuela: vehículo",
+      "ViejaEscuelaGrupo": "Vieja Escuela: grupo",
+      "ViejaEscuelaObjeto": "Vieja Escuela: objeto",
+      "ElDjTodaviaNoHaElegido": "El DJ todavía no ha elegido el juego de este mundo; de momento se usa Vieja Escuela.",
+      "ViejaEscuelaVersion": "Vieja Escuela {version}",
+      "AmbientacionActivaNombre": "Ambientación activa: {nombre}",
+      "EsteMundoUsaUnUnicoJuego": "Este mundo usa un único juego; los compendios de los demás quedan ocultos. Para jugar a otro, crea un mundo nuevo (o cámbialo en",
+      "ConfigurarAjustesViejaEscuelaElegirJuego": "Configurar ajustes → Vieja Escuela → Elegir juego",
+      "DesdeElDirectorioDeActores": "Desde el directorio de actores:",
+      "Forja": "Forja",
+      "CrearOAdaptarAmbientacionesY": "(crear o adaptar ambientaciones) y",
+      "FinDeSesion": "Fin de sesión",
+      "PxYRecursos": "(PX y recursos).",
+      "ClicEnUnAtributoHabilidadO": "Clic en un atributo, habilidad o arma para tirar · Mayús: sin diálogo · Ctrl: ventaja · Alt: desventaja.",
+      "NamePerteneceACortoYEste": "«{name}» pertenece a {corto}, y este mundo juega a {corto2}. No se mezclan elementos de distintos juegos.",
+      "TienePxPxumbralPxPuedeSubir": "tiene {px}/{pxUmbral} PX: puede subir a {p} {p2}. Usa",
+      "EnLaPestanaProgresion": "en la pestaña Progresión.",
+      "Arma": "Arma",
+      "MarcaComoObjetivoAlRivalDel": "Marca como objetivo al rival del duelo.",
+      "EstaAmbientacionResuelveLosDuelosCon": "Esta ambientación resuelve los duelos con las reglas de combate normales.",
+      "Normal": "Normal",
+      "DesenfundadoRapido24": "Desenfundado rápido (+2 / −4)",
+      "DisparoPreciso42": "Disparo preciso (−4 / +2)",
+      "ElDuelo": "El duelo",
+      "ElVientoArrastraUnMatojoPor": "El viento arrastra un matojo por la calle polvorienta…",
+      "Desenfundad": "¡Desenfundad!",
+      "Desenfundado": "Desenfundado",
+      "NameIaRangoRaName2Ib": ": {name} {ia} (rango {ra}) · {name2} {ib} (rango {rb}).",
+      "NameDisparaTotal": "{name} dispara: {total} —",
+      "PierdeNuevoPvYSigueEn": "pierde {nuevo} PV y sigue en pie",
+      "PierdeLaMitadDeSusPv": "pierde la mitad de sus PV y sigue en pie",
+      "QuedaA1PvYCae": "queda a 1 PV y cae al suelo retorciéndose",
+      "NameDisparaTotalDanoT": "{name} dispara: {total} → daño {t}:",
+      "AmbosSiguenEnPieNuevoIntercambio": "Ambos siguen en pie: nuevo intercambio.",
+      "DosAcerosUnInstante": "Dos aceros, un instante.",
+      "Condicion": "Condición",
+      "APrimeraSangre": "A primera sangre",
+      "AMuerte": "A muerte",
+      "Comenzar": "Comenzar",
+      "NameMideASuRivalSu": "{name} mide a su rival: su ATQ es",
+      "NameSubestimaASuRival": "{name} subestima a su rival.",
+      "AtacanALaVez": " — ¡atacan a la vez!",
+      "Desenvainado": "Desenvainado",
+      "TotalContraTotal2P": ": {total} contra {total2}{p}.",
+      "NameTotalElTajoNoEncuentra": "{name}: {total}, el tajo no encuentra carne.",
+      "GolpePerfectoDanoDoble": " (golpe perfecto: daño doble)",
+      "NameTotalPNombreCausa": "{name}: {total}{p} — {nombre} causa",
+      "ElDueloContinuaComoUnCombate": "El duelo continúa como un combate normal.",
+      "DueloAPrimeraSangre": "Duelo a primera sangre",
+      "DueloAMuerte": "Duelo a muerte",
+      "SinRecursos2": "Sin recursos",
+      "TextoSobrePapel": "Texto sobre papel",
+      "TextoSuave": "Texto suave",
+      "AcentoSobrePapel": "Acento sobre papel",
+      "MinimoRecomendadoMin1": "Mínimo recomendado {min}:1",
+      "Aa": "Aa",
+      "Si2": "sí",
+      "ForjaDeAmbientaciones": "Forja de ambientaciones",
+      "LaPlantillaEnBlanco": "la plantilla en blanco",
+      "DeUnModulo": "de un módulo",
+      "RotulosYBotones": "Rótulos y botones",
+      "Texto": "Texto",
+      "Numeros": "Números",
+      "TintaSuave": "Tinta suave",
+      "Acento2": "Acento 2",
+      "Lineas": "Líneas",
+      "OrdenPorDes": "Orden por DES",
+      "MaxDelDaCon": "Máx. del DA + CON",
+      "MaxDelDa4Con": "Máx. del DA + 4 + CON",
+      "PvDeLaClaseCon": "PV de la clase + CON",
+      "DanoMaximo1SiElArma": "Daño máximo (+1 si el arma lo indica)",
+      "DanoMaximo2": "Daño máximo ×2",
+      "MonedasDineroInicialTirado": "Monedas (dinero inicial tirado)",
+      "NivelDeVidaSinContarMonedas": "Nivel de vida (sin contar monedas)",
+      "SinDineroTruequeORecursos": "Sin dinero (trueque o recursos)",
+      "SegunLaTablaPv": "Según la tabla (+PV)",
+      "DaRepartidoConOtroRecurso": "DA repartido con otro recurso",
+      "NoSuben": "No suben",
+      "EfectoInspiradoEnInspirado": "{efecto} Inspirado en {inspirado}.",
+      "NombreTieneCambiosSinGuardar": "«{nombre}» tiene cambios sin guardar.",
+      "Cancelar": "Cancelar",
+      "NuevaAmbientacion": "Nueva ambientación",
+      "ClonarCorto": "Clonar «{corto}»",
+      "CortoCreadaAPartirDeCorto2": "«{corto}» creada a partir de «{corto2}».",
+      "LasAmbientacionesIntegradasNoSeEditan": "Las ambientaciones integradas no se editan: clónala primero.",
+      "NoSePuedeGuardarP": "No se puede guardar: {p}",
+      "RecargaParaAplicarLasReglasA": " Recarga para aplicar las reglas a todas las hojas.",
+      "DescartarCambios": "Descartar cambios",
+      "VolverALaUltimaVersionGuardada": "¿Volver a la última versión guardada?",
+      "SeccionRestablecidaALosValoresDe": "Sección restablecida a los valores de {corto}.",
+      "EligePrimeroDeQueJuegoCopiar": "Elige primero de qué juego copiar.",
+      "SeccionCopiadaDeNombrePuedesDeshacerlo": "Sección copiada de {nombre}. Puedes deshacerlo con Ctrl+Z.",
+      "DefinicionCopiadaAlPortapapeles": "Definición copiada al portapapeles.",
+      "ElNavegadorNoDejaEscribirEn": "El navegador no deja escribir en el portapapeles; usa Exportar.",
+      "ElNavegadorNoDejaLeerEl": "El navegador no deja leer el portapapeles; usa Importar.",
+      "ElPortapapelesEstaVacio": "El portapapeles está vacío.",
+      "NoSePudoImportarMessage": "No se pudo importar: {message}",
+      "Alerta": "Alerta",
+      "YaHayUnRecursoKey": "Ya hay un recurso «{key}».",
+      "ElDiarioNoTienePaginasAnade": "El diario no tiene páginas: añade alguna o incluye la guía de reglas.",
+      "Actualizado": "actualizado",
+      "Creado": "creado",
+      "DiarioNamePConLengthPaginas": "Diario «{name}» {p} con {length} páginas.",
+      "LaDelTemaTema": "La del tema ({tema})",
+      "SinTrama": "Sin trama",
+      "SinGrabado": "Sin grabado",
+      "ElDelTema": "El del tema",
+      "SinOrnamento": "Sin ornamento",
+      "UggaPasoLargo": "Ugga Paso Largo",
+      "LaSombra": "la Sombra",
+      "HayCambiosSinGuardarGuardarlosAntes": "Hay cambios sin guardar. ¿Guardarlos antes de exportar?",
+      "NoSePudoCrearElPdf": "No se pudo crear el PDF: {message}",
+      "CorrigeAntesLosErroresP": "Corrige antes los errores: {p}",
+      "LasAmbientacionesIntegradasNoSePueden": "Las ambientaciones integradas no se pueden eliminar.",
+      "EsElJuegoDeEsteMundo": "Es el juego de este mundo: elige otro antes de eliminarla.",
+      "EliminarAmbientacion": "Eliminar ambientación",
+      "BorrarTambienSusLengthCompendiosDe": "Borrar también sus {length} compendios de mundo",
+      "EliminarCortoNoSePuedeDeshacer": "¿Eliminar «{corto}»? No se puede deshacer; exporta antes si quieres conservarla.",
+      "ClasesYOrigenes": "Clases y orígenes",
+      "RasgosYSecuelas": "Rasgos y secuelas",
+      "PacksnCompendiosCreadosParaCortoArrastra": "{packsN} compendios creados para «{corto}». Arrastra a ellos tu material.",
+      "LosCompendiosYaExistian": "Los compendios ya existían.",
+      "CopiarElContenidoDelJuegoBase": "Copiar el contenido del juego base",
+      "SeCopiaranLasClasesTalentosEquipo": "Se copiarán las clases, talentos, equipo, bestiario, tablas y reglas de",
+      "IncluidosLosExpandidosACompendiosDe": "(incluidos los expandidos) a compendios de mundo de «{corto}», donde podrás editarlos. Los compendios originales dejarán de mostrarse en este mundo.",
+      "PuedeTardarUnPoco": "Puede tardar un poco.",
+      "CopiandoCompendios": "Copiando compendios…",
+      "CopiandoINLabel": "Copiando {i}/{n}: {label}…",
+      "PacksnCompendiosNuevosConDocsnDocumentos": "{packsN} compendios nuevos con {docsN} documentos. Recarga para ocultar los originales.",
+      "NoSePudoCopiarMessage": "No se pudo copiar: {message}",
+      "EstaAmbientacionNoTieneBestiarioCrea": "Esta ambientación no tiene bestiario: crea antes sus compendios.",
+      "CriaturaPDeNivelNivel": "Criatura {p} de nivel {nivel}",
+      "AtaqueP": "Ataque {p}",
+      "LabelDeNivelNivelCreadaCon": "{label} de nivel {nivel}, creada con la calculadora de la Forja. {nota}",
+      "NameAnadidaALabel": "«{name}» añadida a {label}.",
+      "NoSePudoCrearLaCriatura": "No se pudo crear la criatura: {message}",
+      "EligePrimeroUnPerfil": "Elige primero un perfil.",
+      "LaAmbientacionYaUsaTodoEl": "La ambientación ya usa todo el perfil «{label}».",
+      "Cambio2": "cambio",
+      "Cambios": "cambios",
+      "PerfilLabelLengthPP2Ctrl": "Perfil «{label}»: {length} {p} ({p2}). Ctrl+Z lo deshace.",
+      "JsonNoValidoMessage": "JSON no válido: {message}",
+      "JsonAplicadoAlBorradorRevisaLa": "JSON aplicado al borrador. Revisa la validación y guarda.",
+      "PartirDe": "Partir de",
+      "PlantillaEnBlanco": "Plantilla en blanco",
+      "ParaListasYCompendios": "para listas y compendios",
+      "Identificador": "Identificador",
+      "SeGeneraAPartirDelNombre": "se genera a partir del nombre",
+      "ElIdentificadorSeUsaEnLos": "El identificador se usa en los compendios y en los archivos exportados; no se puede cambiar después.",
+      "Crear": "Crear",
+      "YaExisteUnaAmbientacionIdfinal": "Ya existe una ambientación «{idFinal}».",
+      "LosJuegosIncluidosProvienenDeLibros": "los juegos incluidos provienen de libros publicados; el PDF solo se genera para ambientaciones de la Forja",
+      "PreparandoElLibroDeNombre": "Preparando el libro de «{nombre}»…",
+      "PaqueteExportadoDefinicionYLengthCompend": "Paquete exportado: definición y {length} compendios ({n} documentos).",
+      "ViejaEscuelaNombre": "Vieja Escuela · {nombre}",
+      "PAmbientacionParaElSistemaVieja": "{p}Ambientación para el sistema Vieja Escuela creada con la Forja.{p2}",
+      "SinIndicar": "sin indicar",
+      "NombreAmbientacionParaElSistemaVieja": "# {nombre}\n\nAmbientación para el sistema **Vieja Escuela** (Foundry VTT), exportada desde la Forja.\n\n- Género: {p}\n- Tema base: {tema}\n- Licencia y créditos: {p2}\n\n## Instalación\n\n1. Descomprime esta carpeta en `Data/modules/{modId}` (o súbela como módulo propio).\n2. Activa el módulo en un mundo del sistema Vieja Escuela.\n3. Elige «{nombre2}» en *Configurar ajustes → Vieja Escuela → Elegir juego*.\n4. La primera vez, el sistema ofrece crear sus compendios ({length}).\n",
+      "ModuloModidExportadoDescomprimeloEnData": "Módulo «{modId}» exportado. Descomprímelo en Data/modules y actívalo en el mundo.",
+      "NoPareceUnaAmbientacionDeVieja": "no parece una ambientación de Vieja Escuela",
+      "YPacksnCompendiosDocsnDocumentos": " y {packsN} compendios ({docsN} documentos)",
+      "AmbientacionNombreImportadaExtraP": "Ambientación «{nombre}» importada{extra}{p}.",
+      "CompendiosDeCorto": "Compendios de {corto}",
+      "ElModuloTraeLengthCompendiosN": "El módulo trae {length} compendios ({n} documentos) para esta ambientación. ¿Crearlos en el mundo ahora?",
+      "EstaAmbientacionNoDerivaDeOtra": "esta ambientación no deriva de otra",
+      "LosCompendiosDelJuegoBaseNo": "los compendios del juego base no están cargados en esta sesión; recarga el mundo con esta ambientación activa",
+      "EstaAmbientacionNoUsaNivelesEl": "Esta ambientación no usa niveles: el Director concede talentos, habilidades o trasfondos entre episodios.",
+      "NameTienePxPPxSubir": "{name} tiene {px}/{p} PX. ¿Subir de nivel igualmente?",
+      "NivelMaximoNivelmaxAlcanzado": "Nivel máximo ({nivelMax}) alcanzado.",
+      "ReparteTotalPuntos": "Reparte {total} puntos",
+      "HasSacado": "Has sacado",
+      "EnElDadoDeAguanteDg": "en el Dado de Aguante ({dg}). ¿Cuántos van a Puntos de Vida? El resto irá a {label}.",
+      "Repartir": "Repartir",
+      "AbbrMaximosAcalma": "{abbr} máximos +{aCalma}.",
+      "PvMaximosGananciaMaxGanancia2": "PV máximos +{ganancia} ({max} → {ganancia2}).",
+      "NuevoTalentoEligeloDeTuLista": "¡Nuevo talento! Elígelo de tu lista de clase.",
+      "NuevoTrasfondoDebeReflejarTuFama": "¡Nuevo trasfondo! Debe reflejar tu fama y tus andanzas.",
+      "N1PermanenteAUnAtributoA": "+1 permanente a un atributo a tu elección.",
+      "NuevoPoder2": "¡Nuevo poder!",
+      "RepartePornivelPuntoSDeHabilidad": "Reparte {porNivel} punto(s) de habilidad (máx. 1 por habilidad, tope {max}).",
+      "QuitarTambienSusTalentosInicialesP": "Quitar también sus talentos iniciales ({p})",
+      "Sustituir": "¿Sustituir",
+      "HonorInicialHonor": "Honor inicial: {honor}.",
+      "TalentosP": "Talentos: {p}.",
+      "EligeEleccionTalentoSEntreP": "Elige {eleccion} talento(s) entre: {p}. Arrástralos desde el compendio o usa la pestaña Talentos.",
+      "PuedesRepetirSiRepetirsi": "Puedes repetir si: {repetirSi}.",
+      "AsignarAtributos": "Asignar atributos",
+      "LaAsignacionNoCoincideConLas": "La asignación no coincide con las tiradas: cada valor solo puede usarse una vez.",
+      "EligeElJuegoDeEsteMundo": "Elige el juego de este mundo",
+      "CambiarElJuegoDelMundo": "Cambiar el juego del mundo",
+      "EsteMundoYaTieneActoresU2": "Este mundo ya tiene actores u objetos de",
+      "AlCambiarA": "Al cambiar a",
+      "TodosPasaranAUsarSusReglas": "todos pasarán a usar sus reglas, hojas y compendios, pero conservarán sus datos (clases, talentos y equipo del juego anterior), así que puedes encontrar incoherencias.",
+      "ParaEmpezarConOtroJuegoLo": "Para empezar con otro juego lo recomendable es",
+      "CrearUnMundoNuevo": "crear un mundo nuevo",
+      "CambiarIgualmente": ". ¿Cambiar igualmente?",
+      "SoloElDjPuedeCerrarLa": "Solo el DJ puede cerrar la sesión.",
+      "ExperienciaHabitual2PxRangoRango": "Experiencia habitual: 2 PX (rango {rango}). Valora la dificultad de los retos superados.",
+      "EstaAmbientacionNoUsaExperiencia": "Esta ambientación no usa experiencia.",
+      "NoHayPersonajesConJugador": "No hay personajes con jugador.",
+      "LaReservaDelGrupo": "La reserva del grupo",
+      "PSeGanaYSePierde": "{p} se gana y se pierde jugando: no se rellena al cerrar la sesión.",
+      "RellenarReservasDeGrupoContinuesPuntos": "Rellenar reservas de grupo (Continues, Puntos de Alianza…)",
+      "ReiniciarRecursosYTalentosPorSesion": "Reiniciar recursos y talentos «por sesión»",
+      "LaAventuraHaTerminadoReiniciaRecursos": "La aventura ha terminado (reinicia recursos «por aventura»)",
+      "CerrarLaSesion": "Cerrar la sesión",
+      "PuedeSubirDeNivel": "¡puede subir de nivel!",
+      "ExtraheridasPxP": ": +{extraHeridas} PX{p}",
+      "FinDeLaSesion": "Fin de la sesión",
+      "PDeLaTabla": "{p} de la tabla",
+      "ComoSeJuega": "Cómo se juega",
+      "Situacion": "Situación",
+      "PuedenAcumularseConVentajaExtremaSe": " Pueden acumularse: con ventaja extrema se tiran tres.",
+      "OMas": " o más",
+      "LaTirada": "La tirada",
+      "CuandoElResultadoDeUnaAccion": "Cuando el resultado de una acción es incierto y fallar tiene consecuencias, el {dj} pide una prueba: se tira",
+      "SeSumaElModificadorDelAtributo": ", se suma el modificador del atributo que corresponda (y la habilidad, si la hay) y hay que",
+      "IgualarOSuperarLaDificultad": "igualar o superar la dificultad",
+      "SiNadieDiceOtraCosaLa": ". Si nadie dice otra cosa, la dificultad es",
+      "VentajaYDesventaja": "Ventaja y desventaja:",
+      "SeTiranDosD20YSe": "se tiran dos d20 y se queda el mejor o el peor.{p} Un",
+      "NaturalPEsUnCriticoUn": "natural{p} es un crítico; un 1 natural, una pifia.",
+      "PrincipalMarcaElDadoDeGolpe": " (principal: marca el dado de golpe y la tabla de progresión)",
+      "CrearUnPj": "Crear un {pj}",
+      "QuienEs": "Quién es",
+      "CadaPjSeDefinePorP": "Cada {pj} se define por: {p}.",
+      "SuTablaDeProgresionMarcaNivel": "Su tabla de progresión marca, nivel a nivel: {p}.",
+      "ParaSubirHacenFaltaPPx": "; para subir hacen falta {p} PX por {nivel}",
+      "FuerzaDestrezaConstitucionInteligenciaSa": "Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma. Se generan con",
+      "CadaValorDaUnModificador": ". Cada valor da un modificador:",
+      "AlEmpezarUnPjTieneP": "Al empezar, un {pj} tiene {p}. Al subir de {nivel}, {p2}.",
+      "ElNivelMaximoEs": "El {nivel} máximo es",
+      "SeGananPornivelPorNivel": "; se ganan {porNivel} por {nivel}",
+      "Habilidad": "Habilidad",
+      "Cubre": "Cubre",
+      "LasHabilidadesSumanALaTirada": "Las habilidades suman a la tirada cuando la acción encaja en su ámbito. Al crear el {pj} se reparten",
+      "PuntosMaximoPPorHabilidadP2": "puntos (máximo {p} por habilidad){p2} y ninguna puede pasar de {p3}.",
+      "LaDesDelObjetivo": "la DES del objetivo",
+      "UnaDefensaDePModDes": "una Defensa de {p} + mod. DES + protección",
+      "AtqDeLaTablaDeProgresion": " + ATQ de la tabla de progresión",
+      "LaDestrezaDelObjetivo": "la Destreza del objetivo",
+      "InstintosIns2": "Instintos (INS):",
+      "LaTablaDeProgresionTambienDa": "la tabla de progresión también da un bono para reaccionar ante peligros, emboscadas y efectos que se esquivan o se resisten.",
+      "QuienCaeAgonizaSiNoLo": " Quien cae agoniza: si no lo atienden en {muerteAsaltos} {p}, muere.",
+      "UnasVendasCuranPPv": " Unas vendas curan {p} PV.",
+      "N1PvPorNivel": "1 PV por nivel",
+      "UnBuenDescansoDevuelveP": " Un buen descanso devuelve {p}.",
+      "SePuedenLlevarPBultosSin": " Se pueden llevar {p} bultos sin ir sobrecargado.",
+      "ElCombateSeCuentaEnP": "El combate se cuenta en {p} de unos segundos.",
+      "Iniciativa2": "Iniciativa:",
+      "PEnSuP2CadaCual": "{p}. En su {p2}, cada cual puede moverse hasta",
+      "MetrosYHacerUnaAccion": "metros y hacer una acción.",
+      "Atacar2": "Atacar:",
+      "N1d20PModDeFueCuerpo": "1d20{p} + mod. de FUE (cuerpo a cuerpo) o DES (a distancia) contra {def}. Si impacta, se tira el daño del arma; un crítico hace el daño máximo.",
+      "Heridas": "Heridas",
+      "A0PvSeCaeP": "A 0 PV se cae.{p}{p2}{p3}{p4}",
+      "Recurso": "Recurso",
+      "MenteYEstados": "Mente y estados",
+      "SegunElJuego": "según el juego",
+      "QueAparecenEnLasFichasP": "que aparecen en las fichas: {p}.",
+      "SaludMental2": "Salud mental:",
+      "ReglasDeMesa": "Reglas de mesa",
+      "Regla": "Regla",
+      "EnEsteJuego": "En este juego",
+      "EstasReglasNoLasAutomatizaEl": "Estas reglas no las automatiza el sistema: las aplica la mesa.",
+      "QuienDirige": "Quien dirige",
+      "Personaje": "Personaje",
+      "ElGrupo": "El grupo",
+      "EquipoYPalabrasDelJuego": "Equipo y palabras del juego",
+      "AlEmpezarP": "; al empezar, {p}",
+      "EnElSistema": "En el sistema",
+      "AquiSeDice": "Aquí se dice",
+      "PalabrasDelJuego": "Palabras del juego",
+      "Dinero2": "Dinero:",
+      "VocabularioPropio": "Vocabulario propio",
+      "ComoSeLlamaQuienDirigeLos": "Cómo se llama quien dirige, los personajes, el grupo y el dinero. Los juegos incluidos nunca dicen «DJ» a secas.",
+      "UnRecursoConNombre": "Un recurso con nombre",
+      "HonorPuntosPulpAlmaDoblonesCada": "Honor, Puntos Pulp!, Alma, Doblones… Cada juego incluido tiene al menos uno que marca su tono.",
+      "ElRecursoEstrellaSeLuceEn": "El recurso estrella se luce en la cabecera",
+      "ElSelloDeHonorElEstallido": "El sello de Honor, el estallido Pulp, la moneda de Doblones: la cabecera enseña lo que importa. Elige aquí cuál.",
+      "CriticoYPifiaConVozPropia": "Crítico y pifia con voz propia",
+      "LosMomentosMasRecordadosDeLa": "Los momentos más recordados de la mesa. Cámbiales el nombre en Terminología (y el tema les da su efecto en el chat).",
+      "AlgoQueComparteElGrupo": "Algo que comparte el grupo",
+      "LaAlianzaDeViejaCiudadLos": "La Alianza de Vieja Ciudad, los Continues de la pandilla: una reserva común en la hoja de grupo, con su base.",
+      "BiografiaConPreguntasPropias": "Biografía con preguntas propias",
+      "ComoSinLaMascaraOLema": "Como «Sin la máscara» o «Lema» en Vieja Máscara: dos o tres preguntas que solo tienen sentido en este mundo.",
+      "UnaMecanicaQueNoTengaNadie": "Una mecánica que no tenga nadie más",
+      "DueloCombateNavalInfeccionImplantesSelec": "Duelo, combate naval, infección, implantes, selector de fuego, salud mental propia… Al menos una regla distinta.",
+      "AspectoPropio": "Aspecto propio",
+      "UnClonConElTemaDe": "Un clon con el tema de su juego base se ve igual que él. Cambia el tema, los colores, las letras o la cabecera.",
+      "IconosDePestanaPropios": "Iconos de pestaña propios",
+      "LosIconosDeLaBarraLateral": "Los iconos de la barra lateral son lo primero que se ve al abrir la hoja.",
+      "DiarioQueExpliqueElJuego": "Diario que explique el juego",
+      "UnaGuiaParaLaMesaTono": "Una guía para la mesa: tono, cómo es una partida y consejos para quien dirige.",
+      "BtFTamTfCTr": "BT /{f} {tam} Tf {c} {tr} Tc {tw} Tw {x} {y} Td {t} Tj ET",
+      "CapituloNum": "Capítulo {num}",
+      "NivelNivel2": "Nivel {nivel}",
+      "LengthLengthFilterFlatedecodeStream": "<< /Length {length} /Filter /FlateDecode >>\nstream\n",
+      "LengthLengthStreamTxtEndstream": "<< /Length {length} >>\nstream\n{txt}\nendstream",
+      "TypePageParentPaginasid0R": "<< /Type /Page /Parent {paginasId} 0 R /MediaBox [0 0 {p} {p2}] /Resources {recursos} /Contents {cont} 0 R{p3} >>",
+      "TypePagesKidsPCountLength": "<< /Type /Pages /Kids [{p}] /Count {length} >>",
+      "TitleTituloParentContornos0R": "<< /Title {titulo} /Parent {contornos} 0 R{p}{p2} /Dest [{pagina} 0 R /XYZ 0 {p3} null] >>",
+      "TypeOutlinesFirstP0R": "<< /Type /Outlines /First {p} 0 R /Last {p2} 0 R /Count {length} >>",
+      "TypeCatalogPagesPaginasid0R": "<< /Type /Catalog /Pages {paginasId} 0 R /Outlines {contornos} 0 R /PageMode /UseOutlines /Lang (es-ES) >>",
+      "TitleTituloProducerViejaEscuelaPara": "<< /Title {titulo} /Producer (Vieja Escuela para Foundry VTT - Forja) /Creator (Forja de ambientaciones) >>",
+      "Pdf14Aaio": "%PDF-1.4\n%âãÏÓ\n",
+      "Xref0P000000000065535F": "xref\n0 {p}\n0000000000 65535 f \n{p2}trailer\n<< /Size {p3} /Root {catalogo} 0 R /Info {info} 0 R >>\nstartxref\n{pos}\n%%EOF\n",
+      "UnaAmbientacionParaViejaEscuela": "Una ambientación para Vieja Escuela",
+      "VersionVersion": "Versión {version}",
+      "LoQueHayQueSaberPara": "Lo que hay que saber para jugar",
+      "DadoDeGolpeDg": "Dado de golpe {dg}",
+      "TalentosAElegir": "Talentos a elegir",
+      "PDeP2": "{p} de: {p2}",
+      "TalTalentoNuevoAtr1A": "Tal, talento nuevo · Atr, +1 a un atributo · Tras, trasfondo nuevo.",
+      "Sesion": "sesión",
+      "Dia": "día",
+      "PorReinicio": " por {reinicio}",
+      "Dano2": "daño",
+      "PreciosEnMoneda": "Precios en {moneda}",
+      "Alcance": "Alcance",
+      "Municion": "Munición",
+      "CuerpoACuerpoTtRfY": ": cuerpo a cuerpo. TT, RF y FA: tiro a tiro, ráfaga y automático. Munición: balas del cargador y dado de munición.",
+      "Proteccion": "Protección",
+      "MovimientoMaximoMovmax": "Movimiento máximo {movMax}",
+      "Objeto": "Objeto",
+      "LengthFichasPorNivel": "{length} fichas, por nivel",
+      "AliadosYCompaneros": "Aliados y compañeros",
+      "TiraFormula": "Tira {formula}",
+      "Resultado": "Resultado",
+      "ReferenciaDeReglas": "Referencia de reglas",
+      "CreditosYLicencia": "Créditos y licencia",
+      "VersionVersion2": ", versión {version}.",
+      "CreadaConLaForjaDeAmbientaciones": "Creada con la Forja de ambientaciones del sistema Vieja Escuela para Foundry VTT. Iconos de game-icons.net (CC BY 3.0). Reglas base de Vieja Escuela bajo OGL 1.0a.",
+      "BtFTamTfCTr2": "BT /{f} {tam} Tf {c} {tr} Tc 0 Tw {x} {y} Td {p} Tj ET",
+      "Indice": "ÍNDICE",
+      "BtB85TfAcento": "BT /B 8.5 Tf {acento} 0 Tc 0 Tw {xNum} 26 Td {num} Tj ET",
+      "BtH6TfSuave0": "BT /H 6 Tf {suave} 0.9 Tc 0 Tw {tw} {p} Td {tit} Tj ET 0 Tc",
+      "PerfilDesconocidoId": "Perfil desconocido: {id}",
+      "JuegoDelMundo": "Juego del mundo",
+      "ElegirJuego": "Elegir juego",
+      "JuegoDeLaFamiliaViejaEscuela": "Juego de la familia Vieja Escuela que usa este mundo: reglas, terminología, hojas, compendios y aspecto. Todos los actores y objetos lo comparten; los compendios de los demás juegos quedan ocultos.",
+      "VestirLaInterfazConElTema": "Vestir la interfaz con el tema de la ambientación",
+      "AplicaLaTipografiaYLaPaleta": "Aplica la tipografía y la paleta de la ambientación activa al chat, la barra lateral y los diálogos.",
+      "AbrirDialogoAntesDeTirar": "Abrir diálogo antes de tirar",
+      "SiEstaDesactivadoLasTiradasSe": "Si está desactivado, las tiradas se hacen directamente (mantén Mayús para abrir el diálogo). Si está activado, Mayús tira sin diálogo. Ctrl = ventaja, Alt = desventaja.",
+      "PifiasAplicarGuardiaAbiertaAutomaticamen": "Pifias: aplicar «Guardia abierta» automáticamente",
+      "AlPifiarUnAtaqueElAtacante": "Al pifiar un ataque, el atacante recibe el estado y todos los ataques contra él tienen ventaja hasta su siguiente turno.",
+      "CuentaAtrasDeAgonia": "Cuenta atrás de agonía",
+      "LlevaLaCuentaDeLosAsaltos": "Lleva la cuenta de los asaltos que un personaje a 0 PV puede aguantar antes de morir y avisa en el chat.",
+      "UsarAutomaticamenteTalentosSalvavidas": "Usar automáticamente talentos salvavidas",
+      "TalentosComoFervorFanaticoOLa": "Talentos como Fervor fanático o La tumba puede esperar dejan al personaje a 1 PV si les quedan usos.",
+      "TirarElDadoDeMunicionAl": "Tirar el dado de munición al disparar",
+      "SiElArmaTieneDadoDe": "Si el arma tiene dado de munición, se tira tras cada ataque (y se degrada con 1-2).",
+      "TirarLosPvDeLosPnj": "Tirar los PV de los PNJ al colocar sus fichas",
+      "SiElPnjTieneUnaFormula": "Si el PNJ tiene una fórmula de PV con dados, cada ficha sin vincular que se coloque en la escena tira sus propios PV.",
+      "MarcarComoDerrotadosALosPnj": "Marcar como derrotados a los PNJ a 0 PV",
+      "EnCombateElPnjQueLlega": "En combate, el PNJ que llega a 0 PV queda marcado como derrotado en el registro de combate.",
+      "AplicarSobrecargadoAutomaticamente": "Aplicar «Sobrecargado» automáticamente",
+      "CuandoLosBultosSuperanLaCapacidad": "Cuando los bultos superan la capacidad de carga, el personaje recibe el estado (si la ambientación lo usa).",
+      "LaDefinicionNoEsUnObjeto": "la definición no es un objeto",
+      "IdentificadorSoloMinusculasNumerosYGuion": "Identificador: solo minúsculas, números y guiones, empezando por letra.",
+      "FaltaElNombre": "Falta el nombre.",
+      "SinNombreCortoSeUsaraEl": "Sin nombre corto: se usará el nombre completo en las listas.",
+      "TemaDesconocidoTema": "Tema desconocido «{tema}».",
+      "ColorKNoValidoV": "Color {k} no válido ({v}).",
+      "DisenoDeCabeceraDesconocidoCabecera": "Diseño de cabecera desconocido «{cabecera}».",
+      "IconoDeLaPestanaKNo": "Icono de la pestaña {k} no válido.",
+      "TramaDesconocidaTrama": "Trama desconocida «{trama}».",
+      "GrabadoDesconocidoGrabado": "Grabado desconocido «{grabado}».",
+      "ElOrnamentoDeLosTitulosNo": "El ornamento de los títulos no puede llevar comillas, llaves ni barras invertidas.",
+      "MetodoDeAtributosDesconocido": "Método de atributos desconocido.",
+      "TablaDeModificadoresCadaFilaNecesita": "Tabla de modificadores: cada fila necesita mínimo, máximo y modificador numéricos.",
+      "LaTablaDeModificadoresNoCubre": "La tabla de modificadores no cubre {p} (valdrán +0).",
+      "ValoresEnDosFilasDeLa": "Valores en dos filas de la tabla: {p} (se usa la primera).",
+      "CadaHabilidadNecesitaClaveYNombre": "Cada habilidad necesita clave y nombre.",
+      "HabilidadesConLaClaveRepetidaP": "Habilidades con la clave repetida: {p}.",
+      "HabilidadesActivadasPeroSinNingunaEn": "Habilidades activadas pero sin ninguna en la lista.",
+      "HaceFaltaAlMenosUnEje": "Hace falta al menos un eje de personaje (clase, origen…).",
+      "DebeHaberExactamenteUnEjePrincipal": "Debe haber exactamente un eje principal.",
+      "CadaEjeNecesitaClaveYNombre": "Cada eje necesita clave y nombre.",
+      "CadaCampoDeLaTablaDe": "Cada campo de la tabla de avance necesita clave y nombre.",
+      "CadaRecursoNecesitaClaveYNombre": "Cada recurso necesita clave y nombre.",
+      "RecursoRepetidoKey": "Recurso repetido: {key}.",
+      "RecursoKeyReinicioReinicioNoValido": "Recurso {key}: reinicio «{reinicio}» no válido.",
+      "RecursoKeyUsoUsoNoValido": "Recurso {key}: uso «{uso}» no válido.",
+      "RecursoKeyLaFormulaDelMaximo": "Recurso {key}: la fórmula del máximo tiene caracteres no permitidos.",
+      "ElRecursoEstrellaDestacadoNoExiste": "El recurso estrella «{destacado}» no existe: la cabecera no lo mostrará.",
+      "ElRecursoDelGrupoNecesitaUn": "El recurso del grupo necesita un nombre.",
+      "ModoDeSaludMentalDesconocido": "Modo de salud mental desconocido.",
+      "LaDificultadBaseDebeSerUn": "La dificultad base debe ser un número.",
+      "ReglaKFormulaConCaracteresNo": "Regla {k}: fórmula con caracteres no permitidos.",
+      "ReglasModsPNoEsUn": "Reglas: @mods.{p} no es un atributo.",
+      "ElCriticoDebeEstarEntre2": "El crítico debe estar entre 2 y 20.",
+      "ElNivelMaximoDebeSerAl": "El nivel máximo debe ser al menos 1.",
+      "LicenciaVaciaIndicaLaDelMaterial": "Licencia vacía: indica la del material original (OGL, CC BY-SA…) y sus autores.",
+      "YaExisteOtraAmbientacionConEl": "Ya existe otra ambientación con el identificador «{id}».",
+      "NameSinMunicionRecargaEscribiendoDe": "{name}: sin munición. Recarga escribiendo de nuevo su dado de munición en la hoja del arma (Mayús+clic para disparar igualmente).",
+      "SinEntrenamientoConArmasDeFuego": "Sin entrenamiento con armas de fuego",
+      "Sutileza": "Sutileza",
+      "UsarDesParaImpactar": "Usar DES para impactar",
+      "Apuntar": "Apuntar",
+      "RenunciasAlMovimientoVentaja": "Renuncias al movimiento: ventaja",
+      "CoberturaDelObjetivo": "Cobertura del objetivo",
+      "SinCobertura": "Sin cobertura",
+      "ParcialP": "Parcial (+{p})",
+      "EnCarrera2": "En carrera (+2)",
+      "Rafaga": "Ráfaga",
+      "Rafaga3Balas": "Ráfaga: 3 balas",
+      "FuegoAutomatico": "Fuego automático",
+      "FuegoAutomaticoDesventaja": "Fuego automático: desventaja",
+      "SutilezaDes": "Sutileza: DES",
+      "AtaqueNombre": "Ataque · {nombre}",
+      "GuardiaAbiertaTodosLosAtaquesContra": "Guardia abierta: todos los ataques contra él tienen ventaja hasta su próximo asalto.",
+      "NameSeHaTrabadoDedicaTu": "{name} se ha trabado: dedica tu próximo asalto a arreglarla.",
+      "EncasquilladoDesCd15ParaSolucionarlo": "Encasquillado: DES CD 15 para solucionarlo; con pifia, inservible.",
+      "CriticoMaximo2": "Crítico: máximo ×2",
+      "CriticoDanoMaximo1": "Crítico: daño máximo +1",
+      "CriticoProponUnaConsecuenciaPerderEquipo": "Crítico: propón una consecuencia (perder equipo, dañar armadura, desplazar, ventaja al siguiente ataque…) o elige el daño máximo.",
+      "SiAbatesAlObjetivoPuedesEncadenar": "Si abates al objetivo, puedes encadenar otro ataque.",
+      "AtaqueADistancia": "Ataque a distancia",
+      "AtaqueCuerpoACuerpo": "Ataque cuerpo a cuerpo",
+      "NameElDadoDeMunicionBaja": "{name}: el dado de munición baja a {nuevo}.",
+      "NameMunicionAgotada": "{name}: ¡munición agotada!",
+      "NameSeHaAgotadoSacastePeor": "{name}: ¡se ha agotado! (sacaste {peor} en {dado}).",
+      "FormulaMaximo2": "({formula}) máximo ×2",
+      "FormulaMaximo1": "({formula}) máximo +1",
+      "DanoP": "Daño · {p}",
+      "NoEncuentroLaTablaNombre": "No encuentro la tabla «{nombre}».",
+      "EstaAmbientacionNoUsaSaludMental": "Esta ambientación no usa salud mental.",
+      "LosSinteticosNoSufrenEstres": "Los sintéticos no sufren estrés.",
+      "InstintosDeSab": "Instintos de SAB",
+      "PruebaDeSabiduria": "Prueba de Sabiduría",
+      "PierdeTotalLabelPQuedanV": "Pierde {total} {label} ({p}). Quedan {v}.",
+      "TiradaDePanico": "Tirada de Pánico",
+      "Panico": "Pánico",
+      "PerderiaTotalPuntosDeCalmaPero": "Perdería {total} Puntos de Calma, pero la ambientación no define ese recurso.",
+      "ReaccionAnteLosMitos": "Reacción ante los Mitos",
+      "AdquiereUnaMarca": "Adquiere una marca",
+      "N1DeEllosPermanente": ", 1 de ellos permanente",
+      "PierdeTotalSabFormulaP": "Pierde {total} SAB ({formula}){p}.",
+      "HaEnloquecidoPorCompletoPasaA": "¡Ha enloquecido por completo! Pasa a manos del DJ mientras su Sabiduría no se recupere.",
+      "EstadoAlterado": "Estado alterado",
+      "EstadosAlterados": "Estados alterados",
+      "SecuelaMental": "Secuela mental",
+      "SecuelasMentales": "Secuelas mentales",
+      "Repetir1Abbr": "Repetir (1 {abbr})",
+      "MantieneLaCorduraConAplomo": "Mantiene la cordura con aplomo.",
+      "QueHaPresenciado": "¿Qué ha presenciado?",
+      "PP2Pc": "{p}+ · −{p2} PC",
+      "Tirar": "Tirar",
+      "PierdePP2P3": "Pierde {p}{p2}{p3}.",
+      "NoPierdeSabiduria": "No pierde Sabiduría.",
+      "MoralMiedoOPanico": "Moral: miedo o pánico",
+      "TrasfondoVentaja": "Trasfondo: ventaja",
+      "TrasfondoDesventaja": "Trasfondo: desventaja",
+      "VentajaExtrema": "Ventaja extrema",
+      "DesventajaExtrema": "Desventaja extrema",
+      "ManoDelMuertoUsomano": "Mano del muerto: {usoMano}",
+      "ExitoCompleto": "Éxito completo",
+      "ExitoParcialConUnCoste": "Éxito parcial (con un coste)",
+      "ResultadoSuperiorBeneficioAdicional": "Resultado superior: beneficio adicional",
+      "FalloOExitoACambioDe": "Fallo… o éxito a cambio de una complicación",
+      "Desventaja": "Desventaja",
+      "Ventaja2": "Ventaja",
+      "Critico": "¡Crítico!",
+      "LanzarPValor": "Lanzar {p} ({valor})",
+      "NoTeQuedan": "No te quedan.",
+      "LaReservaEstaVacia": "La reserva está vacía.",
+      "CalaveraExitoAutomaticoConUnaComplicacio": "¡Calavera! Éxito automático… con una complicación inesperada.",
+      "CaraExitoAutomatico": "¡Cara! Éxito automático.",
+      "TibiasCruzadasVuelveATirar": "Tibias cruzadas: vuelve a tirar.",
+      "CruzVuelveATirar": "Cruz: vuelve a tirar.",
+      "PRepeticion": "{p}repetición",
+      "PruebaDeAtributo2": "Prueba de atributo",
+      "PruebaDeHabilidad": "Prueba de habilidad",
+      "PruebaDeAtributo3": "Prueba de {atributo}",
+      "InstintosAtributo": "Instintos · {atributo}",
+      "EvitarOResistirUnPeligro": "Evitar o resistir un peligro",
+      "SuDebilidadDebilidad": " (su debilidad: {debilidad})",
+      "ResistenciaMitadDelDanoP": "Resistencia: mitad del daño{p}",
+      "NameDanoALaMitad": "{name}: daño a la mitad",
+      "NameSeQuedaCon1Pv": "{name}: se queda con 1 PV.",
+      "IncapacitadoTieneMuerteasaltosPAntesDe": "Incapacitado: tiene {muerteAsaltos} {p} antes de morir.",
+      "PierdePerderaldanoAbbr": "Pierde {perderAlDano} {abbr}.",
+      "CalmaA0TiradaDePanico": "¡Calma a 0: tirada de Pánico!",
+      "NoRecuperaPvYaEstabaAl": "no recupera PV (ya estaba al máximo)",
+      "YaSeAplicaronVendasEnEste": "Ya se aplicaron vendas en este combate.",
+      "PrimerosAuxilios": "Primeros auxilios",
+      "LosPrimerosAuxiliosNoSurtenEfecto": "Los primeros auxilios no surten efecto ({t} contra {dificultad}).",
+      "RecuperaFPv": "Recupera {f} PV",
+      "TrasDescansohorasHorasDeDescanso": "Tras {descansoHoras} horas de descanso.",
+      "RecuperaCuraPv": "Recupera {cura} PV.",
+      "AndroideLosPvDebenRepararse": "Androide: los PV deben repararse.",
+      "RecuperaTasaSabTemporal": "Recupera {tasa} SAB temporal.",
+      "AbbrAlMaximo": "{abbr} al máximo.",
+      "LaManoDelMuertoP": "La mano del muerto: {p}.",
+      "DescansoDeUnDia": "Descanso de un día",
+      "SinCambios": "Sin cambios.",
+      "NoTeQuedanSuficientesLabel": "No te quedan suficientes {label}.",
+      "EstePersonajeNoUsaPoder": "Este personaje no usa Poder.",
+      "NoTienesPvSuficientes": "No tienes PV suficientes.",
+      "TransfiereEsencia3Pv1Pod": "Transfiere esencia: −3 PV, +1 POD.",
+      "SeDesangraLeQuedan": "se desangra: le quedan",
+      "PParaRecibirAyuda": "{p} para recibir ayuda.",
+      "HaMuerto": "Ha muerto.",
+      "NoHaRecibidoAyudaATiempo": "no ha recibido ayuda a tiempo. {p}",
+      "DadoDeUsoDadouso": "Dado de uso {dadoUso}",
+      "UsarCuraCura": "Usar (cura {cura})",
+      "DanoDano": "Daño {dano}",
+      "TrabadoTrabado": "Trabado {trabado}",
+      "DefDefensabono": "Def. +{defensaBono}",
+      "DefDef2": "Def. +{def}",
+      "CosteCantidadP": "Coste {cantidad} {p}",
+      "ValorMaxPorP": "{valor}/{max} por {p}",
+      "CriticoCritico20": "Crítico {critico}-20",
+      "CorduraDificultadPerdida": "Cordura {dificultad}+ ({perdida})",
+      "CuraCura": "Cura {cura}",
+      "SinCosteDeAlma": "Sin coste de Alma",
+      "NameNoTeQuedaNinguno": "{name}: no te queda ninguno.",
+      "Curacion": "Curación",
+      "NameNoQuedanUsos": "{name}: no quedan usos.",
+      "LeQuedanValorMax": " Le quedan {valor}/{max}.",
+      "Usa": "Usa",
+      "FuerzaMagicaFmagPorCadaPod": "Fuerza mágica: {fmag} por cada POD invertido.",
+      "SalvacionDeLosObjetivosInstintosContra": "Salvación de los objetivos: Instintos contra {p}.",
+      "PruebaDePoder": "Prueba de Poder",
+      "AtaqueMental": "Ataque mental",
+      "DanoMental": "Daño mental",
+      "PoderADistancia": "Poder a distancia",
+      "SigueEnDado": "Sigue en {dado}.",
+      "BajaANuevo": "Baja a {nuevo}.",
+      "Agotado": "¡Agotado!",
+      "DadoDeUsoDado": "Dado de uso {dado}",
+      "NuevaArma": "Nueva arma",
+      "NuevaProteccion": "Nueva protección",
+      "NuevoObjeto": "Nuevo objeto",
+      "NuevoImplante": "Nuevo implante",
+      "NuevaSecuela": "Nueva secuela",
+      "Nuevo": "Nuevo",
+      "TeQuitasPParaPonerteName": "Te quitas {p} para ponerte {name}.",
+      "NuevoEfecto": "Nuevo efecto",
+      "NoHayCompendioDeEsaCategoria": "No hay compendio de esa categoría para esta ambientación.",
+      "Critico2": "Crítico",
+      "MovMax": "Mov. máx.",
+      "Comun": "común",
+      "DanoDano2": "daño {dano}",
+      "Secuela": "Secuela",
+      "Supersticion": "Superstición",
+      "TaraSintetica": "Tara sintética",
+      "HeridaDeGuerra": "Herida de guerra",
+      "Marca": "Marca",
+      "Fobia": "Fobia",
+      "Trauma": "Trauma",
+      "Ligera": "Ligera",
+      "Media": "Media",
+      "Pesada": "Pesada",
+      "Escudo": "Escudo",
+      "Casco": "Casco",
+      "PorSesion": "Por sesión",
+      "PorDia": "Por día",
+      "PorDescanso": "Por descanso",
+      "PorAventura": "Por aventura",
+      "PorCombate": "Por combate",
+      "PorEscenaSeRecargaAlAcabar": "Por escena (se recarga al acabar el combate)",
+      "PegarTablaDeAvance": "Pegar tabla de avance",
+      "UnaLineaPorNivel": "Una línea por nivel:",
+      "NivelP": "Nivel {p}",
+      "SeparadoresEspaciosTabuladoresComasOPunt": ". Separadores: espacios, tabuladores, comas o punto y coma. Añade «*» al nivel para marcar talento y «**» para trasfondo.",
+      "ReemplazarTabla": "Reemplazar tabla",
+      "LaClaseYaTieneLengthNiveles": "La clase ya tiene {length} niveles. ¿Reemplazarlos por los pegados?",
+      "Perfil": "Perfil",
+      "Objetos": "Objetos",
+      "Efectos": "Efectos",
+      "RasgosDeNivelNGeneradosCon": "Rasgos de nivel {n} generados con la guía de {corto}.",
+      "SituacionEstresante": "Situación estresante",
+      "Horror2": "¡Horror!",
+      "DeInstintosDeSab": "de Instintos de SAB",
+      "DeSaludMental": "de salud mental",
+      "QuienPresencieA": "Quien presencie a",
+      "DebeSuperarUnaPruebaPDif": "debe superar una prueba {p} ({dif}+{p2}).",
+      "TirarMiPrueba": "Tirar mi prueba",
+      "Datos": "Datos",
+      "BatallaNaval": "Batalla naval",
+      "Pequeno": "Pequeño",
+      "Mediano": "Mediano",
+      "Grande": "Grande",
+      "CapitanComunicacion": "Capitán (Comunicación)",
+      "TimonelManipulacion": "Timonel (Manipulación)",
+      "VelasManipulacion": "Velas (Manipulación)",
+      "CanonesAlerta": "Cañones (Alerta)",
+      "CubiertaVariable": "Cubierta (variable)",
+      "LosAventurerosEligen": "Los aventureros eligen",
+      "FuegoADiscrecion": "¡Fuego a discreción!",
+      "NamePotenciaDeFuego": "{name} · potencia de fuego",
+      "AplicarAlBarcoObjetivo": "Aplicar al barco objetivo",
+      "NameManipulacion": "{name}: Manipulación",
+      "FaltaTripulacion": "Falta tripulación",
+      "MenosDeLaMitadDeLa2": "Menos de la mitad de la tripulación",
+      "ObjetivoCumplido": "¡Objetivo cumplido!",
+      "ElEnemigoSeImpone": "El enemigo se impone",
+      "LosAventurerosLogranSuObjetivo": "Los aventureros logran su objetivo.",
+      "ElEnemigoConsigueSuObjetivo": "El enemigo consigue su objetivo.",
+      "Capitan": "Capitán",
+      "Timonel": "Timonel",
+      "Velas": "Velas",
+      "Canones": "Cañones",
+      "Cubierta": "Cubierta",
+      "EscenaDeBatalla": "Escena de batalla:",
+      "SoloSePuedenAnadirPersonajes": "Solo se pueden añadir personajes.",
+      "NoControlasAP": "No controlas a {p}.",
+      "ReunionEnLaBase": "Reunión en la base",
+      "CuantasHorasPasaisJuntosEnLa": "¿Cuántas horas pasáis juntos en la base secreta?",
+      "LaBaseSecreta": "la base secreta",
+      "NoControlasAPQueLo": "No controlas a {p}: que lo haga el DJ o su jugador.",
+      "Ficha": "Ficha",
+      "TalentosYPoderes": "Talentos y poderes",
+      "Talentos": "Talentos",
+      "Equipo": "Equipo",
+      "Implantes": "Implantes",
+      "Marcas": "Marcas",
+      "Cicatrices": "Cicatrices",
+      "Secuelas": "Secuelas",
+      "Historia": "Historia",
+      "UnCuerpoHumanoNoSoportaMas": "Un cuerpo humano no soporta más de {max} implantes.",
+      "ImplanteInstaladoPierdesAlmaEligeUna": "Implante instalado: pierdes Alma. Elige una Tara sintética ({p}) en la pestaña Secuelas.",
+      "Conduccion": "Conducción",
+      "ManiobraArriesgada": "Maniobra arriesgada",
+      "NivelAdquisitivoP": "Nivel adquisitivo: {p}",
+      "EstaClaseNoIndicaDineroInicial": "Esta clase no indica dinero inicial.",
+      "DineroInicialFormulaP": "Dinero inicial ({formula}) {p}",
+      "Estabilizarse": "Estabilizarse",
+      "PruebaDeConstitucion": "Prueba de Constitución"
+    },
+    "Datos": {
+      "NOMBRES_ATRIBUTO": {
+        "fue": "Fuerza",
+        "des": "Destreza",
+        "con": "Constitución",
+        "int": "Inteligencia",
+        "sab": "Sabiduría",
+        "car": "Carisma"
+      },
+      "_": {
+        "ViejaEscuela": "Vieja Escuela",
+        "Item": "Item",
+        "Actor": "Actor"
+      },
+      "FUENTES": {
+        "0": "Abril Fatface",
+        "2": "Alfa Slab One",
+        "6": "Barlow Condensed",
+        "7": "Bebas Neue",
+        "8": "Black Ops One",
+        "9": "Bodoni Moda",
+        "11": "Caveat Brush",
+        "12": "Chakra Petch",
+        "14": "Comic Neue",
+        "15": "Cormorant Garamond",
+        "16": "Cormorant SC",
+        "17": "Courier Prime",
+        "19": "Crimson Pro",
+        "21": "Fredericka the Great",
+        "22": "Grenze Gotisch",
+        "27": "Libre Caslon Text",
+        "28": "Libre Franklin",
+        "29": "Londrina Solid",
+        "32": "Old Standard TT",
+        "34": "Permanent Marker",
+        "35": "Pirata One",
+        "36": "Poiret One",
+        "37": "Rubik Dirt",
+        "39": "Saira Condensed",
+        "40": "Saira Stencil One",
+        "41": "Shippori Mincho",
+        "42": "Space Grotesk",
+        "43": "Special Elite",
+        "44": "Uncial Antiqua"
+      },
+      "SECCIONES": {
+        "0": {
+          "label": "Identidad"
+        },
+        "1": {
+          "label": "Terminología"
+        },
+        "2": {
+          "label": "Diario"
+        },
+        "3": {
+          "label": "Compendios"
+        },
+        "4": {
+          "label": "Aspecto"
+        },
+        "5": {
+          "label": "Atributos"
+        },
+        "6": {
+          "label": "Habilidades"
+        },
+        "7": {
+          "label": "Ejes y avance"
+        },
+        "8": {
+          "label": "Reglas"
+        },
+        "9": {
+          "label": "Recursos"
+        },
+        "10": {
+          "label": "Estados y mente"
+        },
+        "11": {
+          "label": "Firma"
+        },
+        "12": {
+          "label": "Cambios"
+        }
+      },
+      "TERMINOS": {
+        "0": {
+          "1": "Director (corto)"
+        },
+        "1": {
+          "1": "Director (largo)",
+          "2": "Director de Juego"
+        },
+        "10": {
+          "1": "Rótulo de la cabecera (temas Oeste y Cosmo)",
+          "2": "Se busca"
+        },
+        "11": {
+          "1": "Rótulo de la experiencia (temas Oeste, Conflicto y Misterio)"
+        },
+        "12": {
+          "1": "Bloque de poderes en la hoja",
+          "2": "Poderes y magia"
+        },
+        "13": {
+          "1": "Veredicto: éxito",
+          "2": "Éxito"
+        },
+        "14": {
+          "1": "Veredicto: crítico",
+          "2": "¡Crítico!"
+        },
+        "15": {
+          "1": "Veredicto: fallo"
+        },
+        "16": {
+          "1": "Veredicto: pifia"
+        }
+      },
+      "TABLAS": {
+        "diario": {
+          "paginas": {
+            "nueva": {
+              "titulo": "Nueva página"
+            }
+          }
+        }
+      },
+      "PALETAS": {
+        "0": {
+          "nombre": "Pergamino"
+        },
+        "1": {
+          "nombre": "Tinta y sangre"
+        },
+        "2": {
+          "nombre": "Bosque"
+        },
+        "3": {
+          "nombre": "Mar del norte"
+        },
+        "4": {
+          "nombre": "Desierto"
+        },
+        "5": {
+          "nombre": "Neón"
+        },
+        "6": {
+          "nombre": "Ámbar"
+        },
+        "7": {
+          "nombre": "Papel de periódico"
+        }
+      },
+      "NOMBRES_RUTA": {
+        "destacado": "Recurso estrella",
+        "subsistemas": "Subsistema",
+        "nombre": "Nombre",
+        "corto": "Nombre corto",
+        "genero": "Género",
+        "licencia": "Licencia",
+        "descripcion": "Descripción",
+        "version": "Versión",
+        "emblema": "Emblema",
+        "tema": "Tema base",
+        "colores": "Color",
+        "fuentes": "Fuente",
+        "aspecto": "Aspecto",
+        "terminos": "Término",
+        "atributos": "Atributos",
+        "dificultad": "Dificultad",
+        "habilidades": "Habilidades",
+        "ejes": "Ejes",
+        "progresion": "Tabla de avance",
+        "reglas": "Regla",
+        "dinero": "Dinero",
+        "recursos": "Recursos",
+        "cordura": "Salud mental",
+        "estados": "Estados"
+      },
+      "AMBIENTACIONES_INTEGRADAS": {
+        "revisada": {
+          "nombre": "Vieja Escuela: el juego de rol (Edición revisada)",
+          "corto": "Vieja Escuela",
+          "genero": "Espada y brujería",
+          "licencia": "OGL 1.0a / CC BY-SA 4.0 — Javier “cabohicks” García",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Aventurero",
+            "pjs": "Aventureros"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Notar algo, oír un ruido, buscar o registrar un lugar"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Influir, motivar, entenderse con otros seres"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Cerraduras, mecanismos, trampas, hurtos"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Lenguas antiguas, leyendas, historia, identificar criaturas"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Deslizarse en silencio, ocultarse en las sombras"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Rastrear, orientarse, forrajear"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Raza"
+            },
+            "1": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Poder"
+              },
+              "2": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "salvacionConjuro": "10 + nivel del lanzador"
+          },
+          "recursos": {
+            "0": {
+              "label": "Poder"
+            }
+          }
+        },
+        "japon": {
+          "nombre": "Vieja Escuela: Japón Feudal",
+          "corto": "Japón Feudal",
+          "genero": "Chanbara / Sengoku",
+          "licencia": "OGL 1.0a — Darío Palacios",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Personaje",
+            "pjs": "Personajes",
+            "moneda": "Ryō"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Advertir lo que sucede alrededor, evitar emboscadas"
+              },
+              "1": {
+                "label": "Callejeo",
+                "hint": "Moverse por entornos urbanos o rurales, contactos, mercado clandestino"
+              },
+              "2": {
+                "label": "Corte",
+                "hint": "Reputación e interacción con el círculo más elitista"
+              },
+              "3": {
+                "label": "Guerra",
+                "hint": "Tiradas estratégicas en escaramuzas y grandes batallas"
+              },
+              "4": {
+                "label": "Manipulación",
+                "hint": "Maña, precisión y habilidad manual"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Caza, rastreo, recolección"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Nuevo talento a nivel 5 y 10. Nuevo trasfondo a nivel 10."
+          },
+          "recursos": {
+            "0": {
+              "label": "Honor",
+              "nota": "Campesinos y monjes empiezan con 0; samuráis y cortesanos con 2. A 0 hay que reparar el honor (seppuku o hacerse rōnin)."
+            },
+            "1": {
+              "label": "Voluntad",
+              "nota": "Se gasta para éxitos directos en negociaciones y contactos (talentos)."
+            }
+          }
+        },
+        "pulp": {
+          "nombre": "Vieja Escuela Pulp!",
+          "corto": "Pulp!",
+          "genero": "Aventura pulp de los años 30",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Héroe",
+            "pjs": "Héroes"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Percibir peligros, oír ruidos, buscar cosas ocultas"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Influir, motivar, entenderse con otros"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Cerraduras, mecanismos, explosivos, equipo científico"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Lenguas muertas, jeroglíficos, historia"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Moverse en silencio, ocultarse, robar"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Seguir rastros, encontrar agua, orientarse"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Puntos Pulp!"
+              },
+              "2": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "recursos": {
+            "0": {
+              "label": "Puntos Pulp!"
+            }
+          }
+        },
+        "oeste": {
+          "nombre": "Vieja Escuela: Salvaje Oeste",
+          "corto": "Salvaje Oeste",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Personaje",
+            "pjs": "Personajes"
+          },
+          "atributos": {
+            "repetirSi": "ningún 15+ o suma de modificadores negativa"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Observar, percibir y reaccionar"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Dialogar, convencer, oratoria"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Maña, precisión y habilidad manual"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Cultura, conocimientos, educación"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Sigilo, robo, actuar sin ser visto"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Rastrear, cazar, sobrevivir"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Fácil"
+              },
+              "2": {
+                "0": "Difícil"
+              },
+              "3": {
+                "0": "Muy difícil"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "cargaNota": "Dos armas y 5 ± FUE objetos; el resto en las alforjas.",
+            "muerteNota": "A 0 PV cae inconsciente; sin atención médica en horas, muere.",
+            "notaNiveles": "Nuevo talento de clase a nivel 5."
+          },
+          "recursos": {
+            "0": {
+              "label": "Ficha de duelo",
+              "nota": "Permite proponer un duelo; una por aventura."
+            }
+          },
+          "procedencia": {
+            "label": "Etnia",
+            "opciones": {
+              "0": "Blanco",
+              "1": "Chino",
+              "2": "Indio",
+              "3": "Mexicano",
+              "4": "Negro"
+            }
+          }
+        },
+        "zombies": {
+          "nombre": "Vieja Escuela: Zombies — Guía de supervivencia",
+          "corto": "Zombies",
+          "genero": "Apocalipsis zombi",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Superviviente",
+            "pjs": "Supervivientes"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Percibir peligros, oír ruidos, buscar"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Influir, motivar, engañar"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Cerraduras, mecanismos, conducir, explosivos, maquinaria"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Lenguas, códigos, historia, ciencia, informática"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Moverse en silencio, ocultarse, robar"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Rastros, primeros auxilios, comida y agua, orientarse"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Arquetipo"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Defensa"
+              },
+              "2": {
+                "label": "Puntos de Supervivencia"
+              },
+              "3": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Nuevo talento a nivel 3. Trasfondo especial a nivel 5."
+          },
+          "recursos": {
+            "0": {
+              "label": "Puntos de Supervivencia",
+              "nota": "Solo se recuperan al comenzar una nueva aventura. Permiten repetir la tirada de cordura o de contagio."
+            }
+          },
+          "subsistemas": {
+            "matarEngendro": "ataque letal localizado en la cabeza"
+          }
+        },
+        "ciudad": {
+          "nombre": "Vieja Ciudad",
+          "corto": "Vieja Ciudad",
+          "genero": "Fantasía urbana noir",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Personaje",
+            "pjs": "Personajes"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Ratero",
+                "hint": "Mercado negro, esconder cosas, dedos rápidos"
+              },
+              "1": {
+                "label": "Político",
+                "hint": "Seducir, engañar, sacar información"
+              },
+              "2": {
+                "label": "Manitas",
+                "hint": "Montar, reparar y operar máquinas"
+              },
+              "3": {
+                "label": "Ciudadano",
+                "hint": "Moverse por las calles: zonas, comercios, rutas y volante"
+              },
+              "4": {
+                "label": "Ocultista",
+                "hint": "Saber esotérico y olfato para lo sobrenatural"
+              },
+              "5": {
+                "label": "Veterano",
+                "hint": "Vida a la intemperie, fuera del asfalto"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Esencia",
+              "nota": "Lo que eres"
+            },
+            "1": {
+              "label": "Máscara",
+              "nota": "Quién finges ser"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              },
+              "2": {
+                "label": "Defensa"
+              },
+              "3": {
+                "label": "Poder máximo"
+              },
+              "4": {
+                "label": "Fuerza mágica",
+                "abbr": "F.MÁG"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Nuevo poder a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10. Aumento de PV de la Máscara a 3, 5, 7 y 9."
+          },
+          "recursos": {
+            "0": {
+              "label": "Poder",
+              "nota": "Cada Esencia recupera POD a su manera: sangre, tótem, canalización o pactos."
+            }
+          },
+          "subsistemas": {
+            "grupo": {
+              "recurso": "Puntos de Alianza"
+            }
+          }
+        },
+        "peplum": {
+          "nombre": "Vieja Escuela Péplum",
+          "corto": "Péplum",
+          "genero": "Mitología y antigüedad clásica",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Héroe",
+            "pjs": "Héroes"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Percibir peligros, oír ruidos, buscar cosas ocultas"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Influir, motivar, engañar"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Cerraduras, mecanismos, artesanía, herrería, cocina"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Lenguas, leyendas, historia, ciencias"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Moverse en silencio, ocultarse, robar"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Rastros, primeros auxilios, agua y comida"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Defensa"
+              },
+              "2": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "acciones": "Movimiento + acción por asalto",
+            "notaNiveles": "+1 a un atributo en niveles 2 y 4. Nuevo talento a nivel 3. Trasfondo especial a nivel 5."
+          },
+          "recursos": {
+            "0": {
+              "label": "Puntos Péplum",
+              "nota": "Se recupera 1 al día; el DJ puede premiar acciones muy péplum."
+            }
+          },
+          "subsistemas": {
+            "accionesCombate": {
+              "0": "Cargar",
+              "1": "Apuntar",
+              "2": "Contragolpe",
+              "3": "Defenderse (+3 DEF)",
+              "4": "Golpe brutal",
+              "5": "Intimidar",
+              "6": "Disparo múltiple"
+            }
+          }
+        },
+        "verano": {
+          "nombre": "Nuestro Último Verano",
+          "corto": "Último Verano",
+          "genero": "Aventuras juveniles en los 80",
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Al loro",
+                "hint": "Percibir peligros, oír ruidos, buscar cosas ocultas"
+              },
+              "1": {
+                "label": "Empollón",
+                "hint": "Cultura general, historia, ciencia, idiomas"
+              },
+              "2": {
+                "label": "Manitas",
+                "hint": "Cerraduras, mecanismos, aparatos electrónicos"
+              },
+              "3": {
+                "label": "Ninja",
+                "hint": "Moverse en silencio, ocultarse, robar"
+              },
+              "4": {
+                "label": "Palique",
+                "hint": "Influir, motivar, entenderse con otros"
+              },
+              "5": {
+                "label": "Rambo",
+                "hint": "Rastros, comida o agua, orientarse, encender fuego"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "1": {
+                "0": "Difícil"
+              },
+              "2": {
+                "0": "Muy difícil"
+              },
+              "3": {
+                "0": "Casi imposible"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "muerteNota": "A 0 PV quedas fuera de juego (no necesariamente muerto): inconsciente, huyes a casa, paralizado por el miedo…",
+            "progresionNota": "Sin niveles: entre episodios el Director puede conceder otro talento, puntos de habilidad o un trasfondo."
+          },
+          "dinero": {
+            "etiqueta": "Paga"
+          }
+        },
+        "cyber": {
+          "nombre": "Vieja Escuela: Cyberpunk",
+          "corto": "Cyberpunk",
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Corporate",
+                "hint": "Reputación corporativa, contactos y equipo legal"
+              },
+              "1": {
+                "label": "Cyber",
+                "hint": "Informática, programación, datos, la Red"
+              },
+              "2": {
+                "label": "Hardware",
+                "hint": "Pilotar, explosivos, armería, mecánica, implantes, cerraduras"
+              },
+              "3": {
+                "label": "Punk",
+                "hint": "Mercado negro, bandas, bajos fondos"
+              },
+              "4": {
+                "label": "Savage",
+                "hint": "Supervivencia fuera de la ciudad, caza, rastreo, escalada"
+              },
+              "5": {
+                "label": "Urban",
+                "hint": "La jungla de asfalto: quién es quién"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Nuevo talento a niveles 4 y 8. Nuevo trasfondo a niveles 6 y 10."
+          },
+          "recursos": {
+            "0": {
+              "label": "Alma",
+              "nota": "4 menos un punto por implante instalado. No se recupera."
+            },
+            "1": {
+              "label": "PowerUps",
+              "nota": "Gasta 1 para tirar con ventaja, anular una desventaja propia, causar desventaja a un oponente o activar talentos."
+            }
+          },
+          "subsistemas": {
+            "taras": {
+              "0": "Falta de creatividad",
+              "1": "Falta de empatía",
+              "2": "Inexperiencia",
+              "3": "Pérdida de recuerdos"
+            }
+          }
+        },
+        "arrr": {
+          "nombre": "¡Arrr! Vieja Escuela · Piratas",
+          "corto": "¡Arrr!",
+          "genero": "Piratas del Caribe",
+          "terminos": {
+            "dj": "Comodoro",
+            "djLargo": "Comodoro",
+            "pj": "Aventurero",
+            "pjs": "Aventureros"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Observar, percibir y reaccionar"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Dialogar, convencer, oratoria"
+              },
+              "2": {
+                "label": "Manipulación",
+                "hint": "Maña y precisión; manejar y reparar embarcaciones"
+              },
+              "3": {
+                "label": "Erudición",
+                "hint": "Cultura, conocimientos, educación"
+              },
+              "4": {
+                "label": "Subterfugio",
+                "hint": "Sigilo, robo, bajos fondos, trampas y engaños"
+              },
+              "5": {
+                "label": "Supervivencia",
+                "hint": "Rastrear, cazar, pescar, curas, clima y estrellas"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              },
+              "2": {
+                "label": "Poder"
+              }
+            }
+          },
+          "reglas": {
+            "sorpresa": "Subterfugio contra 10 + nivel del enemigo más poderoso",
+            "notaNiveles": "Nuevo talento a niveles 4 y 8. Nuevo trasfondo (y debilidad opcional) a niveles 6 y 10."
+          },
+          "recursos": {
+            "0": {
+              "label": "Doblones"
+            },
+            "1": {
+              "label": "Poder"
+            }
+          },
+          "subsistemas": {
+            "magia": {
+              "0": "Vudú",
+              "1": "Divinidad indígena",
+              "2": "Fe cristiana",
+              "3": "Rituales"
+            }
+          },
+          "procedencia": {
+            "label": "Cultura",
+            "opciones": {
+              "0": "Español",
+              "1": "Inglés",
+              "2": "Francés",
+              "3": "Holandés",
+              "4": "Portugués",
+              "5": "Africano",
+              "6": "Indígena centroamericano",
+              "7": "Chino",
+              "8": "Nativo norteamericano"
+            }
+          }
+        },
+        "cosmo": {
+          "nombre": "Cosmophobia",
+          "corto": "Cosmophobia",
+          "genero": "Horror espacial corporativo",
+          "terminos": {
+            "djLargo": "Director Corporativo",
+            "pj": "Tripulante",
+            "pjs": "Tripulación"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Observar, percibir y reaccionar ante los acontecimientos"
+              },
+              "1": {
+                "label": "Atletismo",
+                "hint": "Trepar, saltar, nadar, moverse en silencio"
+              },
+              "2": {
+                "label": "Conocimientos",
+                "hint": "Cultura, educación, resolver problemas intelectuales"
+              },
+              "3": {
+                "label": "Precisión",
+                "hint": "Maña y habilidad manual"
+              },
+              "4": {
+                "label": "Relaciones",
+                "hint": "Dialogar, convencer, negociar"
+              },
+              "5": {
+                "label": "Tecnología",
+                "hint": "Operar y reparar dispositivos"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Nuevo talento de clase (u otra, si encaja) a nivel 4. Al subir, reparte el Dado de Aguante entre PV y PC."
+          },
+          "recursos": {
+            "0": {
+              "label": "Puntos de Calma",
+              "nota": "Gasta 1 para tirar con ventaja. Pierdes 1 cada vez que sufres daño. A 0 (o con pifia en INS de SAB): tirada de Pánico."
+            }
+          },
+          "cordura": {
+            "niveles": {
+              "0": {
+                "0": "Levemente extraño o inquietante"
+              },
+              "1": {
+                "0": "Misterioso y perturbador"
+              },
+              "2": {
+                "0": "Alucinante y pavoroso"
+              },
+              "3": {
+                "0": "Desafía la realidad: horror absoluto"
+              }
+            }
+          },
+          "subsistemas": {
+            "entorno": {
+              "0": "Asfixia",
+              "1": "Deshidratación",
+              "2": "Gravedad",
+              "3": "Hambre",
+              "4": "Presión",
+              "5": "Radiación",
+              "6": "Temperaturas extremas"
+            }
+          }
+        },
+        "mascara": {
+          "nombre": "Vieja Máscara",
+          "corto": "Vieja Máscara",
+          "genero": "Superhéroes",
+          "terminos": {
+            "dj": "Dibujante",
+            "djLargo": "Dibujante",
+            "pj": "Héroe",
+            "pjs": "Héroes",
+            "asalto": "viñeta",
+            "asaltos": "viñetas",
+            "turno": "página"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Ciudadano",
+                "hint": "Orientarse y seguir rastros en la ciudad"
+              },
+              "1": {
+                "label": "Detective",
+                "hint": "Atención, buscar pistas, detalles ocultos"
+              },
+              "2": {
+                "label": "Profesor",
+                "hint": "Cultura general, idiomas, historia, ciencia"
+              },
+              "3": {
+                "label": "Ingeniero",
+                "hint": "Superordenadores, máquinas y programas"
+              },
+              "4": {
+                "label": "Ídolo",
+                "hint": "Fama, motivar, comprender, engañar"
+              },
+              "5": {
+                "label": "Sombra",
+                "hint": "Ocultarse, aparecer de la nada, moverse sin ser detectado"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Desafiante o que requiera ritmo"
+              },
+              "1": {
+                "0": "Difícil o angustiosa"
+              },
+              "2": {
+                "0": "Muy difícil o bajo mucho estrés"
+              },
+              "3": {
+                "0": "Al límite de lo humano"
+              },
+              "5": {
+                "0": "Difícil hasta para un héroe"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Energía"
+              },
+              "2": {
+                "label": "Instintos"
+              }
+            }
+          },
+          "reglas": {
+            "muerteNota": "A 0 PV caes inconsciente; una página entera así y quedas fuera de juego.",
+            "notaNiveles": "Nuevo poder a niveles 3, 6 y 9 (puede ser de otra clase: escala como nivel 1)."
+          },
+          "recursos": {
+            "0": {
+              "label": "Energía",
+              "nota": "Cada poder activo cuesta 1 de Energía."
+            }
+          },
+          "subsistemas": {
+            "trasfondosNombrados": {
+              "0": "Origen",
+              "1": "Sin la máscara",
+              "2": "Relaciones",
+              "3": "Lema"
+            }
+          },
+          "pnj": {
+            "rangos": {
+              "0": "Secuaz",
+              "1": "Villano",
+              "2": "Archienemigo"
+            }
+          }
+        },
+        "estrella": {
+          "nombre": "Vieja Estrella",
+          "corto": "Vieja Estrella",
+          "genero": "Ópera espacial",
+          "terminos": {
+            "djLargo": "Director de Juego",
+            "pj": "Tripulante",
+            "pjs": "Tripulación"
+          },
+          "habilidades": {
+            "lista": {
+              "0": {
+                "label": "Alerta",
+                "hint": "Percibir, oír, buscar, registrar"
+              },
+              "1": {
+                "label": "Comunicación",
+                "hint": "Influenciar, motivar, engañar, entenderse"
+              },
+              "2": {
+                "label": "Erudición",
+                "hint": "Lenguas alienígenas, leyes, historia, astrografía"
+              },
+              "3": {
+                "label": "Subterfugio",
+                "hint": "Silencio, sombras, robar"
+              },
+              "4": {
+                "label": "Supervivencia",
+                "hint": "Rastrear, orientarse, forrajear"
+              },
+              "5": {
+                "label": "Tecnología",
+                "hint": "Pilotar, reparar, abrir puertas, hackear"
+              }
+            }
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Complicada, o con prisas"
+              },
+              "1": {
+                "0": "Exigente, o con presión"
+              },
+              "2": {
+                "0": "Muy exigente, o con mucha presión"
+              },
+              "3": {
+                "0": "Casi imposible, o contrarreloj"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Bioforma"
+            },
+            "1": {
+              "label": "Clase"
+            }
+          },
+          "progresion": {
+            "campos": {
+              "0": {
+                "label": "Ataque"
+              },
+              "1": {
+                "label": "Instintos"
+              },
+              "2": {
+                "label": "Poder"
+              }
+            }
+          },
+          "reglas": {
+            "notaNiveles": "Talento adicional a niveles 4 y 8. Trasfondo adicional a niveles 6 y 10."
+          }
+        },
+        "mitos": {
+          "nombre": "Viejos Mitos",
+          "corto": "Viejos Mitos",
+          "genero": "Horror cósmico lovecraftiano",
+          "terminos": {
+            "dj": "Gran Antiguo",
+            "djLargo": "Gran Antiguo",
+            "pj": "Investigador",
+            "pjs": "Investigadores"
+          },
+          "dificultad": {
+            "escala": {
+              "0": {
+                "0": "Compleja o apresurada"
+              },
+              "1": {
+                "0": "Difícil o bajo estrés"
+              },
+              "2": {
+                "0": "Muy difícil o bajo mucho estrés"
+              },
+              "3": {
+                "0": "Extremadamente difícil o en tiempo récord"
+              }
+            }
+          },
+          "ejes": {
+            "0": {
+              "label": "Clase"
+            }
+          },
+          "reglas": {
+            "estabilizar": "10 + PV por debajo de 0 (CON)",
+            "notaNiveles": "Cuarto talento a nivel 3 y quinto a nivel 5. +1 Poder por nivel."
+          },
+          "recursos": {
+            "0": {
+              "label": "Poder",
+              "nota": "El Poder es igual a tu nivel (el doble con Consonancia sobrenatural). Lanzar hechizos cuesta cordura."
+            }
+          },
+          "cordura": {
+            "estados": {
+              "0": {
+                "2": "Sin efectos"
+              },
+              "1": {
+                "2": "Confusión",
+                "3": "Desventaja en todas las pruebas de Inteligencia."
+              },
+              "2": {
+                "3": "Desventaja en INT, SAB y CAR; ventaja en ataques cuerpo a cuerpo."
+              },
+              "3": {
+                "3": "Desventaja en todas las pruebas."
+              },
+              "4": {
+                "3": "El investigador pasa a manos del Gran Antiguo."
+              }
+            }
+          }
+        }
+      },
+      "ESTADOS": {
+        "incapacitado": {
+          "label": "Incapacitado"
+        },
+        "inconsciente": {
+          "label": "Inconsciente"
+        },
+        "fuera-de-juego": {
+          "label": "Fuera de juego"
+        },
+        "guardia-abierta": {
+          "label": "Guardia abierta"
+        },
+        "sobrecargado": {
+          "label": "Sobrecargado"
+        },
+        "envenenado": {
+          "label": "Envenenado"
+        },
+        "paralizado": {
+          "label": "Paralizado"
+        },
+        "aturdido": {
+          "label": "Aturdido"
+        },
+        "cegado": {
+          "label": "Cegado"
+        },
+        "derribado": {
+          "label": "Derribado"
+        },
+        "hechizado": {
+          "label": "Hechizado"
+        },
+        "petrificado": {
+          "label": "Petrificado"
+        },
+        "posicion-defensiva": {
+          "label": "Posición defensiva"
+        },
+        "deshonrado": {
+          "label": "Deshonrado"
+        },
+        "arma-trabada": {
+          "label": "Arma trabada"
+        },
+        "apuntando": {
+          "label": "Apuntando"
+        },
+        "nerviosismo-ligero": {
+          "label": "Ligero nerviosismo"
+        },
+        "nerviosismo-fuerte": {
+          "label": "Fuerte nerviosismo"
+        },
+        "panico": {
+          "label": "Pánico"
+        },
+        "bloqueo": {
+          "label": "Bloqueo"
+        },
+        "shock": {
+          "label": "Shock total"
+        },
+        "infectado": {
+          "label": "Infectado"
+        },
+        "herida-letal": {
+          "label": "Herida letal"
+        },
+        "encasquillado": {
+          "label": "Encasquillado"
+        },
+        "sangrando": {
+          "label": "Sangrando"
+        },
+        "abstinencia": {
+          "label": "Abstinencia"
+        },
+        "transformado": {
+          "label": "Transformado"
+        },
+        "en-carrera": {
+          "label": "En carrera"
+        },
+        "cobertura-parcial": {
+          "label": "Cobertura parcial"
+        },
+        "miedo": {
+          "label": "Miedo"
+        },
+        "herido": {
+          "label": "Herido"
+        },
+        "trabado": {
+          "label": "Trabado en combate"
+        },
+        "indefension-leve": {
+          "label": "Indefensión leve"
+        },
+        "castigado": {
+          "label": "Castigado"
+        },
+        "colocado": {
+          "label": "Colocado"
+        },
+        "hielo-negro": {
+          "label": "Hielo negro"
+        },
+        "implante-averiado": {
+          "label": "Implante averiado"
+        },
+        "ebrio": {
+          "label": "Ebrio"
+        },
+        "sorprendido": {
+          "label": "Sorprendido"
+        },
+        "adrenalina": {
+          "label": "Adrenalina"
+        },
+        "hiperventilando": {
+          "label": "Hiperventilando"
+        },
+        "paralizado-miedo": {
+          "label": "Paralizado de miedo"
+        },
+        "huida": {
+          "label": "Huida despavorida"
+        },
+        "sin-oxigeno": {
+          "label": "Sin oxígeno"
+        },
+        "radiacion": {
+          "label": "Radiación"
+        },
+        "ingravidez": {
+          "label": "Ingravidez"
+        },
+        "debilitado": {
+          "label": "Debilitado"
+        },
+        "poder-anulado": {
+          "label": "Poder anulado"
+        },
+        "volando": {
+          "label": "Volando"
+        },
+        "controlado-mental": {
+          "label": "Controlado mentalmente"
+        },
+        "estabilizado": {
+          "label": "Estabilizado"
+        },
+        "furia-ciega": {
+          "label": "Furia ciega"
+        },
+        "colapso": {
+          "label": "Colapso mental"
+        },
+        "esquivando": {
+          "label": "Esquivando"
+        },
+        "apresado": {
+          "label": "Apresado"
+        }
+      },
+      "TEXTURAS": {
+        "_": {
+          "label": "La del tema"
+        },
+        "ninguna": {
+          "label": "Lisa"
+        },
+        "papel": {
+          "label": "Papel con grano"
+        },
+        "piedra": {
+          "label": "Piedra arenisca"
+        },
+        "cuero": {
+          "label": "Cuero"
+        },
+        "pergamino": {
+          "label": "Pergamino quemado"
+        },
+        "lino": {
+          "label": "Lino"
+        },
+        "cuadricula": {
+          "label": "Cuadrícula"
+        },
+        "puntos": {
+          "label": "Trama de puntos"
+        },
+        "rayas": {
+          "label": "Líneas de pantalla"
+        }
+      },
+      "MARCOS": {
+        "_": "El del tema",
+        "ninguno": "Ninguno",
+        "fino": "Filete fino",
+        "doble": "Filete doble",
+        "grueso": "Borde grueso",
+        "esquinas": "Esquinas",
+        "remaches": "Remaches"
+      },
+      "NAVS": {
+        "_": "La del tema",
+        "oscura": "Oscura",
+        "papel": "Del color del papel",
+        "acento": "Del color de acento",
+        "tinta": "Contorno de tinta"
+      },
+      "GRABADOS": {
+        "cartela": {
+          "label": "Cartela ovalada",
+          "uso": "marco del retrato en Viejo Misterio"
+        },
+        "voluta": {
+          "label": "Cresta de volutas",
+          "uso": "bajo el «Se busca» del Oeste"
+        },
+        "colgante": {
+          "label": "Florón colgante",
+          "uso": "tarjetas de chat de Viejo Misterio"
+        },
+        "pinjante": {
+          "label": "Pinjante",
+          "uso": "tarjetas de chat del Oeste"
+        },
+        "roseton": {
+          "label": "Rosetón",
+          "uso": "opción de la Forja"
+        },
+        "palmetas": {
+          "label": "Friso de palmetas",
+          "uso": "opción de la Forja"
+        },
+        "modernista": {
+          "label": "Cresta modernista",
+          "uso": "tarjetas de chat de Mitos"
+        },
+        "remate": {
+          "label": "Remate de filete",
+          "uso": "filete bajo el nombre en Vieja Escuela"
+        },
+        "galeon": {
+          "label": "Galeón de carta náutica",
+          "uso": "cabecera de ¡Arrr!"
+        },
+        "mira": {
+          "label": "Mira telescópica",
+          "uso": "cabecera de Viejo Comando"
+        }
+      },
+      "TRAMAS": {
+        "seigaiha": {
+          "label": "Olas (seigaiha)",
+          "uso": "Japón Feudal"
+        },
+        "circuito": {
+          "label": "Circuito impreso",
+          "uso": "Cyberpunk"
+        },
+        "ladrillo": {
+          "label": "Muro de ladrillo",
+          "uso": "Vieja Ciudad"
+        },
+        "curvas": {
+          "label": "Curvas de nivel",
+          "uso": "Zombies"
+        },
+        "hexagonos": {
+          "label": "Panal hexagonal",
+          "uso": "Cosmophobia"
+        }
+      },
+      "ALINEACIONES": {
+        "_": "Como el tema",
+        "izquierda": "A la izquierda",
+        "centro": "Centrados"
+      },
+      "FILTROS": {
+        "_": "Los del tema",
+        "ninguno": "Ninguno (color original)",
+        "sepia": "Sepia",
+        "gris": "Blanco y negro",
+        "contraste": "Más contraste",
+        "calido": "Cálido",
+        "frio": "Frío"
+      },
+      "PESTANAS_ICONO": {
+        "5": {
+          "1": "Progresión"
+        },
+        "8": {
+          "1": "Perfil (PNJ)"
+        },
+        "9": {
+          "1": "Objetos (PNJ)"
+        }
+      },
+      "PV_INICIAL": {
+        "dgMax+con": "el máximo de su dado de golpe más su modificador de CON",
+        "dgMax+4+con": "el máximo de su dado de golpe más 4 y su modificador de CON",
+        "pvBase+con": "los PV de su clase más su modificador de CON",
+        "1d6+4+con": "1d6 + 4 más su modificador de CON"
+      },
+      "PV_SUBIDA": {
+        "dg": "tira su dado de golpe",
+        "dg+con": "tira su dado de golpe y suma su modificador de CON",
+        "mitad(dg+con)": "suma la mitad de su dado de golpe más CON",
+        "eje": "suma lo que indique su tabla de progresión",
+        "dgReparto": "reparte su dado de golpe con otro recurso",
+        "_": "no gana PV"
+      },
+      "INICIATIVA": {
+        "des": "actúa primero quien tenga más DES",
+        "des+nivel": "se ordena por DES + nivel"
+      },
+      "DINERO": {
+        "monedas": "monedas contadas una a una",
+        "nivel": "un nivel de riqueza",
+        "ninguno": "no se lleva la cuenta del dinero"
+      },
+      "REGLAS_MESA": {
+        "acciones": "Acciones por asalto",
+        "declaracionInversa": "Declaración inversa (se declara en orden inverso a la iniciativa)",
+        "iniciativaVariante": "Iniciativa alternativa",
+        "sorpresa": "Sorpresa",
+        "dosArmasDesventaja": "Luchar con dos armas da desventaja",
+        "esquivar": "Esquivar",
+        "indefensionLeve": "Bono contra objetivos medio indefensos",
+        "letalidad": "Heridas letales",
+        "localizacion": "Localización de impactos",
+        "efectosCriticoPifia": "Efectos narrativos de crítico y pifia",
+        "piedras": "Daño de una pedrada",
+        "curacionProfesor": "Curación del Profesor",
+        "cargaNota": "Carga",
+        "talentosEleccion": "Talentos a elegir",
+        "talentosComunesMax": "Talentos comunes como máximo"
+      },
+      "PAPELES": {
+        "esbirro": {
+          "label": "Esbirro",
+          "nota": "Vale por media criatura: para rellenar o ir en grupo."
+        },
+        "normal": {
+          "label": "Normal",
+          "nota": "Cuatro de su nivel son un combate justo para cuatro personajes de ese nivel."
+        },
+        "elite": {
+          "label": "Élite",
+          "nota": "Vale por dos criaturas normales."
+        },
+        "jefe": {
+          "label": "Jefe",
+          "nota": "Puede enfrentarse sola a cuatro personajes de su nivel: ataca dos veces por turno."
+        }
+      },
+      "PERFILES": {
+        "clasico": {
+          "label": "Clásico",
+          "inspirado": "Vieja Escuela",
+          "efecto": "El punto de partida: 3d6 en orden, diez niveles, críticos con daño máximo, salud mental por SAB y monedas.",
+          "cambios": {
+            "dificultad": {
+              "escala": {
+                "0": {
+                  "0": "Complicada, o con prisas"
+                },
+                "1": {
+                  "0": "Exigente, o con presión"
+                },
+                "2": {
+                  "0": "Muy exigente, o con mucha presión"
+                },
+                "3": {
+                  "0": "Casi imposible, o contrarreloj"
+                }
+              }
+            }
+          }
+        },
+        "heroico": {
+          "label": "Heroico",
+          "inspirado": "Pulp, Péplum",
+          "efecto": "Héroes que empiezan mejor y aguantan más: 4d6 quitando el menor, PV con CON al subir y solo cinco niveles muy marcados."
+        },
+        "supervivencia": {
+          "label": "Supervivencia",
+          "efecto": "Cada recurso cuenta: PV que suben poco, sin dinero (se trueca), ventaja extrema, coberturas y carrera para sobrevivir."
+        },
+        "tiroteos": {
+          "label": "Tiroteos letales",
+          "inspirado": "Salvaje Oeste, Vieja Ciudad",
+          "efecto": "Las balas deciden: crítico de máximo ×2, munición que se agota, armas que se encasquillan y caer a 0 PV deja fuera de combate."
+        },
+        "horror": {
+          "label": "Horror e investigación",
+          "inspirado": "Viejos Mitos, Cosmophobia",
+          "efecto": "Todo cuesta más y se aprende por sesión: dificultad base 13, cinco niveles, curación lenta y experiencia por caso.",
+          "cambios": {
+            "dificultad": {
+              "escala": {
+                "0": {
+                  "0": "Compleja o apresurada"
+                },
+                "1": {
+                  "0": "Difícil o bajo estrés"
+                },
+                "2": {
+                  "0": "Muy difícil o bajo mucho estrés"
+                },
+                "3": {
+                  "0": "Extremadamente difícil"
+                }
+              }
+            }
+          }
+        },
+        "juvenil": {
+          "label": "Juvenil sin niveles",
+          "inspirado": "Nuestro Último Verano",
+          "efecto": "Gente corriente: sin niveles ni ATQ, se defiende con la DES y crece entre episodios con talentos y trasfondos."
+        },
+        "superheroes": {
+          "label": "Superhéroes",
+          "inspirado": "Vieja Máscara",
+          "efecto": "Nadie muere: a 0 PV quedas fuera de la página, la curación es generosa, no hay salud mental y la escala de dificultad llega a 26.",
+          "cambios": {
+            "dificultad": {
+              "escala": {
+                "0": {
+                  "0": "Fácil"
+                },
+                "2": {
+                  "0": "Difícil"
+                },
+                "3": {
+                  "0": "Muy difícil"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AMBIENTACION_BASE": {
+        "nombre": "Nueva ambientación",
+        "corto": "Nueva",
+        "terminos": {
+          "djLargo": "Director de Juego",
+          "pj": "Personaje",
+          "pjs": "Personajes"
+        },
+        "dificultad": {
+          "escala": {
+            "1": {
+              "0": "Difícil"
+            },
+            "2": {
+              "0": "Muy difícil"
+            }
+          }
+        },
+        "ejes": {
+          "0": {
+            "label": "Clase"
+          }
+        },
+        "progresion": {
+          "campos": {
+            "0": {
+              "label": "Ataque"
+            },
+            "1": {
+              "label": "Instintos"
+            }
+          }
+        }
+      },
+      "TEMAS": {
+        "revisada": "Grimorio (espada y brujería)",
+        "japon": "Washi y sumi (Japón feudal)",
+        "pulp": "Revista pulp",
+        "oeste": "Cartel de «Se busca»",
+        "zombies": "Manual de campaña",
+        "ciudad": "Noche de neón (fantasía urbana)",
+        "peplum": "Mármol e inscripción",
+        "verano": "Libreta escolar ochentera",
+        "cyber": "Terminal de neón",
+        "arrr": "Carta náutica",
+        "cosmo": "Terminal ámbar corporativo",
+        "mascara": "Cómic de superhéroes",
+        "estrella": "Ópera espacial setentera",
+        "mitos": "Expediente de investigación",
+        "rupestre": "Pintura rupestre (prehistoria)",
+        "conflicto": "Cartel de los años 40 (II Guerra Mundial)",
+        "misterio": "Cuaderno de casos victoriano (siglo XIX)",
+        "comando": "Carátula de VHS de acción"
+      },
+      "METODOS": {
+        "3d6x6": "3d6 × 6 en orden"
+      },
+      "REINICIOS": {
+        "sesion": "Cada sesión",
+        "dia": "Cada día",
+        "descanso": "Al descansar",
+        "aventura": "Cada aventura",
+        "nunca": "Nunca"
+      },
+      "USOS": {
+        "gasto": "Se gasta",
+        "ventaja": "Da ventaja",
+        "moneda": "Moneda del destino",
+        "contador": "Contador",
+        "repetir": "Repetir tirada"
+      },
+      "CORDURA": {
+        "sab": "SAB (1d6, con 6 permanente)",
+        "calma": "Puntos de Calma y pánico",
+        "mitos": "Estados por SAB y marcas",
+        "verano": "Instintos SAB, 1d3",
+        "ninguno": "Sin salud mental"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { RUTA, arreglarArrays } from "../helpers.mjs";
 import { deItem } from "../config/registry.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -38,9 +39,9 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       etiquetas: item.etiquetas?.() ?? [],
       recursos: [{ key: "", label: "—" }, ...(amb.recursos ?? []).map(r => ({ key: r.key, label: `${r.label} (${r.abbr})` }))],
       ejes: amb.ejes ?? [],
-      tiposRasgo: { secuela: "Secuela", debilidad: "Debilidad", supersticion: "Superstición", tara: "Tara sintética", herida: "Herida de guerra", marca: "Marca", fobia: "Fobia", trauma: "Trauma" },
-      tiposArmadura: { ligera: "Ligera", media: "Media", pesada: "Pesada", escudo: "Escudo", casco: "Casco" },
-      reinicios: { "": "—", sesion: "Por sesión", dia: "Por día", descanso: "Por descanso", aventura: "Por aventura", combate: "Por combate", escena: "Por escena (se recarga al acabar el combate)" },
+      tiposRasgo: { secuela: tr("vieja-escuela.UI.Secuela"), debilidad: tr("vieja-escuela.UI.Debilidad2"), supersticion: tr("vieja-escuela.UI.Supersticion"), tara: tr("vieja-escuela.UI.TaraSintetica"), herida: tr("vieja-escuela.UI.HeridaDeGuerra"), marca: tr("vieja-escuela.UI.Marca"), fobia: tr("vieja-escuela.UI.Fobia"), trauma: tr("vieja-escuela.UI.Trauma") },
+      tiposArmadura: { ligera: tr("vieja-escuela.UI.Ligera"), media: tr("vieja-escuela.UI.Media"), pesada: tr("vieja-escuela.UI.Pesada"), escudo: tr("vieja-escuela.UI.Escudo"), casco: tr("vieja-escuela.UI.Casco") },
+      reinicios: { "": "—", sesion: tr("vieja-escuela.UI.PorSesion"), dia: tr("vieja-escuela.UI.PorDia"), descanso: tr("vieja-escuela.UI.PorDescanso"), aventura: tr("vieja-escuela.UI.PorAventura"), combate: tr("vieja-escuela.UI.PorCombate"), escena: tr("vieja-escuela.UI.PorEscenaSeRecargaAlAcabar") },
       dados: ["", "d4", "d6", "d8", "d10", "d12", "d20"],
       ambitos: ["habilidad:*", ...(amb.habilidades?.lista ?? []).map(h => `habilidad:${h.key}`), "atributo:fue", "atributo:des", "atributo:con", "atributo:int", "atributo:sab", "atributo:car",
         "instintos:*", "instintos:fue", "instintos:des", "instintos:con", "instintos:int", "instintos:sab", "instintos:car", "ataque:*", "ataque:cac", "ataque:dis",
@@ -114,13 +115,13 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     const { DialogV2 } = foundry.applications.api;
     const campos = deItem(this.document).progresion?.campos ?? [];
     const txt = await DialogV2.prompt({
-      window: { title: "Pegar tabla de avance" },
-      content: `<p>Una línea por nivel: <code>Nivel ${campos.map(c => c.abbr).join(" ")}</code>. Separadores: espacios, tabuladores, comas o punto y coma. Añade «*» al nivel para marcar talento y «**» para trasfondo.</p><textarea name="t" rows="12" style="width:100%;font-family:monospace"></textarea>`,
-      ok: { label: "Importar", callback: (e, b) => b.form.elements.t.value }
+      window: { title: tr("vieja-escuela.UI.PegarTablaDeAvance") },
+      content: `<p>${tr("vieja-escuela.UI.UnaLineaPorNivel")} <code>${tr("vieja-escuela.UI.NivelP", { p: campos.map(c => c.abbr).join(" ") })}</code>${tr("vieja-escuela.UI.SeparadoresEspaciosTabuladoresComasOPunt")}</p><textarea name="t" rows="12" style="width:100%;font-family:monospace"></textarea>`,
+      ok: { label: tr("vieja-escuela.UI.Importar"), callback: (e, b) => b.form.elements.t.value }
     }).catch(() => null);
     if (!txt) return;
     if ((this.document.system.progresion ?? []).length) {
-      const ok = await DialogV2.confirm({ window: { title: "Reemplazar tabla" }, content: `<p>La clase ya tiene ${this.document.system.progresion.length} niveles. ¿Reemplazarlos por los pegados?</p>`, rejectClose: false });
+      const ok = await DialogV2.confirm({ window: { title: tr("vieja-escuela.UI.ReemplazarTabla") }, content: `<p>${tr("vieja-escuela.UI.LaClaseYaTieneLengthNiveles", { length: this.document.system.progresion.length })}</p>`, rejectClose: false });
       if (!ok) return;
     }
     // Admite el signo menos tipográfico y guiones sueltos («—» = vacío) de los PDF
