@@ -259,7 +259,7 @@ export async function prepararObjetos(actor, enriquecer, abiertos = new Set()) {
     base.datos = datos;
     if (S.usos?.max > 0) {
       base.tieneUsos = true;
-      base.usosLista = Array.from({ length: S.usos.max }, (_, i) => i < S.usos.valor);
+      base.usosLista = Array.from({ length: Math.min(200, S.usos.max) }, (_, i) => i < S.usos.valor);
     }
     switch (it.type) {
       case "talento":

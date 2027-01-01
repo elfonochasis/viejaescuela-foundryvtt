@@ -120,7 +120,7 @@ export function registrarHelpersHandlebars() {
   H.registerHelper("ve-not", a => !a);
   H.registerHelper("ve-pct", (v, m) => Math.max(0, Math.min(100, Math.round(((Number(v) || 0) / (Number(m) || 1)) * 100))));
   H.registerHelper("ve-icono", n => icono(n));
-  H.registerHelper("ve-rango", (n) => Array.from({ length: Math.max(0, Number(n) || 0) }, (_, i) => i));
+  H.registerHelper("ve-rango", (n) => Array.from({ length: Math.min(200, Math.max(0, Number(n) || 0)) }, (_, i) => i));
   H.registerHelper("ve-mas", (a, b) => (Number(a) || 0) + (Number(b) || 0));
   H.registerHelper("ve-concat", (...a) => a.slice(0, -1).map(x => x ?? "").join(""));
   H.registerHelper("ve-minus", s => String(s ?? "").toLowerCase());

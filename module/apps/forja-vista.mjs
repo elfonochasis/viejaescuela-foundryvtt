@@ -68,7 +68,7 @@ if (!vista || !d) return;
   const pips = vista.querySelector("[data-vista=recursos-hoja]");
   if (pips) pips.innerHTML = (d.recursos ?? []).slice(0, 3).map(r => {
     const max = Math.max(1, Math.min(6, Number(r.max) || 3));
-    return `<div class="ve-forja-vista-recurso"><span>${escapar(r.abbr || r.label || r.key)}</span>${r.barra ? `<span class="ve-barra"><i style="width:66%"></i></span>` : `<span class="ve-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < max - 1 ? "lleno" : ""}"></i>`).join("")}</span>`}</div>`;
+    return `<div class="ve-forja-vista-recurso"><span>${escapar(r.abbr || r.label || r.key)}</span>${r.barra ? `<span class="ve-barra"><i style="width:66%"></i></span>` : `<span class="ve-pips">${Array.from({ length: Math.min(200, max) }, (_, i) => `<i class="${i < max - 1 ? "lleno" : ""}"></i>`).join("")}</span>`}</div>`;
   }).join("") || `<p class="hint">${tr("vieja-escuela.UI.SinRecursos")}</p>`;
   set("[data-vista=ejes]", (d.ejes ?? []).map(e => e.label).filter(Boolean).join(" · ") || "Sin ejes");
   set("[data-vista=habilidades]", d.habilidades?.lista?.length ? `${d.habilidades.lista.length} habilidades: ${d.habilidades.lista.slice(0, 4).map(h => h.label).join(", ")}${d.habilidades.lista.length > 4 ? "…" : ""}` : "Sin habilidades");

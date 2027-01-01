@@ -70,7 +70,7 @@ export class HojaPersonaje extends HojaActorVE {
       critico: S.critico < 20 ? `${S.critico}-20` : "20", usaAtq: R.atq !== false, usaIns: R.ins !== false,
       defLabel: R.defensa?.modo === "valor" ? "DES (a superar)" : "Defensa"
     };
-    ctx.recursos = (S.recursosCalc ?? []).map(r => ({ ...r, pct: r.max ? Math.round((r.valor / r.max) * 100) : 0, puntos: r.max && r.max <= 12 ? Array.from({ length: r.max }, (_, i) => i < r.valor) : null,
+    ctx.recursos = (S.recursosCalc ?? []).map(r => ({ ...r, pct: r.max ? Math.round((r.valor / r.max) * 100) : 0, puntos: r.max && r.max <= 12 ? Array.from({ length: Math.min(200, r.max) }, (_, i) => i < r.valor) : null,
       moneda: r.uso === "moneda", contador: r.uso === "contador" || r.max === null }));
     ctx.destacado = ctx.recursos.find(r => r.key === amb.destacado) ?? null;
     ctx.carga = S.carga !== null ? { bultos: S.bultos, max: S.carga, pct: Math.min(100, Math.round((S.bultos / Math.max(1, S.carga)) * 100)), sobre: S.sobrecargado } : null;

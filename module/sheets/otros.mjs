@@ -129,8 +129,8 @@ export class HojaVehiculo extends HojaActorVE {
     ctx.tamanos = [tr("vieja-escuela.UI.Pequeno"), tr("vieja-escuela.UI.Mediano"), tr("vieja-escuela.UI.Grande")];
     ctx.posiciones = [tr("vieja-escuela.UI.CapitanComunicacion"), tr("vieja-escuela.UI.TimonelManipulacion"), tr("vieja-escuela.UI.VelasManipulacion"), tr("vieja-escuela.UI.CanonesAlerta"), tr("vieja-escuela.UI.CubiertaVariable"), tr("vieja-escuela.UI.LosAventurerosEligen")];
     const B = this.document.system.batalla;
-    ctx.pipsExitos = Array.from({ length: B.objetivoExitos }, (_, i) => i < B.exitos);
-    ctx.pipsFallos = Array.from({ length: B.objetivoFallos }, (_, i) => i < B.fallos);
+    ctx.pipsExitos = Array.from({ length: Math.min(200, B.objetivoExitos) }, (_, i) => i < B.exitos);
+    ctx.pipsFallos = Array.from({ length: Math.min(200, B.objetivoFallos) }, (_, i) => i < B.fallos);
     return ctx;
   }
   static async #canones() {
@@ -202,7 +202,7 @@ export class HojaGrupo extends HojaActorVE {
       pct: a.system.pv?.max ? Math.max(0, Math.min(100, Math.round(100 * a.system.pv.valor / a.system.pv.max))) : 0, caido: (a.system.pv?.valor ?? 1) <= 0
     }));
     ctx.pvGrupo = ctx.miembros.reduce((t, m) => ({ valor: t.valor + Math.max(0, m.pv?.valor ?? 0), max: t.max + (m.pv?.max ?? 0) }), { valor: 0, max: 0 });
-    ctx.pips = Array.from({ length: Math.max(S.reserva.max, S.reserva.valor) }, (_, i) => i < S.reserva.valor);
+    ctx.pips = Array.from({ length: Math.min(200, Math.max(S.reserva.max, S.reserva.valor)) }, (_, i) => i < S.reserva.valor);
     ctx.notasEnriquecidas = await this._enriquecer(S.notas);
     ctx.sub = ctx.amb.subsistemas?.grupo ?? {};
     return ctx;
