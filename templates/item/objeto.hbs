@@ -82,7 +82,7 @@
       <label>Cantidad <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
       <label data-tooltip="Quedan y máximo">Usos <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
       <label>Se recupera <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20" min="2" max="20"></label>
       <label>Dado de aguante <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
       <label>Defensa base <input class="ve-num" type="number" name="system.defensaBase" value="{{system.defensaBase}}"></label>
       <label>Reducción de daño <input type="text" name="system.reduccionDano" value="{{system.reduccionDano}}" placeholder="1d10, 2…"></label>
@@ -138,7 +138,7 @@
       <label>Alcance (m) <input class="ve-num" type="number" name="system.alcance" value="{{system.alcance}}"></label>
       <label>Disparos/asalto <input class="ve-num" type="number" name="system.cadencia" value="{{system.cadencia}}"></label>
       <label>Trabado con ≤ <input class="ve-num" type="number" name="system.trabado" value="{{system.trabado}}"></label>
-      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>Crítico desde <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20" min="2" max="20"></label>
       <label>Def. en guardia <input class="ve-num" type="number" name="system.defensaBono" value="{{system.defensaBono}}"></label>
       <label>Dificultad fija <input class="ve-num" type="number" name="system.dificultadFija" value="{{system.dificultadFija}}" placeholder="—"></label>
       <label>Dado de munición <select name="system.dadoMunicion">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoMunicion)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>

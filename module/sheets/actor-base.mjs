@@ -1,4 +1,4 @@
-import { firmar, icono, aRomano, normalizar, urlCss } from "../helpers.mjs";
+import { firmar, icono, aRomano, normalizar, urlCss, unificarFormulario } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 import { emblema } from "../apps/selector.mjs";
@@ -70,6 +70,11 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   async _enriquecer(html) {
     return TextEditor.enrichHTML(html ?? "", { relativeTo: this.document, secrets: this.document.isOwner });
+  }
+
+  _processFormData(event, form, formData) {
+    unificarFormulario(event, form, formData, this.document);
+    return super._processFormData(event, form, formData);
   }
 
   _itemDe(target) {

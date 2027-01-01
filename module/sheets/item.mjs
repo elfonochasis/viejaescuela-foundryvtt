@@ -1,4 +1,4 @@
-import { RUTA, arreglarArrays } from "../helpers.mjs";
+import { RUTA, arreglarArrays, unificarFormulario } from "../helpers.mjs";
 import { deItem } from "../config/registry.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -70,6 +70,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
 
   /** Las filas de la tabla se editan como un bloque: se reconstruye el array completo al cambiar. */
   _processFormData(event, form, formData) {
+    unificarFormulario(event, form, formData, this.document);
     const data = super._processFormData(event, form, formData);
     arreglarArrays(data, this.document, ["system.talentosIniciales", "system.talentosLista", "system.ventajas"]);
     const flat = foundry.utils.flattenObject(data);

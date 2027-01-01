@@ -46,8 +46,10 @@ export class VEActor extends Actor {
   }
 
   getRollData() {
-    const d = super.getRollData();
-    return foundry.utils.mergeObject(d, this.system.datosFormula ?? {}, { inplace: false });
+    // super devuelve el propio system: se clona entero, o los valores para fórmulas (atributos.x.valor = actual)
+    // acabarían escritos dentro del actor (v14 llama a getRollData al aplicar efectos, en cada preparación)
+    const d = foundry.utils.deepClone({ ...super.getRollData() }); // deepClone deja igual una instancia de DataModel: primero, copia plana
+    return foundry.utils.mergeObject(d, this.system.datosFormula ?? {});
   }
 
   /* ---------------- Tiradas ---------------- */
