@@ -1217,7 +1217,7 @@
        "_id": "ph79l1xLc5FiGYD3",
        "_key": "!items.effects!4WdoQOCFKHkTKnwk.ph79l1xLc5FiGYD3",
        "name": "Paso largo",
-       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1308,7 +1308,7 @@
        "_id": "Ccq4xuibq41vJbt4",
        "_key": "!items.effects!OKvUS55oIm8w9b7j.Ccq4xuibq41vJbt4",
        "name": "Hijo del árbol",
-       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1457,7 +1457,7 @@
        "_id": "EBDF37vgQbcj83m6",
        "_key": "!items.effects!ErLwkGenrdMuLQqz.EBDF37vgQbcj83m6",
        "name": "Brazo de roca",
-       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1762,7 +1762,7 @@
        "_id": "AZpB0omhVqAaxeKl",
        "_key": "!items.effects!45YVB5s0mTh5NFs5.AZpB0omhVqAaxeKl",
        "name": "Brazo lanzador",
-       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -3338,7 +3338,7 @@
        "_id": "NXCIx3mgWNliRARx",
        "_key": "!items.effects!bJrhAwCQ2o3qjyDH.NXCIx3mgWNliRARx",
        "name": "Corredor",
-       "img": "systems/vieja-escuela/icons/rupestre/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
