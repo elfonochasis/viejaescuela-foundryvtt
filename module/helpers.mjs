@@ -37,8 +37,11 @@ export function evaluar(formula, datos = {}, porDefecto = 0) {
     if (/d\d/i.test(expr)) return porDefecto; // contiene dados: no es determinista
     const limpio = expr.replace(/\bmax\b|\bmin\b|\bfloor\b|\bceil\b|\bround\b|\babs\b/g, m => `Math.${m}`);
     if (/[^0-9+\-*/().,\sMathmaxinflorceiudbs]/.test(limpio)) return porDefecto;
-    const v = Roll.safeEval(limpio);
-    return Number.isFinite(v) ? v : porDefecto;
+    // v14 trae floor, max… propios y rechaza «Math.floor»; se prueba primero sin prefijo
+    for (const e of [expr, limpio]) {
+      try { const v = Roll.safeEval(e); if (Number.isFinite(v)) return v; } catch (err) { /* siguiente forma */ }
+    }
+    return porDefecto;
   } catch (err) {
     return porDefecto;
   }
@@ -136,6 +139,39 @@ export function slug(s) {
  * Los formularios envían arrays como objetos {0:…,1:…}. Los convierte en arrays reales,
  * fusionando con el valor actual del documento para no perder campos no editados.
  */
+/**
+ * Un mismo campo puede estar dos veces en la hoja (nivel y PE en la cabecera y en Progresión, el recurso
+ * destacado en la cabecera y en Recursos). El formulario junta los valores en una lista, la validación la
+ * rechaza y se pierde todo el envío. Se queda el valor del que se ha editado o, si no, el guardado.
+ */
+export function unificarRepetidos(datos, { nombre = null, indice = -1, actual = () => undefined, esLista = () => false } = {}) {
+  for (const [k, v] of Object.entries(datos)) {
+    if (!Array.isArray(v) || esLista(k)) continue;
+    // si el cambio vino de otro campo, manda lo guardado: la copia sin refrescar traería un valor viejo
+    datos[k] = (k === nombre && indice >= 0 && indice < v.length) ? v[indice] : (actual(k) ?? v[0]);
+  }
+  return datos;
+}
+
+/** Aplica unificarRepetidos al formulario de una hoja de documento. */
+export function unificarFormulario(event, form, formData, doc) {
+  const campo = (k) => k.startsWith("system.") ? doc.system?.schema?.getField?.(k.slice(7)) : doc.schema?.getField?.(k);
+  const F = foundry.data.fields;
+  const nombre = event?.target?.name ?? null;
+  const indice = nombre ? [...form.elements].filter(e => e.name === nombre).indexOf(event.target) : -1;
+  unificarRepetidos(formData.object, {
+    nombre, indice,
+    actual: (k) => foundry.utils.getProperty(doc, k),
+    esLista: (k) => { const c = campo(k); return c instanceof F.ArrayField || c instanceof F.SetField; }
+  });
+  // un número fuera de los límites del campo haría fallar la validación y se perdería todo el envío
+  for (const [k, v] of Object.entries(formData.object)) {
+    if (typeof v !== "number") continue;
+    const c = campo(k);
+    if (c instanceof F.NumberField) formData.object[k] = Math.min(c.max ?? Infinity, Math.max(c.min ?? -Infinity, v));
+  }
+}
+
 export function arreglarArrays(data, doc, rutas) {
   for (const ruta of rutas) {
     const v = foundry.utils.getProperty(data, ruta);

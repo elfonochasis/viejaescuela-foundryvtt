@@ -270,3 +270,51 @@ export async function barrido() {
   for (const [k, r] of Object.entries(out.hojas)) for (const c of ["rotas", "contraste", "cortes"]) for (const x of r[c]) lista.push(`${k} ${c}: ${x}`);
   return { amb, avisos: lista };
 }
+
+/**
+ * Edita cada campo de una hoja como lo haría un usuario (valor nuevo + «change»), la cierra, la reabre
+ * y comprueba que el documento guarda el valor. Devuelve los campos que no persisten y los errores.
+ */
+export async function probarEdicion(doc) {
+  const out = { doc: `${doc.documentName}:${doc.type}:${doc.name}`, probados: 0, fallos: [], errores: [] };
+  const errOrig = console.error;
+  console.error = (...a) => { out.errores.push(a.map(x => x?.message ?? String(x)).join(" ").slice(0, 300)); errOrig.apply(console, a); };
+  const rech = (e) => out.errores.push("promesa: " + (e.reason?.message ?? e.reason));
+  window.addEventListener("unhandledrejection", rech);
+  try {
+    const sheet = doc.sheet;
+    await sheet.render(true); await espera(700);
+    const tabs = [...sheet.element.querySelectorAll(".tabs [data-tab][data-group]")].map(t => [t.dataset.tab, t.dataset.group]);
+    const esperados = new Map();
+    for (const [tab, grupo] of (tabs.length ? tabs : [[null, null]])) {
+      if (tab) { sheet.changeTab(tab, grupo); await espera(200); }
+      const campos = [...sheet.element.querySelectorAll("input[name], select[name], textarea[name]")]
+        .filter(e => e.offsetParent && !e.disabled && !e.readOnly && e.type !== "hidden" && e.type !== "file" && !e.name.startsWith("_") && !esperados.has(e.name));
+      for (const el of campos) {
+        if (!sheet.rendered) await sheet.render(true);
+        const vivo = sheet.element.querySelector(`[name="${CSS.escape(el.name)}"]`);
+        if (!vivo) continue;
+        let nuevo;
+        if (vivo.type === "checkbox") { vivo.checked = !vivo.checked; nuevo = vivo.checked; }
+        else if (vivo.tagName === "SELECT") { const op = [...vivo.options].find(o => o.value !== vivo.value && o.value !== ""); if (!op) continue; vivo.value = op.value; nuevo = op.value; }
+        else if (vivo.type === "number" || vivo.classList.contains("ve-num")) { const min = vivo.min !== "" ? +vivo.min : 0, max = vivo.max !== "" ? +vivo.max : 99; let v = Math.min(max, Math.max(min, (+vivo.value || 0) + 1)); if (v === +vivo.value) v = Math.max(min, v - 1); if (v === +vivo.value) continue; vivo.value = String(v); nuevo = v; }
+        else { nuevo = `${vivo.value || ""}x`.slice(-40); vivo.value = nuevo; }
+        esperados.set(vivo.name, nuevo);
+        vivo.dispatchEvent(new Event("change", { bubbles: true }));
+        out.probados++;
+        await espera(350);
+      }
+    }
+    await sheet.close(); await espera(300);
+    await sheet.render(true); await espera(600);
+    for (const [nombre, nuevo] of esperados) {
+      const guardado = foundry.utils.getProperty(doc, nombre);
+      const igual = typeof nuevo === "number" ? Number(guardado) === nuevo : (typeof nuevo === "boolean" ? !!guardado === nuevo : String(guardado ?? "") === String(nuevo));
+      if (!igual) out.fallos.push(`${nombre}: puse ${JSON.stringify(nuevo)}, queda ${JSON.stringify(guardado)}`);
+    }
+    await sheet.close();
+  } catch (e) { out.errores.push("FALLO DEL GUION: " + (e.stack ?? e.message).slice(0, 400)); }
+  finally { console.error = errOrig; window.removeEventListener("unhandledrejection", rech); }
+  out.fallos = out.fallos.slice(0, 25);
+  return out;
+}

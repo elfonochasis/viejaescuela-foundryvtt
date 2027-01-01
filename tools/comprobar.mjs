@@ -46,6 +46,26 @@ for (const [n, d] of [["Colt 45 Government", true], ["Yumi", true], ["Ametrallad
   ["Revólver", true], ["Garras", false], ["Espada corta", false], ["Redoble", false], ["Arco corto", true], ["Mordisco", false], ["Puños o porra", false]])
   if (H.esAtaqueDistancia(n) !== d) throw new Error(`esAtaqueDistancia(${n}) debería ser ${d}`);
 console.log("✔ ataques a distancia de PNJ");
+{ // campos repetidos en la hoja: se queda el editado, o el que cambia; las listas de verdad no se tocan
+  const d = H.unificarRepetidos({ "system.nivel": [1, 3], "system.px": [5, 5], "system.recursos.adr.valor": [2, 0], "system.etiquetas": ["a", "b"], "name": "X" },
+    { nombre: "system.nivel", indice: 1, actual: k => ({ "system.recursos.adr.valor": 0 })[k], esLista: k => k === "system.etiquetas" });
+  // el recurso no es el campo editado: queda lo guardado (0) aunque una copia traiga otro valor
+  const esperado = { "system.nivel": 3, "system.px": 5, "system.recursos.adr.valor": 0, "system.etiquetas": ["a", "b"], "name": "X" };
+  if (JSON.stringify(d) !== JSON.stringify(esperado)) throw new Error(`unificarRepetidos: ${JSON.stringify(d)}`);
+  console.log("✔ campos repetidos del formulario");
+}
+{ // evaluar: la v14 trae floor/max… y rechaza «Math.»; la v13 solo entiende «Math.»
+  const reemplazar = (f, d) => f.replace(/@([a-z.]+)/gi, (_, k) => k.split(".").reduce((a, x) => a?.[x], d) ?? 0);
+  const v14 = e => { if (/Math\./.test(e)) throw new Error("no numérico"); return Function("floor", "max", "min", "ceil", "round", "abs", `return (${e})`)(Math.floor, Math.max, Math.min, Math.ceil, Math.round, Math.abs); };
+  const v13 = e => { if (/\b(floor|max|min|ceil|round|abs)\(/.test(e.replace(/Math\.\w+/g, ""))) throw new Error("sin Math"); return Function(`return (${e})`)(); };
+  for (const [nombre, safeEval] of [["v14", v14], ["v13", v13]]) {
+    globalThis.Roll = { replaceFormulaData: reemplazar, safeEval };
+    for (const [f, d, esperado] of [["1+floor(@nivel/2)", { nivel: 3 }, 2], ["max(2, @m)", { m: 5 }, 5], ["@a + 2", { a: 1 }, 3], ["1d6", {}, -1]])
+      if (H.evaluar(f, d, -1) !== esperado) throw new Error(`evaluar(${f}) en ${nombre} = ${H.evaluar(f, d, -1)}`);
+  }
+  delete globalThis.Roll;
+  console.log("✔ fórmulas con floor y max (v13 y v14)");
+}
 const tpl = path.join(RAIZ, "templates");
 for (const f of fs.readdirSync(path.join(tpl, "actor", "cabeceras"))) Handlebars.registerPartial(`ve-cab-${f.replace(".hbs", "")}`, fs.readFileSync(path.join(tpl, "actor", "cabeceras", f), "utf8"));
 for (const [k, f] of [["ve-lista-objetos", "lista-objetos"], ["ve-efectos", "efectos"], ["ve-recursos", "recursos"]]) Handlebars.registerPartial(k, fs.readFileSync(path.join(tpl, "actor", "parciales", `${f}.hbs`), "utf8"));

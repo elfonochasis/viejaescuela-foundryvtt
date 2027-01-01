@@ -82,7 +82,7 @@
       <label>{{localize "vieja-escuela.UI.Cantidad"}} <input class="ve-num" type="number" name="system.coste.cantidad" value="{{system.coste.cantidad}}"></label>
       <label data-tooltip="{{localize "vieja-escuela.UI.QuedanYMaximo"}}">{{localize "vieja-escuela.UI.Usos"}} <span class="ve-par"><input class="ve-num" type="number" name="system.usos.valor" value="{{system.usos.valor}}" min="0"><b>/</b><input class="ve-num" type="number" name="system.usos.max" value="{{system.usos.max}}" min="0"></span></label>
       <label>{{localize "vieja-escuela.UI.SeRecupera"}} <select name="system.usos.reinicio">{{#each reinicios}}<option value="{{@key}}" {{#if (ve-eq @key ../system.usos.reinicio)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
-      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20" min="2" max="20"></label>
       <label>{{localize "vieja-escuela.UI.DadoDeAguante"}} <select name="system.dg">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dg)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
       <label>{{localize "vieja-escuela.UI.DefensaBase"}} <input class="ve-num" type="number" name="system.defensaBase" value="{{system.defensaBase}}"></label>
       <label>{{localize "vieja-escuela.UI.ReduccionDeDano"}} <input type="text" name="system.reduccionDano" value="{{system.reduccionDano}}" placeholder="1d10, 2…"></label>
@@ -138,7 +138,7 @@
       <label>{{localize "vieja-escuela.UI.AlcanceM"}} <input class="ve-num" type="number" name="system.alcance" value="{{system.alcance}}"></label>
       <label>{{localize "vieja-escuela.UI.DisparosAsalto"}} <input class="ve-num" type="number" name="system.cadencia" value="{{system.cadencia}}"></label>
       <label>{{localize "vieja-escuela.UI.TrabadoCon"}} <input class="ve-num" type="number" name="system.trabado" value="{{system.trabado}}"></label>
-      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20"></label>
+      <label>{{localize "vieja-escuela.UI.CriticoDesde"}} <input class="ve-num" type="number" name="system.critico" value="{{system.critico}}" placeholder="20" min="2" max="20"></label>
       <label>{{localize "vieja-escuela.UI.DefEnGuardia"}} <input class="ve-num" type="number" name="system.defensaBono" value="{{system.defensaBono}}"></label>
       <label>{{localize "vieja-escuela.UI.DificultadFija"}} <input class="ve-num" type="number" name="system.dificultadFija" value="{{system.dificultadFija}}" placeholder="—"></label>
       <label>{{localize "vieja-escuela.UI.DadoDeMunicion"}} <select name="system.dadoMunicion">{{#each dados}}<option value="{{this}}" {{#if (ve-eq this ../system.dadoMunicion)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
