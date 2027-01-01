@@ -18,7 +18,7 @@ La tarjeta dice si es éxito, fallo, crítico o pifia, por cuánto, y desglosa l
 
 El dado natural repite la forma de los atributos de la hoja: escudo, moneda, naipe, chapa… En crítico se pinta de verde y en pifia de rojo.
 
-![Tarjetas de chat](../capturas/oeste.png)
+![Tarjetas de chat](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/oeste.png)
 
 ## Atacar
 

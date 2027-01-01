@@ -15,6 +15,7 @@ import {
   guardarPersonalizada, idLibre, exportarDefinicion, exportarPaquete, exportarModulo, exportarPdf, importarArchivo,
   packsDeMundo, copiarContenidoBase, crearCompendios, definicionExportable
 } from "./paquete.mjs";
+import { t as tr, registraDatos } from "../i18n.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -112,7 +113,7 @@ const resumir = (v) => {
   if (v === undefined || v === null || v === "") return "—";
   if (Array.isArray(v)) return v.length > 3 ? `${v.length} elementos` : v.map(x => (typeof x === "object" ? (x.label ?? x.key ?? JSON.stringify(x)) : x)).join(", ");
   if (typeof v === "object") return JSON.stringify(v).slice(0, 60);
-  if (typeof v === "boolean") return v ? "sí" : "no";
+  if (typeof v === "boolean") return v ? tr("vieja-escuela.UI.Si2") : "no";
   return String(v).slice(0, 80);
 };
 
@@ -125,7 +126,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     id: "ve-forja",
     classes: ["vieja-escuela", "ve-forja"],
     tag: "form",
-    window: { title: "Forja de ambientaciones", icon: "fa-solid fa-hammer", resizable: true },
+    window: { title: "vieja-escuela.UI.ForjaDeAmbientaciones", icon: "fa-solid fa-hammer", resizable: true },
     position: { width: 1180, height: 780 },
     form: { handler: ForjaAmbientaciones.#guardar, submitOnChange: false, closeOnSubmit: false },
     actions: {
@@ -256,7 +257,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         cambiada: (cambiosPorSeccion[s.id]?.length ?? 0) > 0, n: s.id === "cambios" ? nCambios : 0
       })),
       detalles: detalles.map(x => ({ ...x, etiqueta: SECCIONES.find(s => s.id === x.seccion)?.label ?? x.seccion })),
-      refNombre: ref === AMBIENTACION_BASE ? "la plantilla en blanco" : (ref.corto || ref.nombre),
+      refNombre: ref === AMBIENTACION_BASE ? tr("vieja-escuela.UI.LaPlantillaEnBlanco") : (ref.corto || ref.nombre),
       cambios: Object.entries(cambiosPorSeccion).filter(([, l]) => l.length).map(([s, l]) => ({
         seccion: s, label: SECCIONES.find(x => x.id === s)?.label, lista: l.map(c => ({ ruta: c.ruta, etiqueta: etiquetaRuta(c.ruta), antes: resumir(c.antes), ahora: resumir(c.ahora), colorAntes: esColor(c.antes) ? c.antes : "", colorAhora: esColor(c.ahora) ? c.ahora : "" }))
       })),
@@ -271,7 +272,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       personalizadas: valores.filter(a => a.integrada === false).map(item),
       filtro: this.filtro,
       sel, d, editable, puedePdf: sel.integrada === false || !!sel.externa, sucio: this.sucio, esActiva: sel.id === idActiva(), errores, avisos, valido: !errores.length,
-      origen: sel.externa ? "de un módulo" : editable ? "personalizada" : "integrada",
+      origen: sel.externa ? tr("vieja-escuela.UI.DeUnModulo") : editable ? "personalizada" : "integrada",
       baseNombre: sel.base ? obtener(sel.base).nombre : "",
       ...this._contextoFirma(d, sel),
       emblema: emblema(d),
@@ -280,8 +281,8 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       diarioPaginas: (d.diario?.paginas ?? []).map((pg, i) => ({ i, ruta: "diario.paginas", titulo: pg.titulo, html: pg.html })),
       diarioReglas: d.diario?.reglas !== false, diarioTitulo: d.diario?.titulo ?? "",
       diarioGenerado: this.seccion === "diario" ? paginasReglas(d).map(p => p.name) : [],
-      fuentes: ["titulo", "rotulos", "texto", "numeros"].map(k => ({ k, label: { titulo: "Títulos", rotulos: "Rótulos y botones", texto: "Texto", numeros: "Números" }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
-      colores: [["papel", "Papel", "#efe6d2"], ["tinta", "Tinta", "#1d1a16"], ["tintaSuave", "Tinta suave", "#6b5f50"], ["acento", "Acento", "#a5281b"], ["acento2", "Acento 2", "#6b5a3a"], ["linea", "Líneas", "#3a3329"]]
+      fuentes: ["titulo", "rotulos", "texto", "numeros"].map(k => ({ k, label: { titulo: tr("vieja-escuela.UI.Titulos"), rotulos: tr("vieja-escuela.UI.RotulosYBotones"), texto: tr("vieja-escuela.UI.Texto"), numeros: tr("vieja-escuela.UI.Numeros") }[k], opciones: FUENTES.map(f => ({ value: f, sel: d.fuentes?.[k] === f })) })),
+      colores: [["papel", "Papel", "#efe6d2"], ["tinta", "Tinta", "#1d1a16"], ["tintaSuave", tr("vieja-escuela.UI.TintaSuave"), "#6b5f50"], ["acento", "Acento", "#a5281b"], ["acento2", tr("vieja-escuela.UI.Acento2"), "#6b5a3a"], ["linea", tr("vieja-escuela.UI.Lineas"), "#3a3329"]]
         .map(([k, label, def]) => ({ k, label, valor: d.colores?.[k] || "", muestra: d.colores?.[k] || def })),
       terminos: TERMINOS.map(([k, label, ph]) => ({ k, label, ph, valor: d.terminos?.[k] ?? "" })),
       metodos: sel2(METODOS, d.atributos?.metodo),
@@ -291,12 +292,12 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       recursos: filas("recursos").map(r => ({ ...r, reinicios: sel2(REINICIOS, r.reinicio || "sesion"), usos: sel2(USOS, r.uso || "gasto") })),
       recursosDisponibles,
       R, defensaModo: R.defensa?.modo ?? "mod", defensaBase: R.defensa?.base ?? 10,
-      opcIniciativa: sel2({ des: "Orden por DES", "1d20+des": "1d20 + mod. DES", "des+nivel": "DES + nivel", "1d20+des+nivel": "1d20 + DES + nivel" }, R.iniciativa ?? "des"),
-      opcPvInicial: sel2({ "dgMax+con": "Máx. del DA + CON", "dgMax+4+con": "Máx. del DA + 4 + CON", "pvBase+con": "PV de la clase + CON", "1d6+4+con": "1d6 + 4 + CON" }, R.pvInicial ?? "dgMax+con"),
+      opcIniciativa: sel2({ des: tr("vieja-escuela.UI.OrdenPorDes"), "1d20+des": "1d20 + mod. DES", "des+nivel": "DES + nivel", "1d20+des+nivel": "1d20 + DES + nivel" }, R.iniciativa ?? "des"),
+      opcPvInicial: sel2({ "dgMax+con": tr("vieja-escuela.UI.MaxDelDaCon"), "dgMax+4+con": tr("vieja-escuela.UI.MaxDelDa4Con"), "pvBase+con": tr("vieja-escuela.UI.PvDeLaClaseCon"), "1d6+4+con": "1d6 + 4 + CON" }, R.pvInicial ?? "dgMax+con"),
       perfiles: Object.entries(PERFILES).map(([value, p]) => ({ value, label: `${p.label} (${p.inspirado})`, efecto: p.efecto })),
-      opcCriticoDano: sel2({ "": "Daño máximo (+1 si el arma lo indica)", maxx2: "Daño máximo ×2" }, R.criticoDano ?? ""),
-      opcDinero: sel2({ monedas: "Monedas (dinero inicial tirado)", nivel: "Nivel de vida (sin contar monedas)", ninguno: "Sin dinero (trueque o recursos)" }, d.dinero?.modo ?? "monedas"),
-      opcPvSubida: sel2({ dg: "DA", "dg+con": "DA + CON", "mitad(dg+con)": "(DA + CON) / 2", eje: "Según la tabla (+PV)", dgReparto: "DA repartido con otro recurso", "": "No suben" }, R.pvSubida ?? ""),
+      opcCriticoDano: sel2({ "": tr("vieja-escuela.UI.DanoMaximo1SiElArma"), maxx2: tr("vieja-escuela.UI.DanoMaximo2") }, R.criticoDano ?? ""),
+      opcDinero: sel2({ monedas: tr("vieja-escuela.UI.MonedasDineroInicialTirado"), nivel: tr("vieja-escuela.UI.NivelDeVidaSinContarMonedas"), ninguno: tr("vieja-escuela.UI.SinDineroTruequeORecursos") }, d.dinero?.modo ?? "monedas"),
+      opcPvSubida: sel2({ dg: "DA", "dg+con": "DA + CON", "mitad(dg+con)": "(DA + CON) / 2", eje: tr("vieja-escuela.UI.SegunLaTablaPv"), dgReparto: tr("vieja-escuela.UI.DaRepartidoConOtroRecurso"), "": tr("vieja-escuela.UI.NoSuben") }, R.pvSubida ?? ""),
       opcCordura: sel2(CORDURA, d.cordura?.modo ?? "sab"),
       estados: Object.entries(ESTADOS).map(([id, e]) => ({ id, label: e.label ?? id, img: `systems/${SYSTEM_ID}/icons/estados/${id}.svg`, sel: (d.estados ?? []).includes(id), hint: e.efecto ?? "" }))
         .sort((a, b) => a.label.localeCompare(b.label)),
@@ -367,7 +368,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   _pintarPerfil(sel) {
     const p = PERFILES[sel.value];
     const caja = this.element.querySelector(".ve-forja-perfil-efecto");
-    if (caja) caja.textContent = p ? `${p.efecto} Inspirado en ${p.inspirado}.` : "";
+    if (caja) caja.textContent = p ? tr("vieja-escuela.UI.EfectoInspiradoEnInspirado", { efecto: p.efecto, inspirado: p.inspirado }) : "";
   }
 
   _pintarCalculo() {
@@ -526,7 +527,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const { errores, avisos } = validarAmbientacion(this.borrador, { ids: Object.keys(todas()).filter(x => x !== this.borrador.id) });
     caja.innerHTML = errores.length || avisos.length
       ? `${errores.map(e => `<li class="error"><i class="fa-solid fa-circle-xmark"></i> ${escapar(e)}</li>`).join("")}${avisos.map(a => `<li class="aviso"><i class="fa-solid fa-triangle-exclamation"></i> ${escapar(a)}</li>`).join("")}`
-      : `<li class="ok"><i class="fa-solid fa-circle-check"></i> Todo en orden.</li>`;
+      : `<li class="ok"><i class="fa-solid fa-circle-check"></i> ${tr("vieja-escuela.UI.TodoEnOrden")}</li>`;
     const btn = this.element.querySelector(".ve-forja-pie [type=submit]");
     if (btn) btn.disabled = !!errores.length || !this.sucio;
   }
@@ -535,12 +536,12 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   async _confirmarSalida() {
     if (!this.sucio) return true;
     const r = await DialogV2.wait({
-      window: { title: "Cambios sin guardar" },
-      content: `<p>«${escapar(this.borrador?.corto || this.borrador?.nombre)}» tiene cambios sin guardar.</p>`,
+      window: { title: tr("vieja-escuela.UI.CambiosSinGuardar") },
+      content: `<p>${tr("vieja-escuela.UI.NombreTieneCambiosSinGuardar", { nombre: escapar(this.borrador?.corto || this.borrador?.nombre) })}</p>`,
       buttons: [
-        { action: "guardar", label: "Guardar", icon: "fa-solid fa-floppy-disk", default: true },
-        { action: "descartar", label: "Descartar", icon: "fa-solid fa-trash-can" },
-        { action: "cancelar", label: "Cancelar" }
+        { action: "guardar", label: tr("vieja-escuela.UI.Guardar"), icon: "fa-solid fa-floppy-disk", default: true },
+        { action: "descartar", label: tr("vieja-escuela.UI.Descartar"), icon: "fa-solid fa-trash-can" },
+        { action: "cancelar", label: tr("vieja-escuela.UI.Cancelar") }
       ],
       rejectClose: false
     });
@@ -575,7 +576,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   static async #nueva() {
     if (!(await this._confirmarSalida())) return;
-    const datos = await pedirDatos({ titulo: "Nueva ambientación", nombre: "Nueva ambientación", desde: true });
+    const datos = await pedirDatos({ titulo: tr("vieja-escuela.UI.NuevaAmbientacion"), nombre: tr("vieja-escuela.UI.NuevaAmbientacion"), desde: true });
     if (!datos) return;
     let def;
     if (datos.desde) {
@@ -592,7 +593,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this._sincronizar();
     if (!(await this._confirmarSalida())) return;
     const base = this.seleccionada;
-    const datos = await pedirDatos({ titulo: `Clonar «${base.corto}»`, nombre: `${base.nombre} (variante)`, corto: `${base.corto} (var.)`, id: idLibre(`${base.id}-variante`) });
+    const datos = await pedirDatos({ titulo: tr("vieja-escuela.UI.ClonarCorto", { corto: base.corto }), nombre: `${base.nombre} (variante)`, corto: `${base.corto} (var.)`, id: idLibre(`${base.id}-variante`) });
     if (!datos) return;
     const copia = { ...definicionExportable(base), id: datos.id, nombre: datos.nombre, corto: datos.corto, version: "1.0.0" };
     // Una variante de una personalizada hereda su base; de una integrada, apunta a ella
@@ -600,7 +601,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     await guardarPersonalizada(datos.id, copia);
     this.seleccion = datos.id; this.borrador = null;
     this.render();
-    ui.notifications.info(`«${copia.corto}» creada a partir de «${base.corto}».`);
+    ui.notifications.info(tr("vieja-escuela.UI.CortoCreadaAPartirDeCorto2", { corto: copia.corto, corto2: base.corto }));
   }
 
   static async #guardar() {
@@ -610,25 +611,25 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   async _guardarBorrador() {
     this._sincronizar();
     const sel = this.seleccionada;
-    if (sel.integrada !== false) return ui.notifications.warn("Las ambientaciones integradas no se editan: clónala primero.");
+    if (sel.integrada !== false) return ui.notifications.warn(tr("vieja-escuela.UI.LasAmbientacionesIntegradasNoSeEditan"));
     const { errores } = validarAmbientacion(this.borrador);
     if (errores.length) {
       this.seccion = this.seccion === "json" ? "json" : this.seccion;
       this._pintarValidacion();
-      return ui.notifications.error(`No se puede guardar: ${errores[0]}`);
+      return ui.notifications.error(tr("vieja-escuela.UI.NoSePuedeGuardarP", { p: errores[0] }));
     }
     this.borrador.modificada = Date.now();
     await guardarPersonalizada(sel.id, this.borrador);
     this.sucio = false;
     this._historial = []; this._futuro = []; this._ultimo = JSON.stringify(this.borrador);
     if (sel.id === idActiva()) game.viejaEscuela?.aplicarTema?.();
-    ui.notifications.info(`«${this.borrador.corto || this.borrador.nombre}» guardada.${sel.id === idActiva() ? " Recarga para aplicar las reglas a todas las hojas." : ""}`);
+    ui.notifications.info(`«${this.borrador.corto || this.borrador.nombre}» guardada.${sel.id === idActiva() ? tr("vieja-escuela.UI.RecargaParaAplicarLasReglasA") : ""}`);
     this.render();
   }
 
   static async #descartar() {
     if (!this.sucio) return;
-    const ok = await DialogV2.confirm({ window: { title: "Descartar cambios" }, content: "<p>¿Volver a la última versión guardada?</p>", rejectClose: false });
+    const ok = await DialogV2.confirm({ window: { title: tr("vieja-escuela.UI.DescartarCambios") }, content: `<p>${tr("vieja-escuela.UI.VolverALaUltimaVersionGuardada")}</p>`, rejectClose: false });
     if (!ok) return;
     this.borrador = null; this.sucio = false;
     this.render();
@@ -644,7 +645,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this.sucio = true;
     this._registrar();
     this.render();
-    ui.notifications.info(`Sección restablecida a los valores de ${base.corto}.`);
+    ui.notifications.info(tr("vieja-escuela.UI.SeccionRestablecidaALosValoresDe", { corto: base.corto }));
   }
 
   static #deshacer() {
@@ -711,7 +712,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   /** Sustituye la sección visible por la de otro juego. */
   static #copiarSeccion() {
     const origen = this.element.querySelector("[name=copiarDe]")?.value;
-    if (!origen) return ui.notifications.warn("Elige primero de qué juego copiar.");
+    if (!origen) return ui.notifications.warn(tr("vieja-escuela.UI.EligePrimeroDeQueJuegoCopiar"));
     this._sincronizar();
     const fuente = obtener(origen);
     for (const r of RUTAS_SECCION[this.seccion] ?? []) {
@@ -721,7 +722,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this.sucio = true;
     this._registrar();
     this.render();
-    ui.notifications.info(`Sección copiada de ${fuente.corto || fuente.nombre}. Puedes deshacerlo con Ctrl+Z.`);
+    ui.notifications.info(tr("vieja-escuela.UI.SeccionCopiadaDeNombrePuedesDeshacerlo", { nombre: fuente.corto || fuente.nombre }));
   }
 
   static #paleta(event, target) {
@@ -739,20 +740,20 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this._sincronizar();
     try {
       await navigator.clipboard.writeText(JSON.stringify(definicionExportable(this.borrador), null, 2));
-      ui.notifications.info("Definición copiada al portapapeles.");
-    } catch (e) { ui.notifications.warn("El navegador no deja escribir en el portapapeles; usa Exportar."); }
+      ui.notifications.info(tr("vieja-escuela.UI.DefinicionCopiadaAlPortapapeles"));
+    } catch (e) { ui.notifications.warn(tr("vieja-escuela.UI.ElNavegadorNoDejaEscribirEn")); }
   }
 
   static async #pegarPortapapeles() {
     let texto;
-    try { texto = await navigator.clipboard.readText(); } catch (e) { return ui.notifications.warn("El navegador no deja leer el portapapeles; usa Importar."); }
-    if (!texto?.trim()) return ui.notifications.warn("El portapapeles está vacío.");
+    try { texto = await navigator.clipboard.readText(); } catch (e) { return ui.notifications.warn(tr("vieja-escuela.UI.ElNavegadorNoDejaLeerEl")); }
+    if (!texto?.trim()) return ui.notifications.warn(tr("vieja-escuela.UI.ElPortapapelesEstaVacio"));
     if (!(await this._confirmarSalida())) return;
     try {
       const id = await importarArchivo(texto);
       this.seleccion = id; this.borrador = null;
       this.render();
-    } catch (err) { ui.notifications.error(`No se pudo importar: ${err.message}`); }
+    } catch (err) { ui.notifications.error(tr("vieja-escuela.UI.NoSePudoImportarMessage", { message: err.message })); }
   }
 
   static #vistaTab(event, target) {
@@ -821,7 +822,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   static #alternarHabilidades() {
     this._sincronizar();
     const d = this.borrador;
-    d.habilidades = d.habilidades ? null : { puntos: "4", maxCreacion: 1, max: 10, porNivel: 2, lista: [{ key: "alerta", label: "Alerta", hint: "" }] };
+    d.habilidades = d.habilidades ? null : { puntos: "4", maxCreacion: 1, max: 10, porNivel: 2, lista: [{ key: "alerta", label: tr("vieja-escuela.UI.Alerta"), hint: "" }] };
     this.sucio = true;
     this._registrar();
     this.render();
@@ -835,7 +836,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const r = (AMBIENTACIONES_INTEGRADAS[amb]?.recursos ?? []).find(x => x.key === key);
     if (!r) return;
     this.borrador.recursos ??= [];
-    if (this.borrador.recursos.some(x => x.key === r.key)) return ui.notifications.warn(`Ya hay un recurso «${r.key}».`);
+    if (this.borrador.recursos.some(x => x.key === r.key)) return ui.notifications.warn(tr("vieja-escuela.UI.YaHayUnRecursoKey", { key: r.key }));
     this.borrador.recursos.push(foundry.utils.deepClone(r));
     this.sucio = true;
     this._registrar();
@@ -859,7 +860,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     this._sincronizar();
     const a = this.borrador;
     const datos = documentoDiario(a);
-    if (!datos.pages.length) return ui.notifications.warn("El diario no tiene páginas: añade alguna o incluye la guía de reglas.");
+    if (!datos.pages.length) return ui.notifications.warn(tr("vieja-escuela.UI.ElDiarioNoTienePaginasAnade"));
     const JE = CONFIG.JournalEntry.documentClass;
     const previo = game.journal.find(j => j.getFlag(SYSTEM_ID, "ambientacion") === a.id && j.getFlag(SYSTEM_ID, "diario"));
     let diario;
@@ -869,7 +870,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
       await previo.createEmbeddedDocuments("JournalEntryPage", datos.pages);
       diario = previo;
     } else diario = await JE.create(datos);
-    ui.notifications.info(`Diario «${datos.name}» ${previo ? "actualizado" : "creado"} con ${datos.pages.length} páginas.`);
+    ui.notifications.info(tr("vieja-escuela.UI.DiarioNamePConLengthPaginas", { name: datos.name, p: previo ? tr("vieja-escuela.UI.Actualizado") : tr("vieja-escuela.UI.Creado"), length: datos.pages.length }));
     diario.sheet.render({ force: true });
   }
 
@@ -893,21 +894,21 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const opc = (o, v) => Object.entries(o).map(([value, label]) => ({ value, label: typeof label === "string" ? label : label.label, sel: value === (v ?? "") }));
     const principal = (d.ejes ?? []).find(e => e.principal) ?? d.ejes?.[0];
     return {
-      cabeceras: [{ value: "", label: `La del tema (${TEMAS[d.tema] ?? d.tema})`, sel: !s.cabecera }, ...Object.entries(TEMAS).map(([value, label]) => ({ value, label, sel: value === s.cabecera }))],
+      cabeceras: [{ value: "", label: tr("vieja-escuela.UI.LaDelTemaTema", { tema: TEMAS[d.tema] ?? d.tema }), sel: !s.cabecera }, ...Object.entries(TEMAS).map(([value, label]) => ({ value, label, sel: value === s.cabecera }))],
       texturas: opc(TEXTURAS, s.sinTextura ? "ninguna" : s.textura),
       marcos: opc(MARCOS, s.marco), navs: opc(NAVS, s.nav), alineaciones: opc(ALINEACIONES, s.titulos), filtros: opc(FILTROS, s.filtro),
-      tramas: [{ value: "", label: "Sin trama", sel: !s.trama }, ...Object.entries(TRAMAS).map(([value, t]) => ({ value, label: t.label, sel: value === s.trama }))],
-      grabados: [{ value: "", label: "Sin grabado", sel: !s.grabado }, ...Object.entries(GRABADOS).map(([value, g]) => ({ value, label: g.label, sel: value === s.grabado }))],
-      ornamentos: ORNAMENTOS.map(o => ({ value: o, label: o === "" ? "El del tema" : o === "ninguno" ? "Sin ornamento" : o, sel: o === (s.ornamento ?? "") })),
+      tramas: [{ value: "", label: tr("vieja-escuela.UI.SinTrama"), sel: !s.trama }, ...Object.entries(TRAMAS).map(([value, t]) => ({ value, label: t.label, sel: value === s.trama }))],
+      grabados: [{ value: "", label: tr("vieja-escuela.UI.SinGrabado"), sel: !s.grabado }, ...Object.entries(GRABADOS).map(([value, g]) => ({ value, label: g.label, sel: value === s.grabado }))],
+      ornamentos: ORNAMENTOS.map(o => ({ value: o, label: o === "" ? tr("vieja-escuela.UI.ElDelTema") : o === "ninguno" ? tr("vieja-escuela.UI.SinOrnamento") : o, sel: o === (s.ornamento ?? "") })),
       iconosPestana: PESTANAS_ICONO.map(([id, label, def]) => {
         const porDefecto = `${RUTA}/icons/ui/${def}.svg`;
         return { id, label, porDefecto, valor: s.iconos?.[id] ?? "", actual: iconoPestana(d, id, porDefecto) };
       }),
       parcialMuestra: `ve-cab-${cabeceraDe(d)}`,
       muestraCabecera: {
-        actor: { img: "icons/svg/mystery-man.svg", name: "Ugga Paso Largo" },
-        system: { pv: { valor: 9, max: 14 }, nivel: 3, def: 13, px: 120, bio: { apodo: "la Sombra" }, cordura: { valor: 11, max: 14 }, pod: { valor: 2, max: 3 } },
-        t: d.terminos ?? {}, amb: d, emblema: emblema(d), principal: { name: principal?.label ?? "Clase" }, ejes: []
+        actor: { img: "icons/svg/mystery-man.svg", name: tr("vieja-escuela.UI.UggaPasoLargo") },
+        system: { pv: { valor: 9, max: 14 }, nivel: 3, def: 13, px: 120, bio: { apodo: tr("vieja-escuela.UI.LaSombra") }, cordura: { valor: 11, max: 14 }, pod: { valor: 2, max: 3 } },
+        t: d.terminos ?? {}, amb: d, emblema: emblema(d), principal: { name: principal?.label ?? tr("vieja-escuela.UI.Clase") }, ejes: []
       }
     };
   }
@@ -923,7 +924,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
         this.seleccion = id; this.borrador = null;
         this.render();
       } catch (err) {
-        ui.notifications.error(`No se pudo importar: ${err.message}`);
+        ui.notifications.error(tr("vieja-escuela.UI.NoSePudoImportarMessage", { message: err.message }));
       }
     });
     input.click();
@@ -931,7 +932,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   async _antesDeExportar() {
     if (!this.sucio) return true;
-    const ok = await DialogV2.confirm({ window: { title: "Exportar" }, content: "<p>Hay cambios sin guardar. ¿Guardarlos antes de exportar?</p>", rejectClose: false });
+    const ok = await DialogV2.confirm({ window: { title: tr("vieja-escuela.UI.Exportar") }, content: `<p>${tr("vieja-escuela.UI.HayCambiosSinGuardarGuardarlosAntes")}</p>`, rejectClose: false });
     if (ok) await this._guardarBorrador();
     return true;
   }
@@ -940,23 +941,23 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   static async #exportarPaquete() { await this._antesDeExportar(); await exportarPaquete(this.seleccion); }
   static async #exportarPdf() {
     await this._antesDeExportar();
-    try { await exportarPdf(this.seleccion); } catch (err) { console.error(err); ui.notifications.error(`No se pudo crear el PDF: ${err.message}`); }
+    try { await exportarPdf(this.seleccion); } catch (err) { console.error(err); ui.notifications.error(tr("vieja-escuela.UI.NoSePudoCrearElPdf", { message: err.message })); }
   }
   static async #exportarModulo() {
     await this._antesDeExportar();
     const { errores } = validarAmbientacion(this.seleccionada);
-    if (errores.length) return ui.notifications.error(`Corrige antes los errores: ${errores[0]}`);
+    if (errores.length) return ui.notifications.error(tr("vieja-escuela.UI.CorrigeAntesLosErroresP", { p: errores[0] }));
     await exportarModulo(this.seleccion);
   }
 
   static async #eliminar() {
     const sel = this.seleccionada;
-    if (sel.integrada !== false) return ui.notifications.warn("Las ambientaciones integradas no se pueden eliminar.");
-    if (sel.id === idActiva()) return ui.notifications.warn("Es el juego de este mundo: elige otro antes de eliminarla.");
+    if (sel.integrada !== false) return ui.notifications.warn(tr("vieja-escuela.UI.LasAmbientacionesIntegradasNoSePueden"));
+    if (sel.id === idActiva()) return ui.notifications.warn(tr("vieja-escuela.UI.EsElJuegoDeEsteMundo"));
     const packs = packsDeMundo(sel.id);
     const ok = await DialogV2.confirm({
-      window: { title: "Eliminar ambientación" },
-      content: `<p>¿Eliminar «${escapar(sel.corto)}»? No se puede deshacer; exporta antes si quieres conservarla.</p>${packs.length ? `<label class="ve-check"><input type="checkbox" name="packs"> Borrar también sus ${packs.length} compendios de mundo</label>` : ""}`,
+      window: { title: tr("vieja-escuela.UI.EliminarAmbientacion") },
+      content: `<p>${tr("vieja-escuela.UI.EliminarCortoNoSePuedeDeshacer", { corto: escapar(sel.corto) })}</p>${packs.length ? `<label class="ve-check"><input type="checkbox" name="packs"> ${tr("vieja-escuela.UI.BorrarTambienSusLengthCompendiosDe", { length: packs.length })}</label>` : ""}`,
       ok: { callback: (e, b) => ({ packs: !!b.form?.elements?.packs?.checked }) },
       rejectClose: false
     });
@@ -980,10 +981,10 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   static async #crearCompendios() {
     const sel = this.seleccionada;
-    const tipos = [["clases", "Item", "Clases y orígenes"], ["talentos", "Item", "Talentos"], ["poderes", "Item", "Poderes"], ["equipo", "Item", "Equipo"],
-      ["rasgos", "Item", "Rasgos y secuelas"], ["bestiario", "Actor", "Bestiario"], ["tablas", "RollTable", "Tablas"], ["reglas", "JournalEntry", "Reglas"]];
+    const tipos = [["clases", "Item", tr("vieja-escuela.UI.ClasesYOrigenes")], ["talentos", "Item", "Talentos"], ["poderes", "Item", "Poderes"], ["equipo", "Item", "Equipo"],
+      ["rasgos", "Item", tr("vieja-escuela.UI.RasgosYSecuelas")], ["bestiario", "Actor", "Bestiario"], ["tablas", "RollTable", "Tablas"], ["reglas", "JournalEntry", "Reglas"]];
     const { packsN } = await crearCompendios(sel.id, tipos.map(([sufijo, type, label]) => ({ sufijo, type, label, documentos: [] })));
-    ui.notifications.info(packsN ? `${packsN} compendios creados para «${sel.corto}». Arrastra a ellos tu material.` : "Los compendios ya existían.");
+    ui.notifications.info(packsN ? tr("vieja-escuela.UI.PacksnCompendiosCreadosParaCortoArrastra", { packsN, corto: sel.corto }) : tr("vieja-escuela.UI.LosCompendiosYaExistian"));
     this.render();
   }
 
@@ -991,21 +992,21 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
     const sel = this.seleccionada;
     const base = obtener(sel.base);
     const ok = await DialogV2.confirm({
-      window: { title: "Copiar el contenido del juego base" },
-      content: `<p>Se copiarán las clases, talentos, equipo, bestiario, tablas y reglas de <strong>${escapar(base.corto)}</strong> (incluidos los expandidos) a compendios de mundo de «${escapar(sel.corto)}», donde podrás editarlos. Los compendios originales dejarán de mostrarse en este mundo.</p><p>Puede tardar un poco.</p>`,
+      window: { title: tr("vieja-escuela.UI.CopiarElContenidoDelJuegoBase") },
+      content: `<p>${tr("vieja-escuela.UI.SeCopiaranLasClasesTalentosEquipo")} <strong>${escapar(base.corto)}</strong> ${tr("vieja-escuela.UI.IncluidosLosExpandidosACompendiosDe", { corto: escapar(sel.corto) })}</p><p>${tr("vieja-escuela.UI.PuedeTardarUnPoco")}</p>`,
       rejectClose: false
     });
     if (!ok) return;
     try {
       // Barra de progreso de las notificaciones de v13 (en versiones sin ella, un aviso simple)
-      const aviso = ui.notifications.info("Copiando compendios…", { progress: true });
+      const aviso = ui.notifications.info(tr("vieja-escuela.UI.CopiandoCompendios"), { progress: true });
       const { packsN, docsN } = await copiarContenidoBase(sel.id, {
-        progreso: (i, n, label) => { try { aviso?.update?.({ pct: i / n, message: `Copiando ${i}/${n}: ${label}…` }); } catch (e) { /* sin barra */ } }
+        progreso: (i, n, label) => { try { aviso?.update?.({ pct: i / n, message: tr("vieja-escuela.UI.CopiandoINLabel", { i, n, label }) }); } catch (e) { /* sin barra */ } }
       });
       try { aviso?.update?.({ pct: 1 }); } catch (e) { /* sin barra */ }
-      ui.notifications.info(`${packsN} compendios nuevos con ${docsN} documentos. Recarga para ocultar los originales.`);
+      ui.notifications.info(tr("vieja-escuela.UI.PacksnCompendiosNuevosConDocsnDocumentos", { packsN, docsN }));
     } catch (err) {
-      ui.notifications.error(`No se pudo copiar: ${err.message}`);
+      ui.notifications.error(tr("vieja-escuela.UI.NoSePudoCopiarMessage", { message: err.message }));
     }
     this.render();
   }
@@ -1013,22 +1014,22 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   /** Crea en el bestiario de la ambientación un PNJ con los valores de la calculadora. */
   static async #crearCriatura(event, target) {
     const pack = game.packs.get(target.dataset.pack);
-    if (!pack) return ui.notifications.warn("Esta ambientación no tiene bestiario: crea antes sus compendios.");
+    if (!pack) return ui.notifications.warn(tr("vieja-escuela.UI.EstaAmbientacionNoTieneBestiarioCrea"));
     const caja = this.element.querySelector(".ve-forja-calc");
     const c = this._calcular();
-    const nombre = caja.querySelector("[data-calc=nombre]").value.trim() || `Criatura ${PAPELES[c.papel].label.toLowerCase()} de nivel ${c.nivel}`;
-    const ataques = Array.from({ length: c.ataques }, (_, i) => ({ nombre: c.ataques > 1 ? `Ataque ${i + 1}` : "Ataque", dano: c.dano, notas: "" }));
+    const nombre = caja.querySelector("[data-calc=nombre]").value.trim() || tr("vieja-escuela.UI.CriaturaPDeNivelNivel", { p: PAPELES[c.papel].label.toLowerCase(), nivel: c.nivel });
+    const ataques = Array.from({ length: c.ataques }, (_, i) => ({ nombre: c.ataques > 1 ? tr("vieja-escuela.UI.AtaqueP", { p: i + 1 }) : tr("vieja-escuela.UI.Ataque"), dano: c.dano, notas: "" }));
     const usaCordura = this.seleccionada?.cordura?.modo !== "ninguno";
     try {
       const doc = await Actor.create({
         name: nombre, type: "pnj",
         system: { nivel: c.nivel, atq: c.atq, ins: c.ins, def: c.def, pv: { valor: c.pv, max: c.pv }, ataques, ...(usaCordura ? { cordura: c.cordura } : {}),
-          notas: `<p>${escapar(PAPELES[c.papel].label)} de nivel ${c.nivel}, creada con la calculadora de la Forja. ${escapar(c.nota)}</p>` }
+          notas: `<p>${tr("vieja-escuela.UI.LabelDeNivelNivelCreadaCon", { label: escapar(PAPELES[c.papel].label), nivel: c.nivel, nota: escapar(c.nota) })}</p>` }
       }, { pack: pack.collection });
-      ui.notifications.info(`«${doc.name}» añadida a ${pack.metadata.label}.`);
+      ui.notifications.info(tr("vieja-escuela.UI.NameAnadidaALabel", { name: doc.name, label: pack.metadata.label }));
       doc.sheet?.render({ force: true });
     } catch (err) {
-      ui.notifications.error(`No se pudo crear la criatura: ${err.message}`);
+      ui.notifications.error(tr("vieja-escuela.UI.NoSePudoCrearLaCriatura", { message: err.message }));
     }
   }
 
@@ -1036,14 +1037,14 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   static #aplicarPerfil(event, target) {
     if (this.seleccionada?.integrada !== false) return;
     const id = this.element.querySelector("[name=perfilGenero]")?.value;
-    if (!id) return ui.notifications.warn("Elige primero un perfil.");
+    if (!id) return ui.notifications.warn(tr("vieja-escuela.UI.EligePrimeroUnPerfil"));
     this._sincronizar();
     const { def, cambios } = aplicarPerfil(this.borrador, id);
-    if (!cambios.length) return ui.notifications.info(`La ambientación ya usa todo el perfil «${PERFILES[id].label}».`);
+    if (!cambios.length) return ui.notifications.info(tr("vieja-escuela.UI.LaAmbientacionYaUsaTodoEl", { label: PERFILES[id].label }));
     this.borrador = def;
     this.sucio = true;
     this._registrar();
-    ui.notifications.info(`Perfil «${PERFILES[id].label}»: ${cambios.length} ${cambios.length === 1 ? "cambio" : "cambios"} (${cambios.map(c => etiquetaRuta(c.ruta)).join(", ")}). Ctrl+Z lo deshace.`);
+    ui.notifications.info(tr("vieja-escuela.UI.PerfilLabelLengthPP2Ctrl", { label: PERFILES[id].label, length: cambios.length, p: cambios.length === 1 ? tr("vieja-escuela.UI.Cambio2") : tr("vieja-escuela.UI.Cambios"), p2: cambios.map(c => etiquetaRuta(c.ruta)).join(", ") }));
     this.render();
   }
 
@@ -1053,19 +1054,19 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   static #formatearJson() {
     const ta = this.element.querySelector("[name=json]");
-    try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); } catch (err) { ui.notifications.error(`JSON no válido: ${err.message}`); }
+    try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); } catch (err) { ui.notifications.error(tr("vieja-escuela.UI.JsonNoValidoMessage", { message: err.message })); }
   }
 
   static #aplicarJson() {
     const ta = this.element.querySelector("[name=json]");
     let def;
-    try { def = JSON.parse(ta.value); } catch (err) { return ui.notifications.error(`JSON no válido: ${err.message}`); }
+    try { def = JSON.parse(ta.value); } catch (err) { return ui.notifications.error(tr("vieja-escuela.UI.JsonNoValidoMessage", { message: err.message })); }
     def.id = this.borrador.id;
     this.borrador = def;
     this.sucio = true;
     this._registrar();
     this.render();
-    ui.notifications.info("JSON aplicado al borrador. Revisa la validación y guarda.");
+    ui.notifications.info(tr("vieja-escuela.UI.JsonAplicadoAlBorradorRevisaLa"));
   }
 }
 
@@ -1079,18 +1080,18 @@ export function camel(texto) {
 /** Diálogo de nombre e identificador para nuevas ambientaciones y clones. */
 async function pedirDatos({ titulo, nombre = "", corto = "", id = "", desde = false }) {
   const opcionesDesde = desde
-    ? `<label>Partir de <select name="desde"><option value="">Plantilla en blanco</option>${Object.values(todas()).map(a => `<option value="${a.id}">${escapar(a.corto || a.nombre)}</option>`).join("")}</select></label>`
+    ? `<label>${tr("vieja-escuela.UI.PartirDe")} <select name="desde"><option value="">${tr("vieja-escuela.UI.PlantillaEnBlanco")}</option>${Object.values(todas()).map(a => `<option value="${a.id}">${escapar(a.corto || a.nombre)}</option>`).join("")}</select></label>`
     : "";
   const r = await DialogV2.prompt({
     window: { title: titulo },
     content: `<div class="ve-dialogo-forja">
-      <label>Nombre <input type="text" name="nombre" value="${escapar(nombre)}" required autofocus></label>
-      <label>Nombre corto <input type="text" name="corto" value="${escapar(corto)}" placeholder="para listas y compendios"></label>
-      <label>Identificador <input type="text" name="id" value="${escapar(id)}" placeholder="se genera a partir del nombre" pattern="[a-z][a-z0-9\\-]*"></label>
+      <label>${tr("vieja-escuela.UI.Nombre")} <input type="text" name="nombre" value="${escapar(nombre)}" required autofocus></label>
+      <label>${tr("vieja-escuela.UI.NombreCorto")} <input type="text" name="corto" value="${escapar(corto)}" placeholder="${tr("vieja-escuela.UI.ParaListasYCompendios")}"></label>
+      <label>${tr("vieja-escuela.UI.Identificador")} <input type="text" name="id" value="${escapar(id)}" placeholder="${tr("vieja-escuela.UI.SeGeneraAPartirDelNombre")}" pattern="[a-z][a-z0-9\\-]*"></label>
       ${opcionesDesde}
-      <p class="hint">El identificador se usa en los compendios y en los archivos exportados; no se puede cambiar después.</p></div>`,
+      <p class="hint">${tr("vieja-escuela.UI.ElIdentificadorSeUsaEnLos")}</p></div>`,
     ok: {
-      label: "Crear",
+      label: tr("vieja-escuela.UI.Crear"),
       callback: (e, b) => {
         const f = b.form.elements;
         return { nombre: f.nombre.value.trim(), corto: f.corto.value.trim(), id: f.id.value.trim(), desde: f.desde?.value || "" };
@@ -1100,6 +1101,8 @@ async function pedirDatos({ titulo, nombre = "", corto = "", id = "", desde = fa
   }).catch(() => null);
   if (!r?.nombre) return null;
   const idFinal = r.id ? slug(r.id) : idLibre(r.corto || r.nombre);
-  if (todas()[idFinal]) { ui.notifications.error(`Ya existe una ambientación «${idFinal}».`); return null; }
+  if (todas()[idFinal]) { ui.notifications.error(tr("vieja-escuela.UI.YaExisteUnaAmbientacionIdfinal", { idFinal })); return null; }
   return { ...r, id: idFinal, corto: r.corto || r.nombre };
 }
+
+registraDatos({ FUENTES, SECCIONES, TERMINOS, TABLAS, PALETAS, NOMBRES_RUTA });

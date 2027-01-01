@@ -1,6 +1,7 @@
 import { SYSTEM_ID } from "./helpers.mjs";
 import { deActor } from "./config/registry.mjs";
 import { lanzarMoneda, repetirDesdeMensaje, tirarSimple } from "./dice/motor.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const SOCKET = `system.${SYSTEM_ID}`;
 
@@ -10,9 +11,9 @@ export async function aplicarA(uuid, cantidad, modo = "dano") {
   const actor = doc?.actor ?? doc;
   if (!actor) return;
   if (actor.isOwner) return ejecutarAplicacion(actor, cantidad, modo);
-  if (!game.users.activeGM) return ui.notifications.warn("No hay ningún DJ conectado para aplicar el daño.");
+  if (!game.users.activeGM) return ui.notifications.warn(tr("vieja-escuela.UI.NoHayNingunDjConectadoPara"));
   game.socket.emit(SOCKET, { accion: "aplicar", uuid: actor.uuid, cantidad, modo });
-  ui.notifications.info(`Petición enviada al ${deActor(actor).terminos?.dj ?? "DJ"}.`);
+  ui.notifications.info(tr("vieja-escuela.UI.PeticionEnviadaAlP", { p: deActor(actor).terminos?.dj ?? "DJ" }));
 }
 
 async function ejecutarAplicacion(actor, cantidad, modo) {
@@ -51,14 +52,14 @@ function actorJugador() {
 const ACCIONES = {
   async dano(message, d) {
     const autor = d.actorUuid ? await fromUuid(d.actorUuid) : null;
-    if (autor && !autor.isOwner) return ui.notifications.warn("Solo quien controla al atacante puede tirar su daño.");
+    if (autor && !autor.isOwner) return ui.notifications.warn(tr("vieja-escuela.UI.SoloQuienControlaAlAtacantePuede"));
     const { tirarDano } = await import("./dice/ataque.mjs");
     return tirarDano(d);
   },
   async danoFormula(message, d) {
     const actor = d.actorUuid ? await fromUuid(d.actorUuid) : null;
-    return tirarSimple({ actor, formula: d.formula, titulo: d.nombre ?? "Daño", subtitulo: "Daño",
-      botones: [{ accion: "aplicarDanoTotal", etiqueta: "Aplicar a objetivos", datos: {}, icono: "espadas" }] });
+    return tirarSimple({ actor, formula: d.formula, titulo: d.nombre ?? tr("vieja-escuela.UI.Dano"), subtitulo: tr("vieja-escuela.UI.Dano"),
+      botones: [{ accion: "aplicarDanoTotal", etiqueta: tr("vieja-escuela.UI.AplicarAObjetivos"), datos: {}, icono: "espadas" }] });
   },
   async aplicar(message, d, btn) {
     const total = message.getFlag(SYSTEM_ID, "total") ?? 0;
@@ -68,29 +69,29 @@ const ACCIONES = {
     // Por objetivo concreto; si no, las fichas seleccionadas; si no hay, las marcadas como objetivo
     let objetivos = d.uuid ? [d.uuid] : canvas.tokens.controlled.map(t => t.actor?.uuid).filter(Boolean);
     if (!objetivos.length) objetivos = [...game.user.targets].map(t => t.actor?.uuid).filter(Boolean);
-    if (!objetivos.length) return ui.notifications.warn("Selecciona o marca fichas en el lienzo, o usa los botones por objetivo.");
+    if (!objetivos.length) return ui.notifications.warn(tr("vieja-escuela.UI.SeleccionaOMarcaFichasEnEl"));
     for (const u of objetivos) await aplicarA(u, cantidad, modo);
   },
   async aplicarDanoTotal(message) {
     const total = message.getFlag(SYSTEM_ID, "total") ?? 0;
     const objetivos = [...game.user.targets].map(t => t.actor?.uuid).filter(Boolean);
     const lista = objetivos.length ? objetivos : canvas.tokens.controlled.map(t => t.actor?.uuid).filter(Boolean);
-    if (!lista.length) return ui.notifications.warn("Marca objetivos o selecciona fichas.");
+    if (!lista.length) return ui.notifications.warn(tr("vieja-escuela.UI.MarcaObjetivosOSeleccionaFichas"));
     for (const u of lista) await aplicarA(u, total, "dano");
   },
   async moneda(message, d) {
     const actor = await fromUuid(message.getFlag(SYSTEM_ID, "actorUuid"));
-    if (!actor?.isOwner) return ui.notifications.warn("No controlas a este personaje.");
+    if (!actor?.isOwner) return ui.notifications.warn(tr("vieja-escuela.UI.NoControlasAEstePersonaje"));
     return lanzarMoneda({ actor, recurso: d.recurso, grupoUuid: d.grupo, mensajeOrigen: message });
   },
   async repetir(message, d) {
     const actor = await fromUuid(message.getFlag(SYSTEM_ID, "actorUuid"));
     if (!actor?.isOwner) return;
     const t = actor.items.get(d.item);
-    if (!t || t.system.usos.valor <= 0) return ui.notifications.warn("No quedan usos.");
+    if (!t || t.system.usos.valor <= 0) return ui.notifications.warn(tr("vieja-escuela.UI.NoQuedanUsos"));
     await t.update({ "system.usos.valor": t.system.usos.valor - 1 });
     const ventaja = /suerte/i.test(t.name) && /pulp|estrella/.test(deActor(actor).id) ? 1 : 0;
-    return repetirDesdeMensaje(message, { ventaja, notas: [`${t.name}: repetición`] });
+    return repetirDesdeMensaje(message, { ventaja, notas: [tr("vieja-escuela.UI.NameRepeticion", { name: t.name })] });
   },
   async repetirConRecurso(message, d) {
     const actor = await fromUuid(message.getFlag(SYSTEM_ID, "actorUuid"));
@@ -112,18 +113,18 @@ const ACCIONES = {
   },
   async cordura(message, d) {
     const actor = actorJugador();
-    if (!actor || actor.type !== "personaje") return ui.notifications.warn("Selecciona tu ficha o asigna un personaje a tu usuario.");
+    if (!actor || actor.type !== "personaje") return ui.notifications.warn(tr("vieja-escuela.UI.SeleccionaTuFichaOAsignaUn"));
     return actor.pruebaCordura({ dificultad: d.dificultad, perdida: d.perdida, origen: d.origen });
   },
   async instintos(message, d) {
     const actor = actorJugador();
-    if (!actor) return ui.notifications.warn("Selecciona tu ficha.");
+    if (!actor) return ui.notifications.warn(tr("vieja-escuela.UI.SeleccionaTuFicha"));
     return actor.tirarInstintos(d.atributo ?? "des", null, { dificultad: d.dificultad, subtitulo: d.origen ?? "" });
   },
   async deshacer(message, d, btn) {
     const actor = d.uuid ? await fromUuid(d.uuid) : null;
     if (!actor) return;
-    if (!actor.isOwner) return ui.notifications.warn("Solo el DJ o quien controla la ficha puede deshacer el daño.");
+    if (!actor.isOwner) return ui.notifications.warn(tr("vieja-escuela.UI.SoloElDjOQuienControla"));
     await actor.deshacerDano(d.previo ?? {});
     btn.closest(".ve-tarjeta")?.classList.add("deshecho");
     btn.replaceWith(Object.assign(document.createElement("span"), { className: "hint", textContent: "Deshecho." }));
@@ -132,8 +133,8 @@ const ACCIONES = {
   /** Botones de la tarjeta de un objeto enviado al chat: usar, atacar, dado de uso. */
   async usarObjeto(message, d) {
     const item = d.uuid ? await fromUuid(d.uuid) : null;
-    if (!item) return ui.notifications.warn("El objeto ya no existe.");
-    if (!item.isOwner) return ui.notifications.warn("No controlas este objeto.");
+    if (!item) return ui.notifications.warn(tr("vieja-escuela.UI.ElObjetoYaNoExiste"));
+    if (!item.isOwner) return ui.notifications.warn(tr("vieja-escuela.UI.NoControlasEsteObjeto"));
     if (d.modo === "dadoUso") return item.tirarDadoUso();
     return item.usar(null);
   },
@@ -164,7 +165,7 @@ export function registrarChat() {
           await fn(message, datosBoton(btn), btn);
         } catch (err) {
           console.error(err);
-          ui.notifications.error(`Vieja Escuela: ${err.message}`);
+          ui.notifications.error(tr("vieja-escuela.UI.ViejaEscuelaMessage", { message: err.message }));
         } finally {
           btn.disabled = false;
         }
@@ -176,7 +177,7 @@ export function registrarChat() {
       const cab = objeto.querySelector(".ve-tarjeta-cabecera");
       cab.draggable = true;
       cab.classList.add("ve-arrastrable");
-      cab.dataset.tooltip = "Arrástralo a una hoja para añadirlo";
+      cab.dataset.tooltip = tr("vieja-escuela.UI.ArrastraloAUnaHojaParaAnadirlo");
       cab.addEventListener("dragstart", (ev) => {
         ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "Item", uuid: objeto.dataset.veItemUuid }));
       });

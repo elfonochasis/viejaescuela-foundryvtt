@@ -1,34 +1,34 @@
 <div class="ve-contenido">
   <section class="tab ve-tab {{tabs.miembros.cssClass}}" data-group="primary" data-tab="miembros">
     <section class="ve-bloque">
-      <h3 class="ve-titulo-bloque">Miembros <span class="hint">arrastra personajes aquí</span></h3>
+      <h3 class="ve-titulo-bloque">{{localize "vieja-escuela.UI.Miembros"}} <span class="hint">{{localize "vieja-escuela.UI.ArrastraPersonajesAqui"}}</span></h3>
       {{#if miembros.length}}<div class="ve-botonera ve-botonera-grupo">
-        <button type="button" data-action="descansoGrupo" data-tipo="dia" data-tooltip="Descanso de un día para todos los miembros que controlas"><i class="fa-solid fa-bed"></i> Descanso de todos</button>
-        <button type="button" data-action="descansoGrupo" data-tipo="corto" data-tooltip="Descanso breve para todos los miembros que controlas"><i class="fa-solid fa-mug-hot"></i> Descanso breve</button>
-        <span class="hint">PV del grupo: {{pvGrupo.valor}}/{{pvGrupo.max}}</span>
+        <button type="button" data-action="descansoGrupo" data-tipo="dia" data-tooltip="{{localize "vieja-escuela.UI.DescansoDeUnDiaParaTodos"}}"><i class="fa-solid fa-bed"></i> {{localize "vieja-escuela.UI.DescansoDeTodos"}}</button>
+        <button type="button" data-action="descansoGrupo" data-tipo="corto" data-tooltip="{{localize "vieja-escuela.UI.DescansoBreveParaTodosLosMiembros"}}"><i class="fa-solid fa-mug-hot"></i> {{localize "vieja-escuela.UI.DescansoBreve"}}</button>
+        <span class="hint">{{localize "vieja-escuela.UI.PvDelGrupoValorMax" valor=pvGrupo.valor max=pvGrupo.max}}</span>
       </div>{{/if}}
       <ul class="ve-miembros">
         {{#each miembros}}
         <li><img src="{{img}}" alt="" data-action="abrirMiembro" data-uuid="{{uuid}}"><div><strong>{{name}}</strong>{{#if apodo}} «{{apodo}}»{{/if}}<span class="hint">{{clase}}{{#if nivel}} · {{nivel}}{{/if}}</span>
-          <span class="ve-barra ve-barra-mini {{#if caido}}caido{{/if}}" data-tooltip="PV {{pv.valor}}/{{pv.max}}"><i style="width:{{pct}}%"></i><b>{{pv.valor}}/{{pv.max}}</b></span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}" data-tooltip="Quitar del grupo" aria-label="Quitar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
-        {{else}}<li class="ve-vacio">Arrastra fichas de personaje desde el directorio.</li>{{/each}}
+          <span class="ve-barra ve-barra-mini {{#if caido}}caido{{/if}}" data-tooltip="{{localize "vieja-escuela.UI.PvValorMax" valor=pv.valor max=pv.max}}"><i style="width:{{pct}}%"></i><b>{{pv.valor}}/{{pv.max}}</b></span></div><a class="ve-menos" data-action="quitarMiembro" data-uuid="{{uuid}}" data-tooltip="{{localize "vieja-escuela.UI.QuitarDelGrupo"}}" aria-label="{{localize "vieja-escuela.UI.Quitar"}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a></li>
+        {{else}}<li class="ve-vacio">{{localize "vieja-escuela.UI.ArrastraFichasDePersonajeDesdeEl"}}</li>{{/each}}
       </ul>
       <div class="ve-fila-campos">
-        <label class="ancho">Objetivo <input type="text" name="system.objetivo" value="{{system.objetivo}}"></label>
-        <label class="ancho">Trasfondo común <input type="text" name="system.trasfondo" value="{{system.trasfondo}}"></label>
-        <label class="ancho">Vínculos <input type="text" name="system.vinculos" value="{{system.vinculos}}"></label>
-        <label>Reserva máxima <input class="ve-num" type="number" name="system.reserva.max" value="{{system.reserva.max}}"></label>
-        <label>Nombre de la reserva <input type="text" name="system.reserva.etiqueta" value="{{system.reserva.etiqueta}}" placeholder="{{system.etiquetaReserva}}"></label>
+        <label class="ancho">{{localize "vieja-escuela.UI.Objetivo"}} <input type="text" name="system.objetivo" value="{{system.objetivo}}"></label>
+        <label class="ancho">{{localize "vieja-escuela.UI.TrasfondoComun"}} <input type="text" name="system.trasfondo" value="{{system.trasfondo}}"></label>
+        <label class="ancho">{{localize "vieja-escuela.UI.Vinculos"}} <input type="text" name="system.vinculos" value="{{system.vinculos}}"></label>
+        <label>{{localize "vieja-escuela.UI.ReservaMaxima"}} <input class="ve-num" type="number" name="system.reserva.max" value="{{system.reserva.max}}"></label>
+        <label>{{localize "vieja-escuela.UI.NombreDeLaReserva"}} <input type="text" name="system.reserva.etiqueta" value="{{system.reserva.etiqueta}}" placeholder="{{system.etiquetaReserva}}"></label>
       </div>
     </section>
   </section>
   <section class="tab ve-tab {{tabs.base.cssClass}}" data-group="primary" data-tab="base">
     <section class="ve-bloque ve-fila-campos">
-      <h3 class="ve-titulo-bloque">{{#if sub.baseNombre}}{{sub.baseNombre}}{{else}}Base{{/if}}</h3>
-      <label class="ancho">Nombre <input type="text" name="system.base.nombre" value="{{system.base.nombre}}"></label>
-      <label class="ancho">Descripción <input type="text" name="system.base.descripcion" value="{{system.base.descripcion}}"></label>
-      <label class="ancho">Característica <input type="text" name="system.base.rasgo" value="{{system.base.rasgo}}" placeholder="Biblioteca, equipo médico, defensas arcanas…"></label>
-      <button type="button" data-action="base"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> Reunión en la base (recuperar PV)</button>
+      <h3 class="ve-titulo-bloque">{{#if sub.baseNombre}}{{sub.baseNombre}}{{else}}{{localize "vieja-escuela.UI.Base"}}{{/if}}</h3>
+      <label class="ancho">{{localize "vieja-escuela.UI.Nombre"}} <input type="text" name="system.base.nombre" value="{{system.base.nombre}}"></label>
+      <label class="ancho">{{localize "vieja-escuela.UI.Descripcion"}} <input type="text" name="system.base.descripcion" value="{{system.base.descripcion}}"></label>
+      <label class="ancho">{{localize "vieja-escuela.UI.Caracteristica"}} <input type="text" name="system.base.rasgo" value="{{system.base.rasgo}}" placeholder="{{localize "vieja-escuela.UI.BibliotecaEquipoMedicoDefensasArcanas"}}"></label>
+      <button type="button" data-action="base"><span class="ve-svg" style="--ve-svg:url('{{ve-icono 'corazon'}}')"></span> {{localize "vieja-escuela.UI.ReunionEnLaBaseRecuperarPv"}}</button>
     </section>
   </section>
   <section class="tab ve-tab {{tabs.notas.cssClass}}" data-group="primary" data-tab="notas">

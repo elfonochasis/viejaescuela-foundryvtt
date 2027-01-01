@@ -32,6 +32,10 @@ globalThis.Handlebars = Handlebars;
 globalThis.foundry = { utils: { escapeHTML: s => String(s), getProperty: (o, p) => p.split(".").reduce((a, k) => a?.[k], o) } };
 const H = await import(pathToFileURL(path.join(RAIZ, "module", "helpers.mjs")));
 H.registrarHelpersHandlebars();
+{ const ES = JSON.parse(fs.readFileSync(new URL("../lang/es.json", import.meta.url), "utf8")); const buscaEs = k => k.split(".").reduce((a, x) => a?.[x], ES);
+  const i18n = { lang: "es", translations: ES, has: k => typeof buscaEs(k) === "string", localize: k => (typeof buscaEs(k) === "string" ? buscaEs(k) : k), format: (k, d = {}) => i18n.localize(k).replace(/\{(\w+)\}/g, (m, n) => (n in d ? d[n] : m)) };
+  globalThis.game = { ...(globalThis.game ?? {}), i18n };
+  Handlebars.registerHelper("localize", (k, o) => (o?.hash && Object.keys(o.hash).length ? i18n.format(k, o.hash) : i18n.localize(k))); }
 // urlCss: las rutas relativas se anclan a la raíz (en una variable CSS las resolvería la hoja de estilos)
 globalThis.foundry.utils.getRoute = p => `/pre/${p}`;
 for (const [e, s] of [["systems/x/a.svg", "/pre/systems/x/a.svg"], ["/systems/x/a.svg", "/systems/x/a.svg"], ["https://h/a.svg", "https://h/a.svg"], ["data:image/svg+xml,x", "data:image/svg+xml,x"], ["", ""]])

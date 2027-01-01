@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 /**
  * Temas visuales disponibles. Cada clave necesita:
  *   styles/temas/<clave>.css            (paleta, tipografía y decoración)
@@ -25,3 +26,5 @@ export const TEMAS = {
   comando: "Carátula de VHS de acción",
   // ↑ temas nuevos encima de esta línea
 };
+
+registraDatos({ TEMAS });

@@ -1,7 +1,7 @@
 <div class="ve-dialogo-atributos ve-tema-{{tema}}">
-  <p>Has tirado <strong>{{metodo}}</strong>: {{#each valores}}<span class="ve-dado-guardado">{{this}}</span>{{/each}}{{#if descartado}} <span class="hint">(se descarta el {{descartado}})</span>{{/if}}</p>
+  <p>{{localize "vieja-escuela.UI.HasTirado"}} <strong>{{metodo}}</strong>: {{#each valores}}<span class="ve-dado-guardado">{{this}}</span>{{/each}}{{#if descartado}} <span class="hint">{{localize "vieja-escuela.UI.SeDescartaElDescartado" descartado=descartado}}</span>{{/if}}</p>
   {{#if nota}}<p class="hint">{{nota}}</p>{{/if}}
-  <p class="hint">Asigna cada resultado a un atributo. Cada valor solo puede usarse una vez.</p>
+  <p class="hint">{{localize "vieja-escuela.UI.AsignaCadaResultadoAUnAtributo"}}</p>
   <div class="ve-asignacion">
     {{#each atributos}}
     <label><abbr>{{abbr}}</abbr><span>{{label}}</span>

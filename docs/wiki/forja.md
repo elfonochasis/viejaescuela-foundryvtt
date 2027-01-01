@@ -2,7 +2,7 @@
 
 La Forja crea juegos nuevos de la familia Vieja Escuela sin programar: reglas, vocabulario, aspecto, compendios y diario. Se abre con el botón **Forja** del directorio de actores o con `game.viejaEscuela.forja()`. Solo la usa el director.
 
-![La Forja](../capturas/forja.png)
+![La Forja](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja.png)
 
 ## La ventana
 
@@ -14,7 +14,7 @@ La Forja crea juegos nuevos de la familia Vieja Escuela sin programar: reglas, v
 | **Vista previa** (derecha) | La hoja, una tarjeta de chat y la tarjeta del selector, tal como saldrán |
 | **Barra inferior** | Guardar, descartar, deshacer y rehacer, y cuántos cambios llevas respecto al juego base |
 
-![La biblioteca plegada](../capturas/forja-plegada.png)
+![La biblioteca plegada](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-plegada.png)
 
 Los juegos incluidos no se editan: se **clonan**. Al clonar, la ambientación nueva comparte los compendios del juego base hasta que decidas copiarlos.
 
@@ -38,7 +38,7 @@ Cómo se llama todo en tu juego: el director, los personajes, el grupo, el nivel
 - **Colores y fuentes**: solo se guardan los que marques. La Forja mide el contraste y avisa si algo no se lee bien. Hay paletas listas para aplicar con un clic.
 - **Diseño**: mezcla piezas de otros temas: la cabecera de otro juego, el fondo, el marco, los títulos con su ornamento o grabado, una trama tenue tras la cabecera, un filtro para retratos e iconos propios para las pestañas.
 
-![Diseño en la Forja](../capturas/forja-diseno.png)
+![Diseño en la Forja](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-diseno.png)
 
 ### 5. Reglas · Atributos y habilidades
 
@@ -53,20 +53,20 @@ Cómo se llama todo en tu juego: el director, los personajes, el grupo, el nivel
 - **Recursos**: tus Puntos Pulp! o tu Honor. Máximo por fórmula, cuándo se recupera y cómo se usa. Se pueden copiar recursos de otros juegos.
 - **Estados y mente**: el sistema de miedo o cordura y qué estados salen en el HUD.
 
-![Reglas y perfiles de género](../capturas/forja-reglas.png)
+![Reglas y perfiles de género](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-reglas.png)
 
 ### 7. Reglas · Firma
 
 Diez comprobaciones sacadas de lo que hace únicos a los catorce juegos incluidos: vocabulario propio, un recurso con nombre, algo que comparta el grupo, preguntas propias para la biografía… Cada una enlaza a la sección donde se arregla. Aquí se eligen el **recurso estrella** que va sobre el retrato, la **reserva del grupo** y si las criaturas tienen **resistencia y debilidad**.
 
-![Firma](../capturas/forja-firma.png)
+![Firma](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-firma.png)
 
 ### 8. Mundo · Diario y compendios
 
 - **Diario**: páginas propias para los jugadores y, si quieres, una **guía de reglas que se escribe sola** a partir de todo lo anterior. Un botón crea o actualiza el diario en el mundo.
 - **Compendios**: crea compendios vacíos o copia todo el contenido del juego base para editarlo. La **calculadora de criaturas** da ATQ, PV, DEF, daño y prueba de horror equilibrados para un nivel y un papel (esbirro, normal, élite, jefe), y las crea con un clic.
 
-![Diario](../capturas/forja-diario.png)
+![Diario](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-diario.png)
 
 ## Mientras editas
 
@@ -77,6 +77,6 @@ Diez comprobaciones sacadas de lo que hace únicos a los catorce juegos incluido
 - **JSON** (en *Avanzado*): la definición completa, para quien quiera tocarla a mano.
 - **Comprobación continua**: la Forja no deja guardar con errores. Cada aviso dice en qué sección está y enlaza a ella.
 
-![Cambios respecto al juego base](../capturas/forja-cambios.png)
+![Cambios respecto al juego base](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/forja-cambios.png)
 
 Cuando termines, pulsa **Usar** para que el mundo juegue con tu ambientación, o pasa a [Exportar y compartir](forja-exportar.md).

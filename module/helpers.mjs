@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 /** Utilidades compartidas del sistema Vieja Escuela. */
 export const SYSTEM_ID = "vieja-escuela";
 export const RUTA = `systems/${SYSTEM_ID}`;
@@ -161,3 +162,5 @@ export function aplicarModoMensaje(datos) {
   }
   return ChatMessage.applyRollMode(datos, game.settings.get("core", "rollMode"));
 }
+
+registraDatos({ NOMBRES_ATRIBUTO });

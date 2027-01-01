@@ -1,5 +1,6 @@
 import { AMBIENTACIONES_INTEGRADAS, ORDEN_AMBIENTACIONES } from "./ambientaciones.mjs";
 import { SYSTEM_ID } from "../helpers.mjs";
+import { registraDatos } from "../i18n.mjs";
 
 /** Valores por defecto que completan cualquier ambientación (integrada o creada con la Forja). */
 export const AMBIENTACION_BASE = {
@@ -127,3 +128,5 @@ export function compendio(amb, tipo) {
   }
   return null;
 }
+
+registraDatos({ AMBIENTACION_BASE });

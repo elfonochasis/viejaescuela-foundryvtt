@@ -1,3 +1,4 @@
+import { t, registraDatos } from "../i18n.mjs";
 /**
  * Perfiles de género para la Forja, sin Foundry. Cada perfil es un paquete de palancas que el motor aplica de verdad
  * (no banderas descriptivas), sacado de cómo los juegos incluidos adaptan el reglamento a su género.
@@ -62,7 +63,7 @@ function escribir(o, ruta, v) {
  */
 export function aplicarPerfil(def, id) {
   const p = PERFILES[id];
-  if (!p) throw new Error(`Perfil desconocido: ${id}`);
+  if (!p) throw new Error(t("vieja-escuela.UI.PerfilDesconocidoId", { id }));
   const nueva = structuredClone(def);
   const cambios = [];
   for (const [ruta, v] of Object.entries(p.cambios)) {
@@ -73,3 +74,5 @@ export function aplicarPerfil(def, id) {
   }
   return { def: nueva, cambios };
 }
+
+registraDatos({ PERFILES });

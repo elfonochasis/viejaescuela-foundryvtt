@@ -5,6 +5,7 @@ import { alSoltarEje, prepararEje, tirarAtributos } from "../apps/progresion.mjs
 import { pruebaMoral } from "../dice/cordura.mjs";
 import { grupoDe } from "../dice/motor.mjs";
 import { compendio } from "../config/registry.mjs";
+import { t as tr } from "../i18n.mjs";
 
 export class HojaPersonaje extends HojaActorVE {
   static DEFAULT_OPTIONS = {
@@ -42,15 +43,15 @@ export class HojaPersonaje extends HojaActorVE {
   _pestanas() {
     const amb = this.amb;
     const a = this.document;
-    const t = [{ id: "ficha", label: amb.terminos?.pj ? "Ficha" : "Ficha", icono: "dado" }];
+    const t = [{ id: "ficha", label: amb.terminos?.pj ? tr("vieja-escuela.UI.Ficha") : tr("vieja-escuela.UI.Ficha"), icono: "dado" }];
     const conPoderes = a.items.some(i => i.type === "poder") || compendio(amb, "poderes");
-    t.push({ id: "talentos", label: conPoderes ? "Talentos y poderes" : "Talentos", icono: "chispa" });
-    t.push({ id: "equipo", label: "Equipo", icono: "mochila" });
-    if (amb.subsistemas?.implantes || a.items.some(i => i.type === "implante")) t.push({ id: "implantes", label: "Implantes", icono: "chip" });
-    t.push({ id: "secuelas", label: amb.id === "mitos" ? "Marcas" : amb.id === "arrr" ? "Cicatrices" : "Secuelas", icono: "cicatriz" });
-    t.push({ id: "progresion", label: "Progresión", icono: "nivel" });
-    t.push({ id: "bio", label: "Historia", icono: "pluma" });
-    t.push({ id: "efectos", label: "Efectos", icono: "efecto" });
+    t.push({ id: "talentos", label: conPoderes ? tr("vieja-escuela.UI.TalentosYPoderes") : tr("vieja-escuela.UI.Talentos"), icono: "chispa" });
+    t.push({ id: "equipo", label: tr("vieja-escuela.UI.Equipo"), icono: "mochila" });
+    if (amb.subsistemas?.implantes || a.items.some(i => i.type === "implante")) t.push({ id: "implantes", label: tr("vieja-escuela.UI.Implantes"), icono: "chip" });
+    t.push({ id: "secuelas", label: amb.id === "mitos" ? tr("vieja-escuela.UI.Marcas") : amb.id === "arrr" ? tr("vieja-escuela.UI.Cicatrices") : tr("vieja-escuela.UI.Secuelas"), icono: "cicatriz" });
+    t.push({ id: "progresion", label: tr("vieja-escuela.UI.Progresion"), icono: "nivel" });
+    t.push({ id: "bio", label: tr("vieja-escuela.UI.Historia"), icono: "pluma" });
+    t.push({ id: "efectos", label: tr("vieja-escuela.UI.Efectos"), icono: "efecto" });
     return t;
   }
 
@@ -126,11 +127,11 @@ export class HojaPersonaje extends HojaActorVE {
     }
     if (item.type === "implante" && item.parent !== this.document) {
       const max = (this.amb.reglas?.implantesMax ?? 4) + this.document.items.filter(i => i.type === "talento").reduce((s, t) => s + (t.system.implanteGratis || 0), 0);
-      if (this.document.system.implantesCuenta >= max) { ui.notifications.warn(`Un cuerpo humano no soporta más de ${max} implantes.`); return null; }
+      if (this.document.system.implantesCuenta >= max) { ui.notifications.warn(tr("vieja-escuela.UI.UnCuerpoHumanoNoSoportaMas", { max })); return null; }
       const res = await super._onDropItem(event, item);
       if (item.system.alma > 0) {
         const taras = this.amb.subsistemas?.taras ?? [];
-        ui.notifications.info(`Implante instalado: pierdes Alma. Elige una Tara sintética (${taras.join(", ")}) en la pestaña Secuelas.`);
+        ui.notifications.info(tr("vieja-escuela.UI.ImplanteInstaladoPierdesAlmaEligeUna", { p: taras.join(", ") }));
       }
       return res;
     }
@@ -152,7 +153,7 @@ export class HojaPersonaje extends HojaActorVE {
   static async #ataqueDesarmado(event) {
     const { atacar } = await import("../dice/ataque.mjs");
     const amb = this.amb;
-    const fake = { id: null, name: "Desarmado", system: { tipo: "cac", dano: amb.reglas?.desarmado ?? "1d3", modos: {}, bonoAtq: 0 } };
+    const fake = { id: null, name: tr("vieja-escuela.UI.Desarmado"), system: { tipo: "cac", dano: amb.reglas?.desarmado ?? "1d3", modos: {}, bonoAtq: 0 } };
     return atacar(this.document, fake, { event });
   }
   static async #recurso(event, target) {
@@ -187,7 +188,7 @@ export class HojaPersonaje extends HojaActorVE {
     const veh = this.document.items.find(i => i.type === "equipo" && i.system.vehiculo);
     const partes = [{ etiqueta: "DES", valor: this.document.system.mods.des, siempre: true }];
     if (veh?.system.maniobrabilidad) partes.push({ etiqueta: veh.name, valor: veh.system.maniobrabilidad });
-    return tirarPrueba({ actor: this.document, tipo: "conducir", titulo: "Conducción", subtitulo: veh?.name ?? "Maniobra arriesgada", partes, ambitos: ["conducir", "atributo:des"], event });
+    return tirarPrueba({ actor: this.document, tipo: "conducir", titulo: tr("vieja-escuela.UI.Conduccion"), subtitulo: veh?.name ?? tr("vieja-escuela.UI.ManiobraArriesgada"), partes, ambitos: ["conducir", "atributo:des"], event });
   }
   static async #dinero() {
     const amb = this.amb;
@@ -196,14 +197,14 @@ export class HojaPersonaje extends HojaActorVE {
       const r = await new Roll(D.dado ?? "1d6").evaluate();
       const fila = (D.tabla ?? []).find(([n]) => r.total <= n) ?? D.tabla?.at(-1);
       await this.document.update({ "system.dinero.nivel": fila?.[1] ?? "" });
-      return r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.document }), flavor: `Nivel adquisitivo: ${fila?.[1] ?? "—"}` });
+      return r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.document }), flavor: tr("vieja-escuela.UI.NivelAdquisitivoP", { p: fila?.[1] ?? "—" }) });
     }
     const principal = this.document.system.principal;
     const formula = principal?.system?.dinero || D.formula;
-    if (!formula) return ui.notifications.info("Esta clase no indica dinero inicial.");
+    if (!formula) return ui.notifications.info(tr("vieja-escuela.UI.EstaClaseNoIndicaDineroInicial"));
     const r = await new Roll(formula).evaluate();
     await this.document.update({ "system.dinero.valor": r.total });
-    return r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.document }), flavor: `Dinero inicial (${formula}) ${D.moneda ?? ""}` });
+    return r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.document }), flavor: tr("vieja-escuela.UI.DineroInicialFormulaP", { formula, p: D.moneda ?? "" }) });
   }
   static async #estabilizar(event) {
     const a = this.document;
@@ -212,7 +213,7 @@ export class HojaPersonaje extends HojaActorVE {
     const dificultad = /^\s*10\s*\+/.test(regla) ? 10 + Math.max(0, -a.system.pv.valor) : undefined;
     const { tirarPrueba } = await import("../dice/motor.mjs");
     const r = await tirarPrueba({
-      actor: a, tipo: "atributo", subtipo: "con", clave: "con", event, titulo: "Estabilizarse", subtitulo: regla || "Prueba de Constitución",
+      actor: a, tipo: "atributo", subtipo: "con", clave: "con", event, titulo: tr("vieja-escuela.UI.Estabilizarse"), subtitulo: regla || tr("vieja-escuela.UI.PruebaDeConstitucion"),
       partes: [{ etiqueta: "CON", valor: a.system.mods.con, siempre: true }], ambitos: ["atributo:con", "fisico"], dificultad
     });
     if (r?.exito) {

@@ -1,13 +1,13 @@
 <div class="ve-tarjeta ve-tema-{{tema}} ve-dano">
   <header class="ve-tarjeta-cabecera"><h3>{{titulo}}</h3><p class="ve-sub">{{formula}}</p></header>
   <div class="ve-tirada-fila"><div class="ve-total-grande">{{total}}</div></div>
-  <details class="ve-detalle-tirada"><summary>Tirada</summary>{{{tirada}}}</details>
+  <details class="ve-detalle-tirada"><summary>{{localize "vieja-escuela.UI.Tirada"}}</summary>{{{tirada}}}</details>
   <footer class="ve-botones ve-aplicar">
     {{#each objetivos}}<button type="button" data-ve-accion="aplicar" data-ve-datos='{"uuid":"{{uuid}}"}' data-ve-objetivo="{{uuid}}">{{nombre}}</button>{{/each}}
-    <button type="button" data-ve-accion="aplicar" data-factor="1" data-tooltip="Aplicar a las fichas seleccionadas">×1</button>
-    <button type="button" data-ve-accion="aplicar" data-factor="0.5" data-tooltip="Mitad">½</button>
-    <button type="button" data-ve-accion="aplicar" data-factor="2" data-tooltip="Doble">×2</button>
-    {{#if debilidades}}<button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="debilidad" data-tooltip="Daño completo aunque la criatura sea resistente: se ha usado su debilidad">Debilidad</button>{{/if}}
-    <button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="curar" data-tooltip="Curar a las seleccionadas">Curar</button>
+    <button type="button" data-ve-accion="aplicar" data-factor="1" data-tooltip="{{localize "vieja-escuela.UI.AplicarALasFichasSeleccionadas"}}">×1</button>
+    <button type="button" data-ve-accion="aplicar" data-factor="0.5" data-tooltip="{{localize "vieja-escuela.UI.Mitad"}}">½</button>
+    <button type="button" data-ve-accion="aplicar" data-factor="2" data-tooltip="{{localize "vieja-escuela.UI.Doble"}}">×2</button>
+    {{#if debilidades}}<button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="debilidad" data-tooltip="{{localize "vieja-escuela.UI.DanoCompletoAunqueLaCriaturaSea"}}">{{localize "vieja-escuela.UI.Debilidad2"}}</button>{{/if}}
+    <button type="button" data-ve-accion="aplicar" data-factor="1" data-modo="curar" data-tooltip="{{localize "vieja-escuela.UI.CurarALasSeleccionadas"}}">{{localize "vieja-escuela.UI.Curar"}}</button>
   </footer>
 </div>

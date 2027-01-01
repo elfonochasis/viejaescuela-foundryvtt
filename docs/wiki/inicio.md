@@ -12,7 +12,7 @@ Vieja Escuela para Foundry VTT reúne en un solo sistema catorce juegos de la fa
 
 **Un mundo, un juego.** Al crear un mundo, el director elige qué juego se jugará en él. A partir de ahí, todo el mundo usa sus reglas, su vocabulario, sus compendios y su aspecto. Los demás juegos no aparecen ni se mezclan.
 
-![Selector de juego al crear un mundo](../capturas/selector.png)
+![Selector de juego al crear un mundo](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/selector.png)
 
 ## Los juegos
 

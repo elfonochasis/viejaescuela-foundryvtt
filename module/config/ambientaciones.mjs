@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 // Archivo generado por tools a partir de ambientaciones/*.json. No editar a mano.
 export const AMBIENTACIONES_INTEGRADAS = {
  "revisada": {
@@ -3433,3 +3434,5 @@ export const ESTADOS = {
   "mecanica": {}
  }
 };
+
+registraDatos({ AMBIENTACIONES_INTEGRADAS, ESTADOS });

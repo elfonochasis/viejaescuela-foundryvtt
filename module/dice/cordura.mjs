@@ -1,6 +1,7 @@
 import { SYSTEM_ID, escapar, normalizar } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { tirarPrueba } from "./motor.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const renderTemplate = foundry.applications.handlebars.renderTemplate;
 
@@ -15,7 +16,7 @@ export async function tirarTablaAmb(amb, nombre, { actor = null, aplicarEstado =
   }
   tabla ??= game.tables.find(t => normalizar(t.name) === normalizar(nombre));
   if (!tabla) {
-    ui.notifications.warn(`No encuentro la tabla «${nombre}».`);
+    ui.notifications.warn(tr("vieja-escuela.UI.NoEncuentroLaTablaNombre", { nombre }));
     return null;
   }
   const res = await tabla.draw({ displayChat: true });
@@ -38,8 +39,8 @@ export async function tirarTablaAmb(amb, nombre, { actor = null, aplicarEstado =
 export async function pruebaCordura(actor, { dificultad = null, perdida = null, origen = "", event = null } = {}) {
   const amb = deActor(actor);
   const C = amb.cordura ?? { modo: "sab" };
-  if (C.modo === "ninguno") return ui.notifications.info("Esta ambientación no usa salud mental.");
-  if (actor.system.principal?.system?.sintetico) return ui.notifications.info("Los sintéticos no sufren estrés.");
+  if (C.modo === "ninguno") return ui.notifications.info(tr("vieja-escuela.UI.EstaAmbientacionNoUsaSaludMental"));
+  if (actor.system.principal?.system?.sintetico) return ui.notifications.info(tr("vieja-escuela.UI.LosSinteticosNoSufrenEstres"));
   const S = actor.system;
   const usaIns = C.modo === "calma" || C.modo === "verano";
   const partes = [];
@@ -53,7 +54,7 @@ export async function pruebaCordura(actor, { dificultad = null, perdida = null, 
     dc = nivelCalma[1]; perd = nivelCalma[2];
   }
   const r = await tirarPrueba({
-    actor, tipo: "cordura", titulo: C.modo === "calma" ? "Estrés" : "Salud mental", subtitulo: origen || (C.modo === "calma" ? "Instintos de SAB" : "Prueba de Sabiduría"),
+    actor, tipo: "cordura", titulo: C.modo === "calma" ? tr("vieja-escuela.UI.Estres") : tr("vieja-escuela.UI.SaludMental"), subtitulo: origen || (C.modo === "calma" ? tr("vieja-escuela.UI.InstintosDeSab") : tr("vieja-escuela.UI.PruebaDeSabiduria")),
     partes, ambitos: ["cordura", ...(usaIns ? ["instintos:sab"] : ["atributo:sab"])], dificultad: dc ?? amb.dificultad?.base ?? 11, event, sinMensaje: true, sinRepeticion: true
   });
   if (!r) return null;
@@ -67,16 +68,16 @@ export async function pruebaCordura(actor, { dificultad = null, perdida = null, 
       if (recurso) {
         const v = Math.max(0, (recurso.valor ?? 0) - tir.total);
         await actor.update({ [`system.recursos.${recurso.key}.valor`]: v });
-        notas.push(`Pierde ${tir.total} ${recurso.label} (${perd || "1d6"}). Quedan ${v}.`);
-        if (v === 0 || r.pifia) botones.push({ accion: "tabla", etiqueta: "Tirada de Pánico", datos: { tabla: "Pánico" }, icono: "cerebro" });
+        notas.push(tr("vieja-escuela.UI.PierdeTotalLabelPQuedanV", { total: tir.total, label: recurso.label, p: perd || "1d6", v }));
+        if (v === 0 || r.pifia) botones.push({ accion: "tabla", etiqueta: tr("vieja-escuela.UI.TiradaDePanico"), datos: { tabla: tr("vieja-escuela.UI.Panico") }, icono: "cerebro" });
       } else {
-        notas.push(`Perdería ${tir.total} Puntos de Calma, pero la ambientación no define ese recurso.`);
+        notas.push(tr("vieja-escuela.UI.PerderiaTotalPuntosDeCalmaPero", { total: tir.total }));
       }
     } else if (C.modo === "mitos") {
       const res = await aplicarPerdidaMitos(actor, perd || "1d4");
       notas.push(...res.notas);
-      if (C.reaccion) botones.push({ accion: "tabla", etiqueta: "Reacción ante los Mitos", datos: { tabla: "Reacción ante los Mitos" }, icono: "tentaculo" });
-      if (res.total > (C.marcaSi ?? 4)) botones.push({ accion: "tabla", etiqueta: "Adquiere una marca", datos: { tabla: "Marcas" }, icono: "cicatriz" });
+      if (C.reaccion) botones.push({ accion: "tabla", etiqueta: tr("vieja-escuela.UI.ReaccionAnteLosMitos"), datos: { tabla: tr("vieja-escuela.UI.ReaccionAnteLosMitos") }, icono: "tentaculo" });
+      if (res.total > (C.marcaSi ?? 4)) botones.push({ accion: "tabla", etiqueta: tr("vieja-escuela.UI.AdquiereUnaMarca"), datos: { tabla: "Marcas" }, icono: "cicatriz" });
     } else {
       const formula = perd || (C.modo === "verano" ? "1d3" : C.perdida ?? "1d6");
       const tir = await new Roll(formula).evaluate();
@@ -85,23 +86,23 @@ export async function pruebaCordura(actor, { dificultad = null, perdida = null, 
       const sab = S.atributos.sab;
       await actor.update({ "system.atributos.sab.temp": sab.temp + temp, "system.atributos.sab.valor": sab.valor - permanente });
       datosMensaje.revertir = { temp, perm: permanente };
-      notas.push(`Pierde ${tir.total} SAB (${formula})${permanente ? ", 1 de ellos permanente" : ""}.`);
+      notas.push(tr("vieja-escuela.UI.PierdeTotalSabFormulaP", { total: tir.total, formula, p: permanente ? tr("vieja-escuela.UI.N1DeEllosPermanente") : "" }));
       const actual = sab.valor - permanente - (sab.temp + temp);
-      if (actual < 3) notas.push("¡Ha enloquecido por completo! Pasa a manos del DJ mientras su Sabiduría no se recupere.");
+      if (actual < 3) notas.push(tr("vieja-escuela.UI.HaEnloquecidoPorCompletoPasaA"));
       if (C.modo === "zombi") {
-        botones.push({ accion: "tabla", etiqueta: "Estado alterado", datos: { tabla: "Estados alterados" }, icono: "cerebro" });
-        if (r.pifia) botones.push({ accion: "tabla", etiqueta: "Secuela mental", datos: { tabla: "Secuelas mentales" }, icono: "cicatriz" });
+        botones.push({ accion: "tabla", etiqueta: tr("vieja-escuela.UI.EstadoAlterado"), datos: { tabla: tr("vieja-escuela.UI.EstadosAlterados") }, icono: "cerebro" });
+        if (r.pifia) botones.push({ accion: "tabla", etiqueta: tr("vieja-escuela.UI.SecuelaMental"), datos: { tabla: tr("vieja-escuela.UI.SecuelasMentales") }, icono: "cicatriz" });
       }
     }
     if (C.repetirCon) {
       const rr = (S.recursosCalc ?? []).find(x => x.key === C.repetirCon);
-      if (rr?.valor > 0) botones.push({ accion: "repetirConRecurso", etiqueta: `Repetir (1 ${rr.abbr})`, datos: { recurso: rr.key }, icono: "dado" });
+      if (rr?.valor > 0) botones.push({ accion: "repetirConRecurso", etiqueta: tr("vieja-escuela.UI.Repetir1Abbr", { abbr: rr.abbr }), datos: { recurso: rr.key }, icono: "dado" });
     }
   } else if (r.exito && C.modo === "mitos" && r.critico === false && r.total >= (r.dificultad ?? 13) + 3) {
-    notas.push("Mantiene la cordura con aplomo.");
+    notas.push(tr("vieja-escuela.UI.MantieneLaCorduraConAplomo"));
   }
   const { publicarPrueba } = await import("./motor.mjs");
-  await publicarPrueba({ actor, tipo: "cordura", titulo: C.modo === "calma" ? "Estrés" : "Salud mental", subtitulo: origen, partes, botones, notas, sinRepeticion: true, datosMensaje }, r);
+  await publicarPrueba({ actor, tipo: "cordura", titulo: C.modo === "calma" ? tr("vieja-escuela.UI.Estres") : tr("vieja-escuela.UI.SaludMental"), subtitulo: origen, partes, botones, notas, sinRepeticion: true, datosMensaje }, r);
   return r;
 }
 
@@ -109,11 +110,11 @@ async function elegirNivelCalma(C) {
   const niveles = C.niveles ?? [];
   const { DialogV2 } = foundry.applications.api;
   return DialogV2.wait({
-    window: { title: "¿Qué ha presenciado?" },
+    window: { title: tr("vieja-escuela.UI.QueHaPresenciado") },
     classes: ["ve-dialogo"],
-    content: `<div class="ve-lista-botones">${niveles.map((n, i) => `<label class="ve-radio"><input type="radio" name="n" value="${i}" ${i === 0 ? "checked" : ""}> ${escapar(n[0])} <span class="hint">${n[1]}+ · −${n[2]} PC</span></label>`).join("")}</div>`,
+    content: `<div class="ve-lista-botones">${niveles.map((n, i) => `<label class="ve-radio"><input type="radio" name="n" value="${i}" ${i === 0 ? "checked" : ""}> ${escapar(n[0])} <span class="hint">${tr("vieja-escuela.UI.PP2Pc", { p: n[1], p2: n[2] })}</span></label>`).join("")}</div>`,
     rejectClose: false,
-    buttons: [{ action: "ok", label: "Tirar", default: true, callback: (e, b) => niveles[Number(b.form.elements.n.value)] }]
+    buttons: [{ action: "ok", label: tr("vieja-escuela.UI.Tirar"), default: true, callback: (e, b) => niveles[Number(b.form.elements.n.value)] }]
   });
 }
 
@@ -128,13 +129,13 @@ export async function aplicarPerdidaMitos(actor, texto) {
   if (/^\d+\s*permanente/.test(t)) temp = 0;
   const sab = actor.system.atributos.sab;
   await actor.update({ "system.atributos.sab.temp": sab.temp + temp, "system.atributos.sab.valor": sab.valor - perm });
-  const notas = [temp || perm ? `Pierde ${temp ? temp + " SAB temporal" : ""}${temp && perm ? " y " : ""}${perm ? perm + " SAB permanente" : ""}.` : "No pierde Sabiduría."];
+  const notas = [temp || perm ? tr("vieja-escuela.UI.PierdePP2P3", { p: temp ? temp + " SAB temporal" : "", p2: temp && perm ? " y " : "", p3: perm ? perm + " SAB permanente" : "" }) : tr("vieja-escuela.UI.NoPierdeSabiduria")];
   return { total: temp + perm, notas };
 }
 
 /** Prueba de moral (Péplum): Ins (SAB) contra 11; fallo = miedo, pifia = pánico. */
 export async function pruebaMoral(actor, { dificultad = 11, event } = {}) {
-  const r = await actor.tirarInstintos("sab", event, { dificultad, subtitulo: "Moral: miedo o pánico", ambitos: ["moral", "instintos:sab"], sinMensaje: false });
+  const r = await actor.tirarInstintos("sab", event, { dificultad, subtitulo: tr("vieja-escuela.UI.MoralMiedoOPanico"), ambitos: ["moral", "instintos:sab"], sinMensaje: false });
   if (!r) return;
   if (r.exito === false) await actor.toggleStatusEffect(r.pifia ? "panico" : "miedo", { active: true }).catch(() => null);
   return r;

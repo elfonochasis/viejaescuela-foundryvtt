@@ -3,6 +3,7 @@
  * Sin dependencias de Foundry: también la usa el banco de capturas (tools/capturas/forja.mjs).
  */
 import { variablesAspecto, reglasAspecto } from "../config/aspecto.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -55,7 +56,7 @@ if (!vista || !d) return;
   set("[data-vista=asalto]", `${t("asalto", "asalto")} 2`);
   set("[data-vista=critico]", `Crítico con ${d.reglas?.critico ?? 20}`);
   const recursos = vista.querySelector("[data-vista=recursos]");
-  if (recursos) recursos.innerHTML = (d.recursos ?? []).slice(0, 4).map(r => `<span class="ve-etiqueta">${escapar(r.abbr || r.label || r.key)}</span>`).join("") || `<span class="hint">Sin recursos</span>`;
+  if (recursos) recursos.innerHTML = (d.recursos ?? []).slice(0, 4).map(r => `<span class="ve-etiqueta">${escapar(r.abbr || r.label || r.key)}</span>`).join("") || `<span class="hint">${tr("vieja-escuela.UI.SinRecursos2")}</span>`;
   for (const em of vista.querySelectorAll(".ve-forja-vista-emblema")) em.style.setProperty("--ve-svg", `url('${emblema}')`);
   // Hoja de muestra: modificadores según la tabla del borrador
   const tabla = d.atributos?.tabla ?? [];
@@ -68,7 +69,7 @@ if (!vista || !d) return;
   if (pips) pips.innerHTML = (d.recursos ?? []).slice(0, 3).map(r => {
     const max = Math.max(1, Math.min(6, Number(r.max) || 3));
     return `<div class="ve-forja-vista-recurso"><span>${escapar(r.abbr || r.label || r.key)}</span>${r.barra ? `<span class="ve-barra"><i style="width:66%"></i></span>` : `<span class="ve-pips">${Array.from({ length: max }, (_, i) => `<i class="${i < max - 1 ? "lleno" : ""}"></i>`).join("")}</span>`}</div>`;
-  }).join("") || `<p class="hint">Sin recursos.</p>`;
+  }).join("") || `<p class="hint">${tr("vieja-escuela.UI.SinRecursos")}</p>`;
   set("[data-vista=ejes]", (d.ejes ?? []).map(e => e.label).filter(Boolean).join(" · ") || "Sin ejes");
   set("[data-vista=habilidades]", d.habilidades?.lista?.length ? `${d.habilidades.lista.length} habilidades: ${d.habilidades.lista.slice(0, 4).map(h => h.label).join(", ")}${d.habilidades.lista.length > 4 ? "…" : ""}` : "Sin habilidades");
   set("[data-vista=descripcion]", d.descripcion || d.genero || "");
@@ -76,12 +77,12 @@ if (!vista || !d) return;
   // Contraste real (colores del tema y los propios ya aplicados en la vista previa)
   const cs = getComputedStyle(vista);
   const v = (n) => cs.getPropertyValue(n).trim();
-  const pares = [["Texto sobre papel", v("--ve-tinta"), v("--ve-papel"), 4.5], ["Texto suave", v("--ve-tinta-suave"), v("--ve-papel"), 3], ["Acento sobre papel", v("--ve-acento"), v("--ve-papel"), 3]];
+  const pares = [[tr("vieja-escuela.UI.TextoSobrePapel"), v("--ve-tinta"), v("--ve-papel"), 4.5], [tr("vieja-escuela.UI.TextoSuave"), v("--ve-tinta-suave"), v("--ve-papel"), 3], [tr("vieja-escuela.UI.AcentoSobrePapel"), v("--ve-acento"), v("--ve-papel"), 3]];
   const caja = raiz.querySelector(".ve-forja-contraste");
   if (caja) caja.innerHTML = pares.map(([label, a, b, min]) => {
     const r = contraste(a, b);
     const ok = r === null || r >= min;
-    return `<li class="${ok ? "ok" : "bajo"}" data-tooltip="Mínimo recomendado ${min}:1"><span class="ve-forja-muestra-texto" style="color:${a};background:${b}">Aa</span>${label}<b>${r ? r.toFixed(1) + ":1" : "—"}</b>${ok ? "" : '<i class="fa-solid fa-triangle-exclamation"></i>'}</li>`;
+    return `<li class="${ok ? "ok" : "bajo"}" data-tooltip="${tr("vieja-escuela.UI.MinimoRecomendadoMin1", { min })}"><span class="ve-forja-muestra-texto" style="color:${a};background:${b}">Aa</span>${label}<b>${r ? r.toFixed(1) + ":1" : "—"}</b>${ok ? "" : '<i class="fa-solid fa-triangle-exclamation"></i>'}</li>`;
   }).join("");
   // Muestras de fuente con la elegida o la del tema
   const fuenteVar = { titulo: "--ve-fuente-titulo", rotulos: "--ve-fuente-rotulo", texto: "--ve-fuente-texto", numeros: "--ve-fuente-num" };

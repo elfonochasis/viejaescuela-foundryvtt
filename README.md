@@ -53,6 +53,8 @@ Después crea un mundo con el sistema **Vieja Escuela**. La primera vez que el D
 
 ![Selector de juego al crear un mundo](docs/capturas/selector.png)
 
+La [wiki](https://github.com/elfonochasis/viejaescuela-foundryvtt/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## Las catorce ambientaciones
 
 **Un mundo, un juego.** Todos los actores y objetos del mundo usan las reglas, hojas y aspecto del juego elegido. Los compendios de los demás juegos se ocultan (de la barra lateral, de los buscadores y de las hojas), y el sistema rechaza actores u objetos marcados como de otro juego, por ejemplo al importarlos o al arrastrarlos desde otro mundo. Las ambientaciones creadas con la Forja comparten los compendios del juego del que se clonaron.
@@ -351,6 +353,10 @@ npm run capturas     # regenera docs/capturas (usa Chrome; ruta con CHROME=…)
 ```
 
 `nueva` crea el JSON de reglas, las carpetas de compendio y, con `--tema-nuevo`, un esqueleto de CSS con todas las variables y una cabecera de hoja, y registra ambos en el sistema. El esquema completo está en [docs/AMBIENTACIONES.md](docs/AMBIENTACIONES.md).
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/viejaescuela-foundryvtt/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

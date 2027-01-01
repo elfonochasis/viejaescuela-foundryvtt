@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 /**
  * Criaturas equilibradas para Vieja Escuela, sin Foundry: lo usan la Forja y las herramientas.
  * Las cifras salen de las simulaciones de los bestiarios de la Forja (tools/<ambientación>/simular.py) y se comprueban
@@ -45,3 +46,5 @@ export function criaturaEquilibrada(nivel, papel = "normal") {
     nota: p.nota
   };
 }
+
+registraDatos({ PAPELES });

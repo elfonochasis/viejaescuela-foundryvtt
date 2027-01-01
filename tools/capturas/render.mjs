@@ -12,7 +12,11 @@ globalThis.foundry = { utils: { escapeHTML: s => String(s).replace(/[&<>"']/g, c
 const H = await import(`${SYS}/module/helpers.mjs`);
 H.registrarHelpersHandlebars();
 // helpers nativos de Foundry usados en las plantillas
-Handlebars.registerHelper("localize", s => s);
+const ES = JSON.parse(fs.readFileSync(path.join(SYS, "lang/es.json"), "utf8"));
+const buscaEs = k => k.split(".").reduce((a, x) => a?.[x], ES);
+const i18n = { lang: "es", translations: ES, has: k => typeof buscaEs(k) === "string", localize: k => (typeof buscaEs(k) === "string" ? buscaEs(k) : k), format: (k, d = {}) => i18n.localize(k).replace(/\{(\w+)\}/g, (m, n) => (n in d ? d[n] : m)) };
+globalThis.game = { ...(globalThis.game ?? {}), i18n };
+Handlebars.registerHelper("localize", (k, o) => (o?.hash && Object.keys(o.hash).length ? i18n.format(k, o.hash) : i18n.localize(k)));
 
 const tpl = p => Handlebars.compile(fs.readFileSync(path.join(SYS, "templates", p), "utf8"));
 const temas = fs.readdirSync(`${SYS}/templates/actor/cabeceras`).map(f => f.replace(".hbs", ""));

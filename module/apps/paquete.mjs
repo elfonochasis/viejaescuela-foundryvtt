@@ -12,6 +12,7 @@ import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
 import { documentoDiario } from "../config/diario.mjs";
 import { pdfAmbientacion } from "../config/pdf.mjs";
+import { t } from "../i18n.mjs";
 
 export const FORMATO = "vieja-escuela-ambientacion";
 const CC = () => foundry.documents.collections.CompendiumCollection;
@@ -76,8 +77,8 @@ export function incluirDiario(paquete, a) {
  */
 export async function exportarPdf(id) {
   const a = obtener(id);
-  if (a.integrada !== false && !a.externa) throw new Error("los juegos incluidos provienen de libros publicados; el PDF solo se genera para ambientaciones de la Forja");
-  ui.notifications.info(`Preparando el libro de «${a.corto || a.nombre}»…`);
+  if (a.integrada !== false && !a.externa) throw new Error(t("vieja-escuela.UI.LosJuegosIncluidosProvienenDeLibros"));
+  ui.notifications.info(t("vieja-escuela.UI.PreparandoElLibroDeNombre", { nombre: a.corto || a.nombre }));
   const paquete = await crearPaquete(id);
   if (a.base) {
     const delLibro = new Set();
@@ -106,7 +107,7 @@ export async function exportarPaquete(id) {
   const p = await crearPaquete(id);
   const n = p.compendios.reduce((s, c) => s + c.documentos.length, 0);
   foundry.utils.saveDataToFile(JSON.stringify(p), "application/json", `ambientacion-${id}-paquete.json`);
-  ui.notifications.info(`Paquete exportado: definición y ${p.compendios.length} compendios (${n} documentos).`);
+  ui.notifications.info(t("vieja-escuela.UI.PaqueteExportadoDefinicionYLengthCompend", { length: p.compendios.length, n }));
 }
 
 /** Exporta un módulo de Foundry (.zip) que se instala con el gestor de módulos o descomprimiéndolo en Data/modules. */
@@ -115,8 +116,8 @@ export async function exportarModulo(id, { autor = game.user.name } = {}) {
   const p = await crearPaquete(id);
   const modId = `ve-${id}`;
   const manifiesto = {
-    id: modId, title: `Vieja Escuela · ${a.nombre}`,
-    description: `${a.genero ? a.genero + ". " : ""}Ambientación para el sistema Vieja Escuela creada con la Forja.${a.descripcion ? " " + a.descripcion : ""}`,
+    id: modId, title: t("vieja-escuela.UI.ViejaEscuelaNombre", { nombre: a.nombre }),
+    description: t("vieja-escuela.UI.PAmbientacionParaElSistemaVieja", { p: a.genero ? a.genero + ". " : "", p2: a.descripcion ? " " + a.descripcion : "" }),
     version: String(a.version || "1.0.0"), authors: [{ name: autor }],
     compatibility: { minimum: "13", verified: "14" },
     relationships: { systems: [{ id: SYSTEM_ID, type: "system", compatibility: { minimum: game.system.version } }] },
@@ -146,21 +147,7 @@ Hooks.once("ready", async () => {
   await game.viejaEscuela.importarContenido?.(contenido, { preguntar: true });
 });
 `;
-  const leeme = `# ${a.nombre}
-
-Ambientación para el sistema **Vieja Escuela** (Foundry VTT), exportada desde la Forja.
-
-- Género: ${a.genero || "—"}
-- Tema base: ${a.tema}
-- Licencia y créditos: ${a.licencia || "sin indicar"}
-
-## Instalación
-
-1. Descomprime esta carpeta en \`Data/modules/${modId}\` (o súbela como módulo propio).
-2. Activa el módulo en un mundo del sistema Vieja Escuela.
-3. Elige «${a.corto || a.nombre}» en *Configurar ajustes → Vieja Escuela → Elegir juego*.
-4. La primera vez, el sistema ofrece crear sus compendios (${p.compendios.length}).
-`;
+  const leeme = t("vieja-escuela.UI.NombreAmbientacionParaElSistemaVieja", { nombre: a.nombre, p: a.genero || "—", tema: a.tema, p2: a.licencia || t("vieja-escuela.UI.SinIndicar"), modId, nombre2: a.corto || a.nombre, length: p.compendios.length });
   const zip = crearZip([
     { nombre: `${modId}/module.json`, datos: JSON.stringify(manifiesto, null, 2) },
     { nombre: `${modId}/ambientacion.mjs`, datos: script },
@@ -169,7 +156,7 @@ Ambientación para el sistema **Vieja Escuela** (Foundry VTT), exportada desde l
     { nombre: `${modId}/README.md`, datos: leeme }
   ]);
   descargar(zip, `${modId}.zip`);
-  ui.notifications.info(`Módulo «${modId}» exportado. Descomprímelo en Data/modules y actívalo en el mundo.`);
+  ui.notifications.info(t("vieja-escuela.UI.ModuloModidExportadoDescomprimeloEnData", { modId }));
 }
 
 /** Guarda una definición entre las personalizadas del mundo. */
@@ -234,7 +221,7 @@ export async function importarArchivo(texto) {
   const datos = JSON.parse(texto);
   const esPaquete = datos?.formato === FORMATO;
   const def = esPaquete ? datos.ambientacion : datos;
-  if (!def || typeof def !== "object" || !def.nombre) throw new Error("no parece una ambientación de Vieja Escuela");
+  if (!def || typeof def !== "object" || !def.nombre) throw new Error(t("vieja-escuela.UI.NoPareceUnaAmbientacionDeVieja"));
   const original = def.id;
   const id = idLibre(def.id || def.corto || def.nombre);
   await guardarPersonalizada(id, { ...def, id });
@@ -242,9 +229,9 @@ export async function importarArchivo(texto) {
   if (esPaquete && datos.compendios?.length) {
     const compendios = datos.compendios.map(c => ({ ...c, sufijo: c.sufijo ?? String(c.name ?? "").replace(`${original}-`, "") }));
     const { packsN, docsN } = await crearCompendios(id, compendios);
-    extra = ` y ${packsN} compendios (${docsN} documentos)`;
+    extra = t("vieja-escuela.UI.YPacksnCompendiosDocsnDocumentos", { packsN, docsN });
   }
-  ui.notifications.info(`Ambientación «${def.corto ?? def.nombre}» importada${extra}${id !== original ? ` como «${id}»` : ""}.`);
+  ui.notifications.info(t("vieja-escuela.UI.AmbientacionNombreImportadaExtraP", { nombre: def.corto ?? def.nombre, extra, p: id !== original ? ` como «${id}»` : "" }));
   return id;
 }
 
@@ -257,8 +244,8 @@ export async function importarContenido(contenido, { preguntar = true } = {}) {
   if (preguntar) {
     const n = faltan.reduce((s, c) => s + c.documentos.length, 0);
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: `Compendios de ${obtener(id).corto}` },
-      content: `<p>El módulo trae ${faltan.length} compendios (${n} documentos) para esta ambientación. ¿Crearlos en el mundo ahora?</p>`,
+      window: { title: t("vieja-escuela.UI.CompendiosDeCorto", { corto: obtener(id).corto }) },
+      content: `<p>${t("vieja-escuela.UI.ElModuloTraeLengthCompendiosN", { length: faltan.length, n })}</p>`,
       rejectClose: false
     });
     if (!ok) return;
@@ -273,12 +260,12 @@ export async function importarContenido(contenido, { preguntar = true } = {}) {
  */
 export async function copiarContenidoBase(id, { tipos = null, progreso = null } = {}) {
   const a = obtener(id);
-  if (!a.base) throw new Error("esta ambientación no deriva de otra");
+  if (!a.base) throw new Error(t("vieja-escuela.UI.EstaAmbientacionNoDerivaDeOtra"));
   const origen = game.packs.filter(p => p.metadata.packageType === "system" && ambientacionDePack(p) === a.base)
     .filter(p => !tipos || tipos.includes(sufijo(p, a.base)));
   // Los compendios del base ya pueden estar retirados de la sesión: se buscan también en la lista del sistema
   const ocultos = (game.system.packs ?? []).filter(m => String(m.name).startsWith(`${a.base}-`) && !origen.some(p => p.metadata.name === m.name));
-  if (ocultos.length && !origen.length) throw new Error("los compendios del juego base no están cargados en esta sesión; recarga el mundo con esta ambientación activa");
+  if (ocultos.length && !origen.length) throw new Error(t("vieja-escuela.UI.LosCompendiosDelJuegoBaseNo"));
   const compendios = [];
   let i = 0;
   for (const pack of origen) {

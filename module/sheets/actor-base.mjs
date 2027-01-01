@@ -2,6 +2,7 @@ import { firmar, icono, aRomano, normalizar, urlCss } from "../helpers.mjs";
 import { deActor, compendio } from "../config/registry.mjs";
 import { cabeceraDe, iconoPestana } from "../config/aspecto.mjs";
 import { emblema } from "../apps/selector.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -166,9 +167,9 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
   static async #crearItem(event, target) {
     const tipo = target.dataset.tipo;
-    const nombres = { talento: "Nuevo talento", arma: "Nueva arma", armadura: "Nueva protección", equipo: "Nuevo objeto", poder: "Nuevo poder", implante: "Nuevo implante", rasgo: "Nueva secuela", clase: "Nueva clase" };
+    const nombres = { talento: tr("vieja-escuela.UI.NuevoTalento"), arma: tr("vieja-escuela.UI.NuevaArma"), armadura: tr("vieja-escuela.UI.NuevaProteccion"), equipo: tr("vieja-escuela.UI.NuevoObjeto"), poder: tr("vieja-escuela.UI.NuevoPoder"), implante: tr("vieja-escuela.UI.NuevoImplante"), rasgo: tr("vieja-escuela.UI.NuevaSecuela"), clase: "Nueva clase" };
     const system = target.dataset.subtipo ? { tipo: target.dataset.subtipo } : {};
-    const [it] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[tipo] ?? "Nuevo", type: tipo, system }]);
+    const [it] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[tipo] ?? tr("vieja-escuela.UI.Nuevo"), type: tipo, system }]);
     it?.sheet.render({ force: true });
   }
   static async #toggleItem(event, target) {
@@ -183,7 +184,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
       const otras = this.document.items.filter(i => i.type === "armadura" && i.id !== item.id && i.system.equipada && cuerpo(i.system.tipo));
       if (otras.length) {
         await this.document.updateEmbeddedDocuments("Item", otras.map(i => ({ _id: i.id, "system.equipada": false })));
-        ui.notifications.info(`Te quitas ${otras.map(i => i.name).join(", ")} para ponerte ${item.name}.`);
+        ui.notifications.info(tr("vieja-escuela.UI.TeQuitasPParaPonerteName", { p: otras.map(i => i.name).join(", "), name: item.name }));
       }
     }
   }
@@ -207,13 +208,13 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
     ef?.sheet.render({ force: true });
   }
   static async #efectoCrear() {
-    const [ef] = await this.document.createEmbeddedDocuments("ActiveEffect", [{ name: "Nuevo efecto", img: "icons/svg/aura.svg" }]);
+    const [ef] = await this.document.createEmbeddedDocuments("ActiveEffect", [{ name: tr("vieja-escuela.UI.NuevoEfecto"), img: "icons/svg/aura.svg" }]);
     ef?.sheet.render({ force: true });
   }
   static async #abrirCompendio(event, target) {
     const pack = compendio(this.amb, target.dataset.pack);
     if (pack) pack.render({ force: true });
-    else ui.notifications.warn("No hay compendio de esa categoría para esta ambientación.");
+    else ui.notifications.warn(tr("vieja-escuela.UI.NoHayCompendioDeEsaCategoria"));
   }
   static async #cambiarImagen(event, target) {
     // Mayús+clic (o sin permiso de edición): mostrar el retrato; el DJ puede enseñárselo a todos
@@ -243,12 +244,12 @@ export async function prepararObjetos(actor, enriquecer, abiertos = new Set()) {
     };
     const d = (k, v) => (v !== undefined && v !== null && v !== "" && v !== 0) ? [k, v] : null;
     const datos = {
-      arma: () => [d("Daño", S.dano), d("Lejos", S.danoLejano), d("Alcance", S.alcance ? `${S.alcance} m` : ""), d("Crítico", S.critico ? `${S.critico}+` : ""),
-        d("Bono ATQ", S.bonoAtq ? firmar(S.bonoAtq) : ""), d("Munición", S.dadoMunicion), d("Bultos", S.bultos), d("Precio", S.precio)],
-      armadura: () => [d("Defensa", S.def ? `+${S.def}` : ""), d("Tipo", S.tipo), d("Mov. máx.", S.movMax), d("Bultos", S.bultos), d("Precio", S.precio)],
-      equipo: () => [d("Cantidad", S.cantidad), d("Dado de uso", S.dadoUso), d("Daño", S.dano), d("Cura", S.cura), d("Bultos", S.bultos), d("Precio", S.precio)],
-      poder: () => [d("Tipo", S.tipo !== "poder" ? S.tipo : ""), d("Daño", S.dano), d("Ataque", S.ataque), d("Escala", S.escala)],
-      implante: () => [d("Alma", S.alma), d("Daño", S.dano), d("Tara", S.tara), d("Precio", S.precio)]
+      arma: () => [d(tr("vieja-escuela.UI.Dano"), S.dano), d("Lejos", S.danoLejano), d("Alcance", S.alcance ? `${S.alcance} m` : ""), d(tr("vieja-escuela.UI.Critico2"), S.critico ? `${S.critico}+` : ""),
+        d(tr("vieja-escuela.UI.BonoAtq"), S.bonoAtq ? firmar(S.bonoAtq) : ""), d(tr("vieja-escuela.UI.Municion"), S.dadoMunicion), d("Bultos", S.bultos), d("Precio", S.precio)],
+      armadura: () => [d("Defensa", S.def ? `+${S.def}` : ""), d("Tipo", S.tipo), d(tr("vieja-escuela.UI.MovMax"), S.movMax), d("Bultos", S.bultos), d("Precio", S.precio)],
+      equipo: () => [d("Cantidad", S.cantidad), d(tr("vieja-escuela.UI.DadoDeUso"), S.dadoUso), d(tr("vieja-escuela.UI.Dano"), S.dano), d("Cura", S.cura), d("Bultos", S.bultos), d("Precio", S.precio)],
+      poder: () => [d("Tipo", S.tipo !== "poder" ? S.tipo : ""), d(tr("vieja-escuela.UI.Dano"), S.dano), d("Ataque", S.ataque), d("Escala", S.escala)],
+      implante: () => [d("Alma", S.alma), d(tr("vieja-escuela.UI.Dano"), S.dano), d("Tara", S.tara), d("Precio", S.precio)]
     }[it.type]?.().filter(Boolean) ?? [];
     base.datos = datos;
     if (S.usos?.max > 0) {
@@ -257,10 +258,10 @@ export async function prepararObjetos(actor, enriquecer, abiertos = new Set()) {
     }
     switch (it.type) {
       case "talento":
-        base.sub = [S.restriccion, S.comun ? "común" : ""].filter(Boolean).join(" · ");
+        base.sub = [S.restriccion, S.comun ? tr("vieja-escuela.UI.Comun") : ""].filter(Boolean).join(" · ");
         out.talentos.push(base); break;
       case "poder":
-        base.sub = [S.tipo && S.tipo !== "poder" ? S.tipo : "", S.dano ? `daño ${S.dano}` : "", S.escala].filter(Boolean).join(" · ");
+        base.sub = [S.tipo && S.tipo !== "poder" ? S.tipo : "", S.dano ? tr("vieja-escuela.UI.DanoDano2", { dano: S.dano }) : "", S.escala].filter(Boolean).join(" · ");
         base.apagado = S.activo === false;
         out.poderes.push(base); break;
       case "arma": {

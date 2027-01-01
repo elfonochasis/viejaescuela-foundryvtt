@@ -29,7 +29,7 @@ Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existe
 3. Arrastra desde el compendio la **clase** y, si el juego la usa, el origen, la bioforma o la máscara. Los PV iniciales, los ejes (Honor, Alma…) y los talentos iniciales se calculan solos.
 4. Reparte las habilidades, escribe los trasfondos y elige el equipo. Las armas del compendio llegan equipadas.
 
-![Hoja de personaje de Vieja Escuela](../capturas/revisada.png)
+![Hoja de personaje de Vieja Escuela](https://raw.githubusercontent.com/elfonochasis/viejaescuela-foundryvtt/main/docs/capturas/revisada.png)
 
 ## Lo primero que conviene saber
 
