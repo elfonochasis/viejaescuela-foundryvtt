@@ -196,7 +196,7 @@ export function aplicarModoMensaje(datos) {
     try { modo = game.settings.get("core", "messageMode"); } catch (e) { modo = undefined; }
     return ChatMessage.applyMode(datos, modo);
   }
-  return ChatMessage.applyRollMode(datos, game.settings.get("core", "rollMode"));
+  return ChatMessage.applyRollMode(datos, game.settings.get("core", "rollMode")); // v13:
 }
 
 registraDatos({ NOMBRES_ATRIBUTO });

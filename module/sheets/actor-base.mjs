@@ -224,7 +224,7 @@ export class HojaActorVE extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #cambiarImagen(event, target) {
     // Mayús+clic (o sin permiso de edición): mostrar el retrato; el DJ puede enseñárselo a todos
     if (event.shiftKey || !this.isEditable) {
-      const IP = foundry.applications.apps?.ImagePopout ?? globalThis.ImagePopout;
+      const IP = foundry.applications.apps.ImagePopout;
       const pop = new IP({ src: this.document.img, uuid: this.document.uuid, window: { title: this.document.name } });
       await pop.render({ force: true });
       if (game.user.isGM && event.shiftKey) pop.shareImage?.();
@@ -291,7 +291,7 @@ export function efectosDe(actor) {
   const out = [];
   for (const ef of actor.allApplicableEffects?.() ?? actor.effects) {
     out.push({ uuid: ef.uuid, name: ef.name, img: ef.img, disabled: ef.disabled, origen: ef.parent?.name ?? "", propio: ef.parent === actor,
-      cambios: ef.changes.map(c => `${c.key.replace("system.bonos.", "")} ${c.value}`).join(", "), estado: ef.statuses?.size > 0 });
+      cambios: (ef.system?.changes ?? ef.changes).map(c => `${c.key.replace("system.bonos.", "")} ${c.value}`).join(", "), estado: ef.statuses?.size > 0 }); // v13: changes
   }
   return out;
 }

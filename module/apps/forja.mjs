@@ -399,7 +399,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   _sincronizar({ vista = false, validar = false } = {}) {
     if (!this.borrador || this.seleccionada.integrada !== false) return;
     const form = this.element;
-    const FDE = foundry.applications?.ux?.FormDataExtended ?? globalThis.FormDataExtended;
+    const FDE = foundry.applications.ux.FormDataExtended;
     const datos = foundry.utils.expandObject(new FDE(form).object);
     delete datos.json; delete datos.filtro; delete datos.name; delete datos.system;  // name y system: campos de la muestra de cabecera
     const d = this.borrador;
@@ -844,7 +844,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
   }
 
   static async #elegirEmblema() {
-    const FP = foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    const FP = foundry.applications.apps.FilePicker.implementation;
     const fp = new FP({
       type: "image", current: this.borrador.emblema || `systems/${SYSTEM_ID}/icons/emblemas/`,
       callback: (ruta) => {
@@ -876,7 +876,7 @@ export class ForjaAmbientaciones extends HandlebarsApplicationMixin(ApplicationV
 
   static async #elegirIconoPestana(event, target) {
     const id = target.dataset.id;
-    const FP = foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    const FP = foundry.applications.apps.FilePicker.implementation;
     new FP({
       type: "image", current: this.borrador.aspecto?.iconos?.[id] || `systems/${SYSTEM_ID}/icons/ui/`,
       callback: (ruta) => {

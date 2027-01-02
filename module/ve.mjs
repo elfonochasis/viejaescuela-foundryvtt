@@ -276,7 +276,8 @@ Hooks.on("preUpdateItem", (item, changes) => {
   // «changes» trae el formulario entero, también lo que no cambia: solo cuenta si el dado es otro.
   const dado = foundry.utils.getProperty(changes, "system.dadoMunicion");
   if (item.type === "arma" && dado && dado !== item._source.system.dadoMunicion && item.getFlag(SYSTEM_ID, "municionAgotada")) {
-    foundry.utils.setProperty(changes, `flags.${SYSTEM_ID}.-=municionAgotada`, null);
+    if (globalThis._del) foundry.utils.setProperty(changes, `flags.${SYSTEM_ID}.municionAgotada`, _del);
+    else foundry.utils.setProperty(changes, `flags.${SYSTEM_ID}.-=municionAgotada`, null); // v13:
   }
 });
 

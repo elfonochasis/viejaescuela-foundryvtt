@@ -92,7 +92,9 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       const modos = {};
       for (const [k, v] of Object.entries(data.modosTxt)) {
         if (String(v ?? "").trim()) modos[k] = String(v).trim();
-        else if (this.document.system.modos?.[k] !== undefined) modos[`-=${k}`] = null;
+        else if (this.document.system.modos?.[k] === undefined) continue;
+        else if (globalThis._del) modos[k] = _del;
+        else modos[`-=${k}`] = null; // v13:
       }
       foundry.utils.setProperty(data, "system.modos", modos);
       delete data.modosTxt;
