@@ -3,7 +3,7 @@
  "_key": "!items!YqQY6EErvdcw4hNH",
  "name": "Emboscar",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/zombies/ninja-mask.svg",
+ "img": "systems/vieja-escuela-ve/icons/zombies/ninja-mask.svg",
  "system": {
   "descripcion": "<p>Ventaja al moverte en silencio o esconderte. Gastando 1 PS añades 1d6 al daño contra objetivos desprevenidos.</p>",
   "restriccion": "",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "zombies"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

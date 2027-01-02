@@ -3,7 +3,7 @@
  "_key": "!actors!W2NsBkH95uhTAlxX",
  "name": "Carabela",
  "type": "vehiculo",
- "img": "systems/vieja-escuela/icons/arrr/sailboat.svg",
+ "img": "systems/vieja-escuela-ve/icons/arrr/sailboat.svg",
  "system": {
   "ambientacion": "arrr",
   "tipo": "barco",
@@ -30,14 +30,14 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "arrr"
   }
  },
  "prototypeToken": {
   "name": "Carabela",
   "texture": {
-   "src": "systems/vieja-escuela/icons/arrr/sailboat.svg"
+   "src": "systems/vieja-escuela-ve/icons/arrr/sailboat.svg"
   },
   "actorLink": false,
   "bar1": {
@@ -46,7 +46,7 @@
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

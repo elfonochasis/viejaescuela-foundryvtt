@@ -41,9 +41,9 @@ https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download
 
 Foundry avisará de las actualizaciones, que se publican automáticamente con cada commit (ver [Publicación automática](#publicación-automática)).
 
-**Manual**: descarga `vieja-escuela.zip` de la última release y descomprímelo en `Data/systems/vieja-escuela/`.
+**Manual**: descarga `vieja-escuela-ve.zip` de la última release y descomprímelo en `Data/systems/vieja-escuela-ve/`.
 
-**Desde el código fuente**: clona el repositorio en `Data/systems/vieja-escuela` y compila los compendios, que no se versionan en formato LevelDB:
+**Desde el código fuente**: clona el repositorio en `Data/systems/vieja-escuela-ve` y compila los compendios, que no se versionan en formato LevelDB:
 
 ```bash
 cd tools && npm install && npm run packs
@@ -54,6 +54,17 @@ Después crea un mundo con el sistema **Vieja Escuela**. La primera vez que el D
 ![Selector de juego al crear un mundo](docs/capturas/selector.png)
 
 La [wiki](https://github.com/elfonochasis/viejaescuela-foundryvtt/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
+## Pasar un mundo del identificador antiguo
+
+El sistema se llamaba `vieja-escuela` por dentro. En el catálogo de Foundry hay otro sistema, de otro autor, con ese mismo identificador, y «Actualizar todo» podía instalarlo encima. Desde esta versión el identificador es `vieja-escuela-ve`.
+
+1. Haz una copia de seguridad del mundo.
+2. Instala esta versión con su manifiesto. Convive con la otra sin problema.
+3. Con Foundry cerrado, abre `Data/worlds/<tu-mundo>/world.json` y cambia **todas** las apariciones de `"vieja-escuela"` por `"vieja-escuela-ve"` (el sistema y, si los hay, los compendios del mundo).
+4. Abre el mundo como DJ y acepta la mudanza: pasa rutas, enlaces, datos y ajustes del mundo, y recarga.
+
+Si algo falla se puede repetir desde la consola con `game.viejaEscuela.mudar()`. Las preferencias personales de cada jugador vuelven a su valor inicial.
 
 ## Las catorce ambientaciones
 
@@ -389,7 +400,7 @@ El flujo `.github/workflows/release.yml` se ejecuta con cada push a `main`:
 2. **Compilar** los compendios desde `src/packs`.
 3. **Versionar**: toma MAYOR.MENOR de `system.json` y usa como parche el número de ejecución (`1.0.37`, `1.0.38`…). Para un salto de versión mayor o menor, cambia `version` en `system.json`.
 4. **Escribir** en `system.json` las URL de proyecto, manifiesto y descarga de esa versión.
-5. **Publicar** la release `vX.Y.Z` con `vieja-escuela.zip` y `system.json`. Las notas se generan con los mensajes de commit desde la versión anterior.
+5. **Publicar** la release `vX.Y.Z` con `vieja-escuela-ve.zip` y `system.json`. Las notas se generan con los mensajes de commit desde la versión anterior.
 
 Para que un commit no genere release, incluye `[skip release]` en el mensaje. También se puede lanzar a mano desde la pestaña *Actions* (*Run workflow*). El flujo solo necesita el permiso `contents: write`, que concede el `GITHUB_TOKEN` del propio repositorio.
 

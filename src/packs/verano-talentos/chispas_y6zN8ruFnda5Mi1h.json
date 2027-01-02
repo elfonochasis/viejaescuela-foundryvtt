@@ -3,7 +3,7 @@
  "_key": "!items!y6zN8ruFnda5Mi1h",
  "name": "Chispas",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/cog.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/cog.svg",
  "system": {
   "descripcion": "<p>Los cacharros no tienen secretos para ti: ventaja en Manitas al reparar o entender máquinas y aparatos eléctricos.</p>",
   "restriccion": "Cerebrito",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

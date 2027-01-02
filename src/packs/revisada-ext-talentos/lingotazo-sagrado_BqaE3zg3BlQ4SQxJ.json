@@ -3,7 +3,7 @@
  "_key": "!items!BqaE3zg3BlQ4SQxJ",
  "name": "Lingotazo sagrado",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Tantas veces al día como tu nivel, un trago del pellejo del monasterio (Instintos CON 14 o 17). Si lo superas: Flamaeterna dobla los dados de un milagro u omite su sacrificio; Columbina gana ventaja en su siguiente acción, Ataques múltiples hasta el final del combate o suma su nivel a la Imposición de manos.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>",
   "restriccion": "Columbina / Monje de Flamaeterna",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!CWAoKGcSBhj7BsL5",
  "name": "Independiente",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/triple-corn.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/triple-corn.svg",
  "system": {
   "descripcion": "<p>En tu casa nadie te espera para cenar: puedes trasnochar sin que te castiguen.</p>",
   "restriccion": "Rebelde",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

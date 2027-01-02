@@ -3,7 +3,7 @@
  "_key": "!actors!SJc8fKR8hCm1tRtb",
  "name": "Cuatrero",
  "type": "pnj",
- "img": "systems/vieja-escuela/icons/oeste/hood.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/hood.svg",
  "system": {
   "nivel": 2,
   "pv": {
@@ -48,14 +48,14 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "prototypeToken": {
   "name": "Cuatrero",
   "texture": {
-   "src": "systems/vieja-escuela/icons/oeste/hood.svg"
+   "src": "systems/vieja-escuela-ve/icons/oeste/hood.svg"
   },
   "actorLink": false,
   "disposition": -1,
@@ -69,7 +69,7 @@
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

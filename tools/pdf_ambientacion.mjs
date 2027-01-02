@@ -17,7 +17,7 @@ if (paquete.formato !== "vieja-escuela-ambientacion" || a.integrada) { console.e
 const css = await readFile(path.join(RAIZ, "styles", "temas", `${a.tema}.css`), "utf8").catch(() => "");
 const v = (k) => new RegExp(`--ve-${k}:\\s*(#[0-9a-f]{6})`, "i").exec(css)?.[1];
 const colores = { acento: v("acento"), acento2: v("acento-2"), tinta: v("tinta"), papel: v("papel") };
-const emblemaSvg = a.emblema ? await readFile(path.join(RAIZ, a.emblema.replace(/^systems\/vieja-escuela\//, "")), "utf8").catch(() => "") : "";
+const emblemaSvg = a.emblema ? await readFile(path.join(RAIZ, a.emblema.replace(/^systems\/vieja-escuela-ve\//, "")), "utf8").catch(() => "") : "";
 const bytes = await pdfAmbientacion(paquete, { colores, emblemaSvg, fecha: "" });
 const salida = process.argv[3] ?? path.join(path.dirname(entrada), `${path.basename(entrada, ".json")}.pdf`);
 await writeFile(salida, bytes);

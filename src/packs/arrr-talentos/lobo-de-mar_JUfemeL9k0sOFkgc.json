@@ -3,7 +3,7 @@
  "_key": "!items!JUfemeL9k0sOFkgc",
  "name": "Lobo de mar",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/arrr/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/arrr/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Ventaja en Manipulación y Supervivencia relativas a embarcaciones o altamar.</p>",
   "restriccion": "",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "arrr"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

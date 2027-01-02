@@ -3,7 +3,7 @@
  "_key": "!items!tZd1q6OyEexqNUoz",
  "name": "Biomancia",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/ciudad/heart-plus.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/heart-plus.svg",
  "system": {
   "descripcion": "<p>Magia de la vida: curación y control de seres vivos menores, sobre todo plantas. El DJ fija el coste en POD y los efectos; el daño o curación se tira con tu F. Mág.</p>",
   "tipo": "poder",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

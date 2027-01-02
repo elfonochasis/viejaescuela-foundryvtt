@@ -3,7 +3,7 @@
  "_key": "!items!SJcSk9hSMV3JNj1L",
  "name": "Reflejos",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mascara/magic-swirl.svg",
+ "img": "systems/vieja-escuela-ve/icons/mascara/magic-swirl.svg",
  "system": {
   "descripcion": "<p>Velocidad de reacción imposible: suma tu nivel a DES, a Instintos de DES y a tu Defensa.</p>",
   "tipo": "poder",
@@ -38,13 +38,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mascara"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

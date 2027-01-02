@@ -50,13 +50,13 @@ for (const [sel, seccion, nombre, vista, bajar] of [["frontera", "aspecto", "for
   let html = tpl(ctx);
   // La vista previa la pinta el mismo código que en Foundry (forja-vista.mjs), ya en el navegador
   const d = ctx.d;
-  html = html.replaceAll("systems/vieja-escuela/", `file://${SYS}/`);
+  html = html.replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`);
   html = html.replaceAll("icons/svg/mystery-man.svg", `file://${SYS}/icons/saurio/caveman.svg`);  // el retrato de muestra de Foundry no existe fuera de él
   const pagina = `<!doctype html><html><head><meta charset="utf-8">${FA ? `<link rel="stylesheet" href="file://${FA}">` : ""}${css}
   <style>body{margin:0;padding:20px;background:#26262a;width:1180px} .application{position:relative;display:flex;flex-direction:column;box-shadow:0 0 20px #000;border-radius:6px;overflow:hidden;width:1180px;height:780px}
   .window-header{background:#111;color:#ddd;padding:4px 10px;font-size:13px;height:30px;display:flex;align-items:center} .window-content{flex:1;min-height:0}</style></head>
   <body><div id="ve-forja" class="application vieja-escuela ve-forja"><header class="window-header">Forja de ambientaciones</header><form class="window-content">${html}</form></div>
-  <script type="module">import { pintarVistaPrevia } from "file://${SYS}/module/apps/forja-vista.mjs"; pintarVistaPrevia(document, ${JSON.stringify(d)}, { emblema: ${JSON.stringify(String(ctx.emblema).replaceAll("systems/vieja-escuela/", `file://${SYS}/`))} });</script></body></html>`;
+  <script type="module">import { pintarVistaPrevia } from "file://${SYS}/module/apps/forja-vista.mjs"; pintarVistaPrevia(document, ${JSON.stringify(d)}, { emblema: ${JSON.stringify(String(ctx.emblema).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`))} });</script></body></html>`;
   const archivo = path.join(OUT, `${nombre}.html`);
   fs.writeFileSync(archivo, pagina);
   capturas.push([archivo, nombre, bajar]);

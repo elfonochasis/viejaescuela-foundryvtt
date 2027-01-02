@@ -3,7 +3,7 @@
  "_key": "!items!i6r8DX8f5sPPiskn",
  "name": "Vista aguda",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/zombies/eye-target.svg",
+ "img": "systems/vieja-escuela-ve/icons/zombies/eye-target.svg",
  "system": {
   "descripcion": "<p>Ventaja al usar la vista en pruebas de alerta, buscar, rastrear o detectar peligro. Gastando 1 PS, un ataque a distancia con ventaja.</p>",
   "restriccion": "",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "zombies"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

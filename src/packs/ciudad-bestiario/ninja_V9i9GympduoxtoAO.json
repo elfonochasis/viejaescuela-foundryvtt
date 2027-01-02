@@ -3,7 +3,7 @@
  "_key": "!actors!V9i9GympduoxtoAO",
  "name": "Ninja",
  "type": "pnj",
- "img": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/ninja-mask.svg",
  "system": {
   "nivel": 0,
   "pv": {
@@ -35,14 +35,14 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "prototypeToken": {
   "name": "Ninja",
   "texture": {
-   "src": "systems/vieja-escuela/icons/ciudad/ninja-mask.svg"
+   "src": "systems/vieja-escuela-ve/icons/ciudad/ninja-mask.svg"
   },
   "actorLink": false,
   "disposition": -1,
@@ -56,7 +56,7 @@
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

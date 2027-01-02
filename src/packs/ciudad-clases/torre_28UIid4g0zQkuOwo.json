@@ -3,7 +3,7 @@
  "_key": "!items!28UIid4g0zQkuOwo",
  "name": "Torre",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/ciudad/chess-rook.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/chess-rook.svg",
  "system": {
   "eje": "mascara",
   "dg": "",
@@ -138,13 +138,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

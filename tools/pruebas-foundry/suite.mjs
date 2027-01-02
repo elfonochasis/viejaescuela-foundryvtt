@@ -9,7 +9,7 @@ const espera = (ms) => new Promise(r => setTimeout(r, ms));
 const SHIFT = { shiftKey: false, preventDefault() {}, stopPropagation() {} }; // los diálogos se apagan con el ajuste; Mayús los volvería a abrir
 
 export async function probar({ jugador = null, limpiar = true } = {}) {
-  const amb = game.settings.get("vieja-escuela", "ambientacion");
+  const amb = game.settings.get("vieja-escuela-ve", "ambientacion");
   const inf = { amb, errores: [], avisos: [], mensajesRaros: [], hoja: {}, pasos: [], dialogos: [] };
   const paso = (t) => inf.pasos.push(t);
 
@@ -25,8 +25,8 @@ export async function probar({ jugador = null, limpiar = true } = {}) {
   const errUiOrig = ui.notifications.error.bind(ui.notifications);
   ui.notifications.error = (m, o) => { inf.errores.push("notificación: " + String(m).slice(0, 200)); return errUiOrig(m, o); };
   const msg0 = game.messages.size;
-  const dlgPref = game.settings.get("vieja-escuela", "dialogoTiradas");
-  await game.settings.set("vieja-escuela", "dialogoTiradas", false);
+  const dlgPref = game.settings.get("vieja-escuela-ve", "dialogoTiradas");
+  await game.settings.set("vieja-escuela-ve", "dialogoTiradas", false);
   // vigilante: cualquier diálogo que se abra se acepta con su botón por defecto (y se apunta)
   const vistos = new Set();
   const vigilante = setInterval(() => {
@@ -47,8 +47,8 @@ export async function probar({ jugador = null, limpiar = true } = {}) {
   try {
     if (limpiar) await limpiarPruebas();
     const jug = jugador ? game.users.getName(jugador) : game.users.find(u => !u.isGM);
-    const packs = game.packs.filter(p => p.metadata.packageName === "vieja-escuela" || p.metadata.flags?.["vieja-escuela"]?.ambientacion === amb)
-      .filter(p => p.visible || game.user.isGM).filter(p => (p.metadata.flags?.["vieja-escuela"]?.ambientacion ?? amb) === amb);
+    const packs = game.packs.filter(p => p.metadata.packageName === "vieja-escuela-ve" || p.metadata.flags?.["vieja-escuela-ve"]?.ambientacion === amb)
+      .filter(p => p.visible || game.user.isGM).filter(p => (p.metadata.flags?.["vieja-escuela-ve"]?.ambientacion ?? amb) === amb);
     inf.packs = packs.map(p => p.metadata.label);
     const docs = async (tipo, filtro = () => true) => {
       const out = [];
@@ -172,7 +172,7 @@ export async function probar({ jugador = null, limpiar = true } = {}) {
     inf.errores.push("FALLO DEL GUION: " + (e.stack ?? e.message).slice(0, 600));
   } finally {
     clearInterval(vigilante);
-    await game.settings.set("vieja-escuela", "dialogoTiradas", dlgPref);
+    await game.settings.set("vieja-escuela-ve", "dialogoTiradas", dlgPref);
     console.error = errOrig;
     window.removeEventListener("unhandledrejection", alRechazo);
     window.removeEventListener("error", alError);
@@ -247,9 +247,9 @@ export async function limpiarPruebas() {
 
 /** Pasada rápida de aspecto: PJ con clase y algo de equipo, un PNJ, un grupo y un vehículo; devuelve solo los avisos de las hojas. */
 export async function barrido() {
-  const amb = game.settings.get("vieja-escuela", "ambientacion");
+  const amb = game.settings.get("vieja-escuela-ve", "ambientacion");
   await limpiarPruebas();
-  const packs = game.packs.filter(p => (p.metadata.flags?.["vieja-escuela"]?.ambientacion) === amb);
+  const packs = game.packs.filter(p => (p.metadata.flags?.["vieja-escuela-ve"]?.ambientacion) === amb);
   const docs = async (tipo) => (await Promise.all(packs.filter(p => p.documentName === tipo).map(p => p.getDocuments()))).flat();
   const items = await docs("Item");
   const a = await Actor.create({ name: `${P} PJ ${amb}`, type: "personaje" });

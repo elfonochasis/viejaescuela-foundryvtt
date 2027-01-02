@@ -3,7 +3,7 @@
  "_key": "!items!bxtz3qBeIoo914Xe",
  "name": "Amigo Félix",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/parrot-head.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/parrot-head.svg",
  "system": {
   "descripcion": "<p>Te entiendes con lo que no es humano: ventaja en Palique con animales y criaturas extrañas.</p>",
   "restriccion": "Explorador/a",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

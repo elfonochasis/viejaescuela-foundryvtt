@@ -3,7 +3,7 @@
  "_key": "!items!RsHD8sCF68gCaqeJ",
  "name": "Arma integrada",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/estrella/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/estrella/crossed-swords.svg",
  "system": {
   "descripcion": "<p>Un arma forma parte de tu diseño: ataque adicional con +1 y 1d6+2 de daño.</p>",
   "restriccion": "Androide",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "estrella"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

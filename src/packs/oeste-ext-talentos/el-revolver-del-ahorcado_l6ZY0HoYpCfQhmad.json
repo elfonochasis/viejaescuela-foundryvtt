@@ -3,7 +3,7 @@
  "_key": "!items!l6ZY0HoYpCfQhmad",
  "name": "El revólver del ahorcado",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Revólver maldito (1d8) que en tus manos nunca se vacía ni se traba, y que en otras no dispara. Tras herir a alguien, los disparos siguientes contra él van con ventaja.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
   "restriccion": "Místico",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

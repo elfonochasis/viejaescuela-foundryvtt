@@ -3,7 +3,7 @@
  "_key": "!items!hUHYRUcOUYFz6SWQ",
  "name": "Conocimiento religioso",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Ventaja en Erudición sobre ritos paganos y profanos.</p><p class=\"ve-fuente\"><em>Fuente: Aventuras e infortunios en Musgoseco</em></p>",
   "restriccion": "Monje de Flamaeterna",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

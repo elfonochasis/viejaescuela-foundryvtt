@@ -3,7 +3,7 @@
  "_key": "!items!aielqcRXkr2x7ZT0",
  "name": "Tanque andante",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>La FUE mínima y los penalizadores de tus protecciones bajan 2, y puedes usar CON en lugar de FUE como requisito. Con armadura y escudo medios o pesados, +1 DEF.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El protector</em></p>",
   "restriccion": "Protector",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

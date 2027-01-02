@@ -3,7 +3,7 @@
  "_key": "!items!jAUZxFhPHbDjSqzm",
  "name": "Chasis sintético",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/cosmo/shield.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/shield.svg",
  "system": {
   "descripcion": "<p>Cuerpo fabricado: +2 DEF y Dado de Aguante d10.</p>",
   "restriccion": "Sintético",
@@ -48,7 +48,7 @@
    "_id": "m6F4ucJrlwHqBcuu",
    "_key": "!items.effects!jAUZxFhPHbDjSqzm.m6F4ucJrlwHqBcuu",
    "name": "Chasis sintético",
-   "img": "systems/vieja-escuela/icons/cosmo/shield.svg",
+   "img": "systems/vieja-escuela-ve/icons/cosmo/shield.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -69,7 +69,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -83,13 +83,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

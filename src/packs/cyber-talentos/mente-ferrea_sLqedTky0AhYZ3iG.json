@@ -3,7 +3,7 @@
  "_key": "!items!sLqedTky0AhYZ3iG",
  "name": "Mente férrea",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/cyber/brain.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/brain.svg",
  "system": {
   "descripcion": "<p>Interrogarte, intimidarte, convencerte o confundirte se hace con desventaja. 1 PowerUp ignora el primer ataque de un Hielo Negro.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

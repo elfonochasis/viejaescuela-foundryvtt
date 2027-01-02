@@ -3,7 +3,7 @@
  "_key": "!items!1Y67Lcmxoy17b3Vy",
  "name": "Compañero fiel",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/parrot-head.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/parrot-head.svg",
  "system": {
   "descripcion": "<p>Una mascota pequeña te acompaña y obedece órdenes simples.</p>",
   "restriccion": "Bromista",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

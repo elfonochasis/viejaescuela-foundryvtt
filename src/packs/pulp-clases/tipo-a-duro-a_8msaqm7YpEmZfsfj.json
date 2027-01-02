@@ -3,7 +3,7 @@
  "_key": "!items!8msaqm7YpEmZfsfj",
  "name": "Tipo/a duro/a",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/pulp/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/pulp/crossed-swords.svg",
  "system": {
   "eje": "clase",
   "dg": "d8",
@@ -84,13 +84,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "pulp"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

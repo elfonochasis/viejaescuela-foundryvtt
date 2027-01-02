@@ -3,7 +3,7 @@
  "_key": "!items!9ZvF1BbOa2t1DzR4",
  "name": "Y procura no moverte",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Tus vendas curan 1d6 en lugar de 1d4.</p><p class=\"ve-fuente\"><em>Fuente: Cuatro nuevas clases para Salvaje Oeste (orthanc)</em></p>",
   "restriccion": "Barbero",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

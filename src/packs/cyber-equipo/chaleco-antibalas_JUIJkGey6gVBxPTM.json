@@ -3,7 +3,7 @@
  "_key": "!items!JUIJkGey6gVBxPTM",
  "name": "Chaleco antibalas",
  "type": "armadura",
- "img": "systems/vieja-escuela/icons/cyber/armor-vest.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/armor-vest.svg",
  "system": {
   "def": 4,
   "tipo": "media",
@@ -21,13 +21,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

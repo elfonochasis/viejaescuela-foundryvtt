@@ -1,6 +1,6 @@
 import { registraDatos } from "./i18n.mjs";
 /** Utilidades compartidas del sistema Vieja Escuela. */
-export const SYSTEM_ID = "vieja-escuela";
+export const SYSTEM_ID = "vieja-escuela-ve", ID_ANTIGUO = "vieja-escuela";
 export const RUTA = `systems/${SYSTEM_ID}`;
 export const ATRIBUTOS = ["fue", "des", "con", "int", "sab", "car"];
 export const NOMBRES_ATRIBUTO = { fue: "Fuerza", des: "Destreza", con: "Constitución", int: "Inteligencia", sab: "Sabiduría", car: "Carisma" };

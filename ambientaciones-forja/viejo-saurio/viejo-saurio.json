@@ -14,19 +14,19 @@
   "descripcion": "Antes de las palabras hubo colmillos. Una persona y una bestia que no deberían entenderse cruzan un mundo de lagartos del tamaño de montañas, fuego recién robado al rayo y tribus que no conocen la piedad.",
   "aspecto": {
    "iconos": {
-    "ficha": "systems/vieja-escuela/icons/saurio/ui/ficha.svg",
-    "talentos": "systems/vieja-escuela/icons/saurio/ui/talentos.svg",
-    "equipo": "systems/vieja-escuela/icons/saurio/ui/equipo.svg",
-    "secuelas": "systems/vieja-escuela/icons/saurio/ui/secuelas.svg",
-    "progresion": "systems/vieja-escuela/icons/saurio/ui/progresion.svg",
-    "bio": "systems/vieja-escuela/icons/saurio/ui/bio.svg",
-    "efectos": "systems/vieja-escuela/icons/saurio/ui/efectos.svg",
-    "perfil": "systems/vieja-escuela/icons/saurio/ui/perfil.svg",
-    "objetos": "systems/vieja-escuela/icons/saurio/ui/objetos.svg",
-    "notas": "systems/vieja-escuela/icons/saurio/ui/notas.svg"
+    "ficha": "systems/vieja-escuela-ve/icons/saurio/ui/ficha.svg",
+    "talentos": "systems/vieja-escuela-ve/icons/saurio/ui/talentos.svg",
+    "equipo": "systems/vieja-escuela-ve/icons/saurio/ui/equipo.svg",
+    "secuelas": "systems/vieja-escuela-ve/icons/saurio/ui/secuelas.svg",
+    "progresion": "systems/vieja-escuela-ve/icons/saurio/ui/progresion.svg",
+    "bio": "systems/vieja-escuela-ve/icons/saurio/ui/bio.svg",
+    "efectos": "systems/vieja-escuela-ve/icons/saurio/ui/efectos.svg",
+    "perfil": "systems/vieja-escuela-ve/icons/saurio/ui/perfil.svg",
+    "objetos": "systems/vieja-escuela-ve/icons/saurio/ui/objetos.svg",
+    "notas": "systems/vieja-escuela-ve/icons/saurio/ui/notas.svg"
    }
   },
-  "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
+  "emblema": "systems/vieja-escuela-ve/icons/emblemas/saurio.svg",
   "terminos": {
    "critico": "¡Gran caza!",
    "pifia": "Mal agüero",
@@ -299,7 +299,7 @@
      "_key": "!items!T3zcaC7ibjcqCP9y",
      "name": "Gente de hueso ancho",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/caveman.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/caveman.svg",
      "system": {
       "eje": "linaje",
       "dg": "",
@@ -328,7 +328,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -338,7 +338,7 @@
      "_key": "!items!9O0knJ8vpnxmtS8Y",
      "name": "Gente de paso largo",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/run.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/run.svg",
      "system": {
       "eje": "linaje",
       "dg": "",
@@ -367,7 +367,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -377,7 +377,7 @@
      "_key": "!items!hjPGOZYcsu6bNMPM",
      "name": "Gente del árbol",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/vines.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/vines.svg",
      "system": {
       "eje": "linaje",
       "dg": "",
@@ -406,7 +406,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -416,7 +416,7 @@
      "_key": "!items!BkI4wmNEvb2NhGJ5",
      "name": "Bruto",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/bone-mace.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bone-mace.svg",
      "system": {
       "eje": "clase",
       "dg": "d10",
@@ -543,7 +543,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -553,7 +553,7 @@
      "_key": "!items!epO6YvND28Svrq6t",
      "name": "Cazadora",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/thrown-spear.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/thrown-spear.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -680,7 +680,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -690,7 +690,7 @@
      "_key": "!items!4OnkTLwENIjAfbbI",
      "name": "Batidor",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/velociraptor-tracks.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/velociraptor-tracks.svg",
      "system": {
       "eje": "clase",
       "dg": "d6",
@@ -817,7 +817,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -827,7 +827,7 @@
      "_key": "!items!kXoiiVUJvi8HnmAc",
      "name": "Hablahumos",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/fire-shrine.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-shrine.svg",
      "system": {
       "eje": "clase",
       "dg": "d6",
@@ -954,7 +954,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -964,7 +964,7 @@
      "_key": "!items!AjsIXlKi40begx5v",
      "name": "Amigo de bestias",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/saurio/dinosaur-rex.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/dinosaur-rex.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -1091,7 +1091,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1108,7 +1108,7 @@
      "_key": "!items!8kgYmMv3Tqdc4xPn",
      "name": "Hueso ancho",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+1 PV por nivel. Ventaja en pruebas de CON contra el frío, el hambre y el agotamiento.</p>",
       "restriccion": "Gente de hueso ancho",
@@ -1156,7 +1156,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1166,7 +1166,7 @@
      "_key": "!items!4WdoQOCFKHkTKnwk",
      "name": "Paso largo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+2 al movimiento. Ventaja en Monte para orientarse y en pruebas de CON para marchas largas.</p>",
       "restriccion": "Gente de paso largo",
@@ -1217,7 +1217,7 @@
        "_id": "ph79l1xLc5FiGYD3",
        "_key": "!items.effects!4WdoQOCFKHkTKnwk.ph79l1xLc5FiGYD3",
        "name": "Paso largo",
-       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1238,7 +1238,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1247,7 +1247,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1257,7 +1257,7 @@
      "_key": "!items!OKvUS55oIm8w9b7j",
      "name": "Hijo del árbol",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+1 a la DEF si no llevas protección media ni pesada. Ventaja en Sombra y para trepar.</p>",
       "restriccion": "Gente del árbol",
@@ -1308,7 +1308,7 @@
        "_id": "Ccq4xuibq41vJbt4",
        "_key": "!items.effects!OKvUS55oIm8w9b7j.Ccq4xuibq41vJbt4",
        "name": "Hijo del árbol",
-       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1329,7 +1329,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1338,7 +1338,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1348,7 +1348,7 @@
      "_key": "!items!slZIGfK3ZJYh7RsB",
      "name": "Sangre caliente",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Cuando gastas Furia en un ataque cuerpo a cuerpo, además de la ventaja sumas +2 al daño. Mientras te quede Furia, ignoras el estado Miedo.</p>",
       "restriccion": "Bruto",
@@ -1396,7 +1396,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1406,7 +1406,7 @@
      "_key": "!items!ErLwkGenrdMuLQqz",
      "name": "Brazo de roca",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+1 al daño cuerpo a cuerpo y con armas arrojadizas.</p>",
       "restriccion": "Bruto",
@@ -1457,7 +1457,7 @@
        "_id": "EBDF37vgQbcj83m6",
        "_key": "!items.effects!ErLwkGenrdMuLQqz.EBDF37vgQbcj83m6",
        "name": "Brazo de roca",
-       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1478,7 +1478,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1487,7 +1487,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1497,7 +1497,7 @@
      "_key": "!items!yUAJQOen5USvx3Fo",
      "name": "Golpe que derriba",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Si impactas cuerpo a cuerpo y superas la DEF por 5 o más, el objetivo de tu tamaño o algo mayor cae derribado.</p>",
       "restriccion": "Bruto",
@@ -1539,7 +1539,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1549,7 +1549,7 @@
      "_key": "!items!KpA4MOmBhyyNkm5B",
      "name": "Rugido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Una vez por combate, como acción: las criaturas de nivel menor que el tuyo que te oigan hacen una prueba de INS contra 10 + tu nivel o huyen un asalto.</p>",
       "restriccion": "Bruto",
@@ -1591,7 +1591,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1601,7 +1601,7 @@
      "_key": "!items!na2NQoWpgOLHq76n",
      "name": "Abrazo de oso",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja para apresar. Una criatura apresada por ti sufre 1d6 de daño al principio de tu turno.</p>",
       "restriccion": "Bruto",
@@ -1649,7 +1649,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1659,7 +1659,7 @@
      "_key": "!items!DmqzYMkIAlib2Sde",
      "name": "Incansable",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Una vez por día, cuando caerías a 0 PV, te quedas a 1.</p>",
       "restriccion": "Bruto",
@@ -1701,7 +1701,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1711,7 +1711,7 @@
      "_key": "!items!45YVB5s0mTh5NFs5",
      "name": "Brazo lanzador",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+1 al ataque con armas arrojadizas y propulsores; su alcance aumenta a la mitad.</p>",
       "restriccion": "Cazadora",
@@ -1762,7 +1762,7 @@
        "_id": "AZpB0omhVqAaxeKl",
        "_key": "!items.effects!45YVB5s0mTh5NFs5.AZpB0omhVqAaxeKl",
        "name": "Brazo lanzador",
-       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1783,7 +1783,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1792,7 +1792,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1802,7 +1802,7 @@
      "_key": "!items!L6b9ZEYYyS0NWRu7",
      "name": "Rastro de sangre",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja para rastrear a una criatura que hayas herido. Contra ella, +1 al daño hasta el final de la escena.</p>",
       "restriccion": "Cazadora",
@@ -1850,7 +1850,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1860,7 +1860,7 @@
      "_key": "!items!31mZ0rDdxLiIwf8y",
      "name": "Disparo al ojo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Una vez por combate, declara el ataque antes de tirar: si impactas, el objetivo queda cegado un asalto.</p>",
       "restriccion": "Cazadora",
@@ -1902,7 +1902,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1912,7 +1912,7 @@
      "_key": "!items!b2h39wpsqd2OxWRo",
      "name": "Paciencia del acecho",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Si no te mueves en tu turno, tu siguiente ataque a distancia tiene ventaja.</p>",
       "restriccion": "Cazadora",
@@ -1960,7 +1960,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -1970,7 +1970,7 @@
      "_key": "!items!2yNVWJc9vA58u20O",
      "name": "Golpe de gracia",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Contra criaturas derribadas, apresadas o a la mitad de sus PV o menos, tu crítico es con 19-20.</p>",
       "restriccion": "Cazadora",
@@ -2012,7 +2012,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2022,7 +2022,7 @@
      "_key": "!items!nExCGiv0AyBVjgUP",
      "name": "Despiece",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Tras una caza, obtienes el doble de comida y un trofeo extra (piel, colmillo o hueso) de la presa.</p>",
       "restriccion": "Cazadora",
@@ -2064,7 +2064,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2074,7 +2074,7 @@
      "_key": "!items!th4xFULBuf8YgYxB",
      "name": "Pasos de humo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja en Sombra. Si atacas sin ser visto, +1d6 al daño.</p>",
       "restriccion": "Batidor",
@@ -2127,7 +2127,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2137,7 +2137,7 @@
      "_key": "!items!HjBdRxyop2QTlHok",
      "name": "Lector de huellas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja para rastrear y para saber qué criatura pasó, cuántas eran y hace cuánto.</p>",
       "restriccion": "Batidor",
@@ -2185,7 +2185,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2195,7 +2195,7 @@
      "_key": "!items!0Xb1T7YR3TscaD80",
      "name": "Emboscada",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>En el primer asalto de un combate, si la partida no fue sorprendida, tienes ventaja en el ataque y el objetivo no puede reaccionar contra ti.</p>",
       "restriccion": "Batidor",
@@ -2237,7 +2237,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2247,7 +2247,7 @@
      "_key": "!items!ySlb3PT89wIvPxvf",
      "name": "Trepador",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Trepas a tu movimiento normal y nunca caes de un árbol o pared por un fallo en la prueba, salvo pifia.</p>",
       "restriccion": "Batidor",
@@ -2289,7 +2289,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2299,7 +2299,7 @@
      "_key": "!items!jLm2P3Dt8DGbP58B",
      "name": "Ojos de noche",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ves con la luz de la luna y las estrellas como si fuera el atardecer.</p>",
       "restriccion": "Batidor",
@@ -2341,7 +2341,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2351,7 +2351,7 @@
      "_key": "!items!dkFCNGdSGyHYYCF5",
      "name": "Trampero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>En una hora preparas un foso, un lazo o una red. La primera criatura que cae queda apresada (o sufre 2d6 de daño en un foso con estacas).</p>",
       "restriccion": "Batidor",
@@ -2393,7 +2393,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2403,7 +2403,7 @@
      "_key": "!items!neNda3CELhrngKfP",
      "name": "Escurridizo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+1 a la DEF contra criaturas más grandes que tú. Salir de su alcance no te expone a ataques.</p>",
       "restriccion": "Batidor",
@@ -2445,7 +2445,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2455,7 +2455,7 @@
      "_key": "!items!c0KeinJYDBkqy87E",
      "name": "Ritos del humo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Puedes pedir favores a los espíritus (Poderes y magia) gastando Aliento. Necesitas humo: una brasa, una hoguera o una antorcha a mano.</p>",
       "restriccion": "Hablahumos",
@@ -2497,7 +2497,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2507,7 +2507,7 @@
      "_key": "!items!6I5AUyUrrVrpbB4J",
      "name": "Cataplasma",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Con un descanso breve y musgo, raíces o grasa, una criatura recupera 1d6 + tu nivel PV. Cada criatura solo puede beneficiarse una vez al día.</p>",
       "restriccion": "Hablahumos",
@@ -2549,7 +2549,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2559,7 +2559,7 @@
      "_key": "!items!UpdrwhX0VtzQHHXb",
      "name": "Visión del humo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Una vez al día, mirando el humo, haz una pregunta al Narrador sobre un peligro cercano; responde con una imagen sincera, aunque breve.</p>",
       "restriccion": "Hablahumos",
@@ -2601,7 +2601,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2611,7 +2611,7 @@
      "_key": "!items!GRMC0nzGkA5jvihh",
      "name": "Pintura de guerra",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Antes de un combate pintas a hasta tantos aliados como tu nivel: ventaja en su primera prueba contra el miedo o el Pavor de la escena.</p>",
       "restriccion": "Hablahumos",
@@ -2653,7 +2653,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2663,7 +2663,7 @@
      "_key": "!items!4fHITxNpqUYvvvQU",
      "name": "Amigo de los espíritus",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+2 al Aliento máximo.</p>",
       "restriccion": "Hablahumos",
@@ -2705,7 +2705,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2715,7 +2715,7 @@
      "_key": "!items!EDipsLLyaaeJe3eS",
      "name": "Curandera",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Tus cataplasmas y el rito Cerrar heridas curan 2 PV más; detienes la hemorragia y el veneno con una prueba de Memoria.</p>",
       "restriccion": "Hablahumos",
@@ -2757,7 +2757,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2767,7 +2767,7 @@
      "_key": "!items!1NmUPC0E0KdMJZsx",
      "name": "Mal de ojo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Una vez al día, señalas a una criatura: desventaja en su siguiente tirada.</p>",
       "restriccion": "Hablahumos",
@@ -2809,7 +2809,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2819,7 +2819,7 @@
      "_key": "!items!B9XXOVtFjBArUwva",
      "name": "Vínculo salvaje",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Tienes una bestia compañera (elige una del Bestiario, sección Compañeras). Usa tu nivel como el suyo, actúa en tu turno y entiende órdenes simples. Si cae a 0 PV no muere salvo golpe de gracia: se recupera contigo al descansar.</p>",
       "restriccion": "Amigo de bestias",
@@ -2861,7 +2861,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2871,7 +2871,7 @@
      "_key": "!items!t8eG6PdVIniWs4q1",
      "name": "Lengua de las bestias",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja en Clan para calmar, asustar o leer las intenciones de cualquier animal.</p>",
       "restriccion": "Amigo de bestias",
@@ -2919,7 +2919,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2929,7 +2929,7 @@
      "_key": "!items!ekLnC9dAEb2QsTTU",
      "name": "Jinete",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Puedes montar a tu compañera si es al menos de tu tamaño: moveos juntos a su movimiento y atacad los dos en el mismo turno.</p>",
       "restriccion": "Amigo de bestias",
@@ -2971,7 +2971,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -2981,7 +2981,7 @@
      "_key": "!items!ENrSHgLp0wqbgqZN",
      "name": "Ataque a dúo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Cuando tú y tu compañera impactáis al mismo objetivo en el mismo asalto, sumad +1d6 al último daño.</p>",
       "restriccion": "Amigo de bestias",
@@ -3023,7 +3023,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3033,7 +3033,7 @@
      "_key": "!items!KrA1oM5LHD7YUCro",
      "name": "Guardián feroz",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Tu compañera gana +2 a la DEF mientras esté a tu lado y +1 al ataque contra quien te haya herido.</p>",
       "restriccion": "Amigo de bestias",
@@ -3075,7 +3075,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3085,7 +3085,7 @@
      "_key": "!items!5OW57WN4t9kvHLPO",
      "name": "Lazo de sangre",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Como reacción, puedes recibir tú el daño que iba a sufrir tu compañera (o al revés).</p>",
       "restriccion": "Amigo de bestias",
@@ -3127,7 +3127,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3137,7 +3137,7 @@
      "_key": "!items!2um9du2nKeBEemZh",
      "name": "Llamada",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Con el silbato o un grito, tu compañera acude desde cualquier lugar a menos de un día de camino; llega en 1d6 asaltos si está cerca.</p>",
       "restriccion": "Amigo de bestias",
@@ -3179,7 +3179,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3189,7 +3189,7 @@
      "_key": "!items!gGvCzvMw3179J1J9",
      "name": "Cicatrices",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+3 PV máximos y +1 a la DEF contra el primer ataque de cada combate.</p>",
       "restriccion": "",
@@ -3231,7 +3231,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3241,7 +3241,7 @@
      "_key": "!items!Pkoaeh35Jj8zMXF2",
      "name": "Ojo para el fuego",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Enciendes fuego en un asalto aunque llueva. Tus antorchas duran el doble (tira su dado de uso una vez de cada dos).</p>",
       "restriccion": "",
@@ -3283,7 +3283,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3293,7 +3293,7 @@
      "_key": "!items!bJrhAwCQ2o3qjyDH",
      "name": "Corredor",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>+2 al movimiento y ventaja en pruebas para huir o perseguir.</p>",
       "restriccion": "",
@@ -3338,7 +3338,7 @@
        "_id": "NXCIx3mgWNliRARx",
        "_key": "!items.effects!bJrhAwCQ2o3qjyDH.NXCIx3mgWNliRARx",
        "name": "Corredor",
-       "img": "systems/vieja-escuela/icons/saurio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/saurio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -3359,7 +3359,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -3368,7 +3368,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3378,7 +3378,7 @@
      "_key": "!items!uwctODjvfzgFhpWR",
      "name": "Sílex afilado",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Elige un arma: +1 al ataque con ella.</p>",
       "restriccion": "",
@@ -3426,7 +3426,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3436,7 +3436,7 @@
      "_key": "!items!pcLxd1qRxn3SvZpP",
      "name": "Corazón de piedra",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/saurio/claw-slashes.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/claw-slashes.svg",
      "system": {
       "descripcion": "<p>Ventaja en las pruebas de Pavor ante criaturas gigantes.</p>",
       "restriccion": "",
@@ -3484,7 +3484,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3501,7 +3501,7 @@
      "_key": "!items!iQfo4BA5Yu5Sge5l",
      "name": "Humo cegador",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Una nube espesa de 6 m llena el lugar durante tres asaltos: ataques a distancia a través de ella con desventaja; quienes estén dentro, cegados.</p>",
       "tipo": "rito",
@@ -3526,7 +3526,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3536,7 +3536,7 @@
      "_key": "!items!DFACfPfZk6JhxeHN",
      "name": "Cerrar heridas",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Tocas a una criatura y recupera 1d6 + tu nivel PV. Detiene la hemorragia.</p>",
       "tipo": "rito",
@@ -3561,7 +3561,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3571,7 +3571,7 @@
      "_key": "!items!29NDWzqPmPiDBCNR",
      "name": "Canto del miedo",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Las criaturas que te oigan y sean de nivel menor que el tuyo hacen una prueba de INS contra 10 + tu nivel o quedan con Miedo hasta que acabe la escena.</p>",
       "tipo": "rito",
@@ -3596,7 +3596,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3606,7 +3606,7 @@
      "_key": "!items!3WvKQazFu7Wqimzq",
      "name": "Espíritu del lobo",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Un aliado gana ventaja en sus ataques durante tres asaltos.</p>",
       "tipo": "rito",
@@ -3631,7 +3631,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3641,7 +3641,7 @@
      "_key": "!items!wa0LvbYNOaGzreBz",
      "name": "Piel de corteza",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Un aliado gana +2 a la DEF hasta el final de la escena.</p>",
       "tipo": "rito",
@@ -3666,7 +3666,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3676,7 +3676,7 @@
      "_key": "!items!01DTxSoLoSrGHWN1",
      "name": "Sueño de piedra",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Una criatura de nivel igual o menor que el tuyo que falle una prueba de INS contra 10 + tu nivel cae dormida 1d6 asaltos o hasta recibir daño.</p>",
       "tipo": "rito",
@@ -3701,7 +3701,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3711,7 +3711,7 @@
      "_key": "!items!qI07GoKF4Xd7lTtL",
      "name": "Fuego vivo",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Lanzas una lengua de fuego desde tu brasa a una criatura a 10 m. Prueba de ataque con SAB contra su DEF. Las bestias que no sean grandes huyen un asalto.</p>",
       "tipo": "rito",
@@ -3736,7 +3736,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3746,7 +3746,7 @@
      "_key": "!items!gWwCS261AjbaE8N7",
      "name": "Hablar con huesos",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Haces tres preguntas al espíritu que habita unos restos. Responde como lo haría en vida, sin mentir.</p>",
       "tipo": "rito",
@@ -3771,7 +3771,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3781,7 +3781,7 @@
      "_key": "!items!czPo0r8P7OQuSr4V",
      "name": "Voz de las bestias",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Durante una escena entiendes a los animales y ellos a ti, aunque eso no los vuelve amables.</p>",
       "tipo": "rito",
@@ -3806,7 +3806,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3816,7 +3816,7 @@
      "_key": "!items!HaxzYnk4f7zLoeA9",
      "name": "Llamar a la tormenta",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/saurio/fire-silhouette.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-silhouette.svg",
      "system": {
       "descripcion": "<p>Solo a partir del nivel 5. Un rayo cae sobre una criatura al aire libre: 3d6 de daño (la mitad si supera una prueba de INS contra 10 + tu nivel).</p>",
       "tipo": "rito",
@@ -3841,7 +3841,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3858,7 +3858,7 @@
      "_key": "!items!623oaKmpN2RGbRce",
      "name": "Cuchillo de sílex",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/bone-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bone-knife.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d4",
@@ -3892,7 +3892,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3902,7 +3902,7 @@
      "_key": "!items!tSxJlQqLETaIYO4j",
      "name": "Garrote",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/wood-club.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/wood-club.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -3936,7 +3936,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3946,7 +3946,7 @@
      "_key": "!items!8RbXuQX2MGoMNkuR",
      "name": "Lanza de sílex",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/stone-spear.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/stone-spear.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -3980,7 +3980,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -3990,7 +3990,7 @@
      "_key": "!items!A2Zd2gV6mCwlLh6U",
      "name": "Lanza larga de caza",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/barbed-spear.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/barbed-spear.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d8",
@@ -4024,7 +4024,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4034,7 +4034,7 @@
      "_key": "!items!cGuRXEnejtmVoKxM",
      "name": "Hacha de mano",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/stone-axe.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/stone-axe.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4068,7 +4068,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4078,7 +4078,7 @@
      "_key": "!items!C4lGiiX3hzkU0LiO",
      "name": "Gran hacha de piedra",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/stone-axe.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/stone-axe.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d8+1",
@@ -4112,7 +4112,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4122,7 +4122,7 @@
      "_key": "!items!h7NWziPE7KOOjcZy",
      "name": "Maza de hueso de saurio",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/bone-mace.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bone-mace.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d10",
@@ -4156,7 +4156,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4166,7 +4166,7 @@
      "_key": "!items!c39TB8fiBFo2JcsW",
      "name": "Mandíbula dentada",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/jawbone.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/jawbone.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4200,7 +4200,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4210,7 +4210,7 @@
      "_key": "!items!fzmRukFQkKustsPU",
      "name": "Honda",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/sling.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/sling.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d4",
@@ -4244,7 +4244,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4254,7 +4254,7 @@
      "_key": "!items!2gRYTqZnzsuZOGTL",
      "name": "Boleadoras",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/hunting-bolas.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/hunting-bolas.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d4",
@@ -4288,7 +4288,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4298,7 +4298,7 @@
      "_key": "!items!triDS14zRHKBSX5a",
      "name": "Propulsor y dardos",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/spear-feather.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/spear-feather.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d6",
@@ -4332,7 +4332,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4342,7 +4342,7 @@
      "_key": "!items!c53wbPw3mlXAFz59",
      "name": "Arco tosco",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/bow-arrow.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bow-arrow.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d6",
@@ -4376,7 +4376,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4386,7 +4386,7 @@
      "_key": "!items!yQc5GiG6p9xmqH4S",
      "name": "Cerbatana",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/dripping-stone.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/dripping-stone.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d2",
@@ -4420,7 +4420,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4430,7 +4430,7 @@
      "_key": "!items!hEVrUhuoP0h0ZOy0",
      "name": "Antorcha",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/saurio/primitive-torch.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/primitive-torch.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d4",
@@ -4464,7 +4464,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4474,7 +4474,7 @@
      "_key": "!items!uMpwXWnPxU1GOI3K",
      "name": "Pieles curtidas",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/saurio/animal-hide.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/animal-hide.svg",
      "system": {
       "def": 1,
       "tipo": "ligera",
@@ -4487,7 +4487,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4497,7 +4497,7 @@
      "_key": "!items!DWpWFewx2OPRPSgh",
      "name": "Pieles gruesas de mamut",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/saurio/fur-shirt.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fur-shirt.svg",
      "system": {
       "def": 2,
       "tipo": "media",
@@ -4510,7 +4510,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4520,7 +4520,7 @@
      "_key": "!items!CFndJz2VZBUpUzNH",
      "name": "Peto de hueso trenzado",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/saurio/tribal-gear.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/tribal-gear.svg",
      "system": {
       "def": 2,
       "tipo": "media",
@@ -4533,7 +4533,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4543,7 +4543,7 @@
      "_key": "!items!lgJK2Z4cRq9RyBn5",
      "name": "Coraza de escamas de saurio",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/saurio/stegosaurus-scales.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/stegosaurus-scales.svg",
      "system": {
       "def": 3,
       "tipo": "pesada",
@@ -4556,7 +4556,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4566,7 +4566,7 @@
      "_key": "!items!11cLDN3lGHb99DdY",
      "name": "Escudo de caparazón",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/saurio/tribal-shield.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/tribal-shield.svg",
      "system": {
       "def": 1,
       "tipo": "escudo",
@@ -4579,7 +4579,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4589,7 +4589,7 @@
      "_key": "!items!MwfAa7u6Zgj8wwoA",
      "name": "Haz de antorchas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/primitive-torch.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/primitive-torch.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4606,7 +4606,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4616,7 +4616,7 @@
      "_key": "!items!4gOtltRAKyHSIZnj",
      "name": "Brasa en cuerno",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/small-fire.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/small-fire.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4633,7 +4633,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4643,7 +4643,7 @@
      "_key": "!items!brSMgossLc9oftAO",
      "name": "Pedernal y yesca",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/flint-spark.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/flint-spark.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4660,7 +4660,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4670,7 +4670,7 @@
      "_key": "!items!9xGAE7tx6Es4SYPJ",
      "name": "Carne ahumada",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/meat.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/meat.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4687,7 +4687,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4697,7 +4697,7 @@
      "_key": "!items!XmzYEaLp6ABZp2MF",
      "name": "Odre de agua",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/waterskin.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/waterskin.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4714,7 +4714,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4724,7 +4724,7 @@
      "_key": "!items!Lau6kUYd5IAf1PUq",
      "name": "Cuerda de tripa",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/rope-coil.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/rope-coil.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4741,7 +4741,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4751,7 +4751,7 @@
      "_key": "!items!ZBYPcSbcnctacx4r",
      "name": "Red de fibras",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/bug-net.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bug-net.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4768,7 +4768,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4778,7 +4778,7 @@
      "_key": "!items!QyQg3pNnSolMq7Us",
      "name": "Cataplasma de musgo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/herbs-bundle.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/herbs-bundle.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4795,7 +4795,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4805,7 +4805,7 @@
      "_key": "!items!Y4Q5syv1R4EFcZXI",
      "name": "Raíz amarga",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/oak-leaf.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/oak-leaf.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4822,7 +4822,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4832,7 +4832,7 @@
      "_key": "!items!RpPtOESQ6wOLIypt",
      "name": "Pintura de ocre",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/paint-brush.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/paint-brush.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4849,7 +4849,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4859,7 +4859,7 @@
      "_key": "!items!SOqzyHaJlabawHtp",
      "name": "Silbato de hueso",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/primitive-necklace.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/primitive-necklace.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4876,7 +4876,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4886,7 +4886,7 @@
      "_key": "!items!SWmJvsk49S3mL7Rd",
      "name": "Bolsa de piel",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/shoulder-bag.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/shoulder-bag.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4903,7 +4903,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4913,7 +4913,7 @@
      "_key": "!items!BUojODDRQJoOs4XE",
      "name": "Tambor de piel",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/drum.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/drum.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4930,7 +4930,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4940,7 +4940,7 @@
      "_key": "!items!mxYT9AzvQ8BwTi43",
      "name": "Huevo de saurio",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/dinosaur-egg.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/dinosaur-egg.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4957,7 +4957,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4967,7 +4967,7 @@
      "_key": "!items!PxcVVk4LUn1jFDc0",
      "name": "Colmillo de tirano",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/fangs-circle.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fangs-circle.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -4984,7 +4984,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -4994,7 +4994,7 @@
      "_key": "!items!lK3qsHMNPLCsuV8P",
      "name": "Grasa para el frío",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/saurio/fire-bowl.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/fire-bowl.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5011,7 +5011,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -5028,7 +5028,7 @@
      "_key": "!actors!EB9d9PQgB9jFVZfg",
      "name": "Enjambre de compsos",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/ninja-velociraptor.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/ninja-velociraptor.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5064,14 +5064,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Enjambre de compsos",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/ninja-velociraptor.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/ninja-velociraptor.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5089,7 +5089,7 @@
      "_key": "!actors!5TrJcimVvfJHwHn1",
      "name": "Carroñero alado",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/pterodactylus.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/pterodactylus.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5125,14 +5125,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Carroñero alado",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/pterodactylus.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/pterodactylus.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5150,7 +5150,7 @@
      "_key": "!actors!ny6ZBFnbw4InvY6w",
      "name": "Rapaz de los juncos",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/velociraptor.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5192,14 +5192,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Rapaz de los juncos",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/velociraptor.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5217,7 +5217,7 @@
      "_key": "!actors!sr5NFnFIUCVzPD3c",
      "name": "Lobo terrible",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/wolf-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/wolf-head.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5253,14 +5253,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Lobo terrible",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/wolf-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/wolf-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5278,7 +5278,7 @@
      "_key": "!actors!ehOl3QgQLo1qrn5X",
      "name": "Murciélago sanguino",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/swamp-bat.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/swamp-bat.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5314,14 +5314,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Murciélago sanguino",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/swamp-bat.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/swamp-bat.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5339,7 +5339,7 @@
      "_key": "!actors!YeK5UR7bFkk2a0iU",
      "name": "Simio de la niebla",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/gorilla.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/gorilla.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5381,14 +5381,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Simio de la niebla",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/gorilla.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/gorilla.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5406,7 +5406,7 @@
      "_key": "!actors!noelcrZ6sYMhI2UW",
      "name": "Infectado de la fiebre verde",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/infested-mass.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/infested-mass.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5442,14 +5442,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Infectado de la fiebre verde",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/infested-mass.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/infested-mass.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5467,7 +5467,7 @@
      "_key": "!actors!FJFYwoE20Jzsywo5",
      "name": "Serpiente del río",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/sand-snake.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/sand-snake.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -5509,14 +5509,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Serpiente del río",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/sand-snake.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/sand-snake.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5534,7 +5534,7 @@
      "_key": "!actors!iKmtq9mUgbo6Y2vK",
      "name": "Cazador de la tribu rival",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/thrown-spear.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/thrown-spear.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5570,14 +5570,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Cazador de la tribu rival",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/thrown-spear.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/thrown-spear.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5595,7 +5595,7 @@
      "_key": "!actors!TehmFCJzvu8LSqNF",
      "name": "Guerrero veterano del clan",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/caveman.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/caveman.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -5631,14 +5631,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Guerrero veterano del clan",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/caveman.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/caveman.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5656,7 +5656,7 @@
      "_key": "!actors!8gBKptW8rE2yxkTh",
      "name": "Hablahumos enemigo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/skull-staff.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/skull-staff.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -5698,14 +5698,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Hablahumos enemigo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/skull-staff.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/skull-staff.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5723,7 +5723,7 @@
      "_key": "!actors!YHzD1w6YrpxlLmOw",
      "name": "Garra de hoz",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/velociraptor.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -5765,14 +5765,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Garra de hoz",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/velociraptor.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5790,7 +5790,7 @@
      "_key": "!actors!wus6dLLfHBuV2Z52",
      "name": "Terror del cielo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/pterodactylus.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/pterodactylus.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -5826,14 +5826,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Terror del cielo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/pterodactylus.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/pterodactylus.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5851,7 +5851,7 @@
      "_key": "!actors!0KuxzIrYjqMu1wl3",
      "name": "Tigre de colmillos de sable",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/saber-toothed-cat-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/saber-toothed-cat-head.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -5893,14 +5893,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Tigre de colmillos de sable",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/saber-toothed-cat-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/saber-toothed-cat-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5918,7 +5918,7 @@
      "_key": "!actors!HBp4aVyA1G9sByMH",
      "name": "Oso cavernario",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/bear-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/bear-head.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -5960,14 +5960,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Oso cavernario",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/bear-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/bear-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5985,7 +5985,7 @@
      "_key": "!actors!zhx3E5fzBr0rU9RA",
      "name": "Jefe de guerra",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/tribal-mask.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/tribal-mask.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6021,14 +6021,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Jefe de guerra",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/tribal-mask.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/tribal-mask.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6046,7 +6046,7 @@
      "_key": "!actors!4zac3RJumZxJkr0B",
      "name": "Joven tirano",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/dinosaur-rex.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/dinosaur-rex.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6082,14 +6082,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Joven tirano",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/dinosaur-rex.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/dinosaur-rex.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6107,7 +6107,7 @@
      "_key": "!actors!OXjQ7tF3v8a9ihOn",
      "name": "Cocodrilo titán",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/croc-jaws.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/croc-jaws.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6143,14 +6143,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Cocodrilo titán",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/croc-jaws.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/croc-jaws.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6168,7 +6168,7 @@
      "_key": "!actors!B5VsZFDjZi46KKLQ",
      "name": "Acorazado de cola de maza",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/stegosaurus-scales.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/stegosaurus-scales.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6204,14 +6204,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Acorazado de cola de maza",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/stegosaurus-scales.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/stegosaurus-scales.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6229,7 +6229,7 @@
      "_key": "!actors!y3r5LtK3rj08rXbr",
      "name": "Cornudo de tres cuernos",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/triceratops-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/triceratops-head.svg",
      "system": {
       "nivel": 7,
       "pv": {
@@ -6271,14 +6271,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Cornudo de tres cuernos",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/triceratops-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/triceratops-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6296,7 +6296,7 @@
      "_key": "!actors!KOjaWtx9FpIgJl23",
      "name": "Mamut lanudo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/mammoth.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/mammoth.svg",
      "system": {
       "nivel": 8,
       "pv": {
@@ -6338,14 +6338,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Mamut lanudo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/mammoth.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/mammoth.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6363,7 +6363,7 @@
      "_key": "!actors!B1cwS2ObNmSxpExw",
      "name": "Rey tirano",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/t-rex-skull.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/t-rex-skull.svg",
      "system": {
       "nivel": 9,
       "pv": {
@@ -6405,14 +6405,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Rey tirano",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/t-rex-skull.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/t-rex-skull.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6430,7 +6430,7 @@
      "_key": "!actors!QiwhxDqiwDvj8oQa",
      "name": "Cuello largo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/sauropod-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/sauropod-head.svg",
      "system": {
       "nivel": 10,
       "pv": {
@@ -6472,14 +6472,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Cuello largo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/sauropod-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/sauropod-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6497,7 +6497,7 @@
      "_key": "!actors!184YSrtJIMyRRvvM",
      "name": "Coloso de ceniza",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/smoking-volcano.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/smoking-volcano.svg",
      "system": {
       "nivel": 12,
       "pv": {
@@ -6539,14 +6539,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Coloso de ceniza",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/smoking-volcano.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/smoking-volcano.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6564,7 +6564,7 @@
      "_key": "!actors!Ef0QTkjVHqF9aJ4d",
      "name": "Compañera: cría de tirano",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/dinosaur-rex.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/dinosaur-rex.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6600,14 +6600,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Compañera: cría de tirano",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/dinosaur-rex.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/dinosaur-rex.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6625,7 +6625,7 @@
      "_key": "!actors!n1EHlKDKZQGvW51c",
      "name": "Compañera: rapaz domado",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/velociraptor.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6661,14 +6661,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Compañera: rapaz domado",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/velociraptor.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/velociraptor.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6686,7 +6686,7 @@
      "_key": "!actors!8P8L8DMA1tSsvGyu",
      "name": "Compañera: lobo de la tribu",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/wolf-howl.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/wolf-howl.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6722,14 +6722,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Compañera: lobo de la tribu",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/wolf-howl.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/wolf-howl.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6747,7 +6747,7 @@
      "_key": "!actors!DZONoMZhGl2yInK3",
      "name": "Compañera: cornudo joven",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/saurio/triceratops-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/triceratops-head.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6783,14 +6783,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      },
      "prototypeToken": {
       "name": "Compañera: cornudo joven",
       "texture": {
-       "src": "systems/vieja-escuela/icons/saurio/triceratops-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/saurio/triceratops-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6814,7 +6814,7 @@
      "_id": "WEhrWJIHjqsylwWv",
      "_key": "!tables!WEhrWJIHjqsylwWv",
      "name": "Encuentros en la llanura",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "1d12",
      "replacement": true,
@@ -6835,13 +6835,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -6863,13 +6863,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -6891,13 +6891,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -6919,13 +6919,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -6947,13 +6947,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -6975,13 +6975,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7003,13 +7003,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7031,13 +7031,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7059,13 +7059,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7087,13 +7087,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7115,13 +7115,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7143,13 +7143,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7158,7 +7158,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -7167,7 +7167,7 @@
      "_id": "zDq1Rc0qOjS9RGIF",
      "_key": "!tables!zDq1Rc0qOjS9RGIF",
      "name": "Encuentros en la selva",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "1d12",
      "replacement": true,
@@ -7188,13 +7188,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7216,13 +7216,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7244,13 +7244,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7272,13 +7272,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7300,13 +7300,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7328,13 +7328,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7356,13 +7356,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7384,13 +7384,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7412,13 +7412,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7440,13 +7440,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7468,13 +7468,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7496,13 +7496,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7511,7 +7511,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -7520,7 +7520,7 @@
      "_id": "BE0W9A1ypbfPnc41",
      "_key": "!tables!BE0W9A1ypbfPnc41",
      "name": "Peligros del camino",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "1d8",
      "replacement": true,
@@ -7541,13 +7541,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7569,13 +7569,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7597,13 +7597,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7625,13 +7625,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7653,13 +7653,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7681,13 +7681,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7709,13 +7709,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7737,13 +7737,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7752,7 +7752,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -7761,7 +7761,7 @@
      "_id": "W1i1oZaoQxEHWie1",
      "_key": "!tables!W1i1oZaoQxEHWie1",
      "name": "Reacción de las bestias",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "2d6",
      "replacement": true,
@@ -7782,13 +7782,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7810,13 +7810,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7838,13 +7838,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7866,13 +7866,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7894,13 +7894,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7909,7 +7909,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -7918,7 +7918,7 @@
      "_id": "wOK1soJgnrFvOWk3",
      "_key": "!tables!wOK1soJgnrFvOWk3",
      "name": "Botín de la presa",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "1d8",
      "replacement": true,
@@ -7939,13 +7939,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7967,13 +7967,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7995,13 +7995,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8023,13 +8023,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8051,13 +8051,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8079,13 +8079,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8094,7 +8094,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -8103,7 +8103,7 @@
      "_id": "VL2FRWQlmZ0QAfCE",
      "_key": "!tables!VL2FRWQlmZ0QAfCE",
      "name": "Augurios del humo",
-     "img": "systems/vieja-escuela/icons/saurio/cave-entrance.svg",
+     "img": "systems/vieja-escuela-ve/icons/saurio/cave-entrance.svg",
      "description": "",
      "formula": "1d6",
      "replacement": true,
@@ -8124,13 +8124,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8152,13 +8152,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8180,13 +8180,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8208,13 +8208,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8236,13 +8236,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8264,13 +8264,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8279,7 +8279,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -8396,7 +8396,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio",
        "diario": true
       }
@@ -8427,7 +8427,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8454,7 +8454,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8481,7 +8481,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8490,7 +8490,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }
@@ -8520,7 +8520,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8547,7 +8547,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8574,7 +8574,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8601,7 +8601,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8628,7 +8628,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8655,7 +8655,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8682,7 +8682,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8709,7 +8709,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8736,7 +8736,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8745,7 +8745,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "saurio"
       }
      }

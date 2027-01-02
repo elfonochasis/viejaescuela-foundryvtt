@@ -3,7 +3,7 @@
  "_key": "!items!IyFQd8aLyAj7jeu1",
  "name": "Ataque encadenado",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/sword-clash.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/sword-clash.svg",
  "system": {
   "descripcion": "<p>Una vez por asalto, tras un ataque con éxito obtienes un segundo ataque inmediato (con desventaja si es contra otro objetivo).</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

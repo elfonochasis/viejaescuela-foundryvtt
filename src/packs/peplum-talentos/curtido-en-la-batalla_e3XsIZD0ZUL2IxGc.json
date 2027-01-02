@@ -3,7 +3,7 @@
  "_key": "!items!e3XsIZD0ZUL2IxGc",
  "name": "Curtido en la batalla",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Ventaja en todas las pruebas para superar desmoralizaciones. Si estás consciente y sereno, das +2 al resto de PJ en esas tiradas.</p>",
   "restriccion": "",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

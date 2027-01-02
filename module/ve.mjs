@@ -2,7 +2,7 @@
  * Vieja Escuela — sistema para Foundry VTT (v13-v14).
  * Un núcleo de reglas común y catorce ambientaciones descritas como datos.
  */
-import { SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.mjs";
+import { ID_ANTIGUO, SYSTEM_ID, RUTA, registrarHelpersHandlebars, escapar } from "./helpers.mjs";
 import { registrarAjustes, ajuste } from "./config/settings.mjs";
 import { activa, obtener, todas, deActor, invalidarCache, cadenaActiva, ambientacionDePack } from "./config/registry.mjs";
 import { SelectorAmbientacion, ambientacionElegida } from "./apps/selector.mjs";
@@ -20,16 +20,18 @@ import { registrarChat, registrarSocket } from "./chat.mjs";
 import { ForjaAmbientaciones } from "./apps/forja.mjs";
 import { finDeSesion } from "./apps/sesion.mjs";
 import { TEMAS as TEMAS_DISPONIBLES } from "./config/temas.mjs";
+import { mudar, ofrecerMudanza, registrarMudanza } from "./mudanza.mjs";
 import { registrarSoporte } from "./soporte.mjs";
 import { t as tr, D } from "./i18n.mjs";
 
-registrarSoporte({ id: "vieja-escuela", tipo: "system", titulo: D("vieja-escuela.Datos._.ViejaEscuela", "Vieja Escuela"), repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
+registrarSoporte({ id: SYSTEM_ID, tipo: "system", titulo: D("vieja-escuela.Datos._.ViejaEscuela", "Vieja Escuela"), repo: "https://github.com/elfonochasis/viejaescuela-foundryvtt" });
 
 const TEMAS = Object.keys(TEMAS_DISPONIBLES);
 
 Hooks.once("init", async () => {
   console.log(`${SYSTEM_ID} | Inicializando Vieja Escuela`);
   registrarAjustes();
+  registrarMudanza({ viejo: ID_ANTIGUO, nuevo: SYSTEM_ID });
   registrarHelpersHandlebars();
   const amb = activa();
 
@@ -83,7 +85,7 @@ Hooks.once("init", async () => {
     variablesAspecto: (a) => variablesAspecto(a),
     aplicarTema: () => { invalidarCache(); aplicarTema(); },
     importarContenido: async (contenido, opciones) => (await import("./apps/paquete.mjs")).importarContenido(contenido, opciones),
-    finDeSesion,
+    finDeSesion, mudar,
     usarObjeto: async (uuid) => (await fromUuid(uuid))?.usar?.(),
     tirarTabla: async (nombre, actor = null) => (await import("./dice/cordura.mjs")).tirarTablaAmb(actor ? deActor(actor) : activa(), nombre, { actor })
   };
@@ -142,6 +144,7 @@ Hooks.on("renderCompendiumDirectory", (app, html) => {
 
 Hooks.once("ready", async () => {
   registrarSocket();
+  if (await ofrecerMudanza()) return; // un mundo del id antiguo ya tenía juego elegido
   if (ocultarPacksAjenos()) ui.compendium?.render();
   // Mundo nuevo: el DJ elige el juego antes de nada
   if (!ambientacionElegida()) {

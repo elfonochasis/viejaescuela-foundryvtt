@@ -13,8 +13,8 @@ AMB = {
     "descripcion": "Nadie los llama hasta que ya no queda nadie más. Un equipo de veteranos, demasiado mayores para esto y demasiado buenos para retirarse, "
                    "acepta los trabajos que los gobiernos niegan haber encargado: rescates imposibles, dictadores con un helicóptero de más y "
                    "cárteles que creían estar a salvo en la selva. Explosiones, frases lapidarias y un plan que nunca sale como estaba previsto.",
-    "emblema": "systems/vieja-escuela/icons/emblemas/comando.svg",
-    "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/comando/ui/{k}.svg" for k in
+    "emblema": "systems/vieja-escuela-ve/icons/emblemas/comando.svg",
+    "aspecto": {"iconos": {k: f"systems/vieja-escuela-ve/icons/comando/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
     "terminos": {"critico": "¡Boom!", "pifia": "¡Corten!", "poderes": "Intrusiones", "dj": "Director", "djLargo": "Director de la película", "pj": "Operador", "pjs": "Operadores", "grupo": "Equipo",
                  "moneda": "dólares", "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Misiones"},

@@ -3,7 +3,7 @@
  "_key": "!items!EqT9rby4MgkOw9Ji",
  "name": "Fe",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/brain.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/brain.svg",
  "system": {
   "descripcion": "<p>Ventaja en pruebas de salud mental o desmoralización y para resistir tentaciones contra tus principios. +1 PEP máximo por nivel.</p>",
   "restriccion": "",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

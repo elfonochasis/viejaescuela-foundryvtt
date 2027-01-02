@@ -3,7 +3,7 @@
  "_key": "!items!pAURaYDugGejNgib",
  "name": "Letalidad",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/sword-clash.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/sword-clash.svg",
  "system": {
   "descripcion": "<p>En el daño directo de un arma, cada dado que saque su máximo se vuelve a tirar y se suma, hasta tantas veces como tu nivel. No se aplica a venenos ni magia.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El asesino</em></p>",
   "restriccion": "Asesino",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

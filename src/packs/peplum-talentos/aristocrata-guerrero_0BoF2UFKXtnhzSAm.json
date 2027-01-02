@@ -3,7 +3,7 @@
  "_key": "!items!0BoF2UFKXtnhzSAm",
  "name": "Aristócrata guerrero",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/compass.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/compass.svg",
  "system": {
   "descripcion": "<p>Puedes llevar cualquier arma o protección; +1 permanente al ataque e Ins, +2 PV máximos por nivel y +1 DEF al nivel 3.</p>",
   "restriccion": "",
@@ -48,7 +48,7 @@
    "_id": "MR0cFNMxPyHMbRmP",
    "_key": "!items.effects!0BoF2UFKXtnhzSAm.MR0cFNMxPyHMbRmP",
    "name": "Aristócrata guerrero",
-   "img": "systems/vieja-escuela/icons/peplum/compass.svg",
+   "img": "systems/vieja-escuela-ve/icons/peplum/compass.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -69,7 +69,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -80,7 +80,7 @@
    "_id": "P32JC8YRm6u5sIWP",
    "_key": "!items.effects!0BoF2UFKXtnhzSAm.P32JC8YRm6u5sIWP",
    "name": "Aristócrata guerrero",
-   "img": "systems/vieja-escuela/icons/peplum/compass.svg",
+   "img": "systems/vieja-escuela-ve/icons/peplum/compass.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -101,7 +101,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -115,13 +115,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

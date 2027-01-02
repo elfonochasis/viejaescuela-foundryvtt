@@ -3,7 +3,7 @@
  "_key": "!items!obecdEhZDL90BiyM",
  "name": "Furia",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Sin armadura, entras en furia un minuto: ventaja en todo lo que dependa de la fuerza, ataques cuerpo a cuerpo incluidos. Al terminar caes inconsciente salvo que pases un turno sin atacar.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
   "restriccion": "Bárbaro",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!Qq1DnMAZx1Go0kEr",
  "name": "Sexto sentido",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/arrr/eye-target.svg",
+ "img": "systems/vieja-escuela-ve/icons/arrr/eye-target.svg",
  "system": {
   "descripcion": "<p>Ventaja en Alerta o INS para evitar peligros. Con 1 Doblón el Comodoro te dice si algo es peligroso.</p>",
   "restriccion": "",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "arrr"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!8JJtFgxYeJ3m0G6u",
  "name": "Hígado de acero",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/arrr/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/arrr/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Ventaja en INS + CON contra borracheras y venenos. 1 Doblón elimina la penalización por ebriedad durante tantos asaltos como tu nivel.</p>",
   "restriccion": "",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "arrr"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

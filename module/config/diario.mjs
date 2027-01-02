@@ -119,7 +119,7 @@ export function documentoDiario(a, { id } = {}) {
     ...(id ? { _id: id } : {}),
     name: `${a.corto || a.nombre} · ${a.diario?.titulo || tr("vieja-escuela.UI.GuiaDelJuego")}`,
     pages: paginasDiario(a).map((pg, i) => ({ name: pg.name, type: "text", sort: (i + 1) * 100000, text: { format: 1, content: pg.html } })),
-    flags: { "vieja-escuela": { ambientacion: a.id, diario: true } }
+    flags: { "vieja-escuela-ve": { ambientacion: a.id, diario: true } }
   };
 }
 

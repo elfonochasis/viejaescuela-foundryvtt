@@ -3,7 +3,7 @@
  "_key": "!items!Acld0Rv3j5tBwEVG",
  "name": "Autoridad",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/cosmo/flying-flag.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/flying-flag.svg",
  "system": {
   "descripcion": "<p>Ventaja en Relaciones para imponer tu jurisdicción y asumir el mando.</p>",
   "restriccion": "Oficial de seguridad",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

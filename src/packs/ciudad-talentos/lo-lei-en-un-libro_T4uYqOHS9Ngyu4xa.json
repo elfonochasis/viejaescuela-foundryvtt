@@ -3,7 +3,7 @@
  "_key": "!items!T4uYqOHS9Ngyu4xa",
  "name": "Lo leí en un libro",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/ciudad/open-book.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/open-book.svg",
  "system": {
   "descripcion": "<p>Una vez por sesión, afirma que conoces un dato útil para la escena y explica de dónde lo sacaste.</p>",
   "restriccion": "Alfil",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!ewO54qXeWGanntMU",
  "name": "Lucha con X",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/crossed-swords.svg",
  "system": {
   "descripcion": "<p>Elige un estilo (arma y escudo, dos armas, arma a dos manos o proyectiles). Con él sumas +1 a atacar y a dañar.</p>",
   "restriccion": "Guerrero",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

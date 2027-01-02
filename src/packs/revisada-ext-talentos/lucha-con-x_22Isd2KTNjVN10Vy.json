@@ -3,7 +3,7 @@
  "_key": "!items!22Isd2KTNjVN10Vy",
  "name": "Lucha con X",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/crossed-swords.svg",
  "system": {
   "descripcion": "<p>Elige un tipo de arma que permita tu clase: con ella +1 a atacar y dañar.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
   "restriccion": "Ladrón (nivel 6)",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

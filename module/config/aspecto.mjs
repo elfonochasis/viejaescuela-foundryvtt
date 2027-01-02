@@ -57,8 +57,8 @@ export const TRAMAS = {
   curvas: { label: "Curvas de nivel", uso: "Zombies", origen: "topography" },
   hexagonos: { label: "Panal hexagonal", uso: "Cosmophobia", origen: "hexagons" }
 };
-const urlGrabado = (id) => `url("systems/vieja-escuela/icons/grabados/${id}.svg")`;
-const urlTrama = (id) => `url("systems/vieja-escuela/icons/tramas/${id}.svg")`;
+const urlGrabado = (id) => `url("systems/vieja-escuela-ve/icons/grabados/${id}.svg")`;
+const urlTrama = (id) => `url("systems/vieja-escuela-ve/icons/tramas/${id}.svg")`;
 
 export const ORNAMENTOS = ["", "ninguno", "✦", "◆", "❖", "✶", "✠", "☙", "●", "▲", "☽", "⁂", "§", "—", "//", "▶"];
 

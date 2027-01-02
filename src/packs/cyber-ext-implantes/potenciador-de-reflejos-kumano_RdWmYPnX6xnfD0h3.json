@@ -3,7 +3,7 @@
  "_key": "!items!RdWmYPnX6xnfD0h3",
  "name": "Potenciador de reflejos Kumano",
  "type": "implante",
- "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/processor.svg",
  "system": {
   "descripcion": "<p>Al activarlo, ventaja en iniciativa durante 5 asaltos; luego 2 asaltos de recarga.</p><p class=\"ve-fuente\"><em>Fuente: Las reglas de la calle 1.5 (Adolfo MD)</em></p>",
   "alma": 1,
@@ -20,13 +20,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

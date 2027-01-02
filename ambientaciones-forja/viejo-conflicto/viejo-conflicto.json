@@ -12,19 +12,19 @@
   "version": "1.0.0",
   "licencia": "OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja",
   "descripcion": "1944. Un pelotón pequeño, mal dormido y peor alimentado, recibe una misión que nadie más quiere: volar un puente, rescatar a un piloto, aguantar un cruce hasta que llegue el relevo. Barro, metralla y compañeros que valen más que cualquier medalla.",
-  "emblema": "systems/vieja-escuela/icons/emblemas/conflicto.svg",
+  "emblema": "systems/vieja-escuela-ve/icons/emblemas/conflicto.svg",
   "aspecto": {
    "iconos": {
-    "ficha": "systems/vieja-escuela/icons/conflicto/ui/ficha.svg",
-    "talentos": "systems/vieja-escuela/icons/conflicto/ui/talentos.svg",
-    "equipo": "systems/vieja-escuela/icons/conflicto/ui/equipo.svg",
-    "secuelas": "systems/vieja-escuela/icons/conflicto/ui/secuelas.svg",
-    "progresion": "systems/vieja-escuela/icons/conflicto/ui/progresion.svg",
-    "bio": "systems/vieja-escuela/icons/conflicto/ui/bio.svg",
-    "efectos": "systems/vieja-escuela/icons/conflicto/ui/efectos.svg",
-    "perfil": "systems/vieja-escuela/icons/conflicto/ui/perfil.svg",
-    "objetos": "systems/vieja-escuela/icons/conflicto/ui/objetos.svg",
-    "notas": "systems/vieja-escuela/icons/conflicto/ui/notas.svg"
+    "ficha": "systems/vieja-escuela-ve/icons/conflicto/ui/ficha.svg",
+    "talentos": "systems/vieja-escuela-ve/icons/conflicto/ui/talentos.svg",
+    "equipo": "systems/vieja-escuela-ve/icons/conflicto/ui/equipo.svg",
+    "secuelas": "systems/vieja-escuela-ve/icons/conflicto/ui/secuelas.svg",
+    "progresion": "systems/vieja-escuela-ve/icons/conflicto/ui/progresion.svg",
+    "bio": "systems/vieja-escuela-ve/icons/conflicto/ui/bio.svg",
+    "efectos": "systems/vieja-escuela-ve/icons/conflicto/ui/efectos.svg",
+    "perfil": "systems/vieja-escuela-ve/icons/conflicto/ui/perfil.svg",
+    "objetos": "systems/vieja-escuela-ve/icons/conflicto/ui/objetos.svg",
+    "notas": "systems/vieja-escuela-ve/icons/conflicto/ui/notas.svg"
    }
   },
   "terminos": {
@@ -301,7 +301,7 @@
      "_key": "!items!FYM7BFLpnlQPg5p8",
      "name": "Recluta",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/backpack.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/backpack.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -330,7 +330,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -340,7 +340,7 @@
      "_key": "!items!zuYF92UC9aknNnTR",
      "name": "Veterano",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -369,7 +369,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -379,7 +379,7 @@
      "_key": "!items!aXKJfrT7ybKideXY",
      "name": "Paracaidista",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/parachute.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/parachute.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -408,7 +408,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -418,7 +418,7 @@
      "_key": "!items!VXtEm9bQ4hC6pak3",
      "name": "Partisano",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/billed-cap.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/billed-cap.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -447,7 +447,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -457,7 +457,7 @@
      "_key": "!items!gWCb1cBfIxcp5gCn",
      "name": "Fusilero",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/winchester-rifle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/winchester-rifle.svg",
      "system": {
       "eje": "clase",
       "dg": "d10",
@@ -584,7 +584,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -594,7 +594,7 @@
      "_key": "!items!tGUPw5NXclZR9S5u",
      "name": "Ametrallador",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/machine-gun.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/machine-gun.svg",
      "system": {
       "eje": "clase",
       "dg": "d10",
@@ -721,7 +721,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -731,7 +731,7 @@
      "_key": "!items!aMedgvglDGJ18d56",
      "name": "Tirador",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/crosshair.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/crosshair.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -858,7 +858,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -868,7 +868,7 @@
      "_key": "!items!9XGJuNwy1iC1Rh6s",
      "name": "Sanitario",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/medical-pack.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/medical-pack.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -995,7 +995,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1005,7 +1005,7 @@
      "_key": "!items!kobUwlZORMoo9lzu",
      "name": "Zapador",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/dynamite.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/dynamite.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -1132,7 +1132,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1142,7 +1142,7 @@
      "_key": "!items!5nQIaaCcnCaIS9eV",
      "name": "Oficial",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/conflicto/captain-hat-profile.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/captain-hat-profile.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -1269,7 +1269,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1286,7 +1286,7 @@
      "_key": "!items!3bnQCjEjyppnqAZm",
      "name": "Suerte del novato",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+1 a tus Agallas máximas. Una vez por sesión, cuando caerías a 0 PV, una bala se queda en el casco o en el libro del bolsillo: te quedas a 1.</p>",
       "restriccion": "Recluta",
@@ -1328,7 +1328,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1338,7 +1338,7 @@
      "_key": "!items!uRXzlK0EssdorNXa",
      "name": "Ya he visto esto",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en las pruebas de estrés de combate. Te despiertas al primer ruido y nunca te sorprenden mientras duermes.</p>",
       "restriccion": "Veterano",
@@ -1386,7 +1386,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1396,7 +1396,7 @@
      "_key": "!items!SCN4HeXUTc4c5q8R",
      "name": "Caído del cielo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+2 a la iniciativa. Ventaja para saltar, caer bien y orientarte en terreno desconocido de noche.</p>",
       "restriccion": "Paracaidista",
@@ -1449,7 +1449,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1459,7 +1459,7 @@
      "_key": "!items!NFlxevVWgsq8xO5S",
      "name": "Esta es mi tierra",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Infiltración y en Trato con civiles de tu región. Siempre conoces a alguien que conoce a alguien.</p>",
       "restriccion": "Partisano",
@@ -1512,7 +1512,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1522,7 +1522,7 @@
      "_key": "!items!wOadpkkQ6clyvXBN",
      "name": "Fuego y movimiento",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Si disparas y después te mueves a cubierto en el mismo turno, quienes te ataquen hasta tu próximo turno lo hacen con desventaja.</p>",
       "restriccion": "Fusilero",
@@ -1564,7 +1564,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1574,7 +1574,7 @@
      "_key": "!items!4WZLgfzDyuvvgHIC",
      "name": "Bayoneta calada",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/bowie-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/bowie-knife.svg",
      "system": {
       "descripcion": "<p>+1 al ataque y al daño cuerpo a cuerpo. Con la bayoneta montada, atacas antes que quien cargue contra ti.</p>",
       "restriccion": "Fusilero",
@@ -1630,7 +1630,7 @@
        "_id": "2Msv4DTOwGTPNZ3w",
        "_key": "!items.effects!4WZLgfzDyuvvgHIC.2Msv4DTOwGTPNZ3w",
        "name": "Bayoneta calada",
-       "img": "systems/vieja-escuela/icons/conflicto/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/conflicto/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1651,7 +1651,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1660,7 +1660,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1670,7 +1670,7 @@
      "_key": "!items!7TIT70lAD8Y2ejht",
      "name": "Granadero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Tus granadas alcanzan el doble de distancia y quien quede en el área sufre desventaja en la prueba de DES para reducir el daño.</p>",
       "restriccion": "Fusilero",
@@ -1712,7 +1712,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1722,7 +1722,7 @@
      "_key": "!items!bPgLHgEXezNnqE8t",
      "name": "Tenaz",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+1 PV por nivel. Ignoras el estado Herido mientras te quede al menos 1 PV.</p>",
       "restriccion": "Fusilero",
@@ -1764,7 +1764,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1774,7 +1774,7 @@
      "_key": "!items!o2H7Hf5t6av0noYQ",
      "name": "Asalto",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Cuando cargas contra una posición enemiga, tu primer ataque cuerpo a cuerpo tiene ventaja y, si impacta, el objetivo queda derribado.</p>",
       "restriccion": "Fusilero",
@@ -1816,7 +1816,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1826,7 +1826,7 @@
      "_key": "!items!ps561xnMrW8gec3S",
      "name": "Cuerpo a tierra",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Como reacción ante una explosión o una ráfaga, te tiras al suelo: el daño que sufras se reduce a la mitad y quedas derribado.</p>",
       "restriccion": "Fusilero",
@@ -1868,7 +1868,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1878,7 +1878,7 @@
      "_key": "!items!WdsJtp5IXiJupPA8",
      "name": "Puntería de galería",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+1 al ataque a distancia con fusiles y carabinas.</p>",
       "restriccion": "Fusilero",
@@ -1929,7 +1929,7 @@
        "_id": "MgsdGDvGcWx89oHj",
        "_key": "!items.effects!WdsJtp5IXiJupPA8.MgsdGDvGcWx89oHj",
        "name": "Puntería de galería",
-       "img": "systems/vieja-escuela/icons/conflicto/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/conflicto/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1950,7 +1950,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1959,7 +1959,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -1969,7 +1969,7 @@
      "_key": "!items!LNrhG9AM18vfIfSX",
      "name": "Fuego de supresión",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>En lugar de atacar, barres una zona de 10 m con una ráfaga (baja el dado de munición): cada enemigo en ella hace una prueba de INS contra 10 + tu nivel o no puede atacar ni moverse salvo para ponerse a cubierto hasta tu próximo turno. Los que fallan por 5 o más sufren el daño del modo TT.</p>",
       "restriccion": "Ametrallador",
@@ -2011,7 +2011,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2021,7 +2021,7 @@
      "_key": "!items!vi0dP1kj5xn8HLsN",
      "name": "Mula de carga",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Las armas pesadas y su munición no cuentan para tu carga ni te quitan movimiento.</p>",
       "restriccion": "Ametrallador",
@@ -2063,7 +2063,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2073,7 +2073,7 @@
      "_key": "!items!m7hTOFIUq9Tbwczu",
      "name": "Ráfagas controladas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>El fuego automático no te da desventaja.</p>",
       "restriccion": "Ametrallador",
@@ -2115,7 +2115,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2125,7 +2125,7 @@
      "_key": "!items!EeTRoD8j64cPCERh",
      "name": "Nido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Si no te mueves en tu turno y estás tumbado o apoyado, tienes cobertura parcial y +1 al ataque con armas automáticas.</p>",
       "restriccion": "Ametrallador",
@@ -2173,7 +2173,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2183,7 +2183,7 @@
      "_key": "!items!vqQQ0oEOXwFR1RZB",
      "name": "Cambio de cañón",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Tus armas nunca se encasquillan por sobrecalentamiento y desencasquillarlas no te cuesta la acción.</p>",
       "restriccion": "Ametrallador",
@@ -2225,7 +2225,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2235,7 +2235,7 @@
      "_key": "!items!l4BBaKYGZxbl5Y2r",
      "name": "Barrido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con fuego automático puedes repartir el daño entre dos objetivos que estén a menos de 5 m entre sí.</p>",
       "restriccion": "Ametrallador",
@@ -2277,7 +2277,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2287,7 +2287,7 @@
      "_key": "!items!MjhGt1bKDUw9I60P",
      "name": "Aguante",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+3 PV máximos. Ventaja en pruebas de CON para marchar cargado o sin dormir.</p>",
       "restriccion": "Ametrallador",
@@ -2335,7 +2335,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2345,7 +2345,7 @@
      "_key": "!items!ex9yl6jrpBQx4i9I",
      "name": "Ojo de halcón",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+1 al ataque a distancia. Apuntar te da ventaja aunque te hayas movido la mitad de tu movimiento.</p>",
       "restriccion": "Tirador",
@@ -2396,7 +2396,7 @@
        "_id": "dJh6VVzoXvSkCVFA",
        "_key": "!items.effects!ex9yl6jrpBQx4i9I.dJh6VVzoXvSkCVFA",
        "name": "Ojo de halcón",
-       "img": "systems/vieja-escuela/icons/conflicto/eye-target.svg",
+       "img": "systems/vieja-escuela-ve/icons/conflicto/eye-target.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -2417,7 +2417,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -2426,7 +2426,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2436,7 +2436,7 @@
      "_key": "!items!In02D1nEglJ3DilO",
      "name": "Disparo certero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con armas a distancia, tu crítico es con 19-20.</p>",
       "restriccion": "Tirador",
@@ -2478,7 +2478,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2488,7 +2488,7 @@
      "_key": "!items!PVKscvC6fGsbwR4N",
      "name": "Camuflaje",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con unos minutos de preparación, quien te busque tiene desventaja en Vigilancia. Tu primer disparo no revela tu posición.</p>",
       "restriccion": "Tirador",
@@ -2536,7 +2536,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2546,7 +2546,7 @@
      "_key": "!items!IN8LsOOm5gk83BaR",
      "name": "Paciencia",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Si pasas un asalto entero apuntando, tu siguiente disparo suma +1d6 al daño.</p>",
       "restriccion": "Tirador",
@@ -2588,7 +2588,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2598,7 +2598,7 @@
      "_key": "!items!4X0jrBrLkSSBNJPm",
      "name": "Contratirador",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja para localizar francotiradores y armas pesadas enemigas, y en tus ataques contra ellos.</p>",
       "restriccion": "Tirador",
@@ -2646,7 +2646,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2656,7 +2656,7 @@
      "_key": "!items!txtywVjdzad2Pt8W",
      "name": "Disparo incapacitante",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Declara antes de tirar: si impactas, en lugar de daño completo haces la mitad y el objetivo suelta el arma o no puede moverse un asalto.</p>",
       "restriccion": "Tirador",
@@ -2698,7 +2698,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2708,7 +2708,7 @@
      "_key": "!items!vlwEVbudcY8GEgiq",
      "name": "Recarga a ciegas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Recargar no te cuesta acción una vez por combate y tu dado de munición nunca baja con un 2 (solo con 1).</p>",
       "restriccion": "Tirador",
@@ -2750,7 +2750,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2760,7 +2760,7 @@
      "_key": "!items!HEbkIR6skRtuTVIL",
      "name": "Bajo el fuego",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Como acción y gastando un uso del botiquín, un aliado a tu alcance recupera 1d6 + tu nivel PV, aunque estéis bajo fuego. Estabilizas a un agonizante sin tirar.</p>",
       "restriccion": "Sanitario",
@@ -2802,7 +2802,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2812,7 +2812,7 @@
      "_key": "!items!PWVlMbCVwL8D36tS",
      "name": "Primeros auxilios",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Instrucción para tratar heridas, enfermedades y venenos. Tus vendas curan el doble.</p>",
       "restriccion": "Sanitario",
@@ -2860,7 +2860,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2870,7 +2870,7 @@
      "_key": "!items!zaBOZHapmEMzgk74",
      "name": "Triaje",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Al empezar un combate, eliges a un aliado: la primera vez que caiga a 0 PV, queda a 1.</p>",
       "restriccion": "Sanitario",
@@ -2912,7 +2912,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2922,7 +2922,7 @@
      "_key": "!items!jcNovX7HLaBOByF7",
      "name": "Morfina",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con una ampolla, el herido recupera 2d4 PV extra y no sufre estrés por dolor durante la escena. Sabes dosificarla: no hay riesgo de sobredosis.</p>",
       "restriccion": "Sanitario",
@@ -2964,7 +2964,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -2974,7 +2974,7 @@
      "_key": "!items!Yu6e9GWKGghxVb0p",
      "name": "Cirujano de campaña",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Durante un descanso, cada aliado al que atiendas recupera el doble de PV.</p>",
       "restriccion": "Sanitario",
@@ -3016,7 +3016,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3026,7 +3026,7 @@
      "_key": "!items!WlutV9sk6K1E9DIN",
      "name": "Brazalete",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Mientras no ataques, los enemigos con algo de decencia dudan: el primer ataque contra ti en cada combate tiene desventaja.</p>",
       "restriccion": "Sanitario",
@@ -3068,7 +3068,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3078,7 +3078,7 @@
      "_key": "!items!8WMGqwyXlVfL7fZ3",
      "name": "Ángel del pelotón",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Una vez por combate puedes moverte el doble para llegar hasta un herido y actuar sobre él en el mismo turno.</p>",
       "restriccion": "Sanitario",
@@ -3120,7 +3120,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3130,7 +3130,7 @@
      "_key": "!items!y2GVl1VrLzRcgeCo",
      "name": "Demoliciones",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Tus cargas, minas y granadas hacen +1d6 de daño. Colocar una carga te lleva un asalto en lugar de un minuto.</p>",
       "restriccion": "Zapador",
@@ -3178,7 +3178,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3188,7 +3188,7 @@
      "_key": "!items!AwO5Q3GEFoyqbz4D",
      "name": "Manos de mecánico",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Mecánica. Desencasquillas un arma o pones en marcha un motor sin gastar la acción.</p>",
       "restriccion": "Zapador",
@@ -3236,7 +3236,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3246,7 +3246,7 @@
      "_key": "!items!f8R6sBO2ox1Ot8N9",
      "name": "Minas y trampas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>En un minuto colocas una mina o un cable trampa: 3d6 al primero que la active (DES contra 14 para la mitad). Ventaja para detectarlas.</p>",
       "restriccion": "Zapador",
@@ -3288,7 +3288,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3298,7 +3298,7 @@
      "_key": "!items!sikgBz6dhsLagqRG",
      "name": "Detector",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con un detector o una bayoneta, cruzas un campo de minas con el pelotón a la mitad de velocidad sin activar ninguna.</p>",
       "restriccion": "Zapador",
@@ -3340,7 +3340,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3350,7 +3350,7 @@
      "_key": "!items!EmHHTDHyVm66RBj8",
      "name": "Bazuquero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+2 al ataque con lanzacohetes y recargarlos no te cuesta acción si un compañero te ayuda.</p>",
       "restriccion": "Zapador",
@@ -3392,7 +3392,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3402,7 +3402,7 @@
      "_key": "!items!ac2pdyyyTFVAJLh3",
      "name": "Lanzallamas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/flamethrower.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/flamethrower.svg",
      "system": {
       "descripcion": "<p>Sabes manejar el lanzallamas sin riesgo: su depósito no estalla con un crítico contra ti y tu cono mide 15 m.</p>",
       "restriccion": "Zapador",
@@ -3444,7 +3444,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3454,7 +3454,7 @@
      "_key": "!items!G8tlqSZfOmLNN11N",
      "name": "Puentes y alambradas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>En la mitad de tiempo abres una alambrada, tiendes una pasarela o fortificas una posición (cobertura parcial para el pelotón).</p>",
       "restriccion": "Zapador",
@@ -3496,7 +3496,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3506,7 +3506,7 @@
      "_key": "!items!tojYoE1Iutboj6Lv",
      "name": "Al mando",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Puedes dar órdenes (Poderes y magia) gastando Órdenes. Necesitas que el pelotón te vea u oiga.</p>",
       "restriccion": "Oficial",
@@ -3548,7 +3548,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3558,7 +3558,7 @@
      "_key": "!items!osGgCELrmvtDJZYy",
      "name": "Mapa en la cabeza",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Instrucción para leer mapas, recordar el terreno y prever por dónde vendrá el enemigo. El pelotón no puede ser sorprendido si tú estás de guardia.</p>",
       "restriccion": "Oficial",
@@ -3606,7 +3606,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3616,7 +3616,7 @@
      "_key": "!items!lsj2ID2TdwBZSqYo",
      "name": "Llamar a la artillería",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Con una radio, una vez al día marcas un punto que veas: 1d4 asaltos después cae una salva (4d6 en 10 m, DES contra 14 para la mitad).</p>",
       "restriccion": "Oficial",
@@ -3658,7 +3658,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3668,7 +3668,7 @@
      "_key": "!items!XazLi1mX8mjQcT74",
      "name": "Arenga",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Una vez por combate, como acción: los aliados que te oigan recuperan 1d6 PV y se libran de Nerviosismo.</p>",
       "restriccion": "Oficial",
@@ -3710,7 +3710,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3720,7 +3720,7 @@
      "_key": "!items!dzrulUqYrMFL583x",
      "name": "Táctica",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+2 a tus Órdenes máximas.</p>",
       "restriccion": "Oficial",
@@ -3762,7 +3762,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3772,7 +3772,7 @@
      "_key": "!items!odTwcgSP5VzpI9nD",
      "name": "Radio",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Mecánica con radios y en Trato para pedir apoyo, suministros o evacuación.</p>",
       "restriccion": "Oficial",
@@ -3820,7 +3820,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3830,7 +3830,7 @@
      "_key": "!items!8B3rsjI6tVoD2CKS",
      "name": "Con el ejemplo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Si eres el primero en avanzar en un asalto, los aliados que te sigan tienen ventaja en su primer ataque.</p>",
       "restriccion": "Oficial",
@@ -3872,7 +3872,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3882,7 +3882,7 @@
      "_key": "!items!YgxU242rn4HrlLkb",
      "name": "Curtido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+3 PV máximos.</p>",
       "restriccion": "",
@@ -3924,7 +3924,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3934,7 +3934,7 @@
      "_key": "!items!ZjxB8bnc3vGaUlkm",
      "name": "Nervios de acero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en pruebas de estrés de combate provocadas por explosiones y fuego enemigo.</p>",
       "restriccion": "",
@@ -3982,7 +3982,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -3992,7 +3992,7 @@
      "_key": "!items!8m6hgGBWMpLiG4Fg",
      "name": "Corredor",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>+2 al movimiento. En carrera, tu bonificación a la DEF es +3.</p>",
       "restriccion": "",
@@ -4037,7 +4037,7 @@
        "_id": "Jf77z3vKxEVgY0IH",
        "_key": "!items.effects!8m6hgGBWMpLiG4Fg.Jf77z3vKxEVgY0IH",
        "name": "Corredor",
-       "img": "systems/vieja-escuela/icons/conflicto/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/conflicto/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -4058,7 +4058,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -4067,7 +4067,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4077,7 +4077,7 @@
      "_key": "!items!63eGvhsF5HAzEU79",
      "name": "Arma favorita",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Elige un arma: +1 al ataque con ella.</p>",
       "restriccion": "",
@@ -4125,7 +4125,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4135,7 +4135,7 @@
      "_key": "!items!YjFzGB4479GTBxSn",
      "name": "Políglota",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Hablas con soltura dos idiomas más y entiendes lo básico de los de los países vecinos.</p>",
       "restriccion": "",
@@ -4177,7 +4177,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4187,7 +4187,7 @@
      "_key": "!items!AWvVLIYoBxIFzlTY",
      "name": "Buscavidas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/conflicto/star-medal.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/star-medal.svg",
      "system": {
       "descripcion": "<p>Ventaja en Trato para trapichear. Empiezas cada misión con 2d6 cigarrillos extra y algo que no deberías tener.</p>",
       "restriccion": "",
@@ -4235,7 +4235,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4252,7 +4252,7 @@
      "_key": "!items!3vQfHpcZZQ2jTkz5",
      "name": "¡Adelante!",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Un aliado que te oiga se mueve ya hasta su movimiento completo sin provocar ataques, aunque no sea su turno.</p>",
       "tipo": "orden",
@@ -4277,7 +4277,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4287,7 +4287,7 @@
      "_key": "!items!CECll9wZ9ndcPlRF",
      "name": "¡Cubridme!",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Hasta tu próximo turno, los ataques contra un aliado que se mueve tienen desventaja: el resto del pelotón lo cubre.</p>",
       "tipo": "orden",
@@ -4312,7 +4312,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4322,7 +4322,7 @@
      "_key": "!items!gRrBDzsuQ8ILdJms",
      "name": "¡Fuego a discreción!",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Todos los aliados que te oigan tienen +1 al ataque durante un asalto.</p>",
       "tipo": "orden",
@@ -4347,7 +4347,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4357,7 +4357,7 @@
      "_key": "!items!l4J0UkRieCr3SYQc",
      "name": "¡Cuerpo a tierra!",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Como reacción ante una explosión o una ráfaga: los aliados que te oigan sufren la mitad del daño y quedan derribados.</p>",
       "tipo": "orden",
@@ -4382,7 +4382,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4392,7 +4392,7 @@
      "_key": "!items!Kq2LKoOL2tymbOk0",
      "name": "Flanqueo",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Un aliado se mueve hasta su movimiento y su siguiente ataque contra un enemigo a cubierto ignora la cobertura.</p>",
       "tipo": "orden",
@@ -4417,7 +4417,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4427,7 +4427,7 @@
      "_key": "!items!BM7bxNQafWBJKRzP",
      "name": "Repliegue ordenado",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>El pelotón se retira hasta su movimiento sin que nadie provoque ataques; el enemigo no puede perseguiros durante un asalto.</p>",
       "tipo": "orden",
@@ -4452,7 +4452,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4462,7 +4462,7 @@
      "_key": "!items!OjXCUBbzX3Nwg3Iv",
      "name": "¡Aguantad!",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Un aliado que acabe de fallar una prueba de estrés la repite con ventaja.</p>",
       "tipo": "orden",
@@ -4487,7 +4487,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4497,7 +4497,7 @@
      "_key": "!items!Xi6wxcb15pEUKh8L",
      "name": "Bengala y coordenadas",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "descripcion": "<p>Solo a partir del nivel 5 y con radio. Marcas un punto con una bengala: al final del asalto cae fuego de mortero (4d6 en 10 m, DES contra 14 para la mitad).</p>",
       "tipo": "orden",
@@ -4522,7 +4522,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4539,7 +4539,7 @@
      "_key": "!items!h8th1CU3Rpx3iPfW",
      "name": "Cuchillo de trinchera",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/trench-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/trench-knife.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d4",
@@ -4573,7 +4573,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4583,7 +4583,7 @@
      "_key": "!items!sq8Dl3vUewdHoTQm",
      "name": "Pala de trinchera",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/trench-spade.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/trench-spade.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4617,7 +4617,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4627,7 +4627,7 @@
      "_key": "!items!j8u8DEJ71RYsxwc3",
      "name": "Bayoneta calada",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/bowie-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/bowie-knife.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4661,7 +4661,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4671,7 +4671,7 @@
      "_key": "!items!h4sESbK53vQF2aqL",
      "name": "Pistola semiautomática",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/colt-m1911.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/colt-m1911.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d6",
@@ -4707,7 +4707,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4717,7 +4717,7 @@
      "_key": "!items!asqmcS3iYS6guEgW",
      "name": "Revólver de servicio",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/revolver.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/revolver.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d8",
@@ -4753,7 +4753,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4763,7 +4763,7 @@
      "_key": "!items!7VxCkL7ww1ZLKSOO",
      "name": "Fusil de cerrojo",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/winchester-rifle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/winchester-rifle.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -4799,7 +4799,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4809,7 +4809,7 @@
      "_key": "!items!0aVayR6Y6NeFFiGW",
      "name": "Fusil semiautomático",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/winchester-rifle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/winchester-rifle.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -4846,7 +4846,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4856,7 +4856,7 @@
      "_key": "!items!1p9I3QwIFvkQUlLu",
      "name": "Carabina ligera",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/gun-stock.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/gun-stock.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d8",
@@ -4893,7 +4893,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4903,7 +4903,7 @@
      "_key": "!items!JKYUFEKBVKEpSAis",
      "name": "Subfusil",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/m3-grease-gun.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/m3-grease-gun.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d8",
@@ -4941,7 +4941,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4951,7 +4951,7 @@
      "_key": "!items!5dvS82reON1qdTQq",
      "name": "Fusil automático",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/thompson-m1928.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/thompson-m1928.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -4989,7 +4989,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -4999,7 +4999,7 @@
      "_key": "!items!9vTkocprABuC7dvr",
      "name": "Ametralladora ligera",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/machine-gun.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/machine-gun.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -5037,7 +5037,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5047,7 +5047,7 @@
      "_key": "!items!L3WeqtlwyefwvQjW",
      "name": "Fusil de precisión",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/arrow-scope.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/arrow-scope.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d12",
@@ -5083,7 +5083,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5093,7 +5093,7 @@
      "_key": "!items!W1Aqma03xFPWZK1e",
      "name": "Escopeta de trinchera",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/sawed-off-shotgun.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/sawed-off-shotgun.svg",
      "system": {
       "tipo": "dis",
       "dano": "2d6",
@@ -5129,7 +5129,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5139,7 +5139,7 @@
      "_key": "!items!5o4slkYaIdEW5okr",
      "name": "Granada de fragmentación",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/grenade.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/grenade.svg",
      "system": {
       "tipo": "dis",
       "dano": "3d6",
@@ -5173,7 +5173,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5183,7 +5183,7 @@
      "_key": "!items!9FwspN1Ycs9yFQMF",
      "name": "Lanzacohetes",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/missile-launcher.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/missile-launcher.svg",
      "system": {
       "tipo": "dis",
       "dano": "4d6",
@@ -5219,7 +5219,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5229,7 +5229,7 @@
      "_key": "!items!Brxcgk0b1qAL8lFP",
      "name": "Lanzallamas",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/conflicto/flamethrower.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/flamethrower.svg",
      "system": {
       "tipo": "dis",
       "dano": "3d6",
@@ -5265,7 +5265,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5275,7 +5275,7 @@
      "_key": "!items!D1ANbaRlSXyuLVQu",
      "name": "Casco y equipo de combate",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/conflicto/brodie-helmet.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/brodie-helmet.svg",
      "system": {
       "def": 1,
       "tipo": "ligera",
@@ -5288,7 +5288,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5298,7 +5298,7 @@
      "_key": "!items!WPgIym1uLRejzf8j",
      "name": "Casco y chaleco antimetralla",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/conflicto/trench-body-armor.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/trench-body-armor.svg",
      "system": {
       "def": 2,
       "tipo": "media",
@@ -5311,7 +5311,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5321,7 +5321,7 @@
      "_key": "!items!RXt3da0osCSS9yLf",
      "name": "Peto de trinchera y casco",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/conflicto/trench-body-armor.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/trench-body-armor.svg",
      "system": {
       "def": 3,
       "tipo": "pesada",
@@ -5334,7 +5334,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5344,7 +5344,7 @@
      "_key": "!items!DA0HP3kgQEzW0kmh",
      "name": "Botiquín de campaña",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/first-aid-kit.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/first-aid-kit.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5361,7 +5361,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5371,7 +5371,7 @@
      "_key": "!items!5NU2u2VZhSuOZHy8",
      "name": "Vendas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/bandage-roll.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/bandage-roll.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5388,7 +5388,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5398,7 +5398,7 @@
      "_key": "!items!ixpwy3O7Ps9hzgv2",
      "name": "Ampolla de morfina",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/syringe.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/syringe.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5415,7 +5415,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5425,7 +5425,7 @@
      "_key": "!items!jwvJ4VnJyJlMAEqi",
      "name": "Ración de campaña",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/canned-fish.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/canned-fish.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5442,7 +5442,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5452,7 +5452,7 @@
      "_key": "!items!ruR5j61r8L543T12",
      "name": "Cantimplora",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/water-flask.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/water-flask.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5469,7 +5469,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5479,7 +5479,7 @@
      "_key": "!items!tvsxSarfnTgLceVw",
      "name": "Cajetilla de cigarrillos",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/cigarette.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/cigarette.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5496,7 +5496,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5506,7 +5506,7 @@
      "_key": "!items!b6ku8nKynUCPZ3VM",
      "name": "Linterna de ángulo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/flashlight.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/flashlight.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5523,7 +5523,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5533,7 +5533,7 @@
      "_key": "!items!RDEu9l6o9thdjiRF",
      "name": "Prismáticos",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/binoculars.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/binoculars.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5550,7 +5550,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5560,7 +5560,7 @@
      "_key": "!items!vWj5uS0zoLyh1eze",
      "name": "Mapa y brújula",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/treasure-map.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/treasure-map.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5577,7 +5577,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5587,7 +5587,7 @@
      "_key": "!items!BirnlcELBl52uEZx",
      "name": "Radio portátil",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/walkie-talkie.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/walkie-talkie.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5604,7 +5604,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5614,7 +5614,7 @@
      "_key": "!items!sd5HDlJB9pkuwdkh",
      "name": "Radio de campaña",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/pocket-radio.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/pocket-radio.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5631,7 +5631,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5641,7 +5641,7 @@
      "_key": "!items!9ib0dcMxpJuHWrY4",
      "name": "Máscara antigás",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/gas-mask.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/gas-mask.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5658,7 +5658,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5668,7 +5668,7 @@
      "_key": "!items!XWWKeMLD3s643jFE",
      "name": "Cizalla",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/barbed-wire.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/barbed-wire.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5685,7 +5685,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5695,7 +5695,7 @@
      "_key": "!items!6AsmLkLNtL6KA3zm",
      "name": "Cuerda y garfio",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/rope-coil.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/rope-coil.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5712,7 +5712,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5722,7 +5722,7 @@
      "_key": "!items!F8qps7EvI37HWlLt",
      "name": "Carga de demolición",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/time-dynamite.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/time-dynamite.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5739,7 +5739,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5749,7 +5749,7 @@
      "_key": "!items!238SxwFDi9ZoMx58",
      "name": "Mina antipersona",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/land-mine.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/land-mine.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5766,7 +5766,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5776,7 +5776,7 @@
      "_key": "!items!nu7wejotetr9VTsO",
      "name": "Granada de humo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/smoke-bomb.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/smoke-bomb.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5793,7 +5793,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5803,7 +5803,7 @@
      "_key": "!items!QUVsalVEF9lWMNxg",
      "name": "Pistola de bengalas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/cross-flare.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/cross-flare.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5820,7 +5820,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5830,7 +5830,7 @@
      "_key": "!items!vmrYOSIrXF4nqMoD",
      "name": "Documentos falsos",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/conflicto/id-card.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/id-card.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5847,7 +5847,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -5864,7 +5864,7 @@
      "_key": "!actors!eIvx5Nna8LYi9WaS",
      "name": "Centinela",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/helmet-head-shot.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/helmet-head-shot.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5900,14 +5900,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Centinela",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/helmet-head-shot.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/helmet-head-shot.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5925,7 +5925,7 @@
      "_key": "!actors!TRW53sbqr0SPBdvq",
      "name": "Soldado de infantería",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/brodie-helmet.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/brodie-helmet.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5967,14 +5967,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Soldado de infantería",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/brodie-helmet.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/brodie-helmet.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5992,7 +5992,7 @@
      "_key": "!actors!577jEXi6F7Lrg4dX",
      "name": "Guardia de retaguardia",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/police-officer-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/police-officer-head.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -6034,14 +6034,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Guardia de retaguardia",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/police-officer-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/police-officer-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6059,7 +6059,7 @@
      "_key": "!actors!8kP4noV02sngcaWL",
      "name": "Perro de guerra",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/sniffing-dog.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/sniffing-dog.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -6095,14 +6095,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Perro de guerra",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/sniffing-dog.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/sniffing-dog.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6120,7 +6120,7 @@
      "_key": "!actors!dlhh0N7QbJwbU0pv",
      "name": "Ametrallador enemigo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/machine-gun.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/machine-gun.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -6156,14 +6156,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Ametrallador enemigo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/machine-gun.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/machine-gun.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6181,7 +6181,7 @@
      "_key": "!actors!eSyXyWO4gy1eril5",
      "name": "Suboficial",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/whistle.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -6223,14 +6223,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Suboficial",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/whistle.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/whistle.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6248,7 +6248,7 @@
      "_key": "!actors!XH55hKOkCFVyxLTK",
      "name": "Francotirador",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/arrow-scope.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/arrow-scope.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -6284,14 +6284,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Francotirador",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/arrow-scope.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/arrow-scope.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6309,7 +6309,7 @@
      "_key": "!actors!EjEILDAMIK1DncFF",
      "name": "Granadero de asalto",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/stick-grenade.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/stick-grenade.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -6351,14 +6351,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Granadero de asalto",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/stick-grenade.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/stick-grenade.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6376,7 +6376,7 @@
      "_key": "!actors!KyEYKx5PZpTAUuTm",
      "name": "Motocicleta con sidecar",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/scooter.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/scooter.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -6412,14 +6412,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Motocicleta con sidecar",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/scooter.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/scooter.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6437,7 +6437,7 @@
      "_key": "!actors!0jpdLICChplXyfVd",
      "name": "Oficial enemigo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/captain-hat-profile.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/captain-hat-profile.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6479,14 +6479,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Oficial enemigo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/captain-hat-profile.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/captain-hat-profile.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6504,7 +6504,7 @@
      "_key": "!actors!hZ3EP9J2qqwZDawk",
      "name": "Dotación de mortero",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/mortar.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/mortar.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6546,14 +6546,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Dotación de mortero",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/mortar.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/mortar.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6571,7 +6571,7 @@
      "_key": "!actors!BN3NFz8IcCjhb8sl",
      "name": "Soldado con lanzallamas",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/flamethrower-soldier.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/flamethrower-soldier.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6607,14 +6607,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Soldado con lanzallamas",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/flamethrower-soldier.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/flamethrower-soldier.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6632,7 +6632,7 @@
      "_key": "!actors!YEfmbHWKPuEoaFlC",
      "name": "Comando enemigo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/trench-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/trench-knife.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6674,14 +6674,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Comando enemigo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/trench-knife.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/trench-knife.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6699,7 +6699,7 @@
      "_key": "!actors!6U8O8nOcsIFOhwth",
      "name": "Semioruga blindado",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/tank-tread.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/tank-tread.svg",
      "system": {
       "nivel": 7,
       "pv": {
@@ -6735,14 +6735,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Semioruga blindado",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/tank-tread.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/tank-tread.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6760,7 +6760,7 @@
      "_key": "!actors!Q1WsVEkoGcspgP5I",
      "name": "Tanque ligero",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/tank.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/tank.svg",
      "system": {
       "nivel": 8,
       "pv": {
@@ -6802,14 +6802,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Tanque ligero",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/tank.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/tank.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6827,7 +6827,7 @@
      "_key": "!actors!9KnJRVgTS3HsLTv3",
      "name": "Caza en vuelo rasante",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/jet-fighter.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/jet-fighter.svg",
      "system": {
       "nivel": 9,
       "pv": {
@@ -6863,14 +6863,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Caza en vuelo rasante",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/jet-fighter.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/jet-fighter.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6888,7 +6888,7 @@
      "_key": "!actors!kLhEEV6aXihmZpw9",
      "name": "Tanque pesado",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/battle-tank.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/battle-tank.svg",
      "system": {
       "nivel": 12,
       "pv": {
@@ -6930,14 +6930,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Tanque pesado",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/battle-tank.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/battle-tank.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6955,7 +6955,7 @@
      "_key": "!actors!0xkPWY6ghXsAP0By",
      "name": "Aliado: partisano local",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/billed-cap.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/billed-cap.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -6997,14 +6997,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Aliado: partisano local",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/billed-cap.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/billed-cap.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7022,7 +7022,7 @@
      "_key": "!actors!nzxxS75G1hYpvJ8g",
      "name": "Aliado: soldado del pelotón vecino",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/brodie-helmet.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/brodie-helmet.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -7058,14 +7058,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Aliado: soldado del pelotón vecino",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/brodie-helmet.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/brodie-helmet.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7083,7 +7083,7 @@
      "_key": "!actors!rZWp3WNAmGX57h4M",
      "name": "Aliado: perro mensajero",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/conflicto/sitting-dog.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/sitting-dog.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -7119,14 +7119,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      },
      "prototypeToken": {
       "name": "Aliado: perro mensajero",
       "texture": {
-       "src": "systems/vieja-escuela/icons/conflicto/sitting-dog.svg"
+       "src": "systems/vieja-escuela-ve/icons/conflicto/sitting-dog.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7150,7 +7150,7 @@
      "_id": "Yl8ZVmAkawDh0lEE",
      "_key": "!tables!Yl8ZVmAkawDh0lEE",
      "name": "Encuentros en patrulla",
-     "img": "systems/vieja-escuela/icons/conflicto/boot-prints.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/boot-prints.svg",
      "description": "",
      "formula": "1d12",
      "replacement": true,
@@ -7171,13 +7171,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7199,13 +7199,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7227,13 +7227,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7255,13 +7255,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7283,13 +7283,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7311,13 +7311,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7339,13 +7339,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7367,13 +7367,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7395,13 +7395,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7423,13 +7423,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7451,13 +7451,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7479,13 +7479,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7494,7 +7494,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -7503,7 +7503,7 @@
      "_id": "GB3Ye3MlwyIFcX0Q",
      "_key": "!tables!GB3Ye3MlwyIFcX0Q",
      "name": "Complicaciones de la misión",
-     "img": "systems/vieja-escuela/icons/conflicto/hazard-sign.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/hazard-sign.svg",
      "description": "",
      "formula": "1d10",
      "replacement": true,
@@ -7524,13 +7524,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7552,13 +7552,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7580,13 +7580,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7608,13 +7608,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7636,13 +7636,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7664,13 +7664,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7692,13 +7692,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7720,13 +7720,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7748,13 +7748,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7776,13 +7776,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7791,7 +7791,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -7800,7 +7800,7 @@
      "_id": "Et6uRI2ttUUmz5vL",
      "_key": "!tables!Et6uRI2ttUUmz5vL",
      "name": "Lo que se encuentra al registrar",
-     "img": "systems/vieja-escuela/icons/conflicto/ammo-box.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/ammo-box.svg",
      "description": "",
      "formula": "1d10",
      "replacement": true,
@@ -7821,13 +7821,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7849,13 +7849,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7877,13 +7877,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7905,13 +7905,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7933,13 +7933,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7961,13 +7961,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7989,13 +7989,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8017,13 +8017,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8045,13 +8045,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8073,13 +8073,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8088,7 +8088,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -8097,7 +8097,7 @@
      "_id": "CKE9wubVkbeT7gpM",
      "_key": "!tables!CKE9wubVkbeT7gpM",
      "name": "Moral enemiga",
-     "img": "systems/vieja-escuela/icons/conflicto/flag-objective.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/flag-objective.svg",
      "description": "",
      "formula": "2d6",
      "replacement": true,
@@ -8118,13 +8118,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8146,13 +8146,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8174,13 +8174,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8202,13 +8202,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8217,7 +8217,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -8226,7 +8226,7 @@
      "_id": "CgQ1Y0MH4a990DlG",
      "_key": "!tables!CgQ1Y0MH4a990DlG",
      "name": "Tras el combate",
-     "img": "systems/vieja-escuela/icons/conflicto/cigarette.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/cigarette.svg",
      "description": "",
      "formula": "1d8",
      "replacement": true,
@@ -8247,13 +8247,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8275,13 +8275,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8303,13 +8303,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8331,13 +8331,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8359,13 +8359,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8387,13 +8387,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8415,13 +8415,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8443,13 +8443,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8458,7 +8458,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -8467,7 +8467,7 @@
      "_id": "9DaGERUUlYFwaGtw",
      "_key": "!tables!9DaGERUUlYFwaGtw",
      "name": "Generador de misiones",
-     "img": "systems/vieja-escuela/icons/conflicto/treasure-map.svg",
+     "img": "systems/vieja-escuela-ve/icons/conflicto/treasure-map.svg",
      "description": "",
      "formula": "1d8",
      "replacement": true,
@@ -8488,13 +8488,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8516,13 +8516,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8544,13 +8544,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8572,13 +8572,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8600,13 +8600,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8628,13 +8628,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8656,13 +8656,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8684,13 +8684,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8699,7 +8699,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -8816,7 +8816,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto",
        "diario": true
       }
@@ -8847,7 +8847,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8874,7 +8874,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8901,7 +8901,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8910,7 +8910,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }
@@ -8940,7 +8940,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8967,7 +8967,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8994,7 +8994,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9021,7 +9021,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9048,7 +9048,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9075,7 +9075,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9102,7 +9102,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9129,7 +9129,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9156,7 +9156,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9183,7 +9183,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9192,7 +9192,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "conflicto"
       }
      }

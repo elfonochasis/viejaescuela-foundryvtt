@@ -3,7 +3,7 @@
  "_key": "!items!8dBI5qbWeKQDDp0p",
  "name": "Infravisión",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/estrella/eye-target.svg",
+ "img": "systems/vieja-escuela-ve/icons/estrella/eye-target.svg",
  "system": {
   "descripcion": "<p>Captas el calor: ves sin luz hasta unos 20 m.</p>",
   "restriccion": "Alienígena",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "estrella"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!5V2JzAyMgs1Y9eMq",
  "name": "Rata escurridiza",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/zombies/ninja-mask.svg",
+ "img": "systems/vieja-escuela-ve/icons/zombies/ninja-mask.svg",
  "system": {
   "descripcion": "<p>Gasta 1 PS para repetir una acción de huida, escapar o evitar una trampa, emboscada o persecución.</p>",
   "restriccion": "Superviviente",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "zombies"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

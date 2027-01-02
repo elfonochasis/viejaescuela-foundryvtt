@@ -3,7 +3,7 @@
  "_key": "!items!UnuM1KOIe4B8k4mj",
  "name": "Adaptable",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/estrella/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/estrella/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>+1 a tu bono de Instintos.</p>",
   "restriccion": "Humano",
@@ -48,7 +48,7 @@
    "_id": "FHEIDgIq8yTB6wEv",
    "_key": "!items.effects!UnuM1KOIe4B8k4mj.FHEIDgIq8yTB6wEv",
    "name": "Adaptable",
-   "img": "systems/vieja-escuela/icons/estrella/perspective-dice-six-faces-random.svg",
+   "img": "systems/vieja-escuela-ve/icons/estrella/perspective-dice-six-faces-random.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -69,7 +69,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -83,13 +83,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "estrella"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

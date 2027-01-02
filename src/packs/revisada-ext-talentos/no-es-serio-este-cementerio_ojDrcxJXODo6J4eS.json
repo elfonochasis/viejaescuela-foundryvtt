@@ -3,7 +3,7 @@
  "_key": "!items!ojDrcxJXODo6J4eS",
  "name": "No es serio este cementerio",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Tira 1d4 para un ataque especial (frío 1, fuego 1d2, tóxico 1d3, emocional 1d4) y 1d4 para una ventaja por sesión (Alerta, Subterfugio, Supervivencia o Manipulación).</p><p class=\"ve-fuente\"><em>Fuente: Catálogo de razas</em></p>",
   "restriccion": "Pueblo de la Fosa",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

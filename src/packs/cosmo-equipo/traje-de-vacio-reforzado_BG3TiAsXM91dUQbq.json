@@ -3,7 +3,7 @@
  "_key": "!items!BG3TiAsXM91dUQbq",
  "name": "Traje de vacío reforzado",
  "type": "armadura",
- "img": "systems/vieja-escuela/icons/cosmo/leather-armor.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/leather-armor.svg",
  "system": {
   "def": 3,
   "tipo": "media",
@@ -21,13 +21,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!nQW9tz2TG9Z2id1A",
  "name": "Invocar demonio",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/revisada/tentacle-strike.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/tentacle-strike.svg",
  "system": {
   "descripcion": "<p>2 POD por nivel del demonio y un sacrificio adecuado. Ver la regla de invocación.</p><p class=\"ve-fuente\"><em>Fuente: Mænica Maleficarum</em></p>",
   "tipo": "hechizo",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

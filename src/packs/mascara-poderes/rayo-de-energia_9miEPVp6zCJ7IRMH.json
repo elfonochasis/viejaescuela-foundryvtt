@@ -3,7 +3,7 @@
  "_key": "!items!9miEPVp6zCJ7IRMH",
  "name": "Rayo de energía",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mascara/fireball.svg",
+ "img": "systems/vieja-escuela-ve/icons/mascara/fireball.svg",
  "system": {
   "descripcion": "<p>Disparas energía pura: ataque a distancia de 1d6 más tu nivel.</p>",
   "tipo": "poder",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mascara"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

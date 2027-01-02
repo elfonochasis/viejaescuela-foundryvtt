@@ -3,7 +3,7 @@
  "_key": "!items!UvgHKi8Kdcqqj3UC",
  "name": "La tumba puede esperar",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/split-cross.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/split-cross.svg",
  "system": {
   "descripcion": "<p>Una vez al día, si un golpe te iba a dejar a 0 PV o menos, sigues en pie con 1 PV.</p>",
   "restriccion": "Pistolero",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

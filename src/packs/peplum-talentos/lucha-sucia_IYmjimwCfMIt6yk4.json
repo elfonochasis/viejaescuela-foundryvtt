@@ -3,7 +3,7 @@
  "_key": "!items!IYmjimwCfMIt6yk4",
  "name": "Lucha sucia",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/crossed-swords.svg",
  "system": {
   "descripcion": "<p>Una vez por combate, gasta 1 PEP para dar desventaja al ataque de un enemigo cercano o ventaja a un ataque contra él.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

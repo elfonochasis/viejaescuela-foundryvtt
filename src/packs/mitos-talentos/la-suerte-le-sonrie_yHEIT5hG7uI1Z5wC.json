@@ -3,7 +3,7 @@
  "_key": "!items!yHEIT5hG7uI1Z5wC",
  "name": "La suerte le sonríe",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/mitos/dice-twenty-faces-twenty.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/dice-twenty-faces-twenty.svg",
  "system": {
   "descripcion": "<p>Una vez por sesión repites una prueba fallida.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

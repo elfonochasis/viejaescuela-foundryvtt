@@ -3,7 +3,7 @@
  "_key": "!items!ixYC34uO4R2Zl8PO",
  "name": "Pistola calibre 45",
  "type": "arma",
- "img": "systems/vieja-escuela/icons/pulp/pistol-gun.svg",
+ "img": "systems/vieja-escuela-ve/icons/pulp/pistol-gun.svg",
  "system": {
   "tipo": "dis",
   "dano": "1d8",
@@ -42,13 +42,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "pulp"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

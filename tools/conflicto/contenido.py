@@ -12,8 +12,8 @@ AMB = {
     "version": "1.0.0", "licencia": "OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja",
     "descripcion": "1944. Un pelotón pequeño, mal dormido y peor alimentado, recibe una misión que nadie más quiere: volar un puente, rescatar a un piloto, "
                    "aguantar un cruce hasta que llegue el relevo. Barro, metralla y compañeros que valen más que cualquier medalla.",
-    "emblema": "systems/vieja-escuela/icons/emblemas/conflicto.svg",
-    "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/conflicto/ui/{k}.svg" for k in
+    "emblema": "systems/vieja-escuela-ve/icons/emblemas/conflicto.svg",
+    "aspecto": {"iconos": {k: f"systems/vieja-escuela-ve/icons/conflicto/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
     "terminos": {"critico": "¡En el blanco!", "pifia": "¡Fubar!", "poderes": "Órdenes", "dj": "Mando", "djLargo": "Oficial al mando", "pj": "Soldado", "pjs": "Soldados", "grupo": "Pelotón", "moneda": "cigarrillos",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Servicio"},

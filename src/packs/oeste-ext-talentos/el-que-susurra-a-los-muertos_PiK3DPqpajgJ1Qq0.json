@@ -3,7 +3,7 @@
  "_key": "!items!PiK3DPqpajgJ1Qq0",
  "name": "El que susurra a los muertos",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>En la primera hora tras la medianoche puedes meditar para hablar con los espíritus del lugar; su actitud la decide el DJ.</p><p class=\"ve-fuente\"><em>Fuente: Sombras en la planicie</em></p>",
   "restriccion": "Místico",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!jZRBaHXlwBsVMyL7",
  "name": "Marine",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/cosmo/armor-vest.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/armor-vest.svg",
  "system": {
   "eje": "clase",
   "dg": "d8",
@@ -121,13 +121,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

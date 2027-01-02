@@ -3,7 +3,7 @@
  "_key": "!items!UUy0xyC6PoFwEFD9",
  "name": "Estratega",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/mitos/flying-flag.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/flying-flag.svg",
  "system": {
   "descripcion": "<p>Una vez por sesión, dos aliados que te oigan obtienen ventaja en su siguiente prueba.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

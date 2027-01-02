@@ -3,7 +3,7 @@
  "_key": "!items!yeagVg3ildk6PjnW",
  "name": "Cazador nocturno",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/ninja-mask.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/ninja-mask.svg",
  "system": {
   "descripcion": "<p>Ventaja en Subterfugio para moverte en silencio u ocultarte. +1d6 al daño contra un objetivo desprevenido.</p>",
   "restriccion": "Explorador",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

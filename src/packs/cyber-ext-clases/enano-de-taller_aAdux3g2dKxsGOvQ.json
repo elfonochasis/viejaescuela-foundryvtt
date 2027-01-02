@@ -3,7 +3,7 @@
  "_key": "!items!aAdux3g2dKxsGOvQ",
  "name": "Enano de taller",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/cyber/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/crossed-swords.svg",
  "system": {
   "eje": "clase",
   "dg": "d8",
@@ -119,13 +119,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

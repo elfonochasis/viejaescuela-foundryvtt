@@ -80,7 +80,7 @@ def icon_path(tema, gi_name):
         gi_name = "lorc/perspective-dice-six-faces-random" if os.path.exists(f"{GI}/lorc/perspective-dice-six-faces-random.svg") else "delapouite/perspective-dice-six-faces-random"
     base = gi_name.split("/")[1]
     USED_ICONS.setdefault(tema, set()).add(gi_name)
-    return f"systems/vieja-escuela/icons/{tema}/{base}.svg"
+    return f"systems/vieja-escuela-ve/icons/{tema}/{base}.svg"
 
 def _vb(svg):
     """Lado del viewBox del SVG de origen (algunos autores, como «badges», dibujan en 256)."""
@@ -140,12 +140,12 @@ STATUS_MECH = {
 }
 
 def stamp():
-    return {"coreVersion": "14.371", "systemId": "vieja-escuela", "systemVersion": "1.0.0", "createdTime": 1764950400000, "modifiedTime": 1764950400000, "lastModifiedBy": "veBuilder000000"}
+    return {"coreVersion": "14.371", "systemId": "vieja-escuela-ve", "systemVersion": "1.0.0", "createdTime": 1764950400000, "modifiedTime": 1764950400000, "lastModifiedBy": "veBuilder000000"}
 
 def item_doc(amb, pack, typ, name, system, img, effects=None, sort=0):
     _id = fid(amb, pack, typ, name)
     doc = {"_id": _id, "_key": f"!items!{_id}", "name": name, "type": typ, "img": img, "system": system, "effects": [], "folder": None,
-           "sort": sort, "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()}
+           "sort": sort, "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}}, "_stats": stamp()}
     for i, (key, val) in enumerate(effects or []):
         eid = fid(_id, "ef", str(i))
         doc["effects"].append({"_id": eid, "_key": f"!items.effects!{_id}.{eid}", "name": name, "img": img, "transfer": True, "disabled": False,
@@ -292,7 +292,7 @@ def build_setting(mod):
         if system["cordura"] is None:
             system["cordura"] = {"dificultad": None, "perdida": ""}
         docs.append({"_id": _id, "_key": f"!actors!{_id}", "name": b["nombre"], "type": "pnj", "img": icn, "system": system, "items": [], "effects": [],
-                     "folder": None, "sort": i * 100, "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}},
+                     "folder": None, "sort": i * 100, "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}},
                      "prototypeToken": {"name": b["nombre"], "texture": {"src": icn}, "actorLink": False, "disposition": -1, "displayBars": 20,
                                         "bar1": {"attribute": "pv"}, "bar2": {"attribute": None}}, "_stats": stamp()})
     for i, v in enumerate(getattr(mod, "VEHICULOS", [])):
@@ -302,7 +302,7 @@ def build_setting(mod):
                   "aguante": {"valor": v["aguante"], "max": v["aguante"]}, "tripulacion": {"valor": v["tripulacion"], "max": v["tripulacion"]}, "potencia": v["potencia"],
                   "def": 10, "notas": html(v.get("notas", ""))}
         docs.append({"_id": _id, "_key": f"!actors!{_id}", "name": v["nombre"], "type": "vehiculo", "img": icn, "system": system, "items": [], "effects": [],
-                     "folder": None, "sort": 10000 + i * 100, "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}},
+                     "folder": None, "sort": 10000 + i * 100, "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}},
                      "prototypeToken": {"name": v["nombre"], "texture": {"src": icn}, "actorLink": False, "bar1": {"attribute": "aguante"}}, "_stats": stamp()})
     packs["bestiario"] = docs
     # ---------- Tablas ----------
@@ -313,10 +313,10 @@ def build_setting(mod):
         for j, (lo, hi, text, est) in enumerate(t["resultados"]):
             rid = fid(_id, "r", str(j))
             results.append({"_id": rid, "_key": f"!tables.results!{_id}.{rid}", "type": "text", "name": text.split(":")[0][:60], "description": text, "text": text,
-                            "img": "icons/svg/d20-black.svg", "range": [lo, hi], "weight": 1, "drawn": False, "flags": {"vieja-escuela": {"estado": est}}, "_stats": stamp()})
+                            "img": "icons/svg/d20-black.svg", "range": [lo, hi], "weight": 1, "drawn": False, "flags": {"vieja-escuela-ve": {"estado": est}}, "_stats": stamp()})
         docs.append({"_id": _id, "_key": f"!tables!{_id}", "name": t["nombre"], "img": icon_path(tema, "delapouite/dice-twenty-faces-twenty"), "description": "",
                      "formula": t["formula"], "replacement": True, "displayRoll": True, "results": results, "folder": None, "sort": i * 100,
-                     "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()})
+                     "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}}, "_stats": stamp()})
     if docs: packs["tablas"] = docs
     # ---------- Diario de referencia (generado a partir de las reglas) ----------
     packs["referencia"] = [journal(mod)] if not getattr(mod, "EXTENDIDO", False) else ([reglas_journal(mod)] if getattr(mod, "REGLAS", None) else [])
@@ -371,7 +371,7 @@ def journal(mod):
         jpages.append({"_id": pid, "_key": f"!journal.pages!{_id}.{pid}", "name": name, "type": "text", "title": {"show": True, "level": 1},
                        "text": {"content": content, "format": 1}, "sort": i * 100, "ownership": {"default": -1}, "flags": {}, "_stats": stamp()})
     return {"_id": _id, "_key": f"!journal!{_id}", "name": f"Referencia: {A['corto']}", "pages": jpages, "folder": None, "sort": 0,
-            "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()}
+            "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}}, "_stats": stamp()}
 
 
 class _ModExt:
@@ -409,7 +409,7 @@ def reglas_journal(mod):
                       "text": {"format": 1, "content": cuerpo + f"<p class=\"ve-fuente\"><em>Fuente: {fuente}</em></p>"}, "sort": i * 100,
                       "ownership": {"default": -1}, "flags": {}, "_stats": stamp()})
     return {"_id": _id, "_key": f"!journal!{_id}", "name": f"{A['corto']} · Reglas opcionales", "pages": pages, "folder": None, "sort": 0,
-            "ownership": {"default": 0}, "flags": {"vieja-escuela": {"ambientacion": amb}}, "_stats": stamp()}
+            "ownership": {"default": 0}, "flags": {"vieja-escuela-ve": {"ambientacion": amb}}, "_stats": stamp()}
 
 PACK_TYPES = {"armas": ("Item", "Armas"), "armaduras": ("Item", "Protecciones"), "objetos": ("Item", "Equipo y objetos"), "reglas": ("JournalEntry", "Reglas opcionales"), "clases": ("Item", "Clases y orígenes"), "talentos": ("Item", "Talentos"), "poderes": ("Item", "Poderes y magia"), "implantes": ("Item", "Implantes"),
               "rasgos": ("Item", "Secuelas y rasgos"), "equipo": ("Item", "Equipo"), "bestiario": ("Actor", "Bestiario"), "tablas": ("RollTable", "Tablas"),
@@ -437,8 +437,8 @@ def main():
             os.makedirs(d)
             for doc in docs:
                 open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
-            manifest_packs.append({"name": name, "label": f"{A['corto']} · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
-                                   "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela": {"ambientacion": amb}}})
+            manifest_packs.append({"name": name, "label": f"{A['corto']} · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela-ve",
+                                   "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela-ve": {"ambientacion": amb}}})
             folder_packs.append(name)
         sub = []
         try:
@@ -468,8 +468,8 @@ def main():
                     raw = raw.replace(doc["_id"], nid)  # ids propios para no chocar con el compendio base
                     doc = json.loads(raw)
                     open(f"{d}/{slug(doc['name'])}_{doc['_id']}.json", "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
-                manifest_packs.append({"name": name, "label": f"{A['corto']} · Expandido · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela",
-                                       "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela": {"ambientacion": amb, "expandido": True}}})
+                manifest_packs.append({"name": name, "label": f"{A['corto']} · Expandido · {label}", "path": f"packs/{name}", "type": typ, "system": "vieja-escuela-ve",
+                                       "ownership": PROPIEDAD.get(typ, PROPIEDAD_JUGADOR), "flags": {"vieja-escuela-ve": {"ambientacion": amb, "expandido": True}}})
                 ext_names.append(name)
             if ext_names:
                 sub.append({"name": "Expandido", "sorting": "m", "color": ICON_THEME[A["tema"]][1] if len(ICON_THEME[A["tema"]]) > 1 else ICON_THEME[A["tema"]][0], "packs": ext_names})

@@ -3,7 +3,7 @@
  "_key": "!items!UybGZBrHLQ9D8byw",
  "name": "Subfusil",
  "type": "arma",
- "img": "systems/vieja-escuela/icons/ciudad/winchester-rifle.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/winchester-rifle.svg",
  "system": {
   "tipo": "dis",
   "dano": "1d6",
@@ -46,13 +46,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

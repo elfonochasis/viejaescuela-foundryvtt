@@ -44,7 +44,7 @@ for (const [amb, pack, tipo] of casos) {
   const pagina = `<!doctype html><html><head><meta charset="utf-8">${FA ? `<link rel="stylesheet" href="file://${FA}">` : ""}${css}
   <style>body{margin:0;padding:20px;background:#26262a} .application{position:relative;display:flex;flex-direction:column;width:${w}px;height:${h}px;box-shadow:0 0 20px #000;overflow:hidden}
   .window-header{background:#111;color:#ddd;padding:4px 10px;font-size:13px;height:30px} .window-content{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}</style></head>
-  <body><div class="application vieja-escuela ve-hoja ve-objeto ve-tema-${a.tema} ve-amb-${amb} ve-tipo-${tipo}"><header class="window-header">${it.name}</header><form class="window-content">${html.replaceAll("systems/vieja-escuela/", `file://${SYS}/`)}</form></div></body></html>`;
+  <body><div class="application vieja-escuela ve-hoja ve-objeto ve-tema-${a.tema} ve-amb-${amb} ve-tipo-${tipo}"><header class="window-header">${it.name}</header><form class="window-content">${html.replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`)}</form></div></body></html>`;
   const f = path.join(OUT, `objeto-${amb}-${tipo}.html`);
   fs.writeFileSync(f, pagina);
   paginas.push([f, w + 40, h + 40]);

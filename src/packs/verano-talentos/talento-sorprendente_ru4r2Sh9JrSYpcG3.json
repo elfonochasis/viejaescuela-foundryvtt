@@ -3,7 +3,7 @@
  "_key": "!items!ru4r2Sh9JrSYpcG3",
  "name": "Talento sorprendente",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/triple-corn.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/triple-corn.svg",
  "system": {
   "descripcion": "<p>Tienes un don inesperado: escoge un talento de otra clase.</p>",
   "restriccion": "Bicho raro",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

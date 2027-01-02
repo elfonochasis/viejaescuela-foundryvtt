@@ -3,7 +3,7 @@
  "_key": "!items!8WR8Zacx3dxrI4Sb",
  "name": "Comerciante",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/japon/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/japon/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Al regatear o pactar un precio, CAR con ventaja. Gasta 1 Voluntad para un éxito directo en una negociación.</p>",
   "restriccion": "Campesino",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "japon"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

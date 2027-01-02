@@ -3,7 +3,7 @@
  "_key": "!items!kvC9lBKplcWLDo11",
  "name": "Conexiones corporativas",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/cosmo/cultist.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/cultist.svg",
  "system": {
   "descripcion": "<p>Una vez por sesión obtienes un favor, información confidencial o recursos de otros empleados.</p>",
   "restriccion": "Corporativo",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!p1CVjWzzNoTyjDtK",
  "name": "Instrucción espartana",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Tu único trasfondo útil es el de guerrero espartano: +2 o ventaja en labores militares y +1 a atacar y dañar con lanza, espada corta y escudo. Entre espartanos aplicas Defensa coordinada; los escudos medios o pesados te piden 2 menos de FUE, penalizan 1 menos y dan +1 DEF; al acertar con arma y escudo atacas además con el escudo; y empiezas cada combate con 1 PEP temporal.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El espartano</em></p>",
   "restriccion": "Espartano",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

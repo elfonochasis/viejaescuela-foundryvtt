@@ -3,7 +3,7 @@
  "_key": "!items!tRHbOusTvwq7y1Hg",
  "name": "Letal",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/cosmo/sword-clash.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/sword-clash.svg",
  "system": {
   "descripcion": "<p>+2 a todas las tiradas de daño.</p>",
   "restriccion": "Marine",
@@ -48,7 +48,7 @@
    "_id": "6PRBRRm1f9kBEsO9",
    "_key": "!items.effects!tRHbOusTvwq7y1Hg.6PRBRRm1f9kBEsO9",
    "name": "Letal",
-   "img": "systems/vieja-escuela/icons/cosmo/sword-clash.svg",
+   "img": "systems/vieja-escuela-ve/icons/cosmo/sword-clash.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -69,7 +69,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -83,13 +83,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

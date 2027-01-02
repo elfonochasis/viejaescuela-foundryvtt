@@ -3,7 +3,7 @@
  "_key": "!items!8HuQ1rZV7UmtkJb7",
  "name": "Cuidados intensivos",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Si velas al grupo toda la noche, tras 8 horas tira 2d10, quédate el mayor y cada paciente recupera ese valor más su nivel.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>",
   "restriccion": "Médico",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

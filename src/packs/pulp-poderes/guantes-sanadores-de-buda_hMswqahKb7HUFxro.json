@@ -3,7 +3,7 @@
  "_key": "!items!hMswqahKb7HUFxro",
  "name": "Guantes sanadores de Buda",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/pulp/heart-plus.svg",
+ "img": "systems/vieja-escuela-ve/icons/pulp/heart-plus.svg",
  "system": {
   "descripcion": "<p>Activación 2 pP! por uso. Curan 2d4 PV.</p>",
   "tipo": "objeto",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "pulp"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

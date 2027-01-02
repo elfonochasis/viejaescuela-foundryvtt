@@ -3,7 +3,7 @@
  "_key": "!items!SjfKoZSZ2gRPamz5",
  "name": "Parásito",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/mascara/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/mascara/crossed-swords.svg",
  "system": {
   "eje": "clase",
   "dg": "d6",
@@ -126,13 +126,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mascara"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

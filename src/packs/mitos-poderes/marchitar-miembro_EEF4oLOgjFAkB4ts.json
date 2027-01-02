@@ -3,7 +3,7 @@
  "_key": "!items!EEF4oLOgjFAkB4ts",
  "name": "Marchitar miembro",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mitos/magic-swirl.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/magic-swirl.svg",
  "system": {
   "descripcion": "<p>El objetivo pierde el uso de un miembro (CON para resistir).</p>",
   "tipo": "hechizo",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

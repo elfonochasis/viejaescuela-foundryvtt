@@ -3,7 +3,7 @@
  "_key": "!items!uPy5SPFc0Nx74puz",
  "name": "Filtros nasales Sauerstoff K76",
  "type": "implante",
- "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/processor.svg",
  "system": {
   "descripcion": "<p>Ventaja en CON para resistir gases.</p>",
   "alma": 1,
@@ -20,13 +20,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

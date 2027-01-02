@@ -3,7 +3,7 @@
  "_key": "!items!EsKFVOSHzLKhIiKj",
  "name": "Aeromancia",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/ciudad/lightning-helix.svg",
+ "img": "systems/vieja-escuela-ve/icons/ciudad/lightning-helix.svg",
  "system": {
   "descripcion": "<p>Controlar el aire y la electricidad para obtener ventajas o atacar. El DJ fija el coste en POD y los efectos; el daño o curación se tira con tu F. Mág.</p>",
   "tipo": "poder",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "ciudad"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

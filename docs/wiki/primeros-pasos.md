@@ -11,7 +11,7 @@
 
 3. Foundry avisará cuando haya una versión nueva. Se publica una con cada cambio del repositorio.
 
-Si no tienes conexión desde Foundry, descarga `vieja-escuela.zip` de la última versión publicada y descomprímelo en `Data/systems/vieja-escuela/`.
+Si no tienes conexión desde Foundry, descarga `vieja-escuela-ve.zip` de la última versión publicada y descomprímelo en `Data/systems/vieja-escuela-ve/`.
 
 ## Crear el mundo y elegir el juego
 
@@ -52,3 +52,15 @@ Para jugar a otro juego, crea otro mundo. Se puede cambiar el de un mundo existe
 | Tirar los PV al colocar PNJ | Mundo | Cada ficha sin vincular tira sus PV |
 | Derrota automática | Mundo | El PNJ a 0 PV queda derrotado en el combate |
 | «Sobrecargado» automático | Mundo | Pone o quita el estado según la carga |
+
+
+## Pasar un mundo del identificador antiguo
+
+El sistema se llamaba `vieja-escuela` por dentro. En el catálogo de Foundry hay otro sistema, de otro autor, con ese mismo identificador, y «Actualizar todo» podía instalarlo encima. Desde esta versión el identificador es `vieja-escuela-ve`.
+
+1. Haz una copia de seguridad del mundo.
+2. Instala esta versión con su manifiesto. Convive con la otra sin problema.
+3. Con Foundry cerrado, abre `Data/worlds/<tu-mundo>/world.json` y cambia **todas** las apariciones de `"vieja-escuela"` por `"vieja-escuela-ve"` (el sistema y, si los hay, los compendios del mundo).
+4. Abre el mundo como DJ y acepta la mudanza: pasa rutas, enlaces, datos y ajustes del mundo, y recarga.
+
+Si algo falla se puede repetir desde la consola con `game.viejaEscuela.mudar()`. Las preferencias personales de cada jugador vuelven a su valor inicial.

@@ -3,7 +3,7 @@
  "_key": "!items!zXAqTYYwBd1BAPu5",
  "name": "Ira desatada",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>En un golpe brutal, gasta 1 PEP antes del daño para doblarlo. «¡Esto es Esparta!» opcional.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El espartano</em></p>",
   "restriccion": "Espartano",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

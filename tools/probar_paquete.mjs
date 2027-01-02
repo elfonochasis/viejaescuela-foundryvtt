@@ -47,7 +47,7 @@ const docClass = { createDocuments: async (arr, { pack, keepId }) => { assert.ok
 let ultimoBlob = null;
 Object.assign(globalThis, {
   game: {
-    system: { id: "vieja-escuela", version: JSON.parse(await readFile(path.join(RAIZ, "system.json"), "utf8")).version },
+    system: { id: "vieja-escuela-ve", version: JSON.parse(await readFile(path.join(RAIZ, "system.json"), "utf8")).version },
     user: { name: "Forja de Vieja Escuela", isGM: true },
     settings: { get: (_s, k) => ajustes[k], set: async (_s, k, v) => { ajustes[k] = v; } },
     get packs() { return packs; }
@@ -81,11 +81,11 @@ console.log(`✔ importarArchivo: ${Object.keys(esperado).length} compendios, ${
 const actores = [...packs.get(`world.${ID}-bestiario`).docs.values()];
 assert.ok(actores.every(a => a.system.ambientacion === ID && a.system.pv.max > 0 && a.system.ataques.length));
 const items = [...packs.get(`world.${ID}-equipo`).docs.values()];
-assert.ok(items.every(i => i.flags["vieja-escuela"].ambientacion === ID));
+assert.ok(items.every(i => i.flags["vieja-escuela-ve"].ambientacion === ID));
 const imgs = paquete.compendios.flatMap(c => c.documentos.map(d => d.img)).filter(Boolean);
 for (const img of new Set(imgs)) {
   if (img.startsWith("icons/svg/")) continue;
-  await readFile(path.join(RAIZ, img.replace("systems/vieja-escuela/", "")));  // falla si el icono no existe
+  await readFile(path.join(RAIZ, img.replace("systems/vieja-escuela-ve/", "")));  // falla si el icono no existe
 }
 console.log(`✔ documentos coherentes; ${new Set(imgs).size} iconos distintos presentes en el sistema`);
 
@@ -103,7 +103,7 @@ console.log(`✔ exportarModulo: ${MOD}.zip (${(zip.length / 1024).toFixed(0)} K
 
 // ---------- 2b. Libro en PDF desde la Forja ----------
 globalThis.getComputedStyle = () => ({ getPropertyValue: (k) => ({ "--ve-acento": "#a3261b", "--ve-acento-2": "#263f63", "--ve-tinta": "#1b2130", "--ve-papel": "#ece3cc" })[k] ?? "" });
-globalThis.fetch = async (url) => ({ ok: true, text: async () => readFile(path.join(RAIZ, String(url).replace(/^\/?systems\/vieja-escuela\//, "")), "utf8") });
+globalThis.fetch = async (url) => ({ ok: true, text: async () => readFile(path.join(RAIZ, String(url).replace(/^\/?systems\/vieja-escuela-ve\//, "")), "utf8") });
 ultimoBlob = null;
 await P.exportarPdf(ID);
 const pdf = Buffer.from(await ultimoBlob.arrayBuffer());

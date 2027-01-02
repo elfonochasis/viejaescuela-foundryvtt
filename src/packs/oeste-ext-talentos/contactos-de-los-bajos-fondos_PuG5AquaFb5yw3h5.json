@@ -3,7 +3,7 @@
  "_key": "!items!PuG5AquaFb5yw3h5",
  "name": "Contactos de los bajos fondos",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/cultist.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/cultist.svg",
  "system": {
   "descripcion": "<p>Ventaja para moverte por ambientes turbios; con 14 o más consigues además un contacto en ellos.</p><p class=\"ve-fuente\"><em>Fuente: Salvaje Oeste: suplemento de clases y reglas opcionales</em></p>",
   "restriccion": "Prostituta",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

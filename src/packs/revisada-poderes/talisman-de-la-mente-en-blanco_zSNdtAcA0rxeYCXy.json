@@ -3,7 +3,7 @@
  "_key": "!items!zSNdtAcA0rxeYCXy",
  "name": "Talismán de la mente en blanco",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/revisada/brainstorm.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/brainstorm.svg",
  "system": {
   "descripcion": "<p>(Sintonizar 14+, sacrificar 1 INT.) Cuando alguien intenta leer la mente del portador, falla; con un 20 natural en 1d20 el proceso se invierte. Acceder a la mente ajena exige SAB 11+ o sufrir pérdida de Salud Mental.</p>",
   "tipo": "objeto",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

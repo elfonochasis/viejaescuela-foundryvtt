@@ -3,7 +3,7 @@
  "_key": "!items!HPfZMGaJiSaNbXey",
  "name": "Coraje innato",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/brain.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/brain.svg",
  "system": {
   "descripcion": "<p>+2 a las pruebas contra la desmoralización y −2 a quien intente resistirse a tus intimidaciones.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: Bárbaros</em></p>",
   "restriccion": "Bárbaros",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

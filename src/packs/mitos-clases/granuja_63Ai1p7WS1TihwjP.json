@@ -3,7 +3,7 @@
  "_key": "!items!63Ai1p7WS1TihwjP",
  "name": "Granuja",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/mitos/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/crossed-swords.svg",
  "system": {
   "eje": "clase",
   "dg": "",
@@ -76,13 +76,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

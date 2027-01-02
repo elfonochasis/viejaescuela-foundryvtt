@@ -3,7 +3,7 @@
  "_key": "!actors!QCJELLFwbcFZ7lmA",
  "name": "Cíclope",
  "type": "pnj",
- "img": "systems/vieja-escuela/icons/peplum/hood.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/hood.svg",
  "system": {
   "nivel": 7,
   "pv": {
@@ -48,14 +48,14 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "prototypeToken": {
   "name": "Cíclope",
   "texture": {
-   "src": "systems/vieja-escuela/icons/peplum/hood.svg"
+   "src": "systems/vieja-escuela-ve/icons/peplum/hood.svg"
   },
   "actorLink": false,
   "disposition": -1,
@@ -69,7 +69,7 @@
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

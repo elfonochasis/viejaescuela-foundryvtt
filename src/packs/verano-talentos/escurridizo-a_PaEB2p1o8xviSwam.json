@@ -3,7 +3,7 @@
  "_key": "!items!PaEB2p1o8xviSwam",
  "name": "Escurridizo/a",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/ninja-mask.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/ninja-mask.svg",
  "system": {
   "descripcion": "<p>Te escabulles como una anguila: ventaja en Instintos de DES.</p>",
   "restriccion": "Explorador/a",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

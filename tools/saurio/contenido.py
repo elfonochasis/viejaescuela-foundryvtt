@@ -14,9 +14,9 @@ AMB = {
     "descripcion": "Antes de las palabras hubo colmillos. Una persona y una bestia que no deberían entenderse cruzan un mundo de lagartos del tamaño de montañas, "
                    "fuego recién robado al rayo y tribus que no conocen la piedad.",
     # Tema propio (styles/temas/rupestre.css); la Forja solo cambia los iconos de las pestañas
-    "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/saurio/ui/{k}.svg" for k in
+    "aspecto": {"iconos": {k: f"systems/vieja-escuela-ve/icons/saurio/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
-    "emblema": "systems/vieja-escuela/icons/emblemas/saurio.svg",
+    "emblema": "systems/vieja-escuela-ve/icons/emblemas/saurio.svg",
     "terminos": {"critico": "¡Gran caza!", "pifia": "Mal agüero", "poderes": "Ritos", "dj": "Narrador", "djLargo": "Narrador de hogueras", "pj": "Salvaje", "pjs": "Salvajes", "grupo": "Partida", "moneda": "colmillos",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno",
                  "rotuloPx": "Hazañas"},

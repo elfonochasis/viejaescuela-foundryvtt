@@ -13,8 +13,8 @@ AMB = {
     "descripcion": "1879. El ferrocarril llega a valles donde todavía se deja leche en la ventana para los trasgos. Los socios de la Linterna, una sociedad "
                    "discreta de estudiosos, médicos y gente con un pasado que no cuentan, acuden allí donde la ciencia no tiene respuesta: "
                    "investigan, descubren qué hay detrás y deciden si hay que expulsarlo, apaciguarlo o dejarlo en paz.",
-    "emblema": "systems/vieja-escuela/icons/emblemas/misterio.svg",
-    "aspecto": {"iconos": {k: f"systems/vieja-escuela/icons/misterio/ui/{k}.svg" for k in
+    "emblema": "systems/vieja-escuela-ve/icons/emblemas/misterio.svg",
+    "aspecto": {"iconos": {k: f"systems/vieja-escuela-ve/icons/misterio/ui/{k}.svg" for k in
                            ("ficha", "talentos", "equipo", "secuelas", "progresion", "bio", "efectos", "perfil", "objetos", "notas")}},
     "terminos": {"critico": "¡Revelación!", "pifia": "Mal presagio", "poderes": "Ritos", "dj": "Archivero", "djLargo": "Archivero de la Linterna", "pj": "Socio", "pjs": "Socios", "grupo": "Linterna", "moneda": "pesetas",
                  "nivel": "nivel", "asalto": "asalto", "asaltos": "asaltos", "turno": "turno", "rotuloPx": "Casos"},

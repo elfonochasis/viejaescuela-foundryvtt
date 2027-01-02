@@ -12,19 +12,19 @@
   "version": "1.0.0",
   "licencia": "OGL 1.0a (reglas de Vieja Escuela) · contenido original de la Forja",
   "descripcion": "1879. El ferrocarril llega a valles donde todavía se deja leche en la ventana para los trasgos. Los socios de la Linterna, una sociedad discreta de estudiosos, médicos y gente con un pasado que no cuentan, acuden allí donde la ciencia no tiene respuesta: investigan, descubren qué hay detrás y deciden si hay que expulsarlo, apaciguarlo o dejarlo en paz.",
-  "emblema": "systems/vieja-escuela/icons/emblemas/misterio.svg",
+  "emblema": "systems/vieja-escuela-ve/icons/emblemas/misterio.svg",
   "aspecto": {
    "iconos": {
-    "ficha": "systems/vieja-escuela/icons/misterio/ui/ficha.svg",
-    "talentos": "systems/vieja-escuela/icons/misterio/ui/talentos.svg",
-    "equipo": "systems/vieja-escuela/icons/misterio/ui/equipo.svg",
-    "secuelas": "systems/vieja-escuela/icons/misterio/ui/secuelas.svg",
-    "progresion": "systems/vieja-escuela/icons/misterio/ui/progresion.svg",
-    "bio": "systems/vieja-escuela/icons/misterio/ui/bio.svg",
-    "efectos": "systems/vieja-escuela/icons/misterio/ui/efectos.svg",
-    "perfil": "systems/vieja-escuela/icons/misterio/ui/perfil.svg",
-    "objetos": "systems/vieja-escuela/icons/misterio/ui/objetos.svg",
-    "notas": "systems/vieja-escuela/icons/misterio/ui/notas.svg"
+    "ficha": "systems/vieja-escuela-ve/icons/misterio/ui/ficha.svg",
+    "talentos": "systems/vieja-escuela-ve/icons/misterio/ui/talentos.svg",
+    "equipo": "systems/vieja-escuela-ve/icons/misterio/ui/equipo.svg",
+    "secuelas": "systems/vieja-escuela-ve/icons/misterio/ui/secuelas.svg",
+    "progresion": "systems/vieja-escuela-ve/icons/misterio/ui/progresion.svg",
+    "bio": "systems/vieja-escuela-ve/icons/misterio/ui/bio.svg",
+    "efectos": "systems/vieja-escuela-ve/icons/misterio/ui/efectos.svg",
+    "perfil": "systems/vieja-escuela-ve/icons/misterio/ui/perfil.svg",
+    "objetos": "systems/vieja-escuela-ve/icons/misterio/ui/objetos.svg",
+    "notas": "systems/vieja-escuela-ve/icons/misterio/ui/notas.svg"
    }
   },
   "terminos": {
@@ -298,7 +298,7 @@
      "_key": "!items!VKLIHRWZh9leKU6E",
      "name": "Superviviente",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/candle-light.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/candle-light.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -327,7 +327,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -337,7 +337,7 @@
      "_key": "!items!tXyLpTeiIhHFq6KM",
      "name": "Heredero maldito",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/family-tree.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/family-tree.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -366,7 +366,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -376,7 +376,7 @@
      "_key": "!items!PfEBSM1A2rnTLkDj",
      "name": "Desterrado",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/hooded-figure.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/hooded-figure.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -405,7 +405,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -415,7 +415,7 @@
      "_key": "!items!LQG4RKOkR9Mlplc0",
      "name": "Iluminado",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "eje": "procedencia",
       "dg": "",
@@ -444,7 +444,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -454,7 +454,7 @@
      "_key": "!items!A9CUikJHHaMu00Fn",
      "name": "Detective",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/magnifying-glass.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/magnifying-glass.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -581,7 +581,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -591,7 +591,7 @@
      "_key": "!items!Jk3tFEbVMFeIXQFZ",
      "name": "Erudito",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/book-pile.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/book-pile.svg",
      "system": {
       "eje": "clase",
       "dg": "d6",
@@ -718,7 +718,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -728,7 +728,7 @@
      "_key": "!items!s6wC6WkhuKiebJpE",
      "name": "Médico",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/doctor-face.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/doctor-face.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -855,7 +855,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -865,7 +865,7 @@
      "_key": "!items!94evesnVzdGgJ6U9",
      "name": "Ocultista",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "eje": "clase",
       "dg": "d6",
@@ -992,7 +992,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1002,7 +1002,7 @@
      "_key": "!items!57die9PrkzKxyljG",
      "name": "Cazador",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/french-horn.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/french-horn.svg",
      "system": {
       "eje": "clase",
       "dg": "d10",
@@ -1129,7 +1129,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1139,7 +1139,7 @@
      "_key": "!items!Ou1rOW66UldKlz3r",
      "name": "Clérigo",
      "type": "clase",
-     "img": "systems/vieja-escuela/icons/misterio/crucifix.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/crucifix.svg",
      "system": {
       "eje": "clase",
       "dg": "d8",
@@ -1266,7 +1266,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1283,7 +1283,7 @@
      "_key": "!items!3BsLknDPQB2B2YyZ",
      "name": "Lo vi de niño",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Elige un tipo de criatura (lobos y bestias, ánimas, brujas, gigantes…): tienes ventaja en las pruebas de horror que provoque y +1 al ataque contra ella.</p>",
       "restriccion": "Superviviente",
@@ -1331,7 +1331,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1341,7 +1341,7 @@
      "_key": "!items!EWZacQIndanWJUgF",
      "name": "Sangre maldita",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, la maldición de tu familia te salva: anulas un impacto de una criatura sobrenatural. A cambio, el Archivero introduce una complicación ligada a tu linaje.</p>",
       "restriccion": "Heredero maldito",
@@ -1383,7 +1383,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1393,7 +1393,7 @@
      "_key": "!items!vR7iveehhu7tpUcO",
      "name": "Otro nombre, otra vida",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Sigilo para disfrazarte y en Sociedad para mentir sobre quién eres. En cada ciudad conoces a alguien de los bajos fondos.</p>",
       "restriccion": "Desterrado",
@@ -1446,7 +1446,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1456,7 +1456,7 @@
      "_key": "!items!lcTDADeuf6qnGrNY",
      "name": "Los ojos abiertos",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+1 a tu Visión máxima. Ves a las criaturas invisibles o disfrazadas si superas una prueba de SAB contra su dificultad de horror.</p>",
       "restriccion": "Iluminado",
@@ -1498,7 +1498,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1508,7 +1508,7 @@
      "_key": "!items!M2Bwq1GMvrMrRphq",
      "name": "Ojo para el detalle",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Observación para registrar un lugar o examinar un objeto. El Archivero te da siempre una pista extra en una escena del crimen.</p>",
       "restriccion": "Detective",
@@ -1556,7 +1556,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1566,7 +1566,7 @@
      "_key": "!items!NFLM1JUwK9UZO5e1",
      "name": "Deducción",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, tras reunir al menos tres pistas, puedes preguntar al Archivero si tu teoría es correcta: debe responder sí, no o «en parte».</p>",
       "restriccion": "Detective",
@@ -1608,7 +1608,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1618,7 +1618,7 @@
      "_key": "!items!F4I9WWE1T1T75RnA",
      "name": "Interrogatorio",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Sociedad para sonsacar o intimidar. Sabes cuándo alguien te miente, aunque no sepas sobre qué.</p>",
       "restriccion": "Detective",
@@ -1666,7 +1666,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1676,7 +1676,7 @@
      "_key": "!items!RsIVowwuBueUv3MA",
      "name": "Disfraz",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>En diez minutos te haces pasar por otra persona de tu edad aproximada: quien no te conozca necesita Observación contra 15 para notarlo.</p>",
       "restriccion": "Detective",
@@ -1718,7 +1718,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1728,7 +1728,7 @@
      "_key": "!items!eCYPxs3NyIoD8qaS",
      "name": "Contactos en la policía",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>En cualquier ciudad con comisaría consigues informes, expedientes o que hagan la vista gorda una vez por caso.</p>",
       "restriccion": "Detective",
@@ -1770,7 +1770,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1780,7 +1780,7 @@
      "_key": "!items!qe9GeDEq2cu6LqkJ",
      "name": "Sombra",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Sigilo para seguir a alguien por la ciudad. Nunca te pierdes en calles ni en multitudes.</p>",
       "restriccion": "Detective",
@@ -1828,7 +1828,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1838,7 +1838,7 @@
      "_key": "!items!OY2uICPdJKWAmq9P",
      "name": "Tirador de salón",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+1 al ataque y al daño con pistolas y revólveres.</p>",
       "restriccion": "Detective",
@@ -1889,7 +1889,7 @@
        "_id": "xTV8f63eAe9lzsk0",
        "_key": "!items.effects!OY2uICPdJKWAmq9P.xTV8f63eAe9lzsk0",
        "name": "Tirador de salón",
-       "img": "systems/vieja-escuela/icons/misterio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/misterio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -1910,7 +1910,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -1919,7 +1919,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1929,7 +1929,7 @@
      "_key": "!items!fKjXPz3yTZLCNqNq",
      "name": "Folclorista",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Saber sobre leyendas, criaturas y costumbres. Con una prueba de Saber contra la dificultad de horror de una criatura, recuerdas su debilidad.</p>",
       "restriccion": "Erudito",
@@ -1977,7 +1977,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -1987,7 +1987,7 @@
      "_key": "!items!Wop8UZ0nA6w6UXNJ",
      "name": "Biblioteca andante",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, sabes algo útil de cualquier tema: una fecha, una genealogía, un símbolo. Si no tiene sentido que lo sepas, conoces a quien lo sabe.</p>",
       "restriccion": "Erudito",
@@ -2029,7 +2029,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2039,7 +2039,7 @@
      "_key": "!items!CaWez2Jexh93QZBZ",
      "name": "Lenguas muertas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Lees latín, griego, árabe antiguo y las escrituras de los ritos. Descifrar un texto te lleva la mitad de tiempo.</p>",
       "restriccion": "Erudito",
@@ -2081,7 +2081,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2091,7 +2091,7 @@
      "_key": "!items!c3INo1zHjWl3IsbU",
      "name": "Naturalista",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Intemperie para identificar animales, plantas y rastros. Distingues una huella de lobo de la de algo que solo lo parece.</p>",
       "restriccion": "Erudito",
@@ -2139,7 +2139,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2149,7 +2149,7 @@
      "_key": "!items!hMM5ES2kxIWGt5C7",
      "name": "Corresponsal",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Mantienes correspondencia con estudiosos de media Europa: con un telegrama y un día de espera, obtienes ventaja en una prueba de Saber.</p>",
       "restriccion": "Erudito",
@@ -2191,7 +2191,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2201,7 +2201,7 @@
      "_key": "!items!dzejzheilomE9AU2",
      "name": "Teoría sobre todo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Cuando un aliado falla una prueba de Saber u Observación en tu presencia, puedes gastar tu reacción para que la repita.</p>",
       "restriccion": "Erudito",
@@ -2243,7 +2243,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2253,7 +2253,7 @@
      "_key": "!items!7wDZTwa3PCU1e3UJ",
      "name": "Archivo de la Linterna",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Conoces los expedientes de la sociedad: una vez por caso, el Archivero te revela un caso antiguo parecido al actual y cómo acabó.</p>",
       "restriccion": "Erudito",
@@ -2295,7 +2295,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2305,7 +2305,7 @@
      "_key": "!items!fxHLTgXFxLbTCkQp",
      "name": "Medicina",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Con el maletín, curas 1d6 + tu nivel PV a un herido (una vez por herido y escena). Estabilizas a un agonizante sin tirar.</p>",
       "restriccion": "Médico",
@@ -2347,7 +2347,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2357,7 +2357,7 @@
      "_key": "!items!XdhQkE37xQoPMqOm",
      "name": "Sangre fría",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en las pruebas de horror causadas por cadáveres, heridas y sangre. Tus manos no tiemblan nunca.</p>",
       "restriccion": "Médico",
@@ -2405,7 +2405,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2415,7 +2415,7 @@
      "_key": "!items!3nJRLrLgQrs1Ncum",
      "name": "Cirujano",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Durante un descanso, cada aliado al que atiendas recupera el doble de PV. Puedes tratar secuelas físicas.</p>",
       "restriccion": "Médico",
@@ -2457,7 +2457,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2467,7 +2467,7 @@
      "_key": "!items!xO1LXLPMI781dQkL",
      "name": "Láudano",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/potion-ball.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/potion-ball.svg",
      "system": {
       "descripcion": "<p>Una dosis bien medida calma a un aliado: recupera 1d6 puntos de SAB perdidos por el horror de esta escena (no los permanentes).</p>",
       "restriccion": "Médico",
@@ -2509,7 +2509,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2519,7 +2519,7 @@
      "_key": "!items!qLQSwKEeovMvQSYz",
      "name": "Autopsia",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Examinando un cadáver durante una hora descubres la causa de la muerte, la hora aproximada y si hubo algo «no natural».</p>",
       "restriccion": "Médico",
@@ -2561,7 +2561,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2571,7 +2571,7 @@
      "_key": "!items!qhUhKLoFkblNuAeV",
      "name": "Mal de ojo y fiebres",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Saber para diagnosticar maldiciones, posesiones y venenos y distinguirlos de enfermedades corrientes.</p>",
       "restriccion": "Médico",
@@ -2619,7 +2619,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2629,7 +2629,7 @@
      "_key": "!items!CUjtKdND36BaFzIf",
      "name": "Médico de pueblo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>En cualquier aldea alguien te debe un favor: alojamiento, un caballo o la verdad sobre lo que pasó.</p>",
       "restriccion": "Médico",
@@ -2671,7 +2671,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2681,7 +2681,7 @@
      "_key": "!items!jeN854ZcqIwCMnyB",
      "name": "Iniciado",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Realizas ritos (Poderes) gastando Voluntad. Necesitas hablar en voz alta y tener las manos libres.</p>",
       "restriccion": "Ocultista",
@@ -2723,7 +2723,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2733,7 +2733,7 @@
      "_key": "!items!ecaUoO7RLmmnKEJi",
      "name": "Sexto sentido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Notas la presencia de lo sobrenatural a unos 30 m: un escalofrío, un olor, una vela que tiembla. Nunca te sorprenden criaturas sobrenaturales.</p>",
       "restriccion": "Ocultista",
@@ -2775,7 +2775,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2785,7 +2785,7 @@
      "_key": "!items!uednJ3Fw36yn5xYw",
      "name": "Círculo firme",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Tus ritos de protección duran el doble y las criaturas tienen desventaja para romperlos.</p>",
       "restriccion": "Ocultista",
@@ -2827,7 +2827,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2837,7 +2837,7 @@
      "_key": "!items!N9z4f42sm8AEenXJ",
      "name": "Médium",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, un espíritu te habla a través de un sueño, un espejo o una tabla: responde con sinceridad a una pregunta sobre su muerte.</p>",
       "restriccion": "Ocultista",
@@ -2879,7 +2879,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2889,7 +2889,7 @@
      "_key": "!items!TN0a3lEV1WV9H3kJ",
      "name": "Talismanes",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Durante un descanso preparas 1d3 talismanes: quien lleve uno tiene ventaja en una prueba de horror o de resistencia contra un hechizo.</p>",
       "restriccion": "Ocultista",
@@ -2931,7 +2931,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2941,7 +2941,7 @@
      "_key": "!items!pVrqG9pJXuXqs1CC",
      "name": "Pacto menor",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+2 a tu Voluntad máxima. Algo, en alguna parte, sabe tu nombre y algún día pedirá un favor.</p>",
       "restriccion": "Ocultista",
@@ -2983,7 +2983,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -2993,7 +2993,7 @@
      "_key": "!items!feNxJyykAJMC7Lcq",
      "name": "Grimorio",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Aprendes un rito más. Con una hora de estudio puedes cambiar uno de tus ritos por otro que hayas visto escrito.</p>",
       "restriccion": "Ocultista",
@@ -3035,7 +3035,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3045,7 +3045,7 @@
      "_key": "!items!raQ2zxDqYQzxHmLs",
      "name": "Rastreador",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Intemperie para seguir rastros, cazar y orientarte. El grupo no se pierde si tú vas delante.</p>",
       "restriccion": "Cazador",
@@ -3093,7 +3093,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3103,7 +3103,7 @@
      "_key": "!items!AqT68lHStr01y1lB",
      "name": "Golpe certero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+1 al ataque con cualquier arma. Contra bestias, +1 al daño.</p>",
       "restriccion": "Cazador",
@@ -3154,7 +3154,7 @@
        "_id": "00aSZkFRj8g31Xmj",
        "_key": "!items.effects!AqT68lHStr01y1lB.00aSZkFRj8g31Xmj",
        "name": "Golpe certero",
-       "img": "systems/vieja-escuela/icons/misterio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/misterio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -3175,7 +3175,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -3186,7 +3186,7 @@
        "_id": "4ILys9hBMS8ivrTs",
        "_key": "!items.effects!AqT68lHStr01y1lB.4ILys9hBMS8ivrTs",
        "name": "Golpe certero",
-       "img": "systems/vieja-escuela/icons/misterio/perspective-dice-six-faces-random.svg",
+       "img": "systems/vieja-escuela-ve/icons/misterio/perspective-dice-six-faces-random.svg",
        "transfer": true,
        "disabled": false,
        "changes": [
@@ -3207,7 +3207,7 @@
        "system": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -3216,7 +3216,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3226,7 +3226,7 @@
      "_key": "!items!LsXjKwStkOWUggfF",
      "name": "Trampero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>En diez minutos colocas una trampa: la primera criatura que la active sufre 2d6 y queda atrapada (FUE contra 14 para soltarse).</p>",
       "restriccion": "Cazador",
@@ -3268,7 +3268,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3278,7 +3278,7 @@
      "_key": "!items!BsRrSbJ3VfroeCBR",
      "name": "Jinete",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja para montar y luchar a caballo. Tu montura no se espanta ante lo sobrenatural.</p>",
       "restriccion": "Cazador",
@@ -3326,7 +3326,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3336,7 +3336,7 @@
      "_key": "!items!tSYzS0C9y7Hc7LHR",
      "name": "Duro de pelar",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+1 PV por nivel. Ignoras el estado Herido mientras te quede al menos 1 PV.</p>",
       "restriccion": "Cazador",
@@ -3378,7 +3378,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3388,7 +3388,7 @@
      "_key": "!items!JKHY8VAiF2O43MLl",
      "name": "Escopetero",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Con escopeta, a menos de 5 m, sumas +1d6 al daño y recargar los dos cañones no te cuesta la acción una vez por combate.</p>",
       "restriccion": "Cazador",
@@ -3430,7 +3430,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3440,7 +3440,7 @@
      "_key": "!items!3Bke492fAUGeIdwn",
      "name": "Conoce a la bestia",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Cuando una criatura te hiere, al final del combate sabes una de sus debilidades o costumbres.</p>",
       "restriccion": "Cazador",
@@ -3482,7 +3482,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3492,7 +3492,7 @@
      "_key": "!items!LpFYrHK2S5Q4oGzh",
      "name": "Fe que protege",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Como acción, alzas un símbolo sagrado: las criaturas impías que te vean tienen desventaja en sus ataques contra ti y contra quien tengas al lado hasta tu próximo turno.</p>",
       "restriccion": "Clérigo",
@@ -3534,7 +3534,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3544,7 +3544,7 @@
      "_key": "!items!zEX5GIEMpqrs5fuL",
      "name": "Consuelo",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por escena, con unas palabras, un aliado recupera 1d6 PV o repite una prueba de horror fallida.</p>",
       "restriccion": "Clérigo",
@@ -3586,7 +3586,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3596,7 +3596,7 @@
      "_key": "!items!f7nbZoxq8g7H8BjG",
      "name": "Exorcista",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>En un ritual de diez minutos, una criatura que posea a alguien prueba SAB contra 10 + tu nivel: si falla, abandona el cuerpo.</p>",
       "restriccion": "Clérigo",
@@ -3638,7 +3638,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3648,7 +3648,7 @@
      "_key": "!items!Feg4felemlMLuKl3",
      "name": "Agua bendita",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Tus frascos de agua bendita hacen 2d6 a las criaturas impías y cuentan como su debilidad. Puedes bendecir 1d4 frascos al día.</p>",
       "restriccion": "Clérigo",
@@ -3690,7 +3690,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3700,7 +3700,7 @@
      "_key": "!items!UsPyrHam3O7crLxE",
      "name": "Confesor",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en Sociedad para que alguien te confíe un secreto o un pecado. La gente sencilla te habla con franqueza.</p>",
       "restriccion": "Clérigo",
@@ -3748,7 +3748,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3758,7 +3758,7 @@
      "_key": "!items!pAMBojZcEGIxLbFP",
      "name": "Campanas",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Tocando las campanas de una iglesia alejas tormentas, nieblas y criaturas del aire durante una hora en un kilómetro a la redonda.</p>",
       "restriccion": "Clérigo",
@@ -3800,7 +3800,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3810,7 +3810,7 @@
      "_key": "!items!0shaIQP3e6ytDCj1",
      "name": "Mártir",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, como reacción, recibes tú el daño que iba a sufrir un aliado a tu alcance.</p>",
       "restriccion": "Clérigo",
@@ -3852,7 +3852,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3862,7 +3862,7 @@
      "_key": "!items!OPX9q5ZLdRoU0Gme",
      "name": "Curtido",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>+3 PV máximos.</p>",
       "restriccion": "",
@@ -3904,7 +3904,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3914,7 +3914,7 @@
      "_key": "!items!DgWjOmCvExUJnsca",
      "name": "Temple",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Ventaja en las pruebas de horror.</p>",
       "restriccion": "",
@@ -3962,7 +3962,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -3972,7 +3972,7 @@
      "_key": "!items!UIoqrsfGMihaPhPF",
      "name": "Políglota",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Hablas con soltura dos idiomas más (francés, inglés, alemán, portugués, euskera, gallego…).</p>",
       "restriccion": "",
@@ -4014,7 +4014,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4024,7 +4024,7 @@
      "_key": "!items!hcvPfoaRJXxJFGsP",
      "name": "Arma favorita",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Elige un arma: +1 al ataque con ella.</p>",
       "restriccion": "",
@@ -4072,7 +4072,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4082,7 +4082,7 @@
      "_key": "!items!I5nYW8T5fC3s4VLL",
      "name": "Bolsillos hondos",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Tu familia o un mecenas te mantiene: empiezas cada caso con 3d6 × 10 pesetas extra.</p>",
       "restriccion": "",
@@ -4124,7 +4124,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4134,7 +4134,7 @@
      "_key": "!items!YVtOJmRcQ25Ox5sg",
      "name": "Corazón valiente",
      "type": "talento",
-     "img": "systems/vieja-escuela/icons/misterio/eye-target.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/eye-target.svg",
      "system": {
       "descripcion": "<p>Una vez por sesión, cuando caerías en Miedo o Pánico, no lo haces: actúas con normalidad.</p>",
       "restriccion": "",
@@ -4176,7 +4176,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4193,7 +4193,7 @@
      "_key": "!items!ntI14SmlI0f1PQKI",
      "name": "Círculo de sal",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Trazas un círculo de hasta 3 m: ninguna criatura sobrenatural puede cruzarlo ni atacar a través de él mientras nadie de dentro ataque o lo rompa. Dura una hora.</p>",
       "tipo": "rito",
@@ -4218,7 +4218,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4228,7 +4228,7 @@
      "_key": "!items!CFwoE5G76Kl1LpcM",
      "name": "Ver lo oculto",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Durante una escena ves criaturas invisibles, ilusiones, rastros de magia y la verdadera forma de quien se disfraza.</p>",
       "tipo": "rito",
@@ -4253,7 +4253,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4263,7 +4263,7 @@
      "_key": "!items!uOmCB4ekJPRgJMPh",
      "name": "Fuego fatuo",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Lanzas una llama azulada a 20 m: 2d6 de daño (DES contra 10 + tu nivel para la mitad). Contra ánimas y espíritus cuenta como su debilidad.</p>",
       "tipo": "rito",
@@ -4288,7 +4288,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4298,7 +4298,7 @@
      "_key": "!items!mMtQ6qmdxYaTNRd2",
      "name": "Hablar con los muertos",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Un cadáver o un ánima responde a tres preguntas. No miente, pero solo sabe lo que sabía en vida.</p>",
       "tipo": "rito",
@@ -4323,7 +4323,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4333,7 +4333,7 @@
      "_key": "!items!SrfDhrF7pGEFZSdO",
      "name": "Ataduras",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Una criatura sobrenatural a la vista prueba INS contra 10 + tu nivel o queda inmóvil 1d4 asaltos. Puede repetir la prueba al final de cada turno.</p>",
       "tipo": "rito",
@@ -4358,7 +4358,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4368,7 +4368,7 @@
      "_key": "!items!aI08zNaUwDWjlYMB",
      "name": "Sellar el umbral",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Sellas una puerta, ventana o chimenea hasta el amanecer: lo sobrenatural no puede cruzarla sin invitación.</p>",
       "tipo": "rito",
@@ -4393,7 +4393,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4403,7 +4403,7 @@
      "_key": "!items!i9EDqqaD0k9WA0QG",
      "name": "Sueño profético",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Durante un descanso sueñas con el caso: el Archivero te muestra una imagen verdadera, aunque confusa, de algo que ya ocurrió o va a ocurrir.</p>",
       "tipo": "rito",
@@ -4428,7 +4428,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4438,7 +4438,7 @@
      "_key": "!items!YAENp7PLzxqV3mVn",
      "name": "Nombre verdadero",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Si conoces el nombre de una criatura y lo pronuncias, pierde su resistencia (los ataques le hacen daño completo) durante la escena.</p>",
       "tipo": "rito",
@@ -4463,7 +4463,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4473,7 +4473,7 @@
      "_key": "!items!nfxJQxyMmB61DnQ8",
      "name": "Destierro",
      "type": "poder",
-     "img": "systems/vieja-escuela/icons/misterio/pentacle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pentacle.svg",
      "system": {
       "descripcion": "<p>Solo a partir del nivel 5. Una criatura sobrenatural de nivel igual o menor que el tuyo prueba SAB contra 10 + tu nivel: si falla, vuelve al lugar del que vino durante un año y un día.</p>",
       "tipo": "rito",
@@ -4498,7 +4498,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4515,7 +4515,7 @@
      "_key": "!items!NciapQNl7wiwHkDd",
      "name": "Navaja",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/switchblade.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/switchblade.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d4",
@@ -4549,7 +4549,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4559,7 +4559,7 @@
      "_key": "!items!Iqc2GTuiwX81ZheQ",
      "name": "Bastón de estoque",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/sword-hilt.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/sword-hilt.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4593,7 +4593,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4603,7 +4603,7 @@
      "_key": "!items!VQJXF1rJj6r3OIfi",
      "name": "Cuchillo de monte",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/bowie-knife.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/bowie-knife.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4637,7 +4637,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4647,7 +4647,7 @@
      "_key": "!items!aJtaUGewbblBaTp6",
      "name": "Garrote",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/wood-club.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/wood-club.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d6",
@@ -4681,7 +4681,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4691,7 +4691,7 @@
      "_key": "!items!ukCcA4zQkiEWMASA",
      "name": "Sable",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/crossed-sabres.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/crossed-sabres.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d8",
@@ -4725,7 +4725,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4735,7 +4735,7 @@
      "_key": "!items!bamgCsDwMBU9DkC0",
      "name": "Hacha de leñador",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/axe-in-stump.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/axe-in-stump.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d10",
@@ -4769,7 +4769,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4779,7 +4779,7 @@
      "_key": "!items!Gf8OVnJeesAlm4zk",
      "name": "Estaca de fresno",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/heart-stake.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/heart-stake.svg",
      "system": {
       "tipo": "cac",
       "dano": "1d4",
@@ -4813,7 +4813,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4823,7 +4823,7 @@
      "_key": "!items!KTo1bbsr8obb8DBd",
      "name": "Derringer",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/pistol-gun.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pistol-gun.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d6",
@@ -4857,7 +4857,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4867,7 +4867,7 @@
      "_key": "!items!qR4lqJgPWkke48FL",
      "name": "Revólver",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/revolver.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/revolver.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d8",
@@ -4901,7 +4901,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4911,7 +4911,7 @@
      "_key": "!items!rIvW9WoMMfgqjnFX",
      "name": "Escopeta de dos cañones",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/shotgun.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/shotgun.svg",
      "system": {
       "tipo": "dis",
       "dano": "2d6",
@@ -4945,7 +4945,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4955,7 +4955,7 @@
      "_key": "!items!IebxjTT4c1QMmfQE",
      "name": "Rifle de palanca",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/winchester-rifle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/winchester-rifle.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -4989,7 +4989,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -4999,7 +4999,7 @@
      "_key": "!items!SJJiIu2ub6JlANCr",
      "name": "Carabina de cazador",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/rifle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/rifle.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d10",
@@ -5033,7 +5033,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5043,7 +5043,7 @@
      "_key": "!items!Q5Tg5R6taRP4BdDY",
      "name": "Ballesta",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/crossbow.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/crossbow.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d8",
@@ -5077,7 +5077,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5087,7 +5087,7 @@
      "_key": "!items!mFhxVxWnrRKdwSE5",
      "name": "Frasco de agua bendita",
      "type": "arma",
-     "img": "systems/vieja-escuela/icons/misterio/holy-water.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/holy-water.svg",
      "system": {
       "tipo": "dis",
       "dano": "1d6",
@@ -5121,7 +5121,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5131,7 +5131,7 @@
      "_key": "!items!x4kwNMNjCuspmFN0",
      "name": "Gabán de paño grueso",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/misterio/cape.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/cape.svg",
      "system": {
       "def": 1,
       "tipo": "ligera",
@@ -5144,7 +5144,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5154,7 +5154,7 @@
      "_key": "!items!XfhbHLyOKYRYnus3",
      "name": "Abrigo de cuero curtido",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/misterio/leather-armor.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/leather-armor.svg",
      "system": {
       "def": 1,
       "tipo": "ligera",
@@ -5167,7 +5167,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5177,7 +5177,7 @@
      "_key": "!items!NsdwmFoAfKVrY2TU",
      "name": "Chaleco de malla bajo la levita",
      "type": "armadura",
-     "img": "systems/vieja-escuela/icons/misterio/mail-shirt.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/mail-shirt.svg",
      "system": {
       "def": 2,
       "tipo": "media",
@@ -5190,7 +5190,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5200,7 +5200,7 @@
      "_key": "!items!BCkI3r1MS8hMgA9e",
      "name": "Linterna sorda",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/old-lantern.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/old-lantern.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5217,7 +5217,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5227,7 +5227,7 @@
      "_key": "!items!4yD4VfHLvoPuo3Tn",
      "name": "Quinqué",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/lantern-flame.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/lantern-flame.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5244,7 +5244,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5254,7 +5254,7 @@
      "_key": "!items!TPjYERgbbpe11g2g",
      "name": "Lupa y frascos de muestras",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/magnifying-glass.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/magnifying-glass.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5271,7 +5271,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5281,7 +5281,7 @@
      "_key": "!items!F6IdAmU9u9IIQ3De",
      "name": "Cuaderno y lápiz",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/notebook.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/notebook.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5298,7 +5298,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5308,7 +5308,7 @@
      "_key": "!items!XK29aqj75VjaYwny",
      "name": "Ganzúas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/lockpicks.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/lockpicks.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5325,7 +5325,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5335,7 +5335,7 @@
      "_key": "!items!OidQlGCFHx0p8pPU",
      "name": "Cámara fotográfica de placas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/photo-camera.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/photo-camera.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5352,7 +5352,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5362,7 +5362,7 @@
      "_key": "!items!RK6o3Er8J50m9KmD",
      "name": "Maletín de médico",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/first-aid-kit.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/first-aid-kit.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5379,7 +5379,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5389,7 +5389,7 @@
      "_key": "!items!YcHsoV6nGS8gitVC",
      "name": "Vendas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/bandage-roll.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/bandage-roll.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5406,7 +5406,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5416,7 +5416,7 @@
      "_key": "!items!cgJ0fSSsZHp4zNJf",
      "name": "Láudano",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/potion-ball.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/potion-ball.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5433,7 +5433,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5443,7 +5443,7 @@
      "_key": "!items!yzllTcdBWcnxBmw0",
      "name": "Sales aromáticas",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/round-bottom-flask.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/round-bottom-flask.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5460,7 +5460,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5470,7 +5470,7 @@
      "_key": "!items!fO9xHrpxNdw0bMGr",
      "name": "Crucifijo de plata",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/crucifix.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/crucifix.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5487,7 +5487,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5497,7 +5497,7 @@
      "_key": "!items!URGJE2TqHh5wsvmS",
      "name": "Saquito de sal",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/salt-shaker.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/salt-shaker.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5514,7 +5514,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5524,7 +5524,7 @@
      "_key": "!items!bziOcl60SzXK1SNg",
      "name": "Clavos de hierro frío",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/horseshoe.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/horseshoe.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5541,7 +5541,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5551,7 +5551,7 @@
      "_key": "!items!92pBbp9haCww390f",
      "name": "Ramillete de ruda y espino",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/herbs-bundle.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/herbs-bundle.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5568,7 +5568,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5578,7 +5578,7 @@
      "_key": "!items!464qO2aMmavNCKJj",
      "name": "Espejo de bolsillo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/mirror-mirror.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/mirror-mirror.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5595,7 +5595,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5605,7 +5605,7 @@
      "_key": "!items!OTn517KxA0JZIHgJ",
      "name": "Campanilla de plata",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/ringing-bell.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/ringing-bell.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5622,7 +5622,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5632,7 +5632,7 @@
      "_key": "!items!WoACbHOqX6zgfmj4",
      "name": "Balas de plata",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/silver-bullet.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/silver-bullet.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5649,7 +5649,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5659,7 +5659,7 @@
      "_key": "!items!Xru9Rik0PiOwAO70",
      "name": "Libro de folclore anotado",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/secret-book.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/secret-book.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5676,7 +5676,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5686,7 +5686,7 @@
      "_key": "!items!ilYmv7CoImFrkH3V",
      "name": "Catalejo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/spyglass.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/spyglass.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5703,7 +5703,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5713,7 +5713,7 @@
      "_key": "!items!xGHcWIAznhdbUiOv",
      "name": "Cuerda de cáñamo",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/rope-coil.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/rope-coil.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5730,7 +5730,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5740,7 +5740,7 @@
      "_key": "!items!XMa2S000NEgeWBAG",
      "name": "Billete de tren de primera",
      "type": "equipo",
-     "img": "systems/vieja-escuela/icons/misterio/ticket.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/ticket.svg",
      "system": {
       "cantidad": 1,
       "bultos": 1,
@@ -5757,7 +5757,7 @@
      },
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -5774,7 +5774,7 @@
      "_key": "!actors!jvbND9DfrS3OnQ6G",
      "name": "Sectario",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/hooded-assassin.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/hooded-assassin.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5816,14 +5816,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Sectario",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/hooded-assassin.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/hooded-assassin.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5841,7 +5841,7 @@
      "_key": "!actors!Gw6N5BiaG4uLPkEU",
      "name": "Matón de taberna",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/brass-knuckles.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/brass-knuckles.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -5877,14 +5877,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Matón de taberna",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/brass-knuckles.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/brass-knuckles.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5902,7 +5902,7 @@
      "_key": "!actors!X8MnEyL0ZU9eb1Gc",
      "name": "Guardia de caminos",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/guards.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/guards.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -5944,14 +5944,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Guardia de caminos",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/guards.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/guards.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -5969,7 +5969,7 @@
      "_key": "!actors!rDg0LkXx6sBzgLlR",
      "name": "Sacamantecas",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/meat-cleaver.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/meat-cleaver.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -6005,14 +6005,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Sacamantecas",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/meat-cleaver.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/meat-cleaver.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6030,7 +6030,7 @@
      "_key": "!actors!L8Ju8cnnayAsF2mt",
      "name": "Aristócrata ocultista",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/top-hat.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/top-hat.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6078,14 +6078,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Aristócrata ocultista",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/top-hat.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/top-hat.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6103,7 +6103,7 @@
      "_key": "!actors!ADoTBkZWTll1Hqak",
      "name": "Lobo hambriento",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/wolf-head.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/wolf-head.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6139,14 +6139,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Lobo hambriento",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/wolf-head.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/wolf-head.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6164,7 +6164,7 @@
      "_key": "!actors!JJqjGelvRDY874j4",
      "name": "Trasgo",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/goblin.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/goblin.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -6200,14 +6200,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Trasgo",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/goblin.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/goblin.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6225,7 +6225,7 @@
      "_key": "!actors!GmJliLo0fdgioFiv",
      "name": "Perro negro",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/hound.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/hound.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -6261,14 +6261,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Perro negro",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/hound.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/hound.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6286,7 +6286,7 @@
      "_key": "!actors!JulNJMouJBtlpOVq",
      "name": "Ánima en pena",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/ghost.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/ghost.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -6322,14 +6322,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Ánima en pena",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/ghost.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/ghost.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6347,7 +6347,7 @@
      "_key": "!actors!jjkMsc1hRFGxl5qY",
      "name": "Lamia",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/harpy.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/harpy.svg",
      "system": {
       "nivel": 3,
       "pv": {
@@ -6389,14 +6389,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Lamia",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/harpy.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/harpy.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6414,7 +6414,7 @@
      "_key": "!actors!FmzHzj34LJIru6En",
      "name": "Meiga",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/witch-face.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/witch-face.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -6456,14 +6456,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Meiga",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/witch-face.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/witch-face.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6481,7 +6481,7 @@
      "_key": "!actors!EdGW8QCXzduyHZwY",
      "name": "Moura encantada",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/mermaid.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/mermaid.svg",
      "system": {
       "nivel": 4,
       "pv": {
@@ -6523,14 +6523,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Moura encantada",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/mermaid.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/mermaid.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6548,7 +6548,7 @@
      "_key": "!actors!uG6DODlboNoqIEc0",
      "name": "Lobisome",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/werewolf.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/werewolf.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6590,14 +6590,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Lobisome",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/werewolf.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/werewolf.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6615,7 +6615,7 @@
      "_key": "!actors!bGOkIXZhigYQiEZp",
      "name": "Autómata del relojero",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/clockwork.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/clockwork.svg",
      "system": {
       "nivel": 5,
       "pv": {
@@ -6657,14 +6657,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Autómata del relojero",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/clockwork.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/clockwork.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6682,7 +6682,7 @@
      "_key": "!actors!Qu4Pj2C3sZyRqD68",
      "name": "Resucitado del anatomista",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/frankenstein-creature.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/frankenstein-creature.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6724,14 +6724,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Resucitado del anatomista",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/frankenstein-creature.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/frankenstein-creature.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6749,7 +6749,7 @@
      "_key": "!actors!MycE9CggkrbQiw7K",
      "name": "Señor de la noche",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/shadow-follower.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/shadow-follower.svg",
      "system": {
       "nivel": 6,
       "pv": {
@@ -6785,14 +6785,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Señor de la noche",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/shadow-follower.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/shadow-follower.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6810,7 +6810,7 @@
      "_key": "!actors!DwMK5BTD6cSSJCI7",
      "name": "Ojáncano",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/cyclops.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/cyclops.svg",
      "system": {
       "nivel": 7,
       "pv": {
@@ -6852,14 +6852,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Ojáncano",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/cyclops.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/cyclops.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6877,7 +6877,7 @@
      "_key": "!actors!b0jMrti9B8ABEEyR",
      "name": "Nubero",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/heavy-lightning.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/heavy-lightning.svg",
      "system": {
       "nivel": 7,
       "pv": {
@@ -6919,14 +6919,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Nubero",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/heavy-lightning.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/heavy-lightning.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -6944,7 +6944,7 @@
      "_key": "!actors!6DsYrQy5yhxc1TJu",
      "name": "Santa Compaña",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/candle-skull.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/candle-skull.svg",
      "system": {
       "nivel": 8,
       "pv": {
@@ -6986,14 +6986,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Santa Compaña",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/candle-skull.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/candle-skull.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7011,7 +7011,7 @@
      "_key": "!actors!6sLbKjLKO2egD9Nz",
      "name": "Basajaun",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/tree-face.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/tree-face.svg",
      "system": {
       "nivel": 8,
       "pv": {
@@ -7053,14 +7053,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Basajaun",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/tree-face.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/tree-face.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7078,7 +7078,7 @@
      "_key": "!actors!fVAWIjih8ctZfDN9",
      "name": "Vampiro",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/vampire-dracula.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/vampire-dracula.svg",
      "system": {
       "nivel": 9,
       "pv": {
@@ -7126,14 +7126,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Vampiro",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/vampire-dracula.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/vampire-dracula.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7151,7 +7151,7 @@
      "_key": "!actors!zkuCg7Bu7Q0dXOCo",
      "name": "Cuélebre",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/sea-serpent.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/sea-serpent.svg",
      "system": {
       "nivel": 11,
       "pv": {
@@ -7193,14 +7193,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Cuélebre",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/sea-serpent.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/sea-serpent.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7218,7 +7218,7 @@
      "_key": "!actors!mwWZkxfvQ5c33rCq",
      "name": "Aliado: anjana",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/fairy.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/fairy.svg",
      "system": {
       "nivel": 2,
       "pv": {
@@ -7254,14 +7254,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Aliado: anjana",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/fairy.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/fairy.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7279,7 +7279,7 @@
      "_key": "!actors!JmlgHZqjO1Rmbayt",
      "name": "Aliado: sabueso de la Linterna",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/sitting-dog.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/sitting-dog.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -7315,14 +7315,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Aliado: sabueso de la Linterna",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/sitting-dog.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/sitting-dog.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7340,7 +7340,7 @@
      "_key": "!actors!8idrUnnEetaGe04R",
      "name": "Aliado: criado de confianza",
      "type": "pnj",
-     "img": "systems/vieja-escuela/icons/misterio/house-keys.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/house-keys.svg",
      "system": {
       "nivel": 1,
       "pv": {
@@ -7376,14 +7376,14 @@
      "items": [],
      "effects": [],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      },
      "prototypeToken": {
       "name": "Aliado: criado de confianza",
       "texture": {
-       "src": "systems/vieja-escuela/icons/misterio/house-keys.svg"
+       "src": "systems/vieja-escuela-ve/icons/misterio/house-keys.svg"
       },
       "actorLink": false,
       "disposition": -1,
@@ -7407,7 +7407,7 @@
      "_id": "QYHTEyWi4xdymmsV",
      "_key": "!tables!QYHTEyWi4xdymmsV",
      "name": "Encargos para la Linterna",
-     "img": "systems/vieja-escuela/icons/misterio/envelope.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/envelope.svg",
      "description": "",
      "formula": "1d10",
      "replacement": true,
@@ -7428,13 +7428,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7456,13 +7456,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7484,13 +7484,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7512,13 +7512,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7540,13 +7540,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7568,13 +7568,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7596,13 +7596,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7624,13 +7624,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7652,13 +7652,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7680,13 +7680,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7695,7 +7695,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -7704,7 +7704,7 @@
      "_id": "X9PEUU0Vb1iMXpju",
      "_key": "!tables!X9PEUU0Vb1iMXpju",
      "name": "Pistas en la escena",
-     "img": "systems/vieja-escuela/icons/misterio/magnifying-glass.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/magnifying-glass.svg",
      "description": "",
      "formula": "1d10",
      "replacement": true,
@@ -7725,13 +7725,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7753,13 +7753,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7781,13 +7781,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7809,13 +7809,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7837,13 +7837,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7865,13 +7865,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7893,13 +7893,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7921,13 +7921,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7949,13 +7949,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7977,13 +7977,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -7992,7 +7992,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -8001,7 +8001,7 @@
      "_id": "wfIcg8jpCXfmHVfU",
      "_key": "!tables!wfIcg8jpCXfmHVfU",
      "name": "Señales de lo sobrenatural",
-     "img": "systems/vieja-escuela/icons/misterio/candle-flame.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/candle-flame.svg",
      "description": "",
      "formula": "1d12",
      "replacement": true,
@@ -8022,13 +8022,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8050,13 +8050,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8078,13 +8078,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8106,13 +8106,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8134,13 +8134,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8162,13 +8162,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8190,13 +8190,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8218,13 +8218,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8246,13 +8246,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8274,13 +8274,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8302,13 +8302,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8330,13 +8330,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8345,7 +8345,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -8354,7 +8354,7 @@
      "_id": "gJm0m23sV8xGmSnD",
      "_key": "!tables!gJm0m23sV8xGmSnD",
      "name": "Rumores de la posada",
-     "img": "systems/vieja-escuela/icons/misterio/beer-stein.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/beer-stein.svg",
      "description": "",
      "formula": "1d10",
      "replacement": true,
@@ -8375,13 +8375,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8403,13 +8403,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8431,13 +8431,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8459,13 +8459,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8487,13 +8487,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8515,13 +8515,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8543,13 +8543,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8571,13 +8571,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8599,13 +8599,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8627,13 +8627,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8642,7 +8642,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -8651,7 +8651,7 @@
      "_id": "M4rhm05xJ4q0cvWf",
      "_key": "!tables!M4rhm05xJ4q0cvWf",
      "name": "Reloj de la amenaza",
-     "img": "systems/vieja-escuela/icons/misterio/pocket-watch.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/pocket-watch.svg",
      "description": "",
      "formula": "1d6",
      "replacement": true,
@@ -8672,13 +8672,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8700,13 +8700,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8728,13 +8728,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8756,13 +8756,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8784,13 +8784,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8812,13 +8812,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8827,7 +8827,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -8836,7 +8836,7 @@
      "_id": "0cJv83l7CilV6Iah",
      "_key": "!tables!0cJv83l7CilV6Iah",
      "name": "Mejoras de la sede",
-     "img": "systems/vieja-escuela/icons/misterio/house.svg",
+     "img": "systems/vieja-escuela-ve/icons/misterio/house.svg",
      "description": "",
      "formula": "1d8",
      "replacement": true,
@@ -8857,13 +8857,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8885,13 +8885,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8913,13 +8913,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8941,13 +8941,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8969,13 +8969,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -8997,13 +8997,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9025,13 +9025,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9053,13 +9053,13 @@
        "weight": 1,
        "drawn": false,
        "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
          "estado": ""
         }
        },
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9068,7 +9068,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -9185,7 +9185,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio",
        "diario": true
       }
@@ -9216,7 +9216,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9243,7 +9243,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9270,7 +9270,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9279,7 +9279,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }
@@ -9309,7 +9309,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9336,7 +9336,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9363,7 +9363,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9390,7 +9390,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9417,7 +9417,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9444,7 +9444,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9471,7 +9471,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9498,7 +9498,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9525,7 +9525,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9552,7 +9552,7 @@
        "flags": {},
        "_stats": {
         "coreVersion": "14.371",
-        "systemId": "vieja-escuela",
+        "systemId": "vieja-escuela-ve",
         "systemVersion": "1.0.0",
         "createdTime": 1764950400000,
         "modifiedTime": 1764950400000,
@@ -9561,7 +9561,7 @@
       }
      ],
      "flags": {
-      "vieja-escuela": {
+      "vieja-escuela-ve": {
        "ambientacion": "misterio"
       }
      }

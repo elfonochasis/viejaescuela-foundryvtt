@@ -3,7 +3,7 @@
  "_key": "!items!fF0ts9aRXNfXV2J3",
  "name": "Armadura",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mascara/fire-shield.svg",
+ "img": "systems/vieja-escuela-ve/icons/mascara/fire-shield.svg",
  "system": {
   "descripcion": "<p>Reduces el daño físico recibido en tantos puntos como tu nivel (no elemental ni mental).</p>",
   "tipo": "poder",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mascara"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

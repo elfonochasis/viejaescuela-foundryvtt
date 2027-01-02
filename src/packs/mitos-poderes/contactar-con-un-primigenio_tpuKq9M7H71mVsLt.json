@@ -3,7 +3,7 @@
  "_key": "!items!tpuKq9M7H71mVsLt",
  "name": "Contactar con un primigenio",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mitos/tentacle-strike.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/tentacle-strike.svg",
  "system": {
   "descripcion": "<p>Abre un canal mental con una entidad de los Mitos. Lanzarlo exige prueba de salud mental.</p>",
   "tipo": "hechizo",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

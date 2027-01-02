@@ -2,7 +2,7 @@
  "_id": "cOi0DQDi7PrTsdrQ",
  "_key": "!tables!cOi0DQDi7PrTsdrQ",
  "name": "Escaramuza rápida",
- "img": "systems/vieja-escuela/icons/cyber/dice-twenty-faces-twenty.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/dice-twenty-faces-twenty.svg",
  "description": "",
  "formula": "1d20",
  "replacement": true,
@@ -23,13 +23,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -51,13 +51,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -79,13 +79,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -107,13 +107,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -135,13 +135,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -163,13 +163,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -183,13 +183,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

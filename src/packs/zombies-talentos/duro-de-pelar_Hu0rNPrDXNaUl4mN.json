@@ -3,7 +3,7 @@
  "_key": "!items!Hu0rNPrDXNaUl4mN",
  "name": "Duro de pelar",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/zombies/shield.svg",
+ "img": "systems/vieja-escuela-ve/icons/zombies/shield.svg",
  "system": {
   "descripcion": "<p>Gasta 1 PS y supera INS (CON) contra CD 5 + daño recibido para reducir a la mitad cualquier daño sufrido.</p>",
   "restriccion": "Superviviente",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "zombies"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

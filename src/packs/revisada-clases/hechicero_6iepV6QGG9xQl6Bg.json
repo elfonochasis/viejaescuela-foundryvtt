@@ -3,7 +3,7 @@
  "_key": "!items!6iepV6QGG9xQl6Bg",
  "name": "Hechicero",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/revisada/wizard-staff.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/wizard-staff.svg",
  "system": {
   "eje": "clase",
   "dg": "d4",
@@ -165,13 +165,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

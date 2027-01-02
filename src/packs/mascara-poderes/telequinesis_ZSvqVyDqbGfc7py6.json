@@ -3,7 +3,7 @@
  "_key": "!items!ZSvqVyDqbGfc7py6",
  "name": "Telequinesis",
  "type": "poder",
- "img": "systems/vieja-escuela/icons/mascara/lightning-helix.svg",
+ "img": "systems/vieja-escuela-ve/icons/mascara/lightning-helix.svg",
  "system": {
   "descripcion": "<p>Mueves objetos de hasta (mod. SAB + nivel) × 20 kg a tu MOV.</p>",
   "tipo": "poder",
@@ -33,13 +33,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mascara"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

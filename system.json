@@ -1,5 +1,5 @@
 {
-  "id": "vieja-escuela",
+  "id": "vieja-escuela-ve",
   "title": "Vieja Escuela",
   "version": "1.0.0",
   "description": "Vieja Escuela revisada y sus trece juegos hermanos (Pulp, Salvaje Oeste, Cyberpunk, Zombies, Cosmophobia…), cada uno con su aspecto y sus reglas, 125 compendios y la Forja para crear los tuyos.",
@@ -120,13 +120,13 @@
       "label": "Vieja Escuela · Clases y orígenes",
       "path": "packs/revisada-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -136,13 +136,13 @@
       "label": "Vieja Escuela · Talentos",
       "path": "packs/revisada-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -152,13 +152,13 @@
       "label": "Vieja Escuela · Poderes y magia",
       "path": "packs/revisada-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -168,13 +168,13 @@
       "label": "Vieja Escuela · Equipo",
       "path": "packs/revisada-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -184,13 +184,13 @@
       "label": "Vieja Escuela · Bestiario",
       "path": "packs/revisada-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -200,13 +200,13 @@
       "label": "Vieja Escuela · Referencia de reglas",
       "path": "packs/revisada-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada"
         }
       }
@@ -216,13 +216,13 @@
       "label": "Vieja Escuela · Expandido · Clases y orígenes",
       "path": "packs/revisada-ext-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -233,13 +233,13 @@
       "label": "Vieja Escuela · Expandido · Talentos",
       "path": "packs/revisada-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -250,13 +250,13 @@
       "label": "Vieja Escuela · Expandido · Poderes y magia",
       "path": "packs/revisada-ext-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -267,13 +267,13 @@
       "label": "Vieja Escuela · Expandido · Bestiario",
       "path": "packs/revisada-ext-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -284,13 +284,13 @@
       "label": "Vieja Escuela · Expandido · Tablas",
       "path": "packs/revisada-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -301,13 +301,13 @@
       "label": "Vieja Escuela · Expandido · Armas",
       "path": "packs/revisada-ext-armas",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -318,13 +318,13 @@
       "label": "Vieja Escuela · Expandido · Equipo y objetos",
       "path": "packs/revisada-ext-objetos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -335,13 +335,13 @@
       "label": "Vieja Escuela · Expandido · Reglas opcionales",
       "path": "packs/revisada-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "revisada",
           "expandido": true
         }
@@ -352,13 +352,13 @@
       "label": "Japón Feudal · Clases y orígenes",
       "path": "packs/japon-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "japon"
         }
       }
@@ -368,13 +368,13 @@
       "label": "Japón Feudal · Talentos",
       "path": "packs/japon-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "japon"
         }
       }
@@ -384,13 +384,13 @@
       "label": "Japón Feudal · Equipo",
       "path": "packs/japon-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "japon"
         }
       }
@@ -400,13 +400,13 @@
       "label": "Japón Feudal · Bestiario",
       "path": "packs/japon-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "japon"
         }
       }
@@ -416,13 +416,13 @@
       "label": "Japón Feudal · Referencia de reglas",
       "path": "packs/japon-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "japon"
         }
       }
@@ -432,13 +432,13 @@
       "label": "Pulp! · Clases y orígenes",
       "path": "packs/pulp-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -448,13 +448,13 @@
       "label": "Pulp! · Talentos",
       "path": "packs/pulp-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -464,13 +464,13 @@
       "label": "Pulp! · Poderes y magia",
       "path": "packs/pulp-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -480,13 +480,13 @@
       "label": "Pulp! · Equipo",
       "path": "packs/pulp-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -496,13 +496,13 @@
       "label": "Pulp! · Bestiario",
       "path": "packs/pulp-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -512,13 +512,13 @@
       "label": "Pulp! · Referencia de reglas",
       "path": "packs/pulp-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "pulp"
         }
       }
@@ -528,13 +528,13 @@
       "label": "Salvaje Oeste · Clases y orígenes",
       "path": "packs/oeste-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste"
         }
       }
@@ -544,13 +544,13 @@
       "label": "Salvaje Oeste · Talentos",
       "path": "packs/oeste-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste"
         }
       }
@@ -560,13 +560,13 @@
       "label": "Salvaje Oeste · Equipo",
       "path": "packs/oeste-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste"
         }
       }
@@ -576,13 +576,13 @@
       "label": "Salvaje Oeste · Bestiario",
       "path": "packs/oeste-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste"
         }
       }
@@ -592,13 +592,13 @@
       "label": "Salvaje Oeste · Referencia de reglas",
       "path": "packs/oeste-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste"
         }
       }
@@ -608,13 +608,13 @@
       "label": "Salvaje Oeste · Expandido · Clases y orígenes",
       "path": "packs/oeste-ext-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste",
           "expandido": true
         }
@@ -625,13 +625,13 @@
       "label": "Salvaje Oeste · Expandido · Talentos",
       "path": "packs/oeste-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste",
           "expandido": true
         }
@@ -642,13 +642,13 @@
       "label": "Salvaje Oeste · Expandido · Bestiario",
       "path": "packs/oeste-ext-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste",
           "expandido": true
         }
@@ -659,13 +659,13 @@
       "label": "Salvaje Oeste · Expandido · Equipo y objetos",
       "path": "packs/oeste-ext-objetos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste",
           "expandido": true
         }
@@ -676,13 +676,13 @@
       "label": "Salvaje Oeste · Expandido · Reglas opcionales",
       "path": "packs/oeste-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "oeste",
           "expandido": true
         }
@@ -693,13 +693,13 @@
       "label": "Zombies · Clases y orígenes",
       "path": "packs/zombies-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -709,13 +709,13 @@
       "label": "Zombies · Talentos",
       "path": "packs/zombies-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -725,13 +725,13 @@
       "label": "Zombies · Equipo",
       "path": "packs/zombies-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -741,13 +741,13 @@
       "label": "Zombies · Bestiario",
       "path": "packs/zombies-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -757,13 +757,13 @@
       "label": "Zombies · Tablas",
       "path": "packs/zombies-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -773,13 +773,13 @@
       "label": "Zombies · Referencia de reglas",
       "path": "packs/zombies-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "zombies"
         }
       }
@@ -789,13 +789,13 @@
       "label": "Vieja Ciudad · Clases y orígenes",
       "path": "packs/ciudad-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -805,13 +805,13 @@
       "label": "Vieja Ciudad · Talentos",
       "path": "packs/ciudad-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -821,13 +821,13 @@
       "label": "Vieja Ciudad · Poderes y magia",
       "path": "packs/ciudad-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -837,13 +837,13 @@
       "label": "Vieja Ciudad · Equipo",
       "path": "packs/ciudad-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -853,13 +853,13 @@
       "label": "Vieja Ciudad · Bestiario",
       "path": "packs/ciudad-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -869,13 +869,13 @@
       "label": "Vieja Ciudad · Referencia de reglas",
       "path": "packs/ciudad-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad"
         }
       }
@@ -885,13 +885,13 @@
       "label": "Vieja Ciudad · Expandido · Clases y orígenes",
       "path": "packs/ciudad-ext-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -902,13 +902,13 @@
       "label": "Vieja Ciudad · Expandido · Talentos",
       "path": "packs/ciudad-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -919,13 +919,13 @@
       "label": "Vieja Ciudad · Expandido · Poderes y magia",
       "path": "packs/ciudad-ext-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -936,13 +936,13 @@
       "label": "Vieja Ciudad · Expandido · Bestiario",
       "path": "packs/ciudad-ext-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -953,13 +953,13 @@
       "label": "Vieja Ciudad · Expandido · Tablas",
       "path": "packs/ciudad-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -970,13 +970,13 @@
       "label": "Vieja Ciudad · Expandido · Armas",
       "path": "packs/ciudad-ext-armas",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -987,13 +987,13 @@
       "label": "Vieja Ciudad · Expandido · Equipo y objetos",
       "path": "packs/ciudad-ext-objetos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -1004,13 +1004,13 @@
       "label": "Vieja Ciudad · Expandido · Reglas opcionales",
       "path": "packs/ciudad-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "ciudad",
           "expandido": true
         }
@@ -1021,13 +1021,13 @@
       "label": "Péplum · Clases y orígenes",
       "path": "packs/peplum-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1037,13 +1037,13 @@
       "label": "Péplum · Talentos",
       "path": "packs/peplum-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1053,13 +1053,13 @@
       "label": "Péplum · Poderes y magia",
       "path": "packs/peplum-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1069,13 +1069,13 @@
       "label": "Péplum · Equipo",
       "path": "packs/peplum-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1085,13 +1085,13 @@
       "label": "Péplum · Bestiario",
       "path": "packs/peplum-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1101,13 +1101,13 @@
       "label": "Péplum · Referencia de reglas",
       "path": "packs/peplum-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum"
         }
       }
@@ -1117,13 +1117,13 @@
       "label": "Péplum · Expandido · Clases y orígenes",
       "path": "packs/peplum-ext-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1134,13 +1134,13 @@
       "label": "Péplum · Expandido · Talentos",
       "path": "packs/peplum-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1151,13 +1151,13 @@
       "label": "Péplum · Expandido · Secuelas y rasgos",
       "path": "packs/peplum-ext-rasgos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1168,13 +1168,13 @@
       "label": "Péplum · Expandido · Tablas",
       "path": "packs/peplum-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1185,13 +1185,13 @@
       "label": "Péplum · Expandido · Equipo y objetos",
       "path": "packs/peplum-ext-objetos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1202,13 +1202,13 @@
       "label": "Péplum · Expandido · Reglas opcionales",
       "path": "packs/peplum-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "peplum",
           "expandido": true
         }
@@ -1219,13 +1219,13 @@
       "label": "Último Verano · Clases y orígenes",
       "path": "packs/verano-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "verano"
         }
       }
@@ -1235,13 +1235,13 @@
       "label": "Último Verano · Talentos",
       "path": "packs/verano-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "verano"
         }
       }
@@ -1251,13 +1251,13 @@
       "label": "Último Verano · Equipo",
       "path": "packs/verano-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "verano"
         }
       }
@@ -1267,13 +1267,13 @@
       "label": "Último Verano · Bestiario",
       "path": "packs/verano-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "verano"
         }
       }
@@ -1283,13 +1283,13 @@
       "label": "Último Verano · Referencia de reglas",
       "path": "packs/verano-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "verano"
         }
       }
@@ -1299,13 +1299,13 @@
       "label": "Cyberpunk · Clases y orígenes",
       "path": "packs/cyber-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1315,13 +1315,13 @@
       "label": "Cyberpunk · Talentos",
       "path": "packs/cyber-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1331,13 +1331,13 @@
       "label": "Cyberpunk · Implantes",
       "path": "packs/cyber-implantes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1347,13 +1347,13 @@
       "label": "Cyberpunk · Secuelas y rasgos",
       "path": "packs/cyber-rasgos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1363,13 +1363,13 @@
       "label": "Cyberpunk · Equipo",
       "path": "packs/cyber-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1379,13 +1379,13 @@
       "label": "Cyberpunk · Bestiario",
       "path": "packs/cyber-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1395,13 +1395,13 @@
       "label": "Cyberpunk · Referencia de reglas",
       "path": "packs/cyber-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber"
         }
       }
@@ -1411,13 +1411,13 @@
       "label": "Cyberpunk · Expandido · Clases y orígenes",
       "path": "packs/cyber-ext-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1428,13 +1428,13 @@
       "label": "Cyberpunk · Expandido · Talentos",
       "path": "packs/cyber-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1445,13 +1445,13 @@
       "label": "Cyberpunk · Expandido · Implantes",
       "path": "packs/cyber-ext-implantes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1462,13 +1462,13 @@
       "label": "Cyberpunk · Expandido · Secuelas y rasgos",
       "path": "packs/cyber-ext-rasgos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1479,13 +1479,13 @@
       "label": "Cyberpunk · Expandido · Bestiario",
       "path": "packs/cyber-ext-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1496,13 +1496,13 @@
       "label": "Cyberpunk · Expandido · Tablas",
       "path": "packs/cyber-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1513,13 +1513,13 @@
       "label": "Cyberpunk · Expandido · Armas",
       "path": "packs/cyber-ext-armas",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1530,13 +1530,13 @@
       "label": "Cyberpunk · Expandido · Equipo y objetos",
       "path": "packs/cyber-ext-objetos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1547,13 +1547,13 @@
       "label": "Cyberpunk · Expandido · Reglas opcionales",
       "path": "packs/cyber-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cyber",
           "expandido": true
         }
@@ -1564,13 +1564,13 @@
       "label": "¡Arrr! · Clases y orígenes",
       "path": "packs/arrr-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1580,13 +1580,13 @@
       "label": "¡Arrr! · Talentos",
       "path": "packs/arrr-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1596,13 +1596,13 @@
       "label": "¡Arrr! · Secuelas y rasgos",
       "path": "packs/arrr-rasgos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1612,13 +1612,13 @@
       "label": "¡Arrr! · Equipo",
       "path": "packs/arrr-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1628,13 +1628,13 @@
       "label": "¡Arrr! · Bestiario",
       "path": "packs/arrr-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1644,13 +1644,13 @@
       "label": "¡Arrr! · Referencia de reglas",
       "path": "packs/arrr-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr"
         }
       }
@@ -1660,13 +1660,13 @@
       "label": "¡Arrr! · Expandido · Bestiario",
       "path": "packs/arrr-ext-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr",
           "expandido": true
         }
@@ -1677,13 +1677,13 @@
       "label": "¡Arrr! · Expandido · Tablas",
       "path": "packs/arrr-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr",
           "expandido": true
         }
@@ -1694,13 +1694,13 @@
       "label": "¡Arrr! · Expandido · Reglas opcionales",
       "path": "packs/arrr-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "arrr",
           "expandido": true
         }
@@ -1711,13 +1711,13 @@
       "label": "Cosmophobia · Clases y orígenes",
       "path": "packs/cosmo-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1727,13 +1727,13 @@
       "label": "Cosmophobia · Talentos",
       "path": "packs/cosmo-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1743,13 +1743,13 @@
       "label": "Cosmophobia · Equipo",
       "path": "packs/cosmo-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1759,13 +1759,13 @@
       "label": "Cosmophobia · Bestiario",
       "path": "packs/cosmo-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1775,13 +1775,13 @@
       "label": "Cosmophobia · Tablas",
       "path": "packs/cosmo-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1791,13 +1791,13 @@
       "label": "Cosmophobia · Referencia de reglas",
       "path": "packs/cosmo-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "cosmo"
         }
       }
@@ -1807,13 +1807,13 @@
       "label": "Vieja Máscara · Clases y orígenes",
       "path": "packs/mascara-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mascara"
         }
       }
@@ -1823,13 +1823,13 @@
       "label": "Vieja Máscara · Poderes y magia",
       "path": "packs/mascara-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mascara"
         }
       }
@@ -1839,13 +1839,13 @@
       "label": "Vieja Máscara · Equipo",
       "path": "packs/mascara-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mascara"
         }
       }
@@ -1855,13 +1855,13 @@
       "label": "Vieja Máscara · Bestiario",
       "path": "packs/mascara-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mascara"
         }
       }
@@ -1871,13 +1871,13 @@
       "label": "Vieja Máscara · Referencia de reglas",
       "path": "packs/mascara-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mascara"
         }
       }
@@ -1887,13 +1887,13 @@
       "label": "Vieja Estrella · Clases y orígenes",
       "path": "packs/estrella-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1903,13 +1903,13 @@
       "label": "Vieja Estrella · Talentos",
       "path": "packs/estrella-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1919,13 +1919,13 @@
       "label": "Vieja Estrella · Poderes y magia",
       "path": "packs/estrella-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1935,13 +1935,13 @@
       "label": "Vieja Estrella · Equipo",
       "path": "packs/estrella-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1951,13 +1951,13 @@
       "label": "Vieja Estrella · Bestiario",
       "path": "packs/estrella-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1967,13 +1967,13 @@
       "label": "Vieja Estrella · Referencia de reglas",
       "path": "packs/estrella-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella"
         }
       }
@@ -1983,13 +1983,13 @@
       "label": "Vieja Estrella · Expandido · Talentos",
       "path": "packs/estrella-ext-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella",
           "expandido": true
         }
@@ -2000,13 +2000,13 @@
       "label": "Vieja Estrella · Expandido · Tablas",
       "path": "packs/estrella-ext-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella",
           "expandido": true
         }
@@ -2017,13 +2017,13 @@
       "label": "Vieja Estrella · Expandido · Reglas opcionales",
       "path": "packs/estrella-ext-reglas",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "estrella",
           "expandido": true
         }
@@ -2034,13 +2034,13 @@
       "label": "Viejos Mitos · Clases y orígenes",
       "path": "packs/mitos-clases",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2050,13 +2050,13 @@
       "label": "Viejos Mitos · Talentos",
       "path": "packs/mitos-talentos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2066,13 +2066,13 @@
       "label": "Viejos Mitos · Poderes y magia",
       "path": "packs/mitos-poderes",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2082,13 +2082,13 @@
       "label": "Viejos Mitos · Secuelas y rasgos",
       "path": "packs/mitos-rasgos",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2098,13 +2098,13 @@
       "label": "Viejos Mitos · Equipo",
       "path": "packs/mitos-equipo",
       "type": "Item",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2114,13 +2114,13 @@
       "label": "Viejos Mitos · Bestiario",
       "path": "packs/mitos-bestiario",
       "type": "Actor",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2130,13 +2130,13 @@
       "label": "Viejos Mitos · Tablas",
       "path": "packs/mitos-tablas",
       "type": "RollTable",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2146,13 +2146,13 @@
       "label": "Viejos Mitos · Referencia de reglas",
       "path": "packs/mitos-referencia",
       "type": "JournalEntry",
-      "system": "vieja-escuela",
+      "system": "vieja-escuela-ve",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       },
       "flags": {
-        "vieja-escuela": {
+        "vieja-escuela-ve": {
           "ambientacion": "mitos"
         }
       }
@@ -2469,10 +2469,10 @@
   "primaryTokenAttribute": "pv",
   "secondaryTokenAttribute": null,
   "initiative": "1d20 + @mods.des",
-  "background": "systems/vieja-escuela/icons/ui/dado.svg",
+  "background": "systems/vieja-escuela-ve/icons/ui/dado.svg",
   "url": "https://github.com/elfonochasis/viejaescuela-foundryvtt",
   "manifest": "https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/system.json",
-  "download": "https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/vieja-escuela.zip",
+  "download": "https://github.com/elfonochasis/viejaescuela-foundryvtt/releases/latest/download/vieja-escuela-ve.zip",
   "license": "LICENSE",
   "readme": "README.md",
   "flags": {

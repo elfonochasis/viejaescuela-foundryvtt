@@ -3,7 +3,7 @@
  "_key": "!items!Ej9ATgnLpPE0mSBZ",
  "name": "Pertrechado para la guerra",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/flying-flag.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/flying-flag.svg",
  "system": {
   "descripcion": "<p>Puedes alegar llevar herramientas o raciones de campaña; reduces en 2 la penalización por protecciones y el requisito de FUE.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

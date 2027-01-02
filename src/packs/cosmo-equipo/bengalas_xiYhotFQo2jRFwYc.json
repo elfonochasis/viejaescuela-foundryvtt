@@ -3,7 +3,7 @@
  "_key": "!items!xiYhotFQo2jRFwYc",
  "name": "Bengalas",
  "type": "equipo",
- "img": "systems/vieja-escuela/icons/cosmo/lantern-flame.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/lantern-flame.svg",
  "system": {
   "cantidad": 1,
   "bultos": 1,
@@ -25,13 +25,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

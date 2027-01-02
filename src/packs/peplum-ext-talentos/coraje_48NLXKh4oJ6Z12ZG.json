@@ -3,7 +3,7 @@
  "_key": "!items!48NLXKh4oJ6Z12ZG",
  "name": "Coraje",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/brain.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/brain.svg",
  "system": {
   "descripcion": "<p>Por 1 PEP, como acción gratuita, activas Firmeza o Temible hasta el final de la escena; por 2 PEP, ambos.</p><p class=\"ve-fuente\"><em>Fuente: Péplum: El espartano</em></p>",
   "restriccion": "Espartano",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

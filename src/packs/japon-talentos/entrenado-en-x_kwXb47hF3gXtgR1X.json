@@ -3,7 +3,7 @@
  "_key": "!items!kwXb47hF3gXtgR1X",
  "name": "Entrenado en X",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/japon/crossed-swords.svg",
+ "img": "systems/vieja-escuela-ve/icons/japon/crossed-swords.svg",
  "system": {
   "descripcion": "<p>Escoge un tipo de arma y practica con él: +1 a atacar y dañar, o +1 DEF.</p>",
   "restriccion": "Monje",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "japon"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!08L8oMuldEVLFVT1",
  "name": "Ares Predator IV",
  "type": "arma",
- "img": "systems/vieja-escuela/icons/cyber/swap-bag.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/swap-bag.svg",
  "system": {
   "tipo": "dis",
   "dano": "1d8",
@@ -44,13 +44,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

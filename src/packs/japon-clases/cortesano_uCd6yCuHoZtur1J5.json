@@ -3,7 +3,7 @@
  "_key": "!items!uCd6yCuHoZtur1J5",
  "name": "Cortesano",
  "type": "clase",
- "img": "systems/vieja-escuela/icons/japon/kimono.svg",
+ "img": "systems/vieja-escuela-ve/icons/japon/kimono.svg",
  "system": {
   "eje": "clase",
   "dg": "d4",
@@ -121,13 +121,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "japon"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!actors!knrAMHSXdw2pomI6",
  "name": "Eso (grande)",
  "type": "pnj",
- "img": "systems/vieja-escuela/icons/cosmo/ghost.svg",
+ "img": "systems/vieja-escuela-ve/icons/cosmo/ghost.svg",
  "system": {
   "nivel": 6,
   "pv": {
@@ -42,14 +42,14 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cosmo"
   }
  },
  "prototypeToken": {
   "name": "Eso (grande)",
   "texture": {
-   "src": "systems/vieja-escuela/icons/cosmo/ghost.svg"
+   "src": "systems/vieja-escuela-ve/icons/cosmo/ghost.svg"
   },
   "actorLink": false,
   "disposition": -1,
@@ -63,7 +63,7 @@
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

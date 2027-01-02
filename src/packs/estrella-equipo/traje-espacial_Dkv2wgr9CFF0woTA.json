@@ -3,7 +3,7 @@
  "_key": "!items!Dkv2wgr9CFF0woTA",
  "name": "Traje espacial",
  "type": "armadura",
- "img": "systems/vieja-escuela/icons/estrella/leather-armor.svg",
+ "img": "systems/vieja-escuela-ve/icons/estrella/leather-armor.svg",
  "system": {
   "def": 1,
   "tipo": "ligera",
@@ -21,13 +21,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "estrella"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

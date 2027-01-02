@@ -3,7 +3,7 @@
  "_key": "!items!WhpwQNyS0LwFjwGM",
  "name": "Tradición amazónica",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>+2 a cabalgar o trato con equinos, +1 al ataque y daño con arco, -2 al requisito de FUE de armaduras; +2 al implorar a deidades femeninas o guerreras.</p>",
   "restriccion": "Amazona",
@@ -61,13 +61,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

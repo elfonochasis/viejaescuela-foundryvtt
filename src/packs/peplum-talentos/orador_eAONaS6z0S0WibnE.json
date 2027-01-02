@@ -3,7 +3,7 @@
  "_key": "!items!eAONaS6z0S0WibnE",
  "name": "Orador",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/talk.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/talk.svg",
  "system": {
   "descripcion": "<p>Si gastas 1 PEP obtienes ventaja en una prueba enfrentada o tirada de ataque contra un ser masculino.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

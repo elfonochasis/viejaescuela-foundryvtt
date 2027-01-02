@@ -3,7 +3,7 @@
  "_key": "!items!fwb263xiRNK1xUjr",
  "name": "Compañero de aventuras",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/peplum/parrot-head.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/parrot-head.svg",
  "system": {
   "descripcion": "<p>Te acompaña un compañero fiel (escudero, mascota, pegaso…) de nivel inferior. Si muere, consigues otro en la próxima aventura.</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

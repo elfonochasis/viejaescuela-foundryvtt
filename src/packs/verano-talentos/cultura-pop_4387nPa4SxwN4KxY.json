@@ -3,7 +3,7 @@
  "_key": "!items!4387nPa4SxwN4KxY",
  "name": "Cultura pop",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/verano/open-book.svg",
+ "img": "systems/vieja-escuela-ve/icons/verano/open-book.svg",
  "system": {
   "descripcion": "<p>Ventaja en Empollón sobre cultura popular.</p>",
   "restriccion": "Cerebrito",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "verano"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

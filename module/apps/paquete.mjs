@@ -12,6 +12,7 @@ import { ORDEN_AMBIENTACIONES } from "../config/ambientaciones.mjs";
 import { crearZip, descargar } from "./zip.mjs";
 import { documentoDiario } from "../config/diario.mjs";
 import { pdfAmbientacion } from "../config/pdf.mjs";
+import { convertir } from "../mudanza.mjs";
 import { t } from "../i18n.mjs";
 
 export const FORMATO = "vieja-escuela-ambientacion";
@@ -218,7 +219,7 @@ export async function crearCompendios(id, compendios, { reemplazar = false } = {
 
 /** Importa un archivo de la Forja: definición sola o paquete. Devuelve el id creado. */
 export async function importarArchivo(texto) {
-  const datos = JSON.parse(texto);
+  const datos = convertir(JSON.parse(texto)); // los exportados con el id antiguo traen sus rutas
   const esPaquete = datos?.formato === FORMATO;
   const def = esPaquete ? datos.ambientacion : datos;
   if (!def || typeof def !== "object" || !def.nombre) throw new Error(t("vieja-escuela.UI.NoPareceUnaAmbientacionDeVieja"));
@@ -237,6 +238,7 @@ export async function importarArchivo(texto) {
 
 /** Contenido de un módulo exportado: se importa al abrir el mundo, si el DJ quiere. */
 export async function importarContenido(contenido, { preguntar = true } = {}) {
+  contenido = convertir(contenido);
   const id = contenido.id;
   if (!todas()[id]) return;
   const faltan = contenido.compendios.filter(c => !game.packs.get(`world.${id}-${slug(c.sufijo)}`));

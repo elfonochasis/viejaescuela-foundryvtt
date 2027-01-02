@@ -3,7 +3,7 @@
  "_key": "!items!CwrxMlMrwr8fF2IV",
  "name": "Puños / improvisada",
  "type": "arma",
- "img": "systems/vieja-escuela/icons/mitos/fist.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/fist.svg",
  "system": {
   "tipo": "cac",
   "dano": "1d3",
@@ -42,13 +42,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -3,7 +3,7 @@
  "_key": "!items!P0qBZQmqQvz6ypiS",
  "name": "Resistencia infernal",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/revisada/shield.svg",
+ "img": "systems/vieja-escuela-ve/icons/revisada/shield.svg",
  "system": {
   "descripcion": "<p>+2 a Instintos contra fuego, lava y quemaduras.</p><p class=\"ve-fuente\"><em>Fuente: Advanced Vieja Escuela 2ª ed.</em></p>",
   "restriccion": "Demónico",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "revisada"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

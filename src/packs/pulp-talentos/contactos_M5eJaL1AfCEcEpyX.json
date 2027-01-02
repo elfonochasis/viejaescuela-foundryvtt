@@ -3,7 +3,7 @@
  "_key": "!items!M5eJaL1AfCEcEpyX",
  "name": "Contactos",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/pulp/cultist.svg",
+ "img": "systems/vieja-escuela-ve/icons/pulp/cultist.svg",
  "system": {
   "descripcion": "<p>Conoces a gente poderosa. Gastando 1 pP! puedes pedirles un favor (una vez por sesión).</p>",
   "restriccion": "",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "pulp"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

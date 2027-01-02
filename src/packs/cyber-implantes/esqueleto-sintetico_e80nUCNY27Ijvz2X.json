@@ -3,7 +3,7 @@
  "_key": "!items!e80nUCNY27Ijvz2X",
  "name": "Esqueleto sintético",
  "type": "implante",
- "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+ "img": "systems/vieja-escuela-ve/icons/cyber/processor.svg",
  "system": {
   "descripcion": "<p>+2 a la DEF y el Dado de Aguante sube un paso.</p>",
   "alma": 1,
@@ -18,7 +18,7 @@
    "_id": "Oe7kbLH8bXOPl3Qv",
    "_key": "!items.effects!e80nUCNY27Ijvz2X.Oe7kbLH8bXOPl3Qv",
    "name": "Esqueleto sintético",
-   "img": "systems/vieja-escuela/icons/cyber/processor.svg",
+   "img": "systems/vieja-escuela-ve/icons/cyber/processor.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -39,7 +39,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -53,13 +53,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "cyber"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

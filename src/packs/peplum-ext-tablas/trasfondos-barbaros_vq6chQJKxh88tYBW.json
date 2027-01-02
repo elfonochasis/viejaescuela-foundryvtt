@@ -2,7 +2,7 @@
  "_id": "vq6chQJKxh88tYBW",
  "_key": "!tables!vq6chQJKxh88tYBW",
  "name": "Trasfondos bárbaros",
- "img": "systems/vieja-escuela/icons/peplum/dice-twenty-faces-twenty.svg",
+ "img": "systems/vieja-escuela-ve/icons/peplum/dice-twenty-faces-twenty.svg",
  "description": "",
  "formula": "1d100",
  "replacement": true,
@@ -23,13 +23,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -51,13 +51,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -79,13 +79,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -107,13 +107,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -135,13 +135,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -163,13 +163,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -191,13 +191,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -219,13 +219,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -247,13 +247,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -275,13 +275,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -303,13 +303,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -331,13 +331,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -359,13 +359,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -387,13 +387,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -415,13 +415,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -443,13 +443,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -471,13 +471,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -499,13 +499,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -527,13 +527,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -555,13 +555,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -583,13 +583,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -611,13 +611,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -639,13 +639,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -667,13 +667,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -695,13 +695,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -723,13 +723,13 @@
    "weight": 1,
    "drawn": false,
    "flags": {
-    "vieja-escuela": {
+    "vieja-escuela-ve": {
      "estado": ""
     }
    },
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -743,13 +743,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "peplum"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

@@ -1334,7 +1334,11 @@
       "EstaClaseNoIndicaDineroInicial": "Esta clase no indica dinero inicial.",
       "DineroInicialFormulaP": "Dinero inicial ({formula}) {p}",
       "Estabilizarse": "Estabilizarse",
-      "PruebaDeConstitucion": "Prueba de Constitución"
+      "PruebaDeConstitucion": "Prueba de Constitución",
+      "MudanzaTitulo": "Este mundo viene del identificador antiguo",
+      "MudanzaTexto": "El sistema ha pasado de «{viejo}» a «{nuevo}». Falta pasar al nuevo las rutas, los enlaces, los datos propios y los ajustes de este mundo. Haz antes una copia de seguridad. ¿Lo hago ahora?",
+      "MudanzaHecha": "Mundo pasado al identificador nuevo: {hechos} cambios. Se recarga la página.",
+      "MudanzaFallos": "Mudanza incompleta: {hechos} cambios hechos y {fallos} con error. Mira la consola (F12) y repítela al recargar."
     },
     "Datos": {
       "NOMBRES_ATRIBUTO": {

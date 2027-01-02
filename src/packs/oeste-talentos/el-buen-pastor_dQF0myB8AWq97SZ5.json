@@ -3,7 +3,7 @@
  "_key": "!items!dQF0myB8AWq97SZ5",
  "name": "El buen pastor",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/oeste/perspective-dice-six-faces-random.svg",
+ "img": "systems/vieja-escuela-ve/icons/oeste/perspective-dice-six-faces-random.svg",
  "system": {
   "descripcion": "<p>Ventaja en las pruebas de Alerta para percibir engaños e intenciones.</p>",
   "restriccion": "Predicador",
@@ -56,13 +56,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "oeste"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

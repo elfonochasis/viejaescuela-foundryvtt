@@ -3,7 +3,7 @@
  "_key": "!items!nQAa9yhuZ45Vmv39",
  "name": "Tenaz",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/estrella/shield.svg",
+ "img": "systems/vieja-escuela-ve/icons/estrella/shield.svg",
  "system": {
   "descripcion": "<p>Duro de pelar: cada vez que subes de nivel sumas 2 PV a lo que dé tu Dado de Aguante.</p>",
   "restriccion": "Alienígena",
@@ -50,13 +50,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "estrella"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

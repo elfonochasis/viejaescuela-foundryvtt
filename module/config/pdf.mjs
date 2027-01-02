@@ -576,7 +576,7 @@ export async function pdfAmbientacion(paquete, { colores = {}, emblemaSvg = "", 
   // 8. Referencia de reglas (diarios de los compendios, salvo el diario explicativo, que ya va al principio)
   // La referencia automática («Referencia: …») repite lo que ya cuenta la guía de reglas: se omite si la guía va incluida
   const diarios = paquete.compendios.filter(c => c.type === "JournalEntry").flatMap(c => c.documentos)
-    .filter(j => !j.flags?.["vieja-escuela"]?.diario && !(a.diario?.reglas !== false && /^Referencia:/.test(j.name)));
+    .filter(j => !j.flags?.["vieja-escuela-ve"]?.diario && !(a.diario?.reglas !== false && /^Referencia:/.test(j.name)));
   if (diarios.length) {
     L.capitulo(trI18n("vieja-escuela.UI.ReferenciaDeReglas"), diarios.map(j => j.name.replace(/^.*·\s*/, "")).join(" · "));
     for (const j of diarios) {

@@ -3,7 +3,7 @@
  "_key": "!items!dUce3doz2Pi2u7yr",
  "name": "Revólver",
  "type": "arma",
- "img": "systems/vieja-escuela/icons/mitos/revolver.svg",
+ "img": "systems/vieja-escuela-ve/icons/mitos/revolver.svg",
  "system": {
   "tipo": "dis",
   "dano": "1d6",
@@ -42,13 +42,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "mitos"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

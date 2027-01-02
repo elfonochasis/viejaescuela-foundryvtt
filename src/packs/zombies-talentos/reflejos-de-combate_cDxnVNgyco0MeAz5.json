@@ -3,7 +3,7 @@
  "_key": "!items!cDxnVNgyco0MeAz5",
  "name": "Reflejos de combate",
  "type": "talento",
- "img": "systems/vieja-escuela/icons/zombies/run.svg",
+ "img": "systems/vieja-escuela-ve/icons/zombies/run.svg",
  "system": {
   "descripcion": "<p>Sin protecciones pesadas ni grandes cargas, +2 permanente a la DEF. Gastando 1 PS repites una tirada de instintos contra un ataque especial o de área.</p>",
   "restriccion": "Héroe",
@@ -48,7 +48,7 @@
    "_id": "dApNXNU8wKtzi1HL",
    "_key": "!items.effects!cDxnVNgyco0MeAz5.dApNXNU8wKtzi1HL",
    "name": "Reflejos de combate",
-   "img": "systems/vieja-escuela/icons/zombies/run.svg",
+   "img": "systems/vieja-escuela-ve/icons/zombies/run.svg",
    "transfer": true,
    "disabled": false,
    "changes": [
@@ -69,7 +69,7 @@
    "system": {},
    "_stats": {
     "coreVersion": "14.371",
-    "systemId": "vieja-escuela",
+    "systemId": "vieja-escuela-ve",
     "systemVersion": "1.0.0",
     "createdTime": 1764950400000,
     "modifiedTime": 1764950400000,
@@ -83,13 +83,13 @@
   "default": 0
  },
  "flags": {
-  "vieja-escuela": {
+  "vieja-escuela-ve": {
    "ambientacion": "zombies"
   }
  },
  "_stats": {
   "coreVersion": "14.371",
-  "systemId": "vieja-escuela",
+  "systemId": "vieja-escuela-ve",
   "systemVersion": "1.0.0",
   "createdTime": 1764950400000,
   "modifiedTime": 1764950400000,

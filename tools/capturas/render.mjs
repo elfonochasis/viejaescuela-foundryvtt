@@ -30,8 +30,8 @@ const EXTRA = process.env.VE_PAQUETE ? JSON.parse(fs.readFileSync(process.env.VE
 const packsExtra = Object.fromEntries((EXTRA?.compendios ?? []).map(c => [`${EXTRA.ambientacion.id}-${c.sufijo}`, c.documentos]));
 const { variablesAspecto, reglasAspecto, cabeceraDe, iconoPestana } = await import(`${SYS}/module/config/aspecto.mjs`);
 const leerPack = n => { if (packsExtra[n]) return structuredClone(packsExtra[n]); const d = `${SYS}/src/packs/${n}`; return fs.existsSync(d) ? fs.readdirSync(d).map(f => JSON.parse(fs.readFileSync(`${d}/${f}`, "utf8"))) : []; };
-const ruta = s => s?.startsWith("systems/vieja-escuela/") ? s.replace("systems/vieja-escuela/", `${SYS}/`) : s;
-const fix = o => JSON.parse(JSON.stringify(o).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+const ruta = s => s?.startsWith("systems/vieja-escuela-ve/") ? s.replace("systems/vieja-escuela-ve/", `${SYS}/`) : s;
+const fix = o => JSON.parse(JSON.stringify(o).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`));
 const RETRATO = `file://${SYS}/icons/ui/ojo.svg`;
 
 const cssLinks = JSON.parse(fs.readFileSync(`${SYS}/system.json`, "utf8")).styles.map(s => `<link rel="stylesheet" href="file://${SYS}/${s}">`).join("\n");
@@ -84,7 +84,7 @@ for (const amb of definiciones) {
   const armas = equipo.filter(i => i.type === "arma").slice(0, 3).map(i => ({ ...i, id: i._id, desc: i.system.descripcion, sub: i.system.tipo === "dis" ? "a distancia" : "cuerpo a cuerpo", atq: "+2", modos: Object.entries(i.system.modos ?? {}).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(" · ") }));
   const ctx = {
     actor: { id: "AbC123xyz", name: { revisada: "Brunilda la Tuerta", japon: "Takeda Hanzō", pulp: "Doc Calavera", oeste: "Jack «Seis Balas» Morgan", zombies: "Marta Requena", ciudad: "Elías Vantor", peplum: "Lucius Varro", verano: "Dani Ortega", cyber: "N1KKA", arrr: "Ana «Ojo de Plata» Bonny", cosmo: "OKAFOR, Ruth", mascara: "Capitana Voltio", estrella: "Zarn Okkuru", mitos: "Prof. Amelia Hartley", saurio: "Ugga Paso Largo", conflicto: "Sgto. Elena Márquez", misterio: "Dña. Inés de Arteaga", comando: "Mike «Mamut» Kowalski" }[id] ?? "Aventurera", img: clase?.img ?? RETRATO },
-    amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, destacado: recursos.find(r => r.key === amb.destacado) ?? null, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: amb.emblema ?? `systems/vieja-escuela/icons/emblemas/${id}.svg`,
+    amb, tema: amb.tema, t: amb.terminos ?? {}, tabs, pestanas, destacado: recursos.find(r => r.key === amb.destacado) ?? null, editable: true, owner: true, gm: true, parcialCabecera: `ve-cab-${cabeceraDe(amb)}`, emblema: amb.emblema ?? `systems/vieja-escuela-ve/icons/emblemas/${id}.svg`,
     system: {
       nivel: 3, px: 14, pv: { valor: 9, max: 14 }, def: R.defensa?.modo === "valor" ? 15 : 13, mov: 10, prog: Object.fromEntries((amb.progresion?.campos ?? []).filter(c => ["pod", "fmag"].includes(c.key)).map(c => [c.key, c.key === "pod" ? 1 : 2])), implantesCuenta: 2,
       bio: { apodo: "la Sombra", concepto: "Superviviente", procedencia: "", notas: "" }, dinero: { valor: 120, nivel: 1 }, estado: {},
@@ -145,9 +145,9 @@ for (const amb of definiciones) {
   } catch (e) { otros += `<pre style="color:red">${e.message}</pre>`; }
   const aspecto = EXTRA ? `.ve-amb-${id}, #chat .ve-tarjeta{${variablesAspecto(amb).join(";")}}\n${reglasAspecto(amb, { hoja: `.ve-amb-${id}.vieja-escuela`, chat: "#chat .ve-tarjeta" })}` : "";
   const pagina = (cuerpo) => paginaBase(cuerpo, aspecto);
-  fs.writeFileSync(`${OUT}/${id}-otros.html`, pagina(otros).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
-  fs.writeFileSync(`${OUT}/${id}-objetos.html`, pagina(objetosHtml).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
-  fs.writeFileSync(`${OUT}/${id}.html`, pagina(`${hoja}<div id="chat">${chat}</div>${pnjHtml}`).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+  fs.writeFileSync(`${OUT}/${id}-otros.html`, pagina(otros).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`));
+  fs.writeFileSync(`${OUT}/${id}-objetos.html`, pagina(objetosHtml).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`));
+  fs.writeFileSync(`${OUT}/${id}.html`, pagina(`${hoja}<div id="chat">${chat}</div>${pnjHtml}`).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`));
   console.log("ok", id, clase?.name, talentos.length, armas.length, best.length);
 }
 
@@ -157,5 +157,5 @@ if (!EXTRA) {
   const ambs = orden.map(id => JSON.parse(fs.readFileSync(`${SYS}/ambientaciones/${id}.json`, "utf8")));
   const ctx = { primeraVez: true, seleccion: ambs[8], juegos: ambs.map(a => ({ emblema: `file://${SYS}/icons/emblemas/${a.id}.svg`, id: a.id, nombre: a.nombre, corto: a.corto, genero: a.genero, tema: a.tema, sel: a.id === "cyber" })) };
   const html = `<div id="ve-selector-ambientacion" class="application vieja-escuela ve-selector" style="width:920px;height:680px"><header class="window-header">Elige el juego de este mundo</header><section class="window-content" style="height:650px">${tpl("apps/selector.hbs")(ctx)}</section></div>`;
-  fs.writeFileSync(`${OUT}/selector.html`, paginaBase(html).replaceAll("systems/vieja-escuela/", `file://${SYS}/`));
+  fs.writeFileSync(`${OUT}/selector.html`, paginaBase(html).replaceAll("systems/vieja-escuela-ve/", `file://${SYS}/`));
 }
